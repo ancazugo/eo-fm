@@ -1,6 +1,6 @@
-"""Embeddings streamed from per-UTM-zone Zarr stores (Tessera dClimate, OlmoEarth).
+"""Embeddings streamed from Zarr stores on Source Cooperative, as UTM tiles.
 
-Both stores are published on Source Cooperative with the same layout: one
+Tessera dClimate and OlmoEarth are published with the same layout: one
 Zarr v3 group per UTM zone — ``utm01`` … ``utm60`` — each holding int8
 ``embeddings [time, band, y, x]`` on a 10 m grid that spans both hemispheres
 in the zone's northern CRS (``proj:code``), with the grid in the zone's
@@ -15,6 +15,13 @@ captures per registry key:
   ``(|q| / 127.5)² · sign(q)`` with -128 = nodata (the coop formula). Bands
   0:64 are a complete Matryoshka embedding stored in their own chunks, so the
   d64 key reads half the bytes. Never mix the two widths in one analysis.
+* ``aef_mosaic`` — AlphaEarth Foundations v1 annual, from ``tge-labs/aef-mosaic``:
+  ONE global EPSG:4326 array (no zone groups), same signed-square int8 as
+  above, regridded from the UTM COGs the old ``alpha_earth_coop`` tiles were.
+  Its pixels are fixed in degrees (6 x 10 m at 51°N), so this source presents
+  a synthetic UTM 10 m lattice per zone and samples the mosaic's nearest pixel
+  at each UTM pixel centre — patches come out square and 10 m like every other
+  embedding.
 
 The rest of the pipeline thinks in tiles: picklable ``Path`` objects that
 :func:`datasets.tiles.open_tile` turns into a ``(band, y, x)`` DataArray. A
@@ -35,6 +42,7 @@ ocean included (dClimate: ocean reads as all-NaN, and
 provenance, so its index is masked to the cells its written windows touch —
 2017-2022 are only partly computed yet, and an unmasked index would extract
 all-NaN patches that a later ``--skip-existing`` top-up could never replace.
+``aef_mosaic`` is masked the same way, to its source COGs' per-year footprints.
 """
 
 from __future__ import annotations
@@ -82,6 +90,9 @@ _CELL_RE = re.compile(r"grid_(?P<lon>-?[\d.]+)_(?P<lat>-?[\d.]+)$")
 
 SOURCE_COOP_S3 = "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop"
 OLMOEARTH_ROOT = f"{SOURCE_COOP_S3}/olmoearth/olmoearth-v1-3-embeddings"
+AEF_MOSAIC_ROOT = f"{SOURCE_COOP_S3}/tge-labs/aef-mosaic"
+# Per-year footprints of the UTM COGs the mosaic was regridded from.
+AEF_STAC_INDEX = f"{SOURCE_COOP_S3}/tge-labs/aef/v1/annual/aef_index_stac_geoparquet.parquet"
 
 
 # ── Sources ──────────────────────────────────────────────────────────────────
@@ -98,6 +109,7 @@ class ZoneZarrSource:
     read: Callable                 # (zone, ti, b0, b1, ys, xs) -> float32 (B, H, W), NaN = nodata
     coverage: Callable | None = None   # (cache_dir, year) -> bool (N_ROWS, N_COLS) mask
     extract_chunksize: int = 256   # tasks per worker hand-out in extract_so2sat_embeddings
+    zone: Callable | None = None   # (location, cache_dir, pid, zone) -> zone dict; None = _zone
 
     def store_location(self) -> str:
         return os.environ.get(self.store_env) or self.default_store()
@@ -150,7 +162,7 @@ def _cached_window(zone, ti, b0, b1, ys: slice, xs: slice) -> np.ndarray:
     keys = [(zone["id"], ti, b0, b1, by, bx)
             for by in range(by0, by1 + 1) for bx in range(bx0, bx1 + 1)]
     if not all(k in _blocks for k in keys):
-        n_rows, n_cols = zone["shape"]
+        n_rows, n_cols = emb.shape[2:]
         wy = slice(by0 * bh, min((by1 + 1) * bh, n_rows))
         wx = slice(bx0 * bw, min((bx1 + 1) * bw, n_cols))
         with zarr.config.set(READ_CONFIG):
@@ -186,24 +198,28 @@ def _read_olmoearth(zone, ti, b0, b1, ys, xs) -> np.ndarray:
     return dequantize_alphaearth_embeddings(v)
 
 
-def _olmoearth_coverage(cache_dir: Path, year: int) -> np.ndarray:
-    """0.1° cells touched by a window OlmoEarth has written for *year*.
+def _provenance_coverage(cache_dir: Path, subdir: str, url: str, parquet_name: str,
+                         mask_name: str, select: Callable, label: str) -> np.ndarray:
+    """0.1° coverage mask from a published footprint table, cached by ETag.
 
-    From ``provenance/windows/{year}.parquet``, cached under the cache dir and
-    re-fetched when its ETag changes — so the 2017-2022 backfill is picked up
-    without a flag. Offline, the cached copy is used with a warning.
+    *url*'s parquet is cached as ``<cache_dir>/<subdir>/<parquet_name>`` and
+    re-fetched when its ETag changes (a local path's mtime stands in), so a
+    publisher's backfill is picked up without a flag; the mask derived from it
+    by *select* (footprints -> the rows to keep) is cached beside it under the
+    same ETag. Offline, the cached copies are used with a warning.
     """
     import urllib.request
 
-    root = os.environ.get("OLMOEARTH_PROVENANCE", f"{OLMOEARTH_ROOT}/provenance")
-    url = f"{root}/windows/{year}.parquet"
-    d = Path(cache_dir) / "olmoearth_provenance"
-    d.mkdir(parents=True, exist_ok=True)
-    parquet, mask_npy, etag_file = (
-        d / f"windows_{year}.parquet", d / f"windows_{year}.mask.npy", d / f"windows_{year}.etag",
-    )
+    import geopandas as gpd
 
-    cached_etag = etag_file.read_text() if etag_file.exists() else None
+    d = Path(cache_dir) / subdir
+    d.mkdir(parents=True, exist_ok=True)
+    parquet, parquet_etag = d / parquet_name, d / f"{parquet_name}.etag"
+    mask_npy, mask_etag = d / f"{mask_name}.npy", d / f"{mask_name}.etag"
+
+    def cached(f):
+        return f.read_text() if f.exists() else None
+
     try:
         if "://" in url:
             req = urllib.request.Request(url, method="HEAD")
@@ -212,35 +228,58 @@ def _olmoearth_coverage(cache_dir: Path, year: int) -> np.ndarray:
             etag = str(Path(url).stat().st_mtime_ns)
     except Exception as e:  # noqa: BLE001 — offline: fall back to the cache
         if not parquet.exists():
-            raise RuntimeError(f"OlmoEarth coverage for {year} unavailable ({e}) and not cached") from e
-        logger.warning(f"OlmoEarth provenance unreachable ({e}); using cached {parquet.name}")
-        etag = cached_etag
+            raise RuntimeError(f"{label} coverage unavailable ({e}) and not cached") from e
+        logger.warning(f"{label} footprints unreachable ({e}); using cached {parquet.name}")
+        etag = cached(parquet_etag)
 
-    if etag == cached_etag and mask_npy.exists():
+    if mask_npy.exists() and etag is not None and cached(mask_etag) == etag:
         return np.load(mask_npy)
 
-    if etag != cached_etag or not parquet.exists():
-        logger.info(f"Fetching OlmoEarth coverage: {url}")
+    if not parquet.exists() or cached(parquet_etag) != etag:
+        logger.info(f"Fetching {label} footprints: {url}")
         if "://" in url:
             urllib.request.urlretrieve(url, parquet)
         else:
             parquet.write_bytes(Path(url).read_bytes())
+        if etag is not None:
+            parquet_etag.write_text(etag)
 
-    mask = coverage_mask_from_windows(parquet)
+    mask = coverage_mask_from_footprints(select(gpd.read_parquet(parquet)).geometry.values)
     np.save(mask_npy, mask)
     if etag is not None:
-        etag_file.write_text(etag)
-    logger.info(f"OlmoEarth {year}: {int(mask.sum())} covered 0.1° cells")
+        mask_etag.write_text(etag)
+    logger.info(f"{label}: {int(mask.sum())} covered 0.1° cells")
     return mask
 
 
-def coverage_mask_from_windows(parquet: Path) -> np.ndarray:
-    """Rasterise the written windows' WGS84 bounds onto the 0.1° lattice."""
-    import geopandas as gpd
+def _olmoearth_coverage(cache_dir: Path, year: int) -> np.ndarray:
+    """0.1° cells touched by a window OlmoEarth has written for *year*.
+
+    From ``provenance/windows/{year}.parquet`` — the 2017-2022 backfill is
+    picked up when that table changes.
+    """
+    root = os.environ.get("OLMOEARTH_PROVENANCE", f"{OLMOEARTH_ROOT}/provenance")
+    return _provenance_coverage(
+        cache_dir, "olmoearth_provenance", f"{root}/windows/{year}.parquet",
+        f"windows_{year}.parquet", f"windows_{year}.mask",
+        lambda w: w[w["written"].astype(bool)], f"OlmoEarth {year}",
+    )
+
+
+def _aef_coverage(cache_dir: Path, year: int) -> np.ndarray:
+    """0.1° cells under a source COG of the AEF mosaic for *year* (STAC index)."""
+    url = os.environ.get("AEF_STAC_INDEX", AEF_STAC_INDEX)
+    return _provenance_coverage(
+        cache_dir, "aef_provenance", url, "aef_index_stac.parquet", f"stac_{year}.mask",
+        lambda g: g[g["datetime"].dt.year == year], f"AEF mosaic {year}",
+    )
+
+
+def coverage_mask_from_footprints(geoms) -> np.ndarray:
+    """Rasterise footprints' WGS84 bounds onto the 0.1° lattice."""
     import shapely
 
-    w = gpd.read_parquet(parquet, columns=["written", "geometry"])
-    b = shapely.bounds(w.loc[w["written"].astype(bool), "geometry"].values)
+    b = shapely.bounds(np.asarray(geoms))
     c0 = np.clip(np.floor((b[:, 0] + 180.0) * PER_DEGREE), 0, N_COLS - 1).astype(int)
     c1 = np.clip(np.floor((b[:, 2] + 180.0) * PER_DEGREE), 0, N_COLS - 1).astype(int)
     r0 = np.clip(np.floor((b[:, 1] + 90.0) * PER_DEGREE), 0, N_ROWS - 1).astype(int)
@@ -253,6 +292,47 @@ def coverage_mask_from_windows(parquet: Path) -> np.ndarray:
 
 def _olmoearth_store() -> str:
     return f"{OLMOEARTH_ROOT}/embeddings.zarr"
+
+
+# The AEF mosaic has no zones: each UTM zone gets a synthetic 10 m lattice in
+# its northern CRS (as the zone stores use), with an origin far enough north
+# and wide enough that every row/col index of a real location is >= 0.
+MOSAIC_LATTICE_Y0 = 10_000_000.0
+MOSAIC_LATTICE_SHAPE = (2_000_000, 100_000)
+
+
+def _aef_mosaic_store() -> str:
+    return AEF_MOSAIC_ROOT
+
+
+def _read_aef_mosaic(zone, ti, b0, b1, ys, xs) -> np.ndarray:
+    """Nearest mosaic pixel at each UTM pixel centre of ``[ys, xs]``.
+
+    The mosaic's pixels are fixed in degrees, so this is a resampling: it keeps
+    patches square and 10 m at every latitude, and is the only place the
+    mosaic's geometry leaks into the pipeline.
+    """
+    from dequantize_embeddings import dequantize_alphaearth_embeddings
+
+    px = zone["px"]
+    x = zone["x0"] + (np.arange(xs.start, xs.stop) + 0.5) * px
+    y = zone["y0"] - (np.arange(ys.start, ys.stop) + 0.5) * px
+    lon, lat = zone["to_lonlat"].transform(*np.meshgrid(x, y))
+    a, c0, e, f0 = zone["mosaic_transform"]
+    mr = np.floor((lat - f0) / e).astype(np.int64)
+    mc = np.floor((lon - c0) / a).astype(np.int64)
+    n_rows, n_cols = zone["embeddings"].shape[2:]
+    inside = (mr >= 0) & (mr < n_rows) & (mc >= 0) & (mc < n_cols)
+
+    q = np.full((b1 - b0, *mr.shape), -128, dtype=np.int8)
+    if inside.any():
+        r0, r1 = int(mr[inside].min()), int(mr[inside].max()) + 1
+        k0, k1 = int(mc[inside].min()), int(mc[inside].max()) + 1
+        win = _cached_window(zone, ti, b0, b1, slice(r0, r1), slice(k0, k1))
+        q[:, inside] = win[:, mr[inside] - r0, mc[inside] - k0]
+    v = q.astype(np.float32)
+    v[q == -128] = np.nan
+    return dequantize_alphaearth_embeddings(v)
 
 
 SOURCES: dict[str, ZoneZarrSource] = {
@@ -276,6 +356,12 @@ SOURCES: dict[str, ZoneZarrSource] = {
         ZoneZarrSource(
             "olmoearth_v1.3_d64", "olmoearth_v1.3_d64_cells", "OLMOEARTH_STORE",
             _olmoearth_store, 64, _read_olmoearth, _olmoearth_coverage, extract_chunksize=64,
+        ),
+        # Same 256² x 64-band inner chunks as OlmoEarth, so the same hand-out.
+        ZoneZarrSource(
+            "aef_mosaic", "aef_mosaic_cells", "AEF_MOSAIC_STORE",
+            _aef_mosaic_store, 64, _read_aef_mosaic, _aef_coverage, extract_chunksize=64,
+            zone=lambda *a: _mosaic_zone(*a),  # late-bound: defined below
         ),
     )
 }
@@ -467,6 +553,29 @@ def _zone(location: str, cache_dir: str, pid: int, zone: int) -> dict:
     }
 
 
+@functools.lru_cache(maxsize=64)
+def _mosaic_zone(location: str, cache_dir: str, pid: int, zone: int) -> dict:
+    """A synthetic UTM zone over a single EPSG:4326 mosaic (see _read_aef_mosaic)."""
+    from pyproj import Transformer
+
+    root = _root(location, cache_dir, pid)
+    a, _, c0, _, e, f0 = root.attrs["spatial:transform"][:6]
+    crs = f"EPSG:{32600 + zone}"
+    return {
+        "id": (location, zone),
+        "embeddings": root["embeddings"],
+        "crs": crs,
+        "x0": 0.0,
+        "y0": MOSAIC_LATTICE_Y0,
+        "px": 10.0,
+        "shape": MOSAIC_LATTICE_SHAPE,
+        "years": [int(t) for t in root["time"][:]],
+        "incomplete": {},
+        "to_lonlat": Transformer.from_crs(crs, "EPSG:4326", always_xy=True),
+        "mosaic_transform": (float(a), float(c0), float(e), float(f0)),
+    }
+
+
 @functools.lru_cache(maxsize=4)
 def _io_pool(pid: int):
     """Reader threads; keyed by *pid* because a forked child inherits no threads."""
@@ -566,7 +675,7 @@ def open_cell(path: Path) -> xr.DataArray:
 
     source, cache_dir, year, lon, lat = parse_cell_path(path)
     zone_no = _utm_zone(lon)
-    zone = _zone(source.store_location(), str(cache_dir), os.getpid(), zone_no)
+    zone = (source.zone or _zone)(source.store_location(), str(cache_dir), os.getpid(), zone_no)
     if year not in zone["years"]:
         raise ValueError(
             f"Year {year} is not in the {source.key} store (utm{zone_no:02d} has {zone['years']})."

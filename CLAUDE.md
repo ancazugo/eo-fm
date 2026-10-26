@@ -145,11 +145,11 @@ src/
     tiles.py                 #   build_tile_index/open_tile/crop_patch for raw source tiles;
                              #     also owns open_and_clip/setup_output/meters_to_out_res, the ROI
                              #     geometry shared with infer_roi (kept torch-free on purpose)
-    zone_zarr.py             #   streamed per-UTM-zone Zarr stores (tesserav1.1_dclimate, olmoearth_v1.3,
-                             #     olmoearth_v1.3_d64), one ZoneZarrSource spec per key, exposed as VIRTUAL
-                             #     0.1° cells (<emb-dir>/<key>_cells/<year>/grid_*) that open lazily; an
-                             #     arithmetic CellGrid (masked to OlmoEarth's provenance coverage) stands in
-                             #     for the STRtree
+    zone_zarr.py             #   streamed Zarr stores (tesserav1.1_dclimate, olmoearth_v1.3(_d64): per-UTM-zone
+                             #     groups; aef_mosaic: ONE EPSG:4326 array sampled onto a synthetic 10 m UTM
+                             #     lattice), one ZoneZarrSource spec per key, exposed as VIRTUAL 0.1° cells
+                             #     (<emb-dir>/<key>_cells/<year>/grid_*) that open lazily; an arithmetic
+                             #     CellGrid (masked to published coverage) stands in for the STRtree
     so2sat.py                #   patch items, PatchDataset/PatchDataModule, build_so2sat_items
     grid_tiles.py            #   grid-tile items, GridSegDataset/GridSegDataModule
     downloaders.py           #   GEE / geotessera / source.coop downloaders
@@ -198,7 +198,10 @@ lcz_train/                   # Training harness consuming ONLY the lcz_labels St
 - CRS: EPSG:4326 (WGS84) as project default
 - City boundaries are present in `data/so2sat_guppd_bounds.csv` in EPSG:4326 (WGS84)
 - Per city labels are available in `${DATA_DIR}/input/So2Sat-LCZ42/v4/cities`, both as vector (.gpkg) and as raster (.tif)
-- AlphaEarth embeddings: `${DATA_DIR}/input/Google/AlphaEarth/{year}` (coop: `.../AlphaEarth/coop`)
+- AlphaEarth: `aef_mosaic` STREAMED from source.coop `tge-labs/aef-mosaic` (2017-2025, global EPSG:4326,
+  resampled to 10 m UTM at read); `--embedding-dir` is a cache dir
+  (`${DATA_DIR}/input/Google/AlphaEarth/aef_mosaic_cache`). `alpha_earth_coop` is DEPRECATED (tiles deleted
+  2026-10-26; `AlphaEarthCoop` extractions kept) and NOT comparable to `aef_mosaic` (regridded values).
 - Geotessera embeddings: `${DATA_DIR}/input/GeoTessera/{year}` (v1.1: `.../GeoTessera/v1.1/{year}`)
 - Geotessera global tiles: `/tessera/v1.1` (`tesserav1.1_global`) and `/tessera/v2/large_student`
   (`tesserav2`, no geoinfo tiffs — geometry derived from the tile name; 2017 covers 99.2% of

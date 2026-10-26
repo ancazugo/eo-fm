@@ -121,7 +121,8 @@ in `infer_roi.py --model-type`.
 | Key | Source | Format | Channels | Resolution | Notes |
 |---|---|---|---|---|---|
 | `alpha_earth` | Google AlphaEarth | `.zarr` or `.tif` | 64 | 10 m | float32 (int8 range); use `--dequantize` |
-| `alpha_earth_coop` | AlphaEarth COOP | `.tif` + `aef_index.gpkg` | 64 | 10 m | Same dequantize as `alpha_earth` |
+| `aef_mosaic` | AlphaEarth Foundations v1 annual, `tge-labs/aef-mosaic` | global EPSG:4326 Zarr on source.coop, streamed and resampled to 10 m UTM | 64 | 10 m | 2017–2025; replaces `alpha_earth_coop`. `--embedding-dir` is a local cache dir |
+| `alpha_earth_coop` | AlphaEarth COOP (**deprecated 2026-10-26**: tiles deleted) | `.tif` + `aef_index.gpkg` | 64 | 10 m | Same dequantize as `alpha_earth`; the existing `AlphaEarthCoop` extractions remain |
 | `tesserav1.1` | GeoTessera v1.1 | `.tiff` (geoinfo) + `.npy` pairs | 128 | 10 m | Auto-dequantized at extraction time |
 | `tesserav1.1_global` | GeoTessera v1.1 global | `grid_*/` npy dirs + `tiff_all` | 128 | 10 m | Covers 97.5% of So2Sat 2017 patches |
 | `tesserav2` | GeoTessera v2 (`large_student`) | `grid_*/` npy dirs (no geoinfo) | 128 | 10 m | Georeferenced from the tile name; covers 99.2% of So2Sat 2017 patches |
@@ -193,14 +194,14 @@ python src/download_coop_tiles_bbox.py --smod-ids 30_4732 --year 2017 --workers 
 Clips source embedding tiles to each So2Sat patch bounding box and saves float32 `.npy` files. Used as input for **patch classification**.
 
 ```bash
-# AlphaEarth COOP — all So2Sat cities
+# AlphaEarth (aef_mosaic) — all So2Sat cities, streamed; --embedding-dir is only the cache
 python src/extract_so2sat_embeddings.py \
     --so2sat-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4 \
-    --embedding-dir /maps/acz25/phd-thesis-data/input/Google/AlphaEarth/coop \
-    --embedding-name alpha_earth_coop \
-    --output-name AlphaEarthCoop \
+    --embedding-dir /maps/acz25/phd-thesis-data/input/Google/AlphaEarth/aef_mosaic_cache \
+    --embedding-name aef_mosaic \
+    --output-name AEF_Mosaic \
     --year 2017 \
-    --workers 8
+    --workers 32
 
 # GeoTessera v1.1
 python src/extract_so2sat_embeddings.py \
@@ -275,12 +276,12 @@ The `is_valid` flag marks tiles with label coverage in range `[2%, 95%]`. Only v
 Clips source embedding tiles to each grid cell bounding box and saves float32 `.npy` files. Used as input for **semantic segmentation**.
 
 ```bash
-# AlphaEarth COOP
+# AlphaEarth (aef_mosaic)
 python src/extract_grid_embeddings.py \
     --cities-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/cities \
-    --embedding-dir /maps/acz25/phd-thesis-data/input/Google/AlphaEarth/coop \
-    --embedding-name alpha_earth_coop \
-    --output-name AlphaEarthCoop \
+    --embedding-dir /maps/acz25/phd-thesis-data/input/Google/AlphaEarth/aef_mosaic_cache \
+    --embedding-name aef_mosaic \
+    --output-name AEF_Mosaic \
     --year 2017 \
     --only-valid \
     --workers 8
@@ -449,11 +450,11 @@ Trains a segmentation model on pre-extracted grid tile `.npy` files. Label masks
 | `large` | 4 | 48 | ~17 M |
 
 ```bash
-# AlphaEarth COOP — London, small preset
+# AlphaEarth (aef_mosaic) — London, small preset
 python src/semantic_segmentation.py \
     --cities-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/cities \
     --cities London \
-    --output-name AlphaEarthCoop \
+    --output-name AEF_Mosaic \
     --year 2017 \
     --label-source gpkg \
     --preset small \
@@ -880,7 +881,8 @@ python src/osm_lcz_relabel.py lcz_labels_multiband.tif \
 | So2Sat LCZ42 v4 | `/maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/` |
 | So2Sat cities dir | `/maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/cities/` |
 | AlphaEarth 2017 | `/maps/acz25/phd-thesis-data/input/Google/AlphaEarth/2017/` |
-| AlphaEarth COOP | `/maps/acz25/phd-thesis-data/input/Google/AlphaEarth/coop/` |
+| AlphaEarth COOP | ~~`/maps/acz25/phd-thesis-data/input/Google/AlphaEarth/coop/`~~ deleted 2026-10-26 (use `aef_mosaic`) |
+| AlphaEarth mosaic (`aef_mosaic`) | streamed from `https://data.source.coop/tge-labs/aef-mosaic` (years 2017–2025); cache + coverage tables at `/maps/acz25/phd-thesis-data/input/Google/AlphaEarth/aef_mosaic_cache/` |
 | GeoTessera v1.0 2017 | `/maps/acz25/phd-thesis-data/input/GeoTessera/2017/` |
 | GeoTessera v1.1 2017 | `/maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017/` |
 | Embedded Seamless 2017 | `/maps/acz25/phd-thesis-data/input/EmbeddedSeamlessData/2017/` |
@@ -1021,6 +1023,49 @@ embeddings.zarr/utm{01..60}/
 - Licence: [OlmoEarth Artifact License](https://source.coop/olmoearth/olmoearth-v1-3-embeddings/LICENSE.txt).
   Cite: Team OlmoEarth et al., *OlmoEarth v1.3 Embeddings*, Allen Institute for AI, 2026,
   <https://allenai.org/papers/olmoearth-v1-3>.
+
+### AlphaEarth mosaic (`aef_mosaic`, streamed Zarr)
+
+[`tge-labs/aef-mosaic`](https://source.coop/tge-labs/aef-mosaic) is Google's AlphaEarth
+Foundations v1 annual embedding, 2017–2025, as **one global EPSG:4326 Zarr**:
+
+```
+aef-mosaic/
+    embeddings   int8 [time=9 (2017-2025), band=64, 1,859,584, 4,009,984]   -128 = nodata
+                 shards (1,64,4096,4096), inner chunks (1,64,256,256)
+    time, x, y, band                     (affine in attrs `spatial:transform`, ~0.0000898°)
+```
+
+It replaces `alpha_earth_coop`, whose local tiles were deleted on 2026-10-26. That key is now
+`deprecated`: its `AlphaEarthCoop` extractions and checkpoints stay readable, but the CLIs
+no longer offer it.
+
+- **Same model output, regridded.** The mosaic was built from the same UTM COGs
+  (`tge-labs/aef/v1/annual`) that the coop tiles were downloads of, and it uses the same
+  signed-square int8 (`dequantize_alphaearth_embeddings`, applied at read).
+  - Its pixels are fixed in **degrees**: 10 × 9.9 m at the equator but 6.2 × 9.9 m at 51.5°N.
+  - The reader (`src/datasets/zone_zarr.py`) therefore samples the nearest mosaic pixel at
+    every pixel centre of a 10 m UTM grid, so patches stay square and 10 m at every
+    latitude.
+- **Not bit-compatible with the coop data.** Measured 2026-10-26 on 2017:
+  - Against the source COGs at their own pixel centres: 84% of 64-d vectors identical at
+    Nairobi and 26% at London. Every other vector is a neighbouring pixel's (cosine median
+    1.000 / 0.996, 5th percentile 0.98 / 0.97).
+  - Against the existing `AlphaEarthCoop` patch files (300 Nairobi and 300 London patches):
+    the shapes are identical, 70% / 61% of vectors per patch are identical, and the median
+    per-patch cosine is 1.000 (worst patch 0.98 / 0.99).
+  - The two keys are therefore *not comparable* (provenance `alphaearth/v1` vs
+    `alphaearth/coop`): coop checkpoints are refused on `aef_mosaic`.
+  - Re-extract and retrain instead of mixing the two.
+- **Coverage:** the index is masked to the source COGs' per-year footprints, from the STAC
+  index `tge-labs/aef/v1/annual/aef_index_stac_geoparquet.parquet`, cached under
+  `--embedding-dir/aef_provenance/` and re-fetched on ETag change. Every So2Sat patch is
+  covered for 2017 and 2025.
+- `AEF_MOSAIC_STORE` / `AEF_STAC_INDEX` point the reader at another copy of the store or the
+  index.
+- Licence CC-BY 4.0. Required attribution: "The AlphaEarth Foundations Satellite Embedding
+  dataset is produced by Google and Google DeepMind." The mosaic itself is not officially
+  supported by Google.
 
 ---
 

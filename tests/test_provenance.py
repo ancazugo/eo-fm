@@ -37,9 +37,10 @@ TESSERA_V11 = "tesserav1.1"
 TESSERA_GLOBAL = "tesserav1.1_global"
 
 # PLAN-v3's scope restriction, as data: the only three families any experiment
-# from Phase 2 onward may use.
-IN_SCOPE = {TESSERA_GLOBAL, "alpha_earth_coop", "seamless"}
-OUT_OF_SCOPE = {"tessera", "alpha_earth", TESSERA_V11}
+# from Phase 2 onward may use. AlphaEarth moved from alpha_earth_coop to
+# aef_mosaic on 2026-10-26, when the coop tiles were deleted.
+IN_SCOPE = {TESSERA_GLOBAL, "aef_mosaic", "seamless"}
+OUT_OF_SCOPE = {"tessera", "alpha_earth", TESSERA_V11, "alpha_earth_coop"}
 
 
 # ── Schema ───────────────────────────────────────────────────────────────────

@@ -87,6 +87,11 @@ FAMILIES: dict[str, dict] = {
         "prefix": "patch_", "suffix": ".npy", "embedding_name": "olmoearth_v1.3_d64",
         "note": "Matryoshka bands 0:64 of olmoearth_v1.3; never pool with the 128-d key",
     },
+    "aef_mosaic": {
+        "subdir": "AEF_Mosaic", "year": True, "kind": "npy",
+        "prefix": "patch_", "suffix": ".npy", "embedding_name": "aef_mosaic",
+        "note": "dequantized at extraction time (unlike AlphaEarthCoop's raw int8)",
+    },
     "tesserav2": {
         "subdir": "GeoTessera_v2", "year": True, "kind": "npy",
         "prefix": "patch_", "suffix": ".npy", "embedding_name": "tesserav2",

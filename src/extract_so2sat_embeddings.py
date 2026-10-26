@@ -205,6 +205,7 @@ def main() -> None:
         if args.embedding_name in (
             "tesserav1.1", "tesserav1.1_global", "tesserav1.1_dclimate",
             "tesserav2", "aux_struct", "olmoearth_v1.3", "olmoearth_v1.3_d64",
+            "aef_mosaic",
         ):
             cx = split_patches.geometry.centroid.x
             cy = split_patches.geometry.centroid.y

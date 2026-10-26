@@ -366,3 +366,127 @@ def test_olmoearth_block_cache_reuses_and_matches(olmo_store, olmo_env, monkeypa
     again = sub.isel(x=slice(105, 150), y=slice(115, 140)).values
     assert not calls
     np.testing.assert_array_equal(again, first[:, 5:30, 5:50])
+
+
+# ── AEF mosaic (one global EPSG:4326 array) ──────────────────────────────────
+
+AEF_PX = 8.983111749910169e-05   # the published mosaic's pixel size, in degrees
+AEF_BANDS = 64
+# (west, north) origin and size in mosaic pixels for two small stores: one at
+# the equator, one at 51.5°N where a mosaic pixel is ~6 x 10 m.
+AEF_SITES = {
+    "nairobi": {"origin": (36.80, -1.24), "size": (334, 334), "cell": (36.815, -1.255), "zone": 37},
+    "london": {"origin": (-0.13, 51.52), "size": (223, 334), "cell": (-0.115, 51.51), "zone": 30},
+}
+
+
+def _aef_store(root_dir: Path, site: dict) -> dict:
+    import zarr
+
+    (w, n), (h, wd) = site["origin"], site["size"]
+    rng = np.random.default_rng(2)
+    emb = rng.integers(-127, 128, size=(len(YEARS), AEF_BANDS, h, wd), dtype=np.int8)
+    emb[:, :, 40:60, 100:140] = -128
+    path = root_dir / "aef.zarr"
+    root = zarr.open_group(str(path), mode="w", zarr_format=3)
+    root.attrs.update({"proj:code": "EPSG:4326", "spatial:transform": [AEF_PX, 0, w, 0, -AEF_PX, n]})
+    root.create_array("embeddings", data=emb, chunks=(1, AEF_BANDS, 128, 128), fill_value=-128)
+    root.create_array("time", data=np.array(YEARS, dtype=np.int32))
+    return {"path": path, "emb": emb, "origin": (w, n)}
+
+
+def _stac(path: Path, footprints_by_year: dict) -> None:
+    import geopandas as gpd
+    import pandas as pd
+
+    rows = [(pd.Timestamp(f"{y}-01-01", tz="UTC"), g) for y, gs in footprints_by_year.items() for g in gs]
+    gdf = gpd.GeoDataFrame({"datetime": [r[0] for r in rows]}, geometry=[r[1] for r in rows], crs=4326)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    gdf.to_parquet(path)
+
+
+@pytest.fixture(params=sorted(AEF_SITES))
+def aef_env(request, tmp_path_factory, monkeypatch, tmp_path):
+    site = AEF_SITES[request.param]
+    store = _aef_store(tmp_path_factory.mktemp(f"aef_{request.param}"), site)
+    stac = tmp_path / "stac.parquet"
+    w, n = site["origin"]
+    # 2017: a footprint over the store. 2018: nothing written there yet.
+    _stac(stac, {2017: [box(w - 0.1, n - 0.1, w + 0.1, n + 0.1)], 2018: [box(100, 10, 101, 11)]})
+    monkeypatch.setenv("AEF_MOSAIC_STORE", str(store["path"]))
+    monkeypatch.setenv("AEF_STAC_INDEX", str(stac))
+    _clear_caches()
+    zone_zarr._blocks.clear()
+    yield tmp_path / "cache", site, store
+    _clear_caches()
+    zone_zarr._blocks.clear()
+
+
+def _aef_cell(cache, site, year="2017"):
+    paths, tree = build_tile_index(cache, "aef_mosaic", year)
+    lon, lat = site["cell"]
+    return open_tile(paths[tree.query(box(lon, lat, lon, lat))[0]])
+
+
+def _manual_sample(store, da, ti=0):
+    """Nearest mosaic pixel at each of the DataArray's UTM pixel centres."""
+    from dequantize_embeddings import dequantize_alphaearth_embeddings
+    from pyproj import Transformer
+
+    xx, yy = np.meshgrid(da.x.values, da.y.values)
+    lon, lat = Transformer.from_crs(da.rio.crs, "EPSG:4326", always_xy=True).transform(xx, yy)
+    w, n = store["origin"]
+    r = np.floor((n - lat) / AEF_PX).astype(int)
+    c = np.floor((lon - w) / AEF_PX).astype(int)
+    h, wd = store["emb"].shape[2:]
+    inside = (r >= 0) & (r < h) & (c >= 0) & (c < wd)
+    q = np.full((AEF_BANDS, *r.shape), -128, dtype=np.int8)
+    q[:, inside] = store["emb"][ti][:, r[inside], c[inside]]
+    v = dequantize_alphaearth_embeddings(q.astype(np.float32))
+    v[q == -128] = np.nan
+    return v, inside
+
+
+def test_aef_mosaic_reads_a_square_10m_utm_grid(aef_env):
+    cache, site, store = aef_env
+    da = _aef_cell(cache, site)
+    assert da.shape[0] == AEF_BANDS
+    assert da.rio.crs.to_string() == f"EPSG:{32600 + site['zone']}"
+    assert np.allclose(np.diff(da.x.values), 10) and np.allclose(np.diff(da.y.values), -10)
+
+
+def test_aef_mosaic_values_are_nearest_mosaic_pixels(aef_env):
+    cache, site, store = aef_env
+    from pyproj import Transformer
+
+    da = _aef_cell(cache, site)
+    # The store's footprint plus a margin outside it, clipped like crop_patch does.
+    (w, n), (h, wd) = store["origin"], store["emb"].shape[2:]
+    t = Transformer.from_crs("EPSG:4326", da.rio.crs, always_xy=True)
+    sub = da.rio.clip_box(*t.transform_bounds(w - 0.003, n - h * AEF_PX - 0.003,
+                                              w + wd * AEF_PX + 0.003, n + 0.003))
+    want, inside = _manual_sample(store, sub)
+    got = sub.values
+    assert 0.5 < inside.mean() < 1.0
+    np.testing.assert_array_equal(got, want)
+    assert np.isnan(got[:, ~inside]).all()      # outside the store: nodata
+    assert np.isnan(want).any()                 # the -128 block came through as NaN
+
+
+def test_aef_mosaic_coverage_follows_stac_footprints(aef_env):
+    cache, site, _ = aef_env
+    lon, lat = site["cell"]
+    probe = box(lon, lat, lon, lat)
+    assert len(build_tile_index(cache, "aef_mosaic", "2017")[1].query(probe)) == 1
+    assert len(build_tile_index(cache, "aef_mosaic", "2018")[1].query(probe)) == 0
+
+
+def test_aef_mosaic_registry():
+    m = EMBEDDING_REGISTRY["aef_mosaic"]
+    assert (m["in_channels"], m["product"], m["version"], m["status"]) == (64, "alphaearth", "v1", "supported")
+    assert m["product"] in PRODUCTS and m["version"] in VERSIONS and m["source"] in SOURCES
+    assert "aef_mosaic" in available_embeddings()
+    assert "alpha_earth_coop" not in available_embeddings()       # deprecated
+    assert not is_comparable("aef_mosaic", "alpha_earth_coop")     # regridded values
+    assert not is_comparable("aef_mosaic", "alpha_earth")          # GEE zarr
+    assert zone_zarr.extract_chunksize("aef_mosaic") == 64

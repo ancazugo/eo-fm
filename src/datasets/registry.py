@@ -108,7 +108,31 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
         "product": "alphaearth",
         "version": "coop",
         "source": "source_coop",
-        "status": "canonical",
+        # Deprecated 2026-10-26: the local tiles (5.9 TB) were deleted for
+        # quota and AlphaEarth now streams as aef_mosaic. The 101 GB of
+        # So2Sat AlphaEarthCoop extractions (raw int8, dequantized at train
+        # time), the checkpoints and the W&B labels all remain readable.
+        "status": "deprecated",
+    },
+    # AlphaEarth Foundations v1 annual, streamed from tge-labs/aef-mosaic
+    # (datasets/zone_zarr.py): one global EPSG:4326 zarr regridded from the
+    # same UTM COGs the coop tiles were, resampled back to a 10 m UTM grid at
+    # read. Measured against the COGs: 84% of vectors identical at Nairobi,
+    # 26% at London (the rest are neighbour pixels, cosine ~0.99), so it is
+    # deliberately NOT comparable to alpha_earth_coop -- version v1, not coop
+    # -- and coop checkpoints are refused on it.
+    "aef_mosaic": {
+        "in_channels": 64,
+        "resolution": 10,
+        "description": "AlphaEarth Foundations v1 annual mosaic (tge-labs/aef-mosaic, 2017-2025), "
+                       "signed-square dequantized to float32 at read. "
+                       "--embedding-dir = local cache dir",
+        # Dequantized nodata (-128) is NaN; 0.0 catches merge_multi_crs zero-fill.
+        "nodata_all_channels_eq": 0.0,
+        "product": "alphaearth",
+        "version": "v1",
+        "source": "source_coop",
+        "status": "supported",
     },
     "tesserav1.1": {
         "in_channels": 128,
@@ -260,6 +284,8 @@ def get_nodata_predicate(name: str):
     Per-family rules, each measured over the So2Sat training split in Phase 0
     (see RESULTS.md, "Incidental findings" and the GATE 0 amendments):
 
+    * ``aef_mosaic`` — NaN at read (its -128 sentinel is dequantized away), or
+      all-zero where a zone-crossing merge has zero-filled it.
     * ``alpha_earth_coop`` — invalid where all 64 int8 channels equal -128.
       0.41-0.68% of pixels. -128 NEVER occurs in a single channel alone, so a
       per-channel test would be wrong; and these are not NaN, so ``nan_to_num``
@@ -330,7 +356,8 @@ def available_embeddings() -> list[str]:
     """Registry keys the training and inference CLIs offer, sorted.
 
     Excludes ``deprecated`` and ``pending`` entries. PLAN-v3 restricts every
-    remaining experiment to ``tesserav1.1_global``, ``alpha_earth_coop`` and
+    remaining experiment to ``tesserav1.1_global``, ``alpha_earth_coop`` (now
+    ``aef_mosaic``) and
     ``seamless``, and a scope restriction that only lives in a document is one
     stale shell script away from producing an out-of-scope number that looks
     like an in-scope one.
