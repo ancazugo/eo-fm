@@ -16,7 +16,10 @@ p(its class) < tau. ``--tau-mode per_class`` (the default) takes that quantile
 within each class, so the veto removes the same share of every class the
 teacher is weak on instead of concentrating on them: a global tau vetoed 63% of
 LCZ 7 and 4% of LCZ 8 polygons. Classes with fewer than ``--min-class-val``
-val patches fall back to the global tau. Writes ``pid, p_label, n_patches,
+val patches fall back to the global tau. ``--exempt-classes`` are never vetoed:
+LCZ 7 is exempt in labels v5, because against So2Sat val the veto did not
+separate agreeing from disagreeing LCZ 7 polygons (AUC 0.46,
+``diagnostics/veto_vs_so2sat.py``). Writes ``pid, p_label, n_patches,
 vetoed, tau`` to ``--out``, the parquet ``build_multitemporal_labels.py --veto``
 reads; ``--reuse-scores`` re-thresholds an earlier ``--out`` without rescoring
 the polygons (only the val pass reruns).
@@ -169,6 +172,8 @@ def main() -> None:
     ap.add_argument("--tau-mode", choices=["per_class", "global"], default="per_class")
     ap.add_argument("--min-class-val", type=int, default=50,
                     help="val patches a class needs for its own tau (else the global one)")
+    ap.add_argument("--exempt-classes", type=int, nargs="*", default=[],
+                    help="LCZ classes (1-17) the veto never applies to")
     ap.add_argument("--reuse-scores", type=Path, help="earlier --out parquet: re-threshold its p_label, no rescoring")
     ap.add_argument("--points", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
@@ -212,7 +217,9 @@ def main() -> None:
         out = df.groupby("pid").agg(p_label=("p", "mean"), n_patches=("p", "size")).reset_index()
         out = out.merge(fp.drop_duplicates("pid")[["pid", "class", "year", "aoi"]], on="pid", how="left")
     out["tau"] = out["class"].astype(int).map(taus)
-    out["vetoed"] = out.p_label < out.tau
+    out["vetoed"] = (out.p_label < out.tau) & ~out["class"].astype(int).isin(args.exempt_classes)
+    if args.exempt_classes:
+        logger.info(f"exempt from the veto: LCZ {args.exempt_classes}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     out.to_parquet(args.out, index=False)
     rate = out.groupby("year").vetoed.mean().round(3).to_dict()
