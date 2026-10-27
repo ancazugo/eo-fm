@@ -12,8 +12,14 @@ averaged over a polygon's usable patches (>= 50% valid pixels).
 The veto threshold tau is the ``--veto-quantile`` (0.10) quantile of the
 teacher's p(true class) on So2Sat validation patches at ``--val-year``, as in
 ``build_wudapt_train_gpkg.py``'s E2/E3 arms. A polygon is vetoed when
-p(its class) < tau. Writes ``pid, p_label, n_patches, vetoed`` to ``--out``, the
-parquet ``build_multitemporal_labels.py --veto`` reads.
+p(its class) < tau. ``--tau-mode per_class`` (the default) takes that quantile
+within each class, so the veto removes the same share of every class the
+teacher is weak on instead of concentrating on them: a global tau vetoed 63% of
+LCZ 7 and 4% of LCZ 8 polygons. Classes with fewer than ``--min-class-val``
+val patches fall back to the global tau. Writes ``pid, p_label, n_patches,
+vetoed, tau`` to ``--out``, the parquet ``build_multitemporal_labels.py --veto``
+reads; ``--reuse-scores`` re-thresholds an earlier ``--out`` without rescoring
+the polygons (only the val pass reruns).
 
 Example::
 
@@ -41,6 +47,16 @@ from datasets.label_windows import ZONE_PX, Window, dequantise, open_window  # n
 
 DATA_DIR = Path(os.environ.get("DATA_DIR", "/maps/acz25/phd-thesis-data"))
 HALF = 16          # 33 x 33 px around the point, the native So2Sat patch footprint
+
+
+def class_taus(p_true: np.ndarray, y: np.ndarray, q: float, mode: str, min_n: int) -> tuple[float, dict]:
+    """The global tau and the tau per LCZ class (1-17) from val p(true) and labels."""
+    tau = float(np.quantile(p_true, q))
+    taus = {}
+    for c in range(1, 18):
+        sel = y == c
+        taus[c] = float(np.quantile(p_true[sel], q)) if mode == "per_class" and sel.sum() >= min_n else tau
+    return tau, taus
 
 
 class _MemStore:
@@ -150,6 +166,10 @@ def main() -> None:
     ap.add_argument("--output-name", default="GeoTessera_v1.1_dClimate")
     ap.add_argument("--val-year", type=int, default=2018)
     ap.add_argument("--veto-quantile", type=float, default=0.10)
+    ap.add_argument("--tau-mode", choices=["per_class", "global"], default="per_class")
+    ap.add_argument("--min-class-val", type=int, default=50,
+                    help="val patches a class needs for its own tau (else the global one)")
+    ap.add_argument("--reuse-scores", type=Path, help="earlier --out parquet: re-threshold its p_label, no rescoring")
     ap.add_argument("--points", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--chunk", type=int, default=20000, help="patches held in RAM per scoring pass")
@@ -166,31 +186,40 @@ def main() -> None:
     v_arrays = {f"val:{p}": np.load(val_dir / f"patch_{p}.npy").astype(np.float32) for p in ref.patch_id}
     v_probs = teacher.predict(list(v_arrays), v_arrays, ref.LCZ_class.to_numpy() - 1)
     del v_arrays
-    p_true = v_probs[np.arange(len(ref)), ref.LCZ_class.to_numpy() - 1]
-    tau = float(np.quantile(p_true, args.veto_quantile))
+    y_val = ref.LCZ_class.to_numpy()
+    p_true = v_probs[np.arange(len(ref)), y_val - 1]
+    tau, taus = class_taus(p_true, y_val, args.veto_quantile, args.tau_mode, args.min_class_val)
     logger.info(f"tau = q{args.veto_quantile:g} of p(true) on {len(ref):,} So2Sat val patches ({args.val_year}) = {tau:.4f}")
+    if args.tau_mode == "per_class":
+        counts = pd.Series(y_val).value_counts()
+        logger.info("per-class tau: " + ", ".join(f"{c}: {t:.4f} (n={counts.get(c, 0)})" for c, t in taus.items()))
 
-    win = pd.read_parquet(args.windows_root / "windows.parquet")
     fp = gpd.read_parquet(args.windows_root / "footprints.parquet")
     fp = fp[(fp.source == "wudapt") & (fp.split == "train")]
-    cls = fp.drop_duplicates("pid").set_index("pid")["class"]
-    parts = []
-    for arrays, keys, pids in iter_patches(fp, win, args.windows_root, args.points, args.seed, args.chunk):
-        labels = cls.loc[pids].to_numpy() - 1
-        probs = teacher.predict(keys, arrays, labels)
-        parts.append(pd.DataFrame({"pid": pids, "p": probs[np.arange(len(pids)), labels]}))
-        logger.info(f"  scored {sum(len(x) for x in parts):,} patches")
-    df = pd.concat(parts, ignore_index=True)
-    out = df.groupby("pid").agg(p_label=("p", "mean"), n_patches=("p", "size")).reset_index()
-    out["vetoed"] = out.p_label < tau
-    out["tau"] = tau
-    out = out.merge(fp.drop_duplicates("pid")[["pid", "class", "year", "aoi"]], on="pid", how="left")
+    if args.reuse_scores:
+        out = pd.read_parquet(args.reuse_scores)[["pid", "p_label", "n_patches", "class", "year", "aoi"]]
+        logger.info(f"re-thresholding {len(out):,} polygon scores from {args.reuse_scores}")
+    else:
+        win = pd.read_parquet(args.windows_root / "windows.parquet")
+        cls = fp.drop_duplicates("pid").set_index("pid")["class"]
+        parts = []
+        for arrays, keys, pids in iter_patches(fp, win, args.windows_root, args.points, args.seed, args.chunk):
+            labels = cls.loc[pids].to_numpy() - 1
+            probs = teacher.predict(keys, arrays, labels)
+            parts.append(pd.DataFrame({"pid": pids, "p": probs[np.arange(len(pids)), labels]}))
+            logger.info(f"  scored {sum(len(x) for x in parts):,} patches")
+        df = pd.concat(parts, ignore_index=True)
+        out = df.groupby("pid").agg(p_label=("p", "mean"), n_patches=("p", "size")).reset_index()
+        out = out.merge(fp.drop_duplicates("pid")[["pid", "class", "year", "aoi"]], on="pid", how="left")
+    out["tau"] = out["class"].astype(int).map(taus)
+    out["vetoed"] = out.p_label < out.tau
     args.out.parent.mkdir(parents=True, exist_ok=True)
     out.to_parquet(args.out, index=False)
     rate = out.groupby("year").vetoed.mean().round(3).to_dict()
+    by_cls = out.groupby("class").vetoed.mean().round(3).to_dict()
     logger.info(f"vetoed {int(out.vetoed.sum()):,} / {len(out):,} scored train polygons "
-                f"({out.vetoed.mean():.3f}); by label year {rate}; unscored (no usable patch) "
-                f"{fp.pid.nunique() - len(out):,} -> kept")
+                f"({out.vetoed.mean():.3f}); by label year {rate}; by class {by_cls}; "
+                f"unscored (no usable patch) {fp.pid.nunique() - len(out):,} -> kept")
 
 
 if __name__ == "__main__":

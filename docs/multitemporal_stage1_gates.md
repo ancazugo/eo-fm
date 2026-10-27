@@ -47,6 +47,14 @@
 >      - (c) no veto (v2).
 >
 >      My recommendation is (b): LCZ 7 in African AOIs is exactly what WUDAPT is meant to add.
+>
+>      **(b) was chosen and built as labels v4 (2026-10-27)**, with `score_wudapt_teacher.py --tau-mode per_class` and `--reuse-scores` (`wudapt_teacher_veto_perclass.parquet`, `report_v4.md`). **It does not fix the LCZ 7 / 15 skew:**
+>      - Per-class τ ranges from 0.008 (LCZ 13) to 0.31 (LCZ 11). τ_7 = 0.052 and τ_15 = 0.058 are both *above* the global 0.040: the teacher is not weak on So2Sat LCZ 7 / 15.
+>      - Instead, WUDAPT LCZ 7 / 15 polygons score far below So2Sat ones (median p_label 0.029 / 0.042, vs a So2Sat q0.10 of 0.052 / 0.058). This is domain shift between So2Sat's and WUDAPT's LCZ 7 / 15, or WUDAPT label noise, and the teacher alone cannot tell which.
+>      - Vetoed: 25,622 / 115,026 (22.3%; v3 20.3%). By class: 7 0.68, 15 0.63, 11 0.37, 16 0.30, 2 0.27; 13 0.03, 17 0.02, 6 0.08.
+>      - WUDAPT px vs v2: total −12% (v3 −12%). LCZ 15 −67% (v3 −53%), 7 −32% (−36%), 11 −17% (−3%), 14 −10% (−2%); 13 −1% (−31%), 6 −1% (−12%), 12 −5% (−17%).
+>
+>      So per-class τ rescues 13 / 6 / 9 / 12, costs 11 / 14 / 8 / 10, and leaves 7 / 15 as they were. A check that would separate shift from noise: compare the veto rate of WUDAPT LCZ 7 / 15 polygons that agree with an overlapping So2Sat label against those that disagree.
 
 Run 2026-10-23/24 on branch `multitemporal/stage1`. OSM is deferred (the
 2026-07-15 hold stands). **Scope was shrunk to fit the /maps quota**:

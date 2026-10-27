@@ -1856,3 +1856,6 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
 - **E3 veto** (seed-0 teacher, τ = q0.10 of p(true) on So2Sat val 2018 = 0.040): 20.3% of 115,026 train polygons
   vetoed, flat over label years (0.14–0.22) but class-skewed (LCZ 7 0.63, 13 0.56, 15 0.47 vs 8/17 0.04). Labels v3:
   WUDAPT 287 → 254 M px (LCZ 15 −53%, 7 −36%, 13 −31%). Per-class τ proposed as an open decision.
+- **Per-class τ (labels v4, 2026-10-27)**: 22.3% vetoed; it does NOT fix LCZ 7 / 15 (0.68 / 0.63 vetoed), because
+  τ_7 / τ_15 (0.052 / 0.058) exceed the global τ, while WUDAPT 7 / 15 polygons score far lower (median p 0.029 / 0.042):
+  So2Sat-vs-WUDAPT shift or label noise. Rescues 13 / 6 / 12, costs 11 (−17% px) / 14 / 8. WUDAPT px −12% vs v2.
