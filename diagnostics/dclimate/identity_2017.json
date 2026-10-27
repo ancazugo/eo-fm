@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "generated": "2026-10-23T21:00:59+00:00",
+    "split": [
+      "validation",
+      "testing"
+    ],
+    "year": "2017",
+    "n_sample": 2000,
+    "seed": 0
+  },
+  "pairs": {
+    "tesserav1.1_dclimate@2017 vs tesserav1.1_global@2017": {
+      "n_common_ids": 7228,
+      "n_compared": 1672,
+      "n_shape_mismatch": 239,
+      "n_pixels_masked_nodata": 137352,
+      "native_shapes": {
+        "33x33": 1401,
+        "33x34": 149,
+        "34x33": 146,
+        "33x35": 62,
+        "35x33": 3
+      },
+      "stats": {
+        "n_channels": 128,
+        "n_pixels": 1794402,
+        "pearson_r_matched_channels": {
+          "median": 0.6593641192465031,
+          "min": -0.02384393834765246,
+          "max": 0.9021463922160448,
+          "frac_above_0.9": 0.0078125
+        },
+        "pearson_r_best_cross_channel": {
+          "median": 0.6641929199700358,
+          "min": 0.3253685698684409,
+          "max": 0.9021463922159894
+        },
+        "pearson_r_pooled": 0.5896310638585585,
+        "rmse": 1.2592025906992748,
+        "rms_a": 1.1252801223102629,
+        "rms_b": 1.5374351276584333,
+        "std_ratio_b_over_a": {
+          "median": 1.312828590122293,
+          "min": 0.8098540944154352,
+          "max": 2.0613801352768095,
+          "cv": 0.1888569423358647
+        },
+        "median_std_a": 0.7902172427348058,
+        "median_std_b": 1.0493680785941635,
+        "linear_map_r2_heldout": 0.7496747345454429,
+        "linear_map_r2_shuffled_null": -0.02856917403723469,
+        "l2_norm_correlation": 0.8609913903424544,
+        "l2_norm_median_a": 10.55565957862369,
+        "l2_norm_median_b": 14.280757905487441
+      },
+      "verdict": "distinct_products_shared_information",
+      "verdict_reason": "Matched channels are uncorrelated but a linear map recovers most of one from the other: same scene, different feature basis, i.e. different inference passes sharing a version label. Treat as distinct products, keep both registry keys, pick one canonical."
+    }
+  }
+}

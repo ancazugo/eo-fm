@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "generated": "2026-10-23T22:59:48+00:00",
+    "split": [
+      "training"
+    ],
+    "year": "2017",
+    "n_sample": 2000,
+    "seed": 0
+  },
+  "pairs": {
+    "tesserav1.1_dclimate@2017 vs tesserav1.1_dclimate@2018": {
+      "n_common_ids": 4878,
+      "n_compared": 1670,
+      "n_shape_mismatch": 0,
+      "n_pixels_masked_nodata": 718960,
+      "native_shapes": {
+        "34x33": 663,
+        "33x34": 657,
+        "33x33": 319,
+        "35x33": 201,
+        "33x35": 127
+      },
+      "stats": {
+        "n_channels": 128,
+        "n_pixels": 1525391,
+        "pearson_r_matched_channels": {
+          "median": 0.8400791817359329,
+          "min": 0.7021316744275056,
+          "max": 0.9451294357394054,
+          "frac_above_0.9": 0.0859375
+        },
+        "pearson_r_best_cross_channel": {
+          "median": 0.8400791817359543,
+          "min": 0.7021316744275242,
+          "max": 0.9451294357394091
+        },
+        "pearson_r_pooled": 0.9282989686225073,
+        "rmse": 0.5077516370471881,
+        "rms_a": 1.3438430681712883,
+        "rms_b": 1.3371842481348426,
+        "std_ratio_b_over_a": {
+          "median": 0.996869700275031,
+          "min": 0.8858700866391672,
+          "max": 1.1021268630146623,
+          "cv": 0.04402685829737452
+        },
+        "median_std_a": 0.8515798672856678,
+        "median_std_b": 0.8369181917225564,
+        "linear_map_r2_heldout": 0.7975644597075439,
+        "linear_map_r2_shuffled_null": -0.0494363330981995,
+        "l2_norm_correlation": 0.8986160851241721,
+        "l2_norm_median_a": 13.95605779519933,
+        "l2_norm_median_b": 13.943043974611333
+      },
+      "verdict": "distinct_products_shared_information",
+      "verdict_reason": "Matched channels are uncorrelated but a linear map recovers most of one from the other: same scene, different feature basis, i.e. different inference passes sharing a version label. Treat as distinct products, keep both registry keys, pick one canonical."
+    },
+    "tesserav1.1_dclimate@2017 vs tesserav1.1_dclimate@2021": {
+      "n_common_ids": 4878,
+      "n_compared": 1675,
+      "n_shape_mismatch": 0,
+      "n_pixels_masked_nodata": 704407,
+      "native_shapes": {
+        "33x34": 657,
+        "34x33": 647,
+        "33x33": 326,
+        "35x33": 222,
+        "33x35": 127
+      },
+      "stats": {
+        "n_channels": 128,
+        "n_pixels": 1540258,
+        "pearson_r_matched_channels": {
+          "median": 0.8084990248330632,
+          "min": 0.6717441274468445,
+          "max": 0.9316849739670705,
+          "frac_above_0.9": 0.0078125
+        },
+        "pearson_r_best_cross_channel": {
+          "median": 0.8084990248330488,
+          "min": 0.6717441274468634,
+          "max": 0.9316849739670592
+        },
+        "pearson_r_pooled": 0.9107824561444507,
+        "rmse": 0.5688435324315054,
+        "rms_a": 1.335497279878791,
+        "rms_b": 1.356364648473163,
+        "std_ratio_b_over_a": {
+          "median": 1.0174406754326344,
+          "min": 0.8860116760178134,
+          "max": 1.1899879485937712,
+          "cv": 0.055441426213864164
+        },
+        "median_std_a": 0.8555118754291023,
+        "median_std_b": 0.8653983730765452,
+        "linear_map_r2_heldout": 0.7605114247039829,
+        "linear_map_r2_shuffled_null": -0.07427845599366512,
+        "l2_norm_correlation": 0.8491003579765465,
+        "l2_norm_median_a": 13.963583852968906,
+        "l2_norm_median_b": 13.834349433859558
+      },
+      "verdict": "distinct_products_shared_information",
+      "verdict_reason": "Matched channels are uncorrelated but a linear map recovers most of one from the other: same scene, different feature basis, i.e. different inference passes sharing a version label. Treat as distinct products, keep both registry keys, pick one canonical."
+    },
+    "tesserav1.1_dclimate@2017 vs tesserav1.1_dclimate@2024": {
+      "n_common_ids": 4878,
+      "n_compared": 1705,
+      "n_shape_mismatch": 0,
+      "n_pixels_masked_nodata": 684539,
+      "native_shapes": {
+        "34x33": 691,
+        "33x34": 607,
+        "33x33": 337,
+        "35x33": 212,
+        "33x35": 117
+      },
+      "stats": {
+        "n_channels": 128,
+        "n_pixels": 1559049,
+        "pearson_r_matched_channels": {
+          "median": 0.7657291088587634,
+          "min": 0.5970523043321422,
+          "max": 0.9175941860006624,
+          "frac_above_0.9": 0.0078125
+        },
+        "pearson_r_best_cross_channel": {
+          "median": 0.7657291088587719,
+          "min": 0.597052304332126,
+          "max": 0.9175941860006278
+        },
+        "pearson_r_pooled": 0.8865196283769514,
+        "rmse": 0.6519889318352339,
+        "rms_a": 1.3425614413603129,
+        "rms_b": 1.3884738540366364,
+        "std_ratio_b_over_a": {
+          "median": 1.0501696031189824,
+          "min": 0.9260265598657542,
+          "max": 1.319199700465539,
+          "cv": 0.0715175510212782
+        },
+        "median_std_a": 0.8614686971891409,
+        "median_std_b": 0.897425869169747,
+        "linear_map_r2_heldout": 0.7129529523702307,
+        "linear_map_r2_shuffled_null": -0.058517348120885604,
+        "l2_norm_correlation": 0.7628148071765132,
+        "l2_norm_median_a": 13.928752457574817,
+        "l2_norm_median_b": 13.733538424711075
+      },
+      "verdict": "distinct_products_shared_information",
+      "verdict_reason": "Matched channels are uncorrelated but a linear map recovers most of one from the other: same scene, different feature basis, i.e. different inference passes sharing a version label. Treat as distinct products, keep both registry keys, pick one canonical."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "block_km": 50.0,
+  "buffer_km": 20.0,
+  "test_frac": 0.15,
+  "val_frac": 0.1,
+  "folds": 5,
+  "min_test_km2": 5.0,
+  "min_test_classes": 8,
+  "max_conflict": 0.4,
+  "max_stratum_holdout": 0.4,
+  "min_class_km2": 2.0,
+  "min_year_km2": 5.0,
+  "so2sat_train_min_patches": 500,
+  "quarantine": [
+    "tehran"
+  ],
+  "force_test": [],
+  "force_train": [],
+  "target_weight": "area",
+  "restarts": 8,
+  "swap_iters": 400,
+  "n_candidates": 64,
+  "seed": 0,
+  "w_strata": 1.0,
+  "w_dist": 1.0,
+  "w_class": 0.5,
+  "w_year": 0.5,
+  "w_size": 2.0,
+  "extra": {}
+}

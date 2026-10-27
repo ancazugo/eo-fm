@@ -1827,3 +1827,32 @@ recorded, so an Arm A and an Arm B checkpoint are distinguishable after the fact
 The `pytest` baseline moved from the 323/1 recorded at GATE 2 because the
 segmentation foundation work (`data/segmentation_plan.md` §8) added its suites in
 the interim; 432/2 of the current count predate this task.
+
+## PLAN-multitemporal — Stage 1 gates S1.0 / S1.1 / S1.2 (2026-10-23/24)
+
+Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`. OSM deferred. Scope shrunk to the
+/maps quota (8 TiB, ~330 GB free): scales of every label window, culture-10 2017 embeddings, streamed patch samples.
+
+- **S1.0.2** downloaded v1.1 (`tesserav1.1_dclimate`) **2017 is incomplete and unflagged**: labelled px valid So2Sat
+  0.715, WUDAPT 0.680 (Jakarta 0.20, Guangzhou 0.45); 2018–2024 0.96–0.99. Pre-registration (≥ 95%) fails for 2017 only.
+  Water is embedded (G 0.98–0.997 valid from 2019); NaN = missing data; no +inf.
+- **S1.0.3** zone straddling impossible by construction (one zone per window); 0.16% of labelled px near a zone edge.
+- **S1.0.4** vs cambridge `tesserav1.1_global` 2017: matched-channel r 0.66, linear R² 0.75 → distinct products,
+  partly shared basis; no past v1.1 number carries over (D0).
+- **S1.0.5** same product across years: matched r 0.84 / 0.81 / 0.77 (2018 / 2021 / 2024), best match = matched channel,
+  std ratio ≈ 1 → one basis; no year stopped.
+- **S1.0.6** LCZ G drift: norm stable (median 13.7–14.2); cosine distance to 2017 flat 2018–21 (0.054–0.062), step in
+  2022 (0.072, p90 0.175), eases 2023–25.
+- **S1.1** split design run on real WUDAPT (`data/global_split_design/`): test B 158 blocks / 319 AOIs / 24,447 km²,
+  val 150 blocks; test-B stratum L1 0.30, distance KS 0.35, no class/year deficits. Awaiting sign-off.
+- **S1.2** label build v1 (`diagnostics/multitemporal_labels/report_v1.md`): WUDAPT 634k → 171k polygons; So2Sat 173 M px,
+  WUDAPT 288 M px; similarity gate 0.67 sends 25% of voted px from set to unlabelled. E3 veto pending (needs the dClimate
+  teacher, which needs the deferred training embeddings).
+- **Revision 2026-10-26 — move to 2018.** Coop tiles and all `tesserav1.1_global` extractions deleted (user); full
+  2018 plan downloaded (28,034 windows, 1.73 TB, verify 0 mismatches). Labelled px valid 0.980; every year ≥ 0.966
+  (pre-registration passes); test A at 2018 pooled 0.975 (Jakarta 0.997, Guangzhou 0.887). Labels v2 built.
+- **dClimate patch baseline (2018, MobileNet-small, 3 seeds): test κ 0.6265 ± 0.0027** (0.6267 / 0.6290 / 0.6237;
+  κ_w 0.806, OA 0.657); within the v2 band (0.639 ± 0.022). R0 reference for this product.
+- **E3 veto** (seed-0 teacher, τ = q0.10 of p(true) on So2Sat val 2018 = 0.040): 20.3% of 115,026 train polygons
+  vetoed, flat over label years (0.14–0.22) but class-skewed (LCZ 7 0.63, 13 0.56, 15 0.47 vs 8/17 0.04). Labels v3:
+  WUDAPT 287 → 254 M px (LCZ 15 −53%, 7 −36%, 13 −31%). Per-class τ proposed as an open decision.
