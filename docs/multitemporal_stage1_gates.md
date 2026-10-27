@@ -38,9 +38,9 @@
 >     The highest-veto AOIs are Mecca 0.78, Port Harcourt 0.76, Mashhad 0.58, Edmonton 0.55, Riyadh 0.47 and Lagos 0.42 (Africa / Asia-West: LCZ 7 / 15 / 16 heavy).
 > - **Labels v3** (`report_v3.md`) = v2 with the veto. WUDAPT 287 → 254 M px (−12%). By class: LCZ 15 −53%, 7 −36%, 13 −31%, 2/3/12 −17/−18/−17%; 1, 4, 8, 11, 14, 17 within ±3%.
 >   Consensus shares at 0.67 are unchanged (hard 0.51, set 0.20, unlabelled 0.30).
-> - **Still open** (decisions 1 and 4 below are resolved by the 2018 move and the deletions):
->   1. GATE S1.1 sign-off, then commit `data/global_split_design/`.
->   2. GATE S1.2 set-similarity threshold (0.67 default).
+> - **All stage-1 gates decided (2026-10-27).** Decisions 1 and 4 below were resolved by the 2018 move and the deletions.
+>   1. GATE S1.1: signed off; `data/global_split_design/` committed.
+>   2. GATE S1.2: **set-similarity threshold 0.67** (user, 2026-10-27). Labels v5 are built at 0.67, so no rebuild was needed.
 >   3. **New: the veto rule.** The options are:
 >      - (a) the global τ as pre-registered (v3);
 >      - (b) a per-class τ (the q0.10 of p(true) per class on So2Sat val), which would stop the veto concentrating on LCZ 7 / 13 / 15;
@@ -54,7 +54,30 @@
 >      - Vetoed: 25,622 / 115,026 (22.3%; v3 20.3%). By class: 7 0.68, 15 0.63, 11 0.37, 16 0.30, 2 0.27; 13 0.03, 17 0.02, 6 0.08.
 >      - WUDAPT px vs v2: total −12% (v3 −12%). LCZ 15 −67% (v3 −53%), 7 −32% (−36%), 11 −17% (−3%), 14 −10% (−2%); 13 −1% (−31%), 6 −1% (−12%), 12 −5% (−17%).
 >
->      So per-class τ rescues 13 / 6 / 9 / 12, costs 11 / 14 / 8 / 10, and leaves 7 / 15 as they were. A check that would separate shift from noise: compare the veto rate of WUDAPT LCZ 7 / 15 polygons that agree with an overlapping So2Sat label against those that disagree.
+>      So per-class τ rescues 13 / 6 / 9 / 12, costs 11 / 14 / 8 / 10, and leaves 7 / 15 as they were.
+>
+>      **Veto vs So2Sat check (2026-10-27, `src/diagnostics/veto_vs_so2sat.py`, `veto_vs_so2sat.md`).**
+>      - Method: every filtered WUDAPT core overlapping So2Sat **validation** patches by ≥ 0.05 km² (culture-10 val halves: never trained on, and where τ was set). 877 overlap, 843 are scored at 2018 with the same teacher input path. A polygon "agrees" when ≥ 50% of the overlap has the same So2Sat class (73% do).
+>      - **Pooled, the veto does catch label disagreement.**
+>
+>        | | vetoed when agreeing | vetoed when disagreeing | share of vetoes that disagree |
+>        |---|---|---|---|
+>        | global τ | 6.1% | 28.3% | 62% |
+>        | per-class τ | 8.0% | 33.3% | 59% |
+>
+>        AUC of low p for "disagrees" is 0.79. The two τ rules are about equal; global is marginally more precise.
+>        Strong discrimination for LCZ 10 / 11 / 14 (AUC 0.89–0.97) and LCZ 3–6 (0.77–0.79).
+>      - **LCZ 7: no discrimination (AUC 0.46, n = 29).**
+>        - 32% of agreeing polygons are vetoed against 0% of the disagreeing ones.
+>        - It tracks the city, not the label: Nairobi 0 / 14 agreeing vetoed (median p 0.41); Guangzhou 6 / 6 agreeing vetoed (p 0.02). Santiago's 6 disagreeing ones (So2Sat says LCZ 3) are kept.
+>        - So the high training-set LCZ 7 veto (0.68, Africa / Asia-West) is most likely the teacher not recognising those regions' LCZ 7, not WUDAPT errors.
+>      - **LCZ 15: too few to say (n = 8).** The 2 disagreeing polygons are vetoed and the 6 agreeing ones are not.
+>      - Caveats: small n for 7 / 15; So2Sat (2016–17) has its own noise; WUDAPT label years are mostly later, so real change counts as disagreement.
+>
+>      **Labels v5 = current (2026-10-27).** Per-class τ, **LCZ 7 exempt** (`--exempt-classes 7`, `wudapt_teacher_veto_v5.parquet`, `report_v5.md`).
+>      - Vetoed: 23,896 / 115,026 (20.8%).
+>      - WUDAPT 253 M px (−12% vs v2). LCZ 7 5.26 M px, +11% vs v2: polygons of other classes that are vetoed stop out-voting LCZ 7 in the consensus. LCZ 15 stays at −68%.
+>      - Consensus shares at 0.67: hard 0.50, set 0.21, unlabelled 0.30.
 
 Run 2026-10-23/24 on branch `multitemporal/stage1`. OSM is deferred (the
 2026-07-15 hold stands). **Scope was shrunk to fit the /maps quota**:
@@ -253,7 +276,7 @@ At 0.67, about a quarter of all voted pixels move from a set to unlabelled, unif
 
 **Not yet applied: the E3 teacher veto.** It needs a v1.1-dClimate patch classifier, which needs So2Sat training-city embeddings, which are deferred with the quota. The builder already takes `--veto` and only re-labels (minutes).
 
-**GATE S1.2 — awaiting your decision** on the label build, including the similarity threshold.
+**GATE S1.2 — decided 2026-10-27:** labels v5 (per-class veto, LCZ 7 exempt), set-similarity threshold 0.67.
 
 ## GATE S1.0 summary
 

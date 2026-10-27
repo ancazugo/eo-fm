@@ -1859,3 +1859,11 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
 - **Per-class τ (labels v4, 2026-10-27)**: 22.3% vetoed; it does NOT fix LCZ 7 / 15 (0.68 / 0.63 vetoed), because
   τ_7 / τ_15 (0.052 / 0.058) exceed the global τ, while WUDAPT 7 / 15 polygons score far lower (median p 0.029 / 0.042):
   So2Sat-vs-WUDAPT shift or label noise. Rescues 13 / 6 / 12, costs 11 (−17% px) / 14 / 8. WUDAPT px −12% vs v2.
+- **Veto vs So2Sat val** (843 overlapping WUDAPT cores, `veto_vs_so2sat.md`): pooled, the veto catches disagreement
+  (vetoed 6.1% agreeing vs 28.3% disagreeing, global τ; per-class 8.0% vs 33.3%; AUC 0.79). **LCZ 7 shows none**
+  (AUC 0.46, n = 29; vetoes follow the city: Guangzhou 6/6 agreeing vetoed, Nairobi 0/14), so its training-set veto
+  is likely teacher shift, not WUDAPT error. LCZ 15 n = 8, inconclusive.
+- **Labels v5 (current)**: per-class τ with LCZ 7 exempt; 20.8% vetoed; WUDAPT 253 M px (−12% vs v2), LCZ 7 +11%,
+  LCZ 15 −68%.
+- **GATE S1.2 decided (2026-10-27)**: labels v5 at set-similarity threshold 0.67 (hard 0.50 / set 0.21 / unlabelled 0.30
+  of voted px). All stage-1 gates (S1.0–S1.2) are now decided.
