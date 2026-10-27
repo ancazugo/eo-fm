@@ -46,6 +46,25 @@ from diagnostics.embedding_stats import FAMILIES, build_id_index, load_raw  # no
 from utils.constants import DATA_DIR                                        # noqa: E402
 
 
+def parse_key(key: str, default_year: str = "2017") -> tuple[str, str]:
+    """``family[@year]`` -> ``(family, year)``; lets one product be compared across years."""
+    family, _, year = key.partition("@")
+    return family, year or default_year
+
+
+def build_key_index(so2sat_dir: Path, key: str, splits: list[str], default_year: str) -> dict[str, Path]:
+    """``{split/patch_id: path}`` for one ``family[@year]`` over several So2Sat splits."""
+    family, year = parse_key(key, default_year)
+    out: dict[str, Path] = {}
+    for split in splits:
+        d = so2sat_dir / split / FAMILIES[family]["subdir"] / year
+        if d.exists():
+            out.update({f"{split}/{pid}": p for pid, p in build_id_index(so2sat_dir, family, split, year).items()})
+    if not out:
+        raise SystemExit(f"{key}: no patches under {splits}")
+    return out
+
+
 def load_pair(
     ids: list[str],
     a_index: dict[str, Path],
@@ -62,14 +81,15 @@ def load_pair(
     crop windows there is no pixel correspondence to compare, so including them
     would manufacture a disagreement that is about geometry, not values.
     """
-    a_kind = FAMILIES[a_name]["kind"]
-    b_kind = FAMILIES[b_name]["kind"]
+    a_kind = FAMILIES[parse_key(a_name)[0]]["kind"]
+    b_kind = FAMILIES[parse_key(b_name)[0]]["kind"]
     A: list[np.ndarray] = []
     B: list[np.ndarray] = []
     groups: list[np.ndarray] = []
     shape_mismatch = 0
     shapes: Counter = Counter()
 
+    n_masked = 0
     for pid in tqdm(ids, desc=f"{a_name} vs {b_name}", unit="patch"):
         a = load_raw(a_index[pid], a_kind).astype(np.float64)
         b = load_raw(b_index[pid], b_kind).astype(np.float64)
@@ -77,7 +97,16 @@ def load_pair(
             shape_mismatch += 1
             continue
         shapes[f"{a.shape[1]}x{a.shape[2]}"] += 1
-        A.append(a.reshape(a.shape[0], -1))
+        a, b = a.reshape(a.shape[0], -1), b.reshape(b.shape[0], -1)
+        # Nodata in either extraction (non-finite, or the all-zero vector the
+        # multi-CRS merge writes) has no counterpart to compare: drop the pixel.
+        ok = (np.isfinite(a).all(axis=0) & np.isfinite(b).all(axis=0)
+              & (a != 0).any(axis=0) & (b != 0).any(axis=0))
+        n_masked += int((~ok).sum())
+        if not ok.any():
+            continue
+        a, b = a[:, ok], b[:, ok]
+        A.append(a)
         B.append(b.reshape(b.shape[0], -1))
         groups.append(np.full(A[-1].shape[1], len(A) - 1, dtype=np.int32))
 
@@ -90,6 +119,7 @@ def load_pair(
         {
             "n_compared": len(A),
             "n_shape_mismatch": shape_mismatch,
+            "n_pixels_masked_nodata": n_masked,
             "native_shapes": dict(shapes.most_common(5)),
         },
     )
@@ -219,7 +249,7 @@ def markdown_report(results: dict, meta: dict) -> str:
         "### Task 1.5.1 — Tessera product identity",
         "",
         f"{meta['n_sample']} patch_ids sampled from the intersection of each pair "
-        f"(seed {meta['seed']}), cultural-split **{meta['split']}** set, compared "
+        f"(seed {meta['seed']}), So2Sat split(s) **{meta['split']}**, compared "
         "on the **native** grid with no resize.",
         "",
         "| pair | ids in common | compared | shape mismatches |",
@@ -262,13 +292,15 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Task 1.5.1 — Tessera product identity.")
     p.add_argument("--so2sat-dir", type=Path,
                    default=DATA_DIR / "input" / "So2Sat-LCZ42" / "v4")
-    p.add_argument("--split", default="training")
-    p.add_argument("--year", default="2017")
+    p.add_argument("--split", nargs="+", default=["training"],
+                   help="One or more So2Sat splits (ids are keyed split/patch_id).")
+    p.add_argument("--year", default="2017", help="Year for pair members without '@year'.")
     p.add_argument("--pairs", nargs="+",
                    default=["tesserav1.1:tesserav1.1_global",
                             "tesserav1.1_global:tesserav2",
                             "tesserav1.1:tesserav2"],
-                   help="Colon-separated family pairs to compare.")
+                   help="Colon-separated pairs of family[@year], e.g. "
+                        "tesserav1.1_dclimate@2017:tesserav1.1_dclimate@2021.")
     p.add_argument("--n-sample", type=int, default=2000)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--output-json", type=Path,
@@ -278,7 +310,7 @@ def main() -> None:
     args = p.parse_args()
 
     names = sorted({n for pair in args.pairs for n in pair.split(":")})
-    indexes = {n: build_id_index(args.so2sat_dir, n, args.split, args.year) for n in names}
+    indexes = {n: build_key_index(args.so2sat_dir, n, args.split, args.year) for n in names}
     for n, ix in indexes.items():
         logger.info(f"  {n:20s} {len(ix):>7d} patches")
 
