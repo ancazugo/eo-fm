@@ -140,9 +140,32 @@ def _accumulate(gdf: gpd.GeoDataFrame, weights: np.ndarray, grid: ConsensusGrid,
     return S, W1, W2
 
 
+def prior_terms(S: np.ndarray, W1: np.ndarray, W2: np.ndarray) -> tuple[np.ndarray, float, int]:
+    """``(class mass (17,), sum of per-annotator weight, n pixels)`` behind the prior.
+
+    Summed over the tiles of a large grid, these reproduce the prior and the
+    mean annotator weight :func:`_decide` would compute on the whole grid, so a
+    tiled consensus decides every pixel exactly as an untiled one would.
+    """
+    flat = np.flatnonzero(W1.ravel() > 0)
+    if flat.size == 0:
+        return np.zeros(N_LCZ), 0.0, 0
+    Sv = S.reshape(N_LCZ, -1)[:, flat]
+    tot = Sv.sum(axis=0, dtype=np.float32)
+    w2 = W2.ravel()[flat]
+    n_eff = np.divide(tot ** 2, w2, out=np.zeros_like(tot), where=w2 > 0)
+    pa = np.divide(tot, n_eff, out=np.zeros_like(tot), where=n_eff > 0)
+    return Sv.sum(axis=1, dtype=np.float64), float(pa[pa > 0].sum(dtype=np.float64)), int((pa > 0).sum())
+
+
 def _decide(S: np.ndarray, W1: np.ndarray, W2: np.ndarray, config: WudaptConfig,
-            grid: ConsensusGrid) -> ConsensusResult:
-    """Posterior -> (bitmask, confidence) over the labelled pixels only."""
+            grid: ConsensusGrid, *, prior: np.ndarray | None = None,
+            mean_w: float | None = None) -> ConsensusResult:
+    """Posterior -> (bitmask, confidence) over the labelled pixels only.
+
+    ``prior`` (17 class masses) and ``mean_w`` override the per-call values,
+    for grids decided tile by tile (see :func:`prior_terms`).
+    """
     c = config.consensus
     h, w = grid.shape
     flat_valid = np.flatnonzero(W1.ravel() > 0)
@@ -159,7 +182,7 @@ def _decide(S: np.ndarray, W1: np.ndarray, W2: np.ndarray, config: WudaptConfig,
 
     # Dirichlet prior: one virtual annotator drawn from the AOI's own class mix,
     # so a single annotator's posterior is finite instead of exactly 1.0.
-    prior = Sv.sum(axis=1, dtype=np.float64)
+    prior = Sv.sum(axis=1, dtype=np.float64) if prior is None else np.asarray(prior, np.float64)
     prior = prior / prior.sum() if prior.sum() > 0 else np.full(N_LCZ, 1.0 / N_LCZ)
     # Prior strength in units of one average annotator of this AOI (see
     # ConsensusParams.prior_alpha). `tot` is the TOTAL weight on a pixel, summed
@@ -170,7 +193,8 @@ def _decide(S: np.ndarray, W1: np.ndarray, W2: np.ndarray, config: WudaptConfig,
     w2 = W2.ravel()[flat_valid]
     n_eff = np.divide(tot ** 2, w2, out=np.zeros_like(tot), where=w2 > 0)
     per_annotator = np.divide(tot, n_eff, out=np.zeros_like(tot), where=n_eff > 0)
-    mean_w = float(np.mean(per_annotator[per_annotator > 0])) if np.any(per_annotator > 0) else 1.0
+    if mean_w is None:
+        mean_w = float(np.mean(per_annotator[per_annotator > 0])) if np.any(per_annotator > 0) else 1.0
     alpha = np.float32(c.prior_alpha * max(mean_w, 1e-6))
     P = (Sv + alpha * prior[:, None].astype(np.float32)) / (tot + alpha)
 
@@ -200,6 +224,12 @@ def _decide(S: np.ndarray, W1: np.ndarray, W2: np.ndarray, config: WudaptConfig,
     p_set = np.take_along_axis(cum, (set_size - 1)[None, :], axis=0)[0]
     # Reject: too diffuse to be a usable set, or no class stands out at all.
     reject = (set_size > c.max_set_size) | (p_top < c.min_p_top)
+    if c.min_set_similarity is not None:
+        from .multitemporal import set_min_similarity, similarity_matrix
+
+        # set_size may equal k (the "too diffuse" sentinel); those are rejected above.
+        sim_min = set_min_similarity(order, np.minimum(set_size, c.max_set_size), similarity_matrix())
+        reject |= sim_min < c.min_set_similarity
     bitmask[reject] = 0
 
     depth = np.clip(c.depth_base + c.depth_per_annotator * n_eff, 0.0, 1.0)

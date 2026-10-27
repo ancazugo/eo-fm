@@ -211,3 +211,24 @@ def test_pinned_grid_makes_indices_comparable_across_subsets():
     assert pinned.index.max() < grid.shape[0] * grid.shape[1]
     # Same labels either way — only the addressing changes.
     assert set(np.unique(pinned.top_class)) == set(np.unique(own.top_class))
+
+
+@pytest.mark.parametrize("pair,kept", [((2, 3), True), ((2, 17), False)])
+def test_set_admission_by_bechtel_similarity(pair, kept):
+    """S1.2.1: similar-class sets survive; a 2-vs-G conflict is an error -> unlabelled."""
+    specs = [{"annotator": f"a{i}", "class": pair[0]} for i in range(3)]
+    specs += [{"annotator": f"b{i}", "class": pair[1]} for i in range(3)]
+    assert len(_run(_polys(specs))) > 0                       # off: both are coarse sets
+    cfg = WudaptConfig()
+    cfg.consensus.min_set_similarity = 0.67
+    res = _run(_polys(specs), cfg)
+    assert (len(res) > 0) == kept
+    if kept:
+        assert decode_bitmask(res.bitmask[:1]) == [list(pair)]
+
+
+def test_hard_labels_unaffected_by_similarity_gate():
+    cfg = WudaptConfig()
+    cfg.consensus.min_set_similarity = 0.99
+    res = _run(_polys([{"annotator": f"a{i}", "class": 17} for i in range(3)]), cfg)
+    assert len(res) > 0 and (res.set_size == 1).all()

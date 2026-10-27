@@ -57,6 +57,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -194,7 +195,16 @@ def modal_land_class(classes: np.ndarray, weights: np.ndarray) -> str:
 
 # ── loading ──────────────────────────────────────────────────────────────────
 
-def load_wudapt(path: Path, require_qc: bool) -> gpd.GeoDataFrame:
+def load_wudapt(path: Path, require_qc: bool, attrition_out: Path | None = None) -> gpd.GeoDataFrame:
+    """Cleaned WUDAPT polygons, through the multitemporal hard filters by default.
+
+    The filters (``lcz_wudapt.multitemporal.filter_polygons``) re-derive QC step 1
+    on true metric area -- the shipped ``qc_step1`` is computed on Web-Mercator
+    area and so is more lenient away from the equator -- and add the 100 km2
+    ceiling, the ``oa`` floor and the quarantine list. ``pid`` is the row
+    position in the cleaned parquet either way, so ``polygon_split.parquet``
+    joins back to it and to the label build.
+    """
     gdf = gpd.read_parquet(path)
     if gdf.crs is None or gdf.crs.to_epsg() != 4326:
         gdf = gdf.to_crs(4326)
@@ -203,17 +213,20 @@ def load_wudapt(path: Path, require_qc: bool) -> gpd.GeoDataFrame:
     if missing:
         raise SystemExit(f"{path} lacks columns {sorted(missing)}")
     if require_qc:
-        qc = [c for c in ("qc_step1", "qc_step2", "qc_step3") if c in gdf.columns]
-        ok = np.ones(len(gdf), bool)
-        for c in qc:
-            ok &= ~(gdf[c] == False).fillna(False).to_numpy()  # noqa: E712 -- NA is not a fail
-        logger.info(f"QC filter keeps {ok.sum():,} of {len(gdf):,} polygons")
-        gdf = gdf[ok]
-    gdf = gdf[gdf["class"].between(1, N_LCZ)].copy()
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        from lcz_wudapt.multitemporal import filter_polygons
+
+        gdf, attrition = filter_polygons(gdf)
+        if attrition_out is not None:
+            attrition.to_csv(attrition_out, index=False)
+    else:
+        gdf = gdf.reset_index(drop=True)
+        gdf["pid"] = np.arange(len(gdf), dtype="int64")
+        gdf = gdf[gdf["class"].between(1, N_LCZ)].copy()
     pts = gdf.geometry.representative_point()
     gdf["lon"], gdf["lat"] = pts.x.to_numpy(), pts.y.to_numpy()
     gdf["ybin"] = year_bin(gdf["label_year"])
-    gdf["pid"] = np.arange(len(gdf))
     return gdf
 
 
@@ -276,6 +289,26 @@ def aoi_table_wudapt(gdf: gpd.GeoDataFrame, regions: dict[str, str], kop: Koppen
         if col not in t:
             t[col] = np.nan
     return t
+
+
+def infer_missing_iso(aoi: pd.DataFrame, target: pd.DataFrame, regions: dict[str, str]) -> pd.DataFrame:
+    """Give AOIs without a country (the ``rural:`` cells) the ISO of the nearest GUPPD area.
+
+    Rural polygons lie outside every GUPPD bbox, so they never get an ISO and
+    would all land in an "Unknown" region that has no map-target share --
+    invisible to the stratification. Regions are continental, so the nearest
+    urban area's country is adequate. ``iso_inferred`` marks the guesses.
+    """
+    out = aoi.copy()
+    miss = out["iso"].isna().to_numpy()
+    out["iso_inferred"] = miss
+    if miss.any() and "ISO" in target:
+        d = haversine_km(out.lat[miss], out.lon[miss], target.lat, target.lon)
+        iso = target["ISO"].to_numpy()[d.argmin(axis=1)]
+        out.loc[miss, "iso"] = iso
+        out.loc[miss, "region"] = [regions.get(str(i), "Unknown") for i in iso]
+        logger.info(f"ISO inferred from the nearest GUPPD area for {int(miss.sum()):,} AOIs")
+    return out
 
 
 def aoi_table_so2sat(summary: Path, class_counts: Path, regions: dict[str, str],
@@ -602,7 +635,7 @@ def design(wudapt: gpd.GeoDataFrame, so2sat: pd.DataFrame | None, target: pd.Dat
     regions = regions or region_table()
     kop = kop or Koppen()
     wudapt = snap_rural(wudapt)
-    aw = aoi_table_wudapt(wudapt, regions, kop, quality)
+    aw = infer_missing_iso(aoi_table_wudapt(wudapt, regions, kop, quality), target, regions)
     aois = pd.concat([aw, so2sat], ignore_index=True) if so2sat is not None else aw
     aois["stratum"] = stratum(aois.region, aois.koppen)
     aois["block"] = make_blocks(aois, cfg.block_km)
@@ -736,7 +769,7 @@ def main() -> None:
     ap.add_argument("--guppd-bounds", type=Path, default=REPO / "data/guppd_bounds.csv")
     ap.add_argument("--aoi-quality", type=Path, help="csv: aoi, nbr_conflict[, agree_on_overlap]")
     ap.add_argument("--koppen-tif", type=Path)
-    ap.add_argument("--no-qc", action="store_true", help="keep polygons failing LCZ-Generator QC")
+    ap.add_argument("--no-qc", action="store_true", help="skip the multitemporal hard filters (QC step 1, area, oa, quarantine)")
     ap.add_argument("--out-dir", type=Path, required=True)
     for f, v in DesignConfig().__dict__.items():
         if f == "extra":
@@ -750,7 +783,9 @@ def main() -> None:
                           for f, v in DesignConfig().__dict__.items() if f != "extra"})
     kop = Koppen(args.koppen_tif)
     regions = region_table()
-    wudapt = load_wudapt(args.wudapt_clean, require_qc=not args.no_qc)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    wudapt = load_wudapt(args.wudapt_clean, require_qc=not args.no_qc,
+                         attrition_out=args.out_dir / "filter_attrition.csv")
     so2sat = aoi_table_so2sat(args.so2sat_summary, args.so2sat_class_counts, regions, kop)
     target = target_table(args.guppd_bounds, regions, kop)
     quality = pd.read_csv(args.aoi_quality) if args.aoi_quality else None

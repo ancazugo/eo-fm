@@ -106,6 +106,13 @@ class ConsensusParams(BaseModel):
     # A lone annotator is already penalised by the Dirichlet prior, which pulls
     # p_top toward the class prior when their weight is small, so depth does not
     # need a separate single-annotator reliability term.
+    # Coarse-set admission (PLAN-multitemporal S1.2.1): a 2-3 class set is kept
+    # only if every pair in it has Bechtel et al. (2020) similarity >= this
+    # (e.g. {2,3}, {5,6}, {8,10}, {A,B} pass at 0.67). A conflict between
+    # dissimilar classes (2 vs G) is an annotation error, not ambiguity, so the
+    # pixel is left unlabelled. None keeps the original behaviour.
+    min_set_similarity: float | None = None
+
     depth_base: float = 0.40              # n_eff = 1 -> 0.55
     depth_per_annotator: float = 0.15     # n_eff >= 4 -> 1.0
     deep_n_eff: float = 3.0               # block_kind deep/shallow boundary
@@ -311,8 +318,15 @@ class WudaptConfig(BaseModel):
     # ── hashing / serialisation ──────────────────────────────────────────────
 
     def _canonical(self) -> dict:
-        """JSON-canonical dict for hashing (paths -> str, deterministic order)."""
-        return json.loads(self.model_dump_json())
+        """JSON-canonical dict for hashing (paths -> str, deterministic order).
+
+        Options added later with a ``None`` default ("off") are dropped while
+        off, so adding one does not orphan every cache keyed on the old hash.
+        """
+        d = json.loads(self.model_dump_json())
+        if d["consensus"].get("min_set_similarity") is None:
+            d["consensus"].pop("min_set_similarity", None)
+        return d
 
     @property
     def config_hash(self) -> str:

@@ -233,3 +233,12 @@ def test_stratum_holdout_cap(world, inputs):
     a_only = a[a.split == "test_A"].groupby("stratum").km2.sum()
     for s, v in held.items():
         assert (v + a_only.get(s, 0)) / total[s] <= cap + 1e-9 or a_only.get(s, 0) / total[s] > cap
+
+
+def test_missing_iso_inferred_from_nearest_target(inputs):
+    _, regions, _, target = inputs
+    aoi = pd.DataFrame({"aoi": ["rural:3_6", "lagos__x"], "lat": [6.6, 6.5], "lon": [3.5, 3.4],
+                        "iso": [None, "NGA"], "region": ["Unknown", regions["NGA"]]})
+    out = dgs.infer_missing_iso(aoi, target, regions)
+    assert out.iso.tolist() == ["NGA", "NGA"]
+    assert out.region.iloc[0] == regions["NGA"] and out.iso_inferred.tolist() == [True, False]
