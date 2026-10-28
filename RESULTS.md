@@ -1867,3 +1867,9 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   LCZ 15 −68%.
 - **GATE S1.2 decided (2026-10-27)**: labels v5 at set-similarity threshold 0.67 (hard 0.50 / set 0.21 / unlabelled 0.30
   of voted px). All stage-1 gates (S1.0–S1.2) are now decided.
+- **GATE S1.3 ladder (2026-10-28)**, after **Amendment 1**: the registered recipe double-balanced classes (test A κ ~0.36–0.41). The fix was chosen on val only: no class weights, and the selector is the mean of WUDAPT-val and So2Sat-val κ_w. Results, U-Net small, 3 seeds:
+  - **R1 → R2 (+WUDAPT) KEPT**: test B mean city κ 0.407 → **0.530** (CI half-width 0.026); test A κ 0.541 → **0.654 ± 0.018**, with all 10 test-A cities improving. That is on par with or slightly above the dClimate patch classifier (0.6265).
+  - **R5a ε 0.1 NOT KEPT**: test B +0.004; test A −0.011.
+  - **U-Net medium is worse** than small.
+  - **A1 (train at 2024)**: test B unchanged (+0.002); test A −0.042 (CI excludes 0). Year matching matters when the test year is fixed.
+  - Full table: `docs/multitemporal_stage1_gates.md`.

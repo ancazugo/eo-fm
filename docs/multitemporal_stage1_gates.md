@@ -298,3 +298,115 @@ At 0.67, about a quarter of all voted pixels move from a set to unlabelled, unif
 2. **GATE S1.1:** sign off and commit `data/global_split_design/`. That includes the polygon-level `nbr_conflict` rate as the eligibility input, which leaves 317 of 1,162 AOIs ineligible.
 3. **GATE S1.2:** the label build, and the set-similarity threshold (0.67 sends 25% of voted pixels to unlabelled; 0.5 sends 15%).
 4. **Quota.** About 1.8 TB more is needed for the training and test-B/val embeddings. The patch-classifier baseline, the E3 veto and the R0/R1 rungs all wait on it.
+
+## S1.3 — segmentation ladder: pre-registration (2026-10-27, before any ladder run)
+
+Code:
+- `src/datasets/multisource_seg.py`: sparse label index, hierarchical crop sampler, cached eval crops;
+- `src/training/multisource.py`: task, `marginalized_ce`, R5a / R5b;
+- `src/training/polygon_eval.py`: scoring;
+- `src/train_multisource_seg.py`: entry point.
+
+Labels: v5. Embeddings: `tesserav1.1_dclimate` label windows.
+
+**Recipe, fixed for every rung:**
+- Crops are 96 px for So2Sat and 64 px for WUDAPT. A crop is kept only with ≥ 200 loss pixels (1 px eroded, finite, weight > 0) and ≥ 75% finite embedding.
+- Each polygon or patch is used at most 5 times per epoch.
+- An epoch is 20,000 crops, in batches of 32 that each hold a single source.
+- Sampling: source mix So2Sat / WUDAPT 0.45 / 0.55 (the plan's 40 / 50 / 10 renormalised, because OSM is deferred), unless the sweep below changes it. Then AOI ∝ labelled px^0.4, then class ∝ train frequency^−0.5, then a uniform anchor.
+- Loss: `marginalized_ce` with sqrt-inverse-frequency class weights (a set pixel counts 1/|S| per member), times the per-pixel source × polygon weight.
+- Augmentation: random dihedral transform. Optimiser: Adam + cosine, weight decay 1e-4.
+- Early stopping on **pooled val polygon kappa_w**: patience 10, min 10 epochs, max 50.
+
+**Scoring:**
+- One 96 px crop per unit, centred on it, with 8-fold dihedral TTA at test.
+- WUDAPT polygons (val, test B): majority of the polygon's 1 px eroded pixels, against its hard class. Set-correct is also reported.
+- So2Sat (test A): every culture-10 *testing* patch, with the softmax averaged over its footprint box.
+- Per-city kappa needs ≥ 10 units in that city. The headline is the mean city kappa with a city-bootstrap 95% CI (2,000 resamples).
+
+**Keep rule** (unchanged from the plan): a rung is kept if test-B mean city kappa rises by more than its CI half-width or by ≥ 0.01, **and** test A drops by no more than 0.01. R5 is kept only if test-B kappa_w rises **and** pooled unweighted test-B kappa falls by no more than 0.01.
+
+**Deviations from PLAN S1.3, and why:**
+
+| Plan | Here | Why |
+|---|---|---|
+| R0: re-score old FCN8 / U-Net; So2Sat seg baseline at 2017 | dropped; it is R1 | The old products' extractions were deleted on 2026-10-26, and the plan marks them reference-only (D0). So2Sat is at 2018 only after the move to 2018. |
+| R1: So2Sat at 2017 + 2018 | So2Sat at 2018 | 2017 is ~70% valid; decision of 2026-10-26. |
+| Test A at 2017 | Test A at 2018 | Same decision. |
+| R3 / R6 (OSM) | not run | OSM hold (2026-07-15). |
+| Sweeps (LR, source mix, R5) on 5 grouped CV folds | on the val blocks | The split design has no CV folds. Val is a held-out block set, never test. |
+| α / β sweep | fixed at α 0.4, β 0.5 | Inside the plan's ranges. One factor per rung. |
+
+**Run order** (one T4; each sweep picks by `val_tta_kappa_w`):
+1. LR sweep: FCN8 small, R1, lr ∈ {1e-4, 3e-4, 1e-3}, seed 0.
+2. **R1**: U-Net small, 3 seeds.
+3. Source-mix sweep: FCN8 small, R2, So2Sat / WUDAPT ∈ {0.30 / 0.70, 0.45 / 0.55, 0.60 / 0.40}, seed 0.
+4. **R2**: U-Net small, 3 seeds; then U-Net medium, 1 seed.
+5. **A1**: R2 with every training crop read at 2024 (0.93 TB of 2024 windows fetched for this), U-Net small, 3 seeds.
+6. R5 choice: FCN8 small on R2 with ε ∈ {0.05, 0.1} (R5a) and λ ∈ {0.1, 0.3} (R5b), seed 0. The winner has the highest val kappa_w among settings whose val kappa is within 0.01 of the FCN8 R2 reference. **R5**: the winner on U-Net small, 3 seeds.
+
+### Amendment 1 (2026-10-27, after the LR sweep, before any ladder rung)
+
+**What prompted it.** The three LR-sweep runs scored test A at κ 0.36–0.41, far below the dClimate patch classifier (0.627). Patch boxes are aligned (99.98% carry their own label), so this is not a scoring bug. The model over-predicts rare classes: LCZ 10 is 18.4% of predictions against 3.8% of labels, and 2,316 LCZ 8 patches are called 10. The registered recipe balances classes **twice**, through the class-stratified sampler (β = 0.5) and through the sqrt class weights. The problem was **seen on test A**, so the fix below is chosen on validation only, and test numbers played no part in the choice.
+
+**New validation set: val A.** These are So2Sat culture-10 *validation* patches (24,075), scored like test A. It is the So2Sat counterpart of the WUDAPT val blocks. The three LR runs were re-scored with it (`--rescore`); it ranks them the same way (lr 1e-3 first).
+
+**Diagnostics** (FCN8 small, R1, lr 1e-3, seed 0; one factor each):
+
+| Run | WUDAPT val κ_w | WUDAPT val κ | val A κ_w | val A κ | Mean κ_w | Mean κ |
+|---|---|---|---|---|---|---|
+| Registered (β 0.5 + class weights) | 0.6846 | 0.4580 | 0.6763 | 0.4103 | 0.6805 | 0.4342 |
+| β = 0, class weights kept | **0.7317** | **0.5450** | 0.7198 | 0.4967 | 0.7258 | 0.5209 |
+| β = 0.5, no class weights | 0.7230 | 0.5264 | **0.7391** | **0.5408** | **0.7311** | **0.5336** |
+
+Both fixes gain about 5 κ_w over the registered recipe. The two val sets disagree on which fix is better, and by single-seed margins.
+
+**Decisions** (user, 2026-10-27):
+1. **Selector.** Every sweep picks by the **mean of WUDAPT val κ_w and val A κ_w** (`val_tta_kappa_w`, `val_A_kappa_w`). The R5 "val κ within 0.01" guard uses the mean of the two unweighted κ. R2 trains on both sources, so a selector that sees only one of them is lopsided.
+2. **Recipe.** β = 0.5 sampler with **no class weights** (`--class-weight-power 0`) wins on that selector. It replaces the sqrt class weights on every rung.
+3. **LR stays 1e-3.** The sweep is not re-run: lr 1e-3 won on both val sets under the old recipe. It is the grid's upper edge, which is noted as a limitation.
+4. **New run names.** Ladder runs are renamed `s13b-*`. The `s13-*` runs stay on disk as the record of the registered recipe.
+
+Early stopping, the keep rule, test sets and everything else are unchanged.
+
+## GATE S1.3 — ladder readout (2026-10-28)
+
+All 20 `s13b-*` runs finished cleanly (2026-10-27 15:05 → 2026-10-28 07:35). Each U-Net small rung has 3 seeds; cells are seed mean ± sd. The test-B CI half-width is the city-bootstrap 95% CI half-width, averaged over seeds. Evaluation is always at the label year; A1 changes only the training inputs.
+
+**Sweeps** (FCN8 small, seed 0; selector = mean of WUDAPT val κ_w and val A κ_w):
+- Source mix: 0.30/0.70 → 0.776, **0.45/0.55 → 0.805**, 0.60/0.40 → 0.790. The registered default wins.
+- R5: the val-κ guard (within 0.01 of the R2 FCN8 reference, mean κ 0.6154) was passed only by ε = 0.1 (0.6070). ε 0.05, λ 0.1 and λ 0.3 fell 0.010–0.015 short. So ε = 0.1 went forward, by elimination; it had the lowest mean κ_w of the four (0.7947–0.7969, all below the reference 0.8054).
+
+| Metric | R1 (So2Sat) | **R2 (+WUDAPT)** | R2 U-Net medium (1 seed) | A1 (train at 2024) | R5a ε 0.1 |
+|---|---|---|---|---|---|
+| WUDAPT val κ_w | 0.700 ± 0.005 | 0.795 ± 0.008 | 0.785 | 0.786 ± 0.003 | 0.793 ± 0.005 |
+| val A κ_w | 0.739 ± 0.026 | 0.827 ± 0.025 | 0.806 | 0.817 ± 0.006 | 0.826 ± 0.017 |
+| **test B mean city κ** | 0.407 ± 0.008 | **0.530 ± 0.007** | 0.512 | 0.531 ± 0.011 | 0.534 ± 0.009 |
+| test B CI half-width | 0.026 | 0.026 | 0.027 | 0.026 | 0.026 |
+| test B κ (pooled) | 0.472 ± 0.010 | 0.591 ± 0.007 | 0.577 | 0.591 ± 0.011 | 0.592 ± 0.014 |
+| test B κ_w | 0.683 ± 0.010 | 0.791 ± 0.001 | 0.782 | 0.783 ± 0.007 | 0.792 ± 0.006 |
+| test B set-acc | 0.543 ± 0.016 | 0.656 ± 0.011 | 0.648 | 0.661 ± 0.008 | 0.657 ± 0.015 |
+| **test A κ** | 0.541 ± 0.042 | **0.654 ± 0.018** | 0.614 | 0.612 ± 0.033 | 0.643 ± 0.043 |
+| test A κ_w | 0.759 ± 0.017 | 0.841 ± 0.013 | 0.817 | 0.815 ± 0.006 | 0.830 ± 0.016 |
+| test A mean city κ | 0.526 ± 0.042 | 0.641 ± 0.019 | 0.599 | 0.599 ± 0.033 | 0.629 ± 0.043 |
+
+**Paired city bootstrap** (seed-averaged per-city κ, 2,000 resamples; test B has 242 cities, test A 10):
+
+| Contrast | test B Δ mean city κ [95% CI], cities won | test A Δ mean city κ [95% CI], cities won |
+|---|---|---|
+| R2 − R1 | +0.122 [+0.106, +0.138], 202/242 | +0.115 [+0.067, +0.164], 10/10 |
+| A1 − R2 | +0.002 [−0.009, +0.012], 112/242 | −0.042 [−0.077, −0.010], 1/10 |
+| R5 − R2 | +0.005 [−0.004, +0.014], 121/242 | −0.012 [−0.035, +0.024], 1/10 |
+| medium − small (R2) | −0.016 [−0.029, −0.003], 102/242 | −0.041 [−0.078, −0.001], 2/10 |
+
+**Keep-rule verdicts:**
+- **R2: KEPT.** Test B mean city κ rises 0.123, against a CI half-width of 0.026 and the 0.01 floor. Test A rises 0.113 rather than dropping. WUDAPT helps the So2Sat test cities as well as its own blocks: all 10 test-A cities improve.
+- **R5 (ε 0.1): NOT KEPT.** On the letter of the R5 clause, test B κ_w rises by 0.0002 and pooled test B κ does not fall. But the general rule fails: the test B city-κ gain of 0.004 is below both the CI half-width and the 0.01 floor, and test A drops 0.011, past the 0.01 guard. The gain is noise.
+- **Capacity:** U-Net medium is worse than small on both test sets. Stay at small.
+- **A1 readout (the multitemporal question):** On WUDAPT test B, training at 2024 instead of the label year changes nothing (+0.002). On So2Sat test A, which is scored at 2018, it costs 4.2 κ (CI excludes 0; 9 of 10 cities lose).
+  - The cost shows only where train and test years differ by about 6 years. WUDAPT test B spans many label years, and those are scored at their own label year.
+  - Read this as **"matching the training year to the label year matters when the test year is fixed"**, not as a general temporal-drift magnitude. Test A has 10 cities, so the CI is wide.
+
+**Against the dClimate patch classifier** (MobileNet-small, 2018, test κ 0.6265 ± 0.0027): R2 segmentation scores test A κ 0.654 ± 0.018. That is over the same culture-10 testing patches (24,170 of 24,188 scored), but via a soft-mean over the patch box rather than a patch classifier. The gap (+2.7 κ) is about 1.5 seed sd, so: **on par or slightly better**, not a claimed win.
+
+**Stage-1 model: R2, U-Net small, So2Sat/WUDAPT 0.45/0.55, β 0.5, no class weights, lr 1e-3.**
