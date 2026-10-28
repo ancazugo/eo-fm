@@ -334,7 +334,7 @@ Labels: v5. Embeddings: `tesserav1.1_dclimate` label windows.
 | R1: So2Sat at 2017 + 2018 | So2Sat at 2018 | 2017 is ~70% valid; decision of 2026-10-26. |
 | Test A at 2017 | Test A at 2018 | Same decision. |
 | R3 / R6 (OSM) | not run | OSM hold (2026-07-15). |
-| Sweeps (LR, source mix, R5) on 5 grouped CV folds | on the val blocks | The split design has no CV folds. Val is a held-out block set, never test. |
+| Sweeps (LR, source mix, R5) on 5 grouped CV folds | on the val blocks | One run per setting instead of five. Val is a held-out block set, never test. *(Corrected 2026-10-28: this row first said the split design has no CV folds. It does: `blocks.parquet` has folds 0–4 on the train blocks. Only the reason was wrong; the sweeps stand as run.)* |
 | α / β sweep | fixed at α 0.4, β 0.5 | Inside the plan's ranges. One factor per rung. |
 
 **Run order** (one T4; each sweep picks by `val_tta_kappa_w`):
@@ -410,3 +410,116 @@ All 20 `s13b-*` runs finished cleanly (2026-10-27 15:05 → 2026-10-28 07:35). E
 **Against the dClimate patch classifier** (MobileNet-small, 2018, test κ 0.6265 ± 0.0027): R2 segmentation scores test A κ 0.654 ± 0.018. That is over the same culture-10 testing patches (24,170 of 24,188 scored), but via a soft-mean over the patch box rather than a patch classifier. The gap (+2.7 κ) is about 1.5 seed sd, so: **on par or slightly better**, not a claimed win.
 
 **Stage-1 model: R2, U-Net small, So2Sat/WUDAPT 0.45/0.55, β 0.5, no class weights, lr 1e-3.**
+
+## S1.4 — evaluation: pre-registration (2026-10-28, before any S1.4 run)
+
+The stage-1 recipe is **R2** (GATE S1.3): U-Net small, So2Sat/WUDAPT 0.45/0.55, β 0.5, no class weights, lr 1e-3. Its map model is the **3-seed softmax ensemble** (`--ensemble`, run `s14-r2-ens3`), scored exactly like a single run. Each member keeps its own channel normalisation.
+
+**Comparators, on the same units** (D5: reported, never used):
+- **Patch classifier**: the dClimate MobileNet-small, 3 seeds (the E3 teacher's run family), on the test-B polygons at their label year.
+  - It sees 33 px patches at the pole of inaccessibility plus 4 random interior points of each polygon's footprint, with dihedral TTA.
+  - The polygon prediction is the argmax of the mean probability. That is the polygon-level analogue of its patch use.
+  - It scores per seed and as a 3-seed ensemble. Polygons it cannot score (no usable patch) are reported, and the comparison is also given on the polygons both models score.
+  - On test A, its number is the existing 0.6265 ± 0.0027.
+- **Demuzere et al. 2022 global LCZ map** (100 m, a ~2018 product): the majority class over each test-B polygon footprint and each test-A patch box. It goes in a separate "external products" table. Note its training overlap with WUDAPT up to Dec 2021.
+
+**Breakdowns** (test B, from the same predictions): mean city κ with a city-bootstrap CI, per region, per Köppen main group, and per label-year bin (`ybin` of `polygon_split.parquet`). Cells need ≥ 3 cities to get a CI.
+
+**LORO / LOKO** (R2 recipe, seed 0, one run each):
+- Drop every training AOI of the group, So2Sat cities included.
+- Early stopping uses only val polygons outside the group.
+- Class frequencies for the sampler stay the full-train ones.
+- Runs:
+  - **LORO**: the 8 regions with ≥ 17 test-B AOIs: Africa, America-North, America-South, Asia-East, Asia-South, Asia-Southeast, Asia-West, Europe. America-Central and Oceania have only 2 test-B AOIs each, so they are not run.
+  - **LOKO**: Köppen A, B, C, D. E and O have no test-B AOIs.
+- Readout: the held-out group's test-B mean city κ (and test A where the group holds test-A cities). It is compared with R2 on the same cities: the 3-seed mean, and seed 0 alone. The gap is the cost of never having seen the group.
+
+**GATE S1 go criteria: the plan's, adopted unchanged.**
+1. Test-B mean city κ of the recipe ≥ the patch classifier's on the same polygons.
+2. Test A within 0.03 of the patch classifier.
+3. No region in test B with κ < 0.3 unless explained (e.g. by label scarcity in the S1.2.4 inventory).
+
+They are judged on the 3-seed means. The ensemble is reported alongside.
+
+## GATE S1 — readout (2026-10-28)
+
+Full tables: `diagnostics/multitemporal_s14/report.md` (`src/diagnostics/s14_report.py`). Runs: `s13b-r2-unet-small-s{0,1,2}` (R2), `s14-r2-ens3` (ensemble), `s14-patchclf-*`, `s14-demuzere2022`, `s14-loro-*`, `s14-loko-*`.
+
+### S1.4 — evaluation
+
+| Model (test B: 17,335 polygons both models score) | test B mean city κ | test B κ | test B κ_w | test A κ |
+|---|---|---|---|---|
+| **R2 segmentation, 3 seeds** | **0.531 ± 0.007** | 0.592 ± 0.007 | 0.793 | **0.654 ± 0.018** |
+| Patch classifier (dClimate MobileNet-small), 3 seeds | 0.457 ± 0.011 | 0.511 ± 0.009 | 0.709 | 0.6265 ± 0.0027 |
+| R2, 3-seed ensemble | 0.549 [0.523, 0.573] | 0.612 | 0.806 | 0.675 |
+| Patch classifier, 3-seed ensemble | 0.489 [0.461, 0.514] | 0.539 | 0.730 | – |
+| *External:* Demuzere 2022 map | 0.486 [0.455, 0.517] | 0.564 | 0.734 | 0.601 |
+
+- Segmentation beats the classifier in **every** region and Köppen group (by 0.03–0.16 mean city κ). It is above the Demuzere map everywhere except America-Central.
+- The weak strata are Africa (0.427), Asia-South (0.433), Asia-West (0.428), and Köppen A (0.402) and B (0.446). Europe (0.662) and America-North (0.632) are the strong ones.
+- By label year, the model is flat from 2017 to 2025 (0.527 / 0.537 / 0.535). The ≤ 2016 polygons, scored on 2017 embeddings, are lower (0.444).
+
+**LORO / LOKO** (seed 0, group held out of training and early stopping; gap = held-out κ − R2 3-seed mean on the same cities):
+
+| Held out | gap | | Held out | gap |
+|---|---|---|---|---|
+| Africa | −0.090 | | Asia-Southeast | +0.009 |
+| America-North | −0.045 | | Asia-West | +0.010 |
+| America-South | −0.002 | | Europe | −0.056 |
+| Asia-East | −0.047 | | Köppen A | −0.020 |
+| Asia-South | +0.000 | | Köppen B | −0.033 |
+| | | | Köppen C | −0.061 |
+| | | | Köppen D | −0.111 |
+
+- Never seeing a region costs 0 to 9 κ.
+- Africa (−9.0) and cold climates (D, −11.1) depend most on their own labels.
+- Asia-South, Asia-Southeast and Asia-West lose nothing, so their low scores are not a training-coverage problem.
+- Even held out, every region except Africa stays at or above the classifier trained *with* it. Held-out Africa is 0.336, against the classifier's 0.354.
+
+### S1.5 — maps
+
+**S1.5.1 pooling and resolution: deviation from the expected answer.**
+- `coarsen_bakeoff.py` was run on the R2 3-seed ensemble, culture-10 **validation** patches, 2018, `--target-res 320 100`.
+- Results (mean κ over 10 cities):
+
+| | soft | gaussian | majority |
+|---|---|---|---|
+| 100 m | 0.628 | **0.640** | 0.626 |
+| 320 m | 0.643 | 0.643 | 0.642 |
+
+- At 100 m, `gaussian` beats `soft` in 7 of 10 cities. The gains are up to +0.033 (Santiago +0.033, Guangzhou +0.031, Tehran +0.025, Nairobi +0.021); the worst case is −0.008 (Mumbai).
+- 320 m is only +0.003 better than 100 m gaussian, and 320 m is the reference patch size itself.
+- **Decision: 100 m, `--aggregate gaussian`.** The plan expected `soft`; the data does not confirm it.
+
+**S1.5.2 temperature.**
+- Fitted on val B + val A without TTA: T = 0.912 (`s14-r2-ens3-calib/temperature.json`).
+- NLL 0.955 → 0.952; ECE 0.042 → 0.018.
+- T is used only for the maps' probability volumes. No calibrated metric is reported, so the leave-one-city-out fit was not needed.
+
+**S1.5.3 maps: scope reduced (user, 2026-10-28).**
+- The full 2024 run over all ~1,250 AOIs is on hold. Instead, 20 maps were made with `run_multitemporal_s15.sh`, output in `${DATA_DIR}/output/lcz_multitemporal/maps/stage1/`.
+  - 5 culture-10 cities (Nairobi, Munich, Mumbai, Jakarta, Santiago) at 2018 and at 2024.
+  - The top urban test-B AOI per region at 2024: Dar es Salaam, Río Piedras (San Juan), Phoenix, Aracaju, Suzhou, Ardakan, Surabaya, Ankara, Dortmund, Adelaide.
+- Each map has a 100 m label, a 10 m sidecar, confidence, and a uint8 probability volume.
+- Visual QA: city structure is plausible (Nairobi CBD/Industrial Area as LCZ 8, the national park as bush and low plants; Phoenix as LCZ 3 with desert scrub).
+
+**Seams at the 0.1° cell edges (the S1.0.3 deferred inference check): found.**
+- On the 10 m maps, the class-change rate across cell edges was compared with lines at 0.01–0.09° offsets.
+- The median ratio is 1.09. Dar es Salaam is 2.57, Nairobi 1.4 and Ankara 1.27 (`maps/stage1/seam_check.csv`). At 10 m they are visible as straight cuts.
+- Cause: `infer_roi` opens each virtual cell on its own, so pixels near a cell edge are predicted with no context across it. The zone store is continuous, so this is avoidable.
+- **Proposed fix before any multi-year mapping:** read each virtual cell with a ~64 px halo from the zone store, and accumulate only the core.
+- The bake-off numbers above include the seams.
+
+### Criteria
+
+1. Test-B mean city κ: segmentation 0.531 ≥ classifier 0.457 on the same polygons. **PASS.**
+2. Test A: 0.654 vs 0.6265, above the classifier. **PASS.**
+3. America-Central is 0.272 (< 0.3). **Explained by label scarcity:**
+   - It has 398 train polygons (0.17% of train) and 377 val polygons, with no So2Sat city.
+   - Test B has 2 cities and 43 scorable polygons, too few for a CI.
+   - The classifier is lower (0.192) and the Demuzere map similar (0.299).
+   - Every other region is ≥ 0.427. **PASS (explained).**
+
+A1 readout (from GATE S1.3): training at 2024 instead of the label year does not change test B (+0.002) but costs 4.2 κ on test A at 2018. Year-matched training inputs matter for So2Sat.
+
+**GATE S1: all three go criteria are met. Stage 2 awaits the user's go-ahead.**

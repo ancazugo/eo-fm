@@ -1873,3 +1873,19 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   - **U-Net medium is worse** than small.
   - **A1 (train at 2024)**: test B unchanged (+0.002); test A −0.042 (CI excludes 0). Year matching matters when the test year is fixed.
   - Full table: `docs/multitemporal_stage1_gates.md`.
+- **GATE S1 (2026-10-28): all three go criteria met.** Measured on the same 17,335 test-B polygons:
+  - **R2 against the classifier:**
+    - Test B mean city κ: R2 0.531 ± 0.007 vs the dClimate patch classifier 0.457 ± 0.011.
+    - Test A: 0.654 vs 0.6265.
+  - **Ensembles:** the 3-seed R2 ensemble scores 0.549 on test B and 0.675 on test A.
+  - **External product:** the Demuzere 2022 map scores 0.486 on test B and 0.601 on test A.
+  - **Regions and climates:** segmentation beats the classifier in every region and Köppen group.
+    - The weak strata are Africa, Asia-South and Asia-West (~0.43) and Köppen A (0.40).
+    - America-Central is 0.272: 2 cities and 398 training polygons, so label scarcity explains it.
+  - **LORO / LOKO:** holding a group out costs 0–9 κ; Köppen D costs 11.
+  - **Maps (S1.5):**
+    - The pooling bake-off picked **100 m gaussian** over the expected soft (+1.2 κ at 100 m).
+    - Temperature T = 0.91.
+    - 20 representative maps were made (full 2024 mapping on hold).
+    - **The maps show cell-edge seams** (edge change-rate ratio median 1.09, up to 2.6×). The cause is per-cell inference with no halo; fix that before multi-year maps.
+  - Full readout: `docs/multitemporal_stage1_gates.md` § GATE S1 and `diagnostics/multitemporal_s14/report.md`.
