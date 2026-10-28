@@ -49,6 +49,7 @@ from infer_roi import (
     TileProbSource,
     build_aggregate_volume,
     load_model_and_normalize,
+    load_seed_runs,
 )
 from datasets.tiles import setup_output
 from utils.lcz_smoothing import repair_seams
@@ -61,8 +62,11 @@ def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    p.add_argument("--checkpoint", required=True, type=Path)
-    p.add_argument("--family", required=True, choices=sorted(MODEL_REGISTRY))
+    p.add_argument("--checkpoint", type=Path)
+    p.add_argument("--seed-runs", type=Path, nargs="+", default=None,
+                   help="Instead of --checkpoint/--family: finished train_multisource_seg.py "
+                        "runs, scored as one softmax-averaging ensemble (as infer_roi --seed-runs).")
+    p.add_argument("--family", choices=sorted(MODEL_REGISTRY))
     p.add_argument("--preset", default="small",
                    choices=["nano", "small", "base", "medium", "large"])
     p.add_argument("--arch", default=None)
@@ -202,11 +206,19 @@ def main() -> None:
     logger.info(f"Ground truth: {len(gt_gdf)} labelled patches from {gt_path.name}")
 
     device = resolve_device(args.accelerator)
-    model, normalize = load_model_and_normalize(
-        args.checkpoint, args.family, args.embedding_name, device,
-        preset=args.preset, arch=args.arch, num_classes=args.num_classes,
-        patch_size=args.patch_size, normalize_mode=args.normalize,
-    )
+    if (args.checkpoint is None) == (args.seed_runs is None):
+        raise SystemExit("Give exactly one of --checkpoint or --seed-runs.")
+    if args.seed_runs:
+        model, args.family = load_seed_runs(args.seed_runs, args.embedding_name, device)
+        normalize = None
+    else:
+        if args.family is None:
+            raise SystemExit("--family is required with --checkpoint.")
+        model, normalize = load_model_and_normalize(
+            args.checkpoint, args.family, args.embedding_name, device,
+            preset=args.preset, arch=args.arch, num_classes=args.num_classes,
+            patch_size=args.patch_size, normalize_mode=args.normalize,
+        )
     dequantize_fn, _ = resolve_dequantize(args.embedding_name, force=args.dequantize)
 
     # Fix the prediction stride across the whole sweep, at the finest requested

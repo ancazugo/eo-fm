@@ -452,6 +452,16 @@ class TileProbSource:
                 continue
 
             arr, tile_crs, tile_transform = result
+            # NaN = not embedded (the streamed dClimate product's gaps). A model
+            # that declares ``accepts_nan`` (SeedEnsemble: it normalises inside)
+            # gets them as they are; any other model gets 0 after normalisation,
+            # the segmentation training convention. Either way they get no
+            # prediction below, instead of NaN logits bleeding through the convs.
+            nan_px = ~np.isfinite(arr).all(axis=0)
+            if not nan_px.any():
+                nan_px = None
+            elif not getattr(self.model, "accepts_nan", False):
+                arr = np.where(nan_px[None], np.float32(0.0), arr)
             C, H_tile, W_tile = arr.shape
             logger.info(f"  {C}ch × {H_tile}×{W_tile} px  crs={tile_crs}")
             if H_tile < 1 or W_tile < 1:
@@ -460,10 +470,13 @@ class TileProbSource:
 
             invalid = None
             if self.nodata_predicate is not None:
-                raw = _open_and_clip(
-                    tile_path, self.bbox, margin_m=self.margin_m,
-                    valid_bbox_4326=self.path_to_valid_bbox.get(tile_path),
-                )
+                # Without dequantising or normalising, the first read already is the
+                # raw array: re-reading a streamed tile would double its download.
+                raw = ((arr,) if self.dequantize_fn is None and self.normalize is None
+                       else _open_and_clip(
+                           tile_path, self.bbox, margin_m=self.margin_m,
+                           valid_bbox_4326=self.path_to_valid_bbox.get(tile_path),
+                       ))
                 invalid = self.nodata_predicate(raw[0])
                 if invalid.shape != arr.shape[1:] or not invalid.any():
                     invalid = None
@@ -493,6 +506,9 @@ class TileProbSource:
             if invalid is not None:
                 probs[:, invalid] = 0.0     # all-zero = "no prediction here"
                 logger.info(f"  masked {invalid.mean():.1%} nodata px")
+            if nan_px is not None:
+                probs[:, nan_px] = 0.0
+                logger.info(f"  masked {nan_px.mean():.1%} non-finite px")
             self.n_done += 1
             yield probs, tile_crs, tile_transform
 
@@ -573,6 +589,7 @@ def infer_roi(
     coarsen_method: str = "gaussian",
     gaussian_sigma: float | None = None,
     roi_geom_4326=None,
+    save_probs: bool = False,
 ) -> Path:
     """Run model inference over a bbox directly from raw source embedding tiles.
 
@@ -655,6 +672,9 @@ def infer_roi(
             per-class default table for the ``"gaussian"`` method.
         roi_geom_4326: Optional shapely geometry (EPSG:4326). Only tiles that
             intersect it are run; the bbox still sets the output grid.
+        save_probs: Also write ``<output>_probs.tif``: the pooled ``(classes, H, W)``
+            probability volume of the primary map, uint8-scaled (value / 255),
+            all-zero where the cell is nodata.
 
     Returns:
         Path to the saved GeoTIFF.
@@ -811,11 +831,14 @@ def infer_roi(
 
     raster = np.zeros((out_H, out_W), dtype=np.uint8)
     conf_raster = np.zeros((out_H, out_W), dtype=np.float32) if save_confidence else None
+    prob_u8 = np.zeros((num_classes, out_H, out_W), dtype=np.uint8) if save_probs else None
     if covered.any():
         mean_probs = prob_accum[:, covered] / weight_accum[None, covered]
         raster[covered] = (mean_probs.argmax(axis=0) + 1).astype(np.uint8)
         if conf_raster is not None:
             conf_raster[covered] = mean_probs.max(axis=0)
+        if prob_u8 is not None:
+            prob_u8[:, covered] = np.clip(np.rint(mean_probs * 255.0), 0, 255).astype(np.uint8)
     else:
         logger.warning("No output cell reached min_coverage — the map is empty")
 
@@ -854,6 +877,17 @@ def infer_roi(
     if conf_raster is not None:
         _write_conf(conf_raster, out_transform,
                     output_path.with_name(output_path.stem + "_conf.tif"))
+    if prob_u8 is not None:
+        prob_path = output_path.with_name(output_path.stem + "_probs.tif")
+        with rasterio.open(
+            str(prob_path), "w", driver="GTiff", height=out_H, width=out_W, count=num_classes,
+            dtype="uint8", crs=resolved_crs, transform=out_transform, compress="deflate",
+            tiled=True,
+        ) as dst_ds:
+            dst_ds.write(prob_u8)
+            for c in range(num_classes):
+                dst_ds.set_band_description(c + 1, f"p_LCZ{c + 1} x255")
+        logger.info(f"Saved probability volume: {prob_path}")
 
     if nat_raster is not None:
         nat_raster, nat_conf = _repair_and_log(nat_raster, nat_conf, "native map")
@@ -926,10 +960,20 @@ def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
         description="Seamless ROI inference from raw source embedding tiles."
     )
-    p.add_argument("--model-type", required=True, choices=sorted(MODEL_REGISTRY),
-                   help="Model family (must match training).")
-    p.add_argument("--checkpoint", required=True, type=Path,
+    p.add_argument("--model-type", choices=sorted(MODEL_REGISTRY),
+                   help="Model family (must match training). Not needed with --seed-runs.")
+    p.add_argument("--checkpoint", type=Path,
                    help="Path to .pt checkpoint file.")
+    p.add_argument("--seed-runs", type=Path, nargs="+", default=None,
+                   help="Instead of --checkpoint: finished train_multisource_seg.py run "
+                        "dirs, run as one model averaging their softmax (each member with "
+                        "its own channel stats). Family and preset come from the runs.")
+    p.add_argument("--temperature", type=float, default=1.0,
+                   help="--seed-runs only: divide the ensemble's log-probabilities by this "
+                        "(a temperature fitted on val; 1 = uncalibrated).")
+    p.add_argument("--save-probs", action="store_true",
+                   help="Also write <output>_probs.tif: the pooled per-class probability "
+                        "volume of the primary map, uint8-scaled.")
     p.add_argument("--preset", default="small",
                    choices=["nano", "small", "base", "medium", "large"],
                    help="Model size preset (must match training).")
@@ -1063,6 +1107,32 @@ def default_patch_size(checkpoint: Path, model_type: str) -> int:
     ckpt = torch.load(checkpoint, map_location="cpu")
     stored = ckpt.get("patch_size") if isinstance(ckpt, dict) else None
     return int(stored) if stored is not None else DEFAULT_CLS_PATCH_SIZE
+
+
+def load_seed_runs(run_dirs: list[Path], embedding_name: str, device: torch.device,
+                   temperature: float = 1.0) -> tuple[nn.Module, str]:
+    """Finished ``train_multisource_seg.py`` runs as one ``SeedEnsemble``, on ``device``.
+
+    Returns ``(model, family)``. The ensemble normalises inside (each member with its
+    own stats) and takes NaN as nodata, so the caller passes ``normalize=None``.
+    Refuses runs of another product, like ``load_model_and_normalize``.
+    """
+    from datasets.registry import check_checkpoint_provenance
+
+    repo = str(Path(__file__).resolve().parents[1])     # training.multisource needs lcz_train
+    if repo not in sys.path:
+        sys.path.insert(0, repo)
+    from training.multisource import load_seed_ensemble
+
+    for d in run_dirs:
+        ck = torch.load(next(Path(d).glob("*-best.pt")), map_location="cpu")
+        try:
+            check_checkpoint_provenance(ck, embedding_name)
+        except ValueError as e:
+            raise SystemExit(str(e)) from None
+    model, cfg = load_seed_ensemble(run_dirs, temperature)
+    logger.info(f"Seed ensemble: {len(run_dirs)} x {cfg['family']}/{cfg['preset']}, T={temperature:g}")
+    return model.to(device), cfg["family"]
 
 
 def load_model_and_normalize(
@@ -1270,20 +1340,31 @@ def main() -> None:
     device = resolve_device(args.accelerator)
     logger.info(f"Device: {device}")
 
+    if (args.checkpoint is None) == (args.seed_runs is None):
+        raise SystemExit("Give exactly one of --checkpoint or --seed-runs.")
+    if args.seed_runs:
+        model, args.model_type = load_seed_runs(args.seed_runs, args.embedding_name, device,
+                                                args.temperature)
+        normalize = None
+        if args.patch_size is None:
+            args.patch_size = 128
+    elif args.model_type is None:
+        raise SystemExit("--model-type is required with --checkpoint.")
     if args.patch_size is None:
         args.patch_size = default_patch_size(args.checkpoint, args.model_type)
         logger.info(f"--patch-size not given: using {args.patch_size}")
     if args.overlap is None:
         resolve_overlap(args)
 
-    model, normalize = load_model_and_normalize(
-        args.checkpoint, args.model_type, args.embedding_name, device,
-        preset=args.preset, arch=args.arch, num_classes=args.num_classes,
-        patch_size=args.patch_size, depth=args.depth,
-        base_features=args.base_features,
-        bottleneck_dropout=args.bottleneck_dropout,
-        stats_file=args.stats_file, normalize_mode=args.normalize,
-    )
+    if not args.seed_runs:
+        model, normalize = load_model_and_normalize(
+            args.checkpoint, args.model_type, args.embedding_name, device,
+            preset=args.preset, arch=args.arch, num_classes=args.num_classes,
+            patch_size=args.patch_size, depth=args.depth,
+            base_features=args.base_features,
+            bottleneck_dropout=args.bottleneck_dropout,
+            stats_file=args.stats_file, normalize_mode=args.normalize,
+        )
 
     # ── Dequantize function (auto-applied for coop/seamless) ──────────────────
     dequantize_fn, _ = resolve_dequantize(args.embedding_name, force=args.dequantize)
@@ -1318,6 +1399,7 @@ def main() -> None:
         coarsen_to_m=args.coarsen_to,
         coarsen_method=args.coarsen_method,
         gaussian_sigma=args.gaussian_sigma,
+        save_probs=args.save_probs,
     )
 
 
