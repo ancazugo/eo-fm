@@ -44,7 +44,7 @@ def city_kappas(df: pd.DataFrame, min_n: int) -> pd.DataFrame:
     for aoi, g in df.groupby("aoi"):
         k = kappa_from_cm(confusion(g.y, g.pred)) if len(g) >= min_n else float("nan")
         rows.append({"aoi": aoi, "n": len(g), "kappa": k, "oa": float((g.y == g.pred).mean())})
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["aoi", "n", "kappa", "oa"])
 
 
 def bootstrap_mean(values: np.ndarray, n_boot: int = 2000, seed: int = 0) -> tuple[float, float]:
@@ -76,7 +76,7 @@ def score_units(df: pd.DataFrame, prefix: str, min_city_n: int = 10) -> tuple[di
     if "set_ok" in scored:
         out[f"{prefix}_set_acc"] = float(scored.set_ok.mean())
     cities = city_kappas(scored, min_city_n)
-    k = cities.kappa.to_numpy()
+    k = cities.kappa.to_numpy(dtype=float)
     out[f"{prefix}_city_kappa"] = float(np.nanmean(k)) if np.isfinite(k).any() else float("nan")
     out[f"{prefix}_city_kappa_lo"], out[f"{prefix}_city_kappa_hi"] = bootstrap_mean(k)
     out[f"{prefix}_n_cities"] = int(np.isfinite(k).sum())

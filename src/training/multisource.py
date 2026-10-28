@@ -11,12 +11,17 @@ Plugs into ``training/loop.py::run_training_loop`` like ``LCZUNetModule``, but:
   ``cost_lambda``: lambda * sum_c p_c (1 - S[y, c]), S = Bechtel 2020 similarity,
   max over the set for set labels);
 * validation is polygon-level (``training/polygon_eval.py``) on preloaded val
-  crops; the monitor is pooled val kappa_w.
+  crops; the monitor is pooled val kappa_w (``val_keep`` restricts it to a subset,
+  e.g. outside a held-out region).
+
+``SeedEnsemble`` averages the softmax of several seed checkpoints, each behind its
+own channel normalisation; a task built with ``normalise=False`` feeds it.
 """
 
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -40,6 +45,57 @@ def dihedral(t: torch.Tensor, k: int, inverse: bool = False) -> torch.Tensor:
     return t.flip(-1) if flip else t
 
 
+class SeedEnsemble(nn.Module):
+    """Mean softmax of seed models, returned as log-probabilities (so a softmax of the
+    output is the mean). Input is dequantised ``(B,C,h,w)`` with NaN at nodata; each
+    member sees it through its own channel stats, nodata zeroed, as in training.
+
+    ``temperature`` divides the returned log-probabilities (a softmax of them is then
+    the temperature-scaled mean). ``accepts_nan`` tells ``infer_roi`` to hand it raw
+    dequantised tiles with NaN left in place."""
+
+    accepts_nan = True
+
+    def __init__(self, models: list[nn.Module], means: list, stds: list, temperature: float = 1.0):
+        super().__init__()
+        self.models = nn.ModuleList(models)
+        self.temperature = float(temperature)
+        self.register_buffer("means", torch.stack([torch.as_tensor(m, dtype=torch.float32) for m in means]))
+        self.register_buffer("stds", torch.stack([torch.as_tensor(s, dtype=torch.float32) for s in stds])
+                             .clamp_min(1e-6))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        nodata = torch.isnan(x[:, :1])
+        p = 0
+        for model, mean, std in zip(self.models, self.means, self.stds):
+            z = (x - mean.view(1, -1, 1, 1)) / std.view(1, -1, 1, 1)
+            p = p + torch.softmax(model(torch.where(nodata, torch.zeros_like(z), z)), 1)
+        return torch.log((p / len(self.models)).clamp_min(1e-12)) / self.temperature
+
+
+def load_member(run_dir: Path) -> tuple[dict, nn.Module, torch.Tensor, torch.Tensor]:
+    """A finished ``train_multisource_seg.py`` run: (config, model, channel mean, channel std)."""
+    import json
+
+    from models import build_model
+
+    cfg = json.loads((run_dir / "config.json").read_text())
+    ck = torch.load(next(run_dir.glob("*-best.pt")), map_location="cpu")
+    model = build_model(cfg["family"], cfg["preset"], in_channels=len(ck["channel_mean"]), num_classes=N_LCZ)
+    model.load_state_dict(ck["model_state_dict"])
+    return cfg, model, torch.as_tensor(ck["channel_mean"]), torch.as_tensor(ck["channel_std"])
+
+
+def load_seed_ensemble(run_dirs: list[Path], temperature: float = 1.0) -> tuple[SeedEnsemble, dict]:
+    """The ``SeedEnsemble`` of finished runs (all one family/preset) and the first run's config."""
+    members = [load_member(Path(d)) for d in run_dirs]
+    fams = {(m[0]["family"], m[0]["preset"]) for m in members}
+    if len(fams) > 1:
+        raise ValueError(f"seed runs mix architectures: {sorted(fams)}")
+    ens = SeedEnsemble([m[1] for m in members], [m[2] for m in members], [m[3] for m in members], temperature)
+    return ens.eval(), members[0][0]
+
+
 class MultiSourceSegTask(nn.Module):
     monitor = "val_kappa_w"
 
@@ -47,9 +103,11 @@ class MultiSourceSegTask(nn.Module):
                  std: np.ndarray, class_weights: np.ndarray, smoothing_eps: float = 0.0,
                  cost_lambda: float = 0.0, similarity: np.ndarray | None = None,
                  val_crops=None, val_items: pd.DataFrame | None = None, eval_batch: int = 64,
-                 code_names: dict | None = None):
+                 code_names: dict | None = None, val_keep: np.ndarray | None = None,
+                 normalise: bool = True):
         super().__init__()
         self.model = model
+        self.normalise, self.val_keep = normalise, val_keep
         self.lr, self.weight_decay = lr, weight_decay
         self.register_buffer("mean", torch.as_tensor(mean, dtype=torch.float32))
         self.register_buffer("std", torch.as_tensor(std, dtype=torch.float32).clamp_min(1e-6))
@@ -66,11 +124,15 @@ class MultiSourceSegTask(nn.Module):
     # ── input ────────────────────────────────────────────────────────────────
 
     def prep(self, x: torch.Tensor, s: torch.Tensor) -> torch.Tensor:
-        """``(B,h,w,C)`` int8 + ``(B,h,w)`` scales -> normalised ``(B,C,h,w)``; nodata = 0."""
+        """``(B,h,w,C)`` int8 + ``(B,h,w)`` scales -> normalised ``(B,C,h,w)``; nodata = 0.
+
+        With ``normalise=False``: dequantised only, nodata = NaN (``SeedEnsemble`` input)."""
         finite = torch.isfinite(s)
         xs = x.float() * torch.where(finite, s, torch.zeros_like(s)).unsqueeze(-1)
-        xs = (xs - self.mean) / self.std
-        xs = torch.where(finite.unsqueeze(-1), xs, torch.zeros_like(xs))
+        if self.normalise:
+            xs = (xs - self.mean) / self.std
+        fill = torch.zeros_like(xs) if self.normalise else torch.full_like(xs, float("nan"))
+        xs = torch.where(finite.unsqueeze(-1), xs, fill)
         return xs.permute(0, 3, 1, 2).contiguous()
 
     # ── train ────────────────────────────────────────────────────────────────
@@ -158,6 +220,8 @@ class MultiSourceSegTask(nn.Module):
     def compute_val_logs(self) -> dict:
         counts, _ = self.predict_crops(self.val_crops, self._device, tta=False)
         df = polygon_frame(self.val_items, counts, self.val_crops.setmask)
+        if self.val_keep is not None:
+            df = df[self.val_keep]
         m, _ = score_units(df, "val")
         return m
 

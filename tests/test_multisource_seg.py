@@ -161,3 +161,29 @@ def test_eval_crops_box_mask(index, tmp_path):
                           "br0": [40], "br1": [72], "bc0": [50], "bc1": [82]})
     ec = EvalCrops.build(index, items, tmp_path / "box", size=48, erode=False, workers=1)
     assert ec.mask[0].sum() == 32 * 32 and ec.setmask[0] == 1 << 7
+
+
+def test_seed_ensemble_matches_members_and_masks_nodata():
+    from training.multisource import SeedEnsemble
+
+    torch.manual_seed(0)
+    ms = [torch.nn.Conv2d(4, 17, 1) for _ in range(2)]
+    means, stds = [np.arange(4.0), np.ones(4)], [np.full(4, 2.0), np.full(4, 0.5)]
+    ens = SeedEnsemble(ms, means, stds)
+    x = torch.randn(2, 4, 5, 5)
+    x[0, :, 0, 0] = float("nan")
+    ref = 0
+    for m, mu, sd in zip(ms, means, stds):
+        z = (x - torch.tensor(mu, dtype=torch.float32).view(1, -1, 1, 1)) / torch.tensor(sd, dtype=torch.float32).view(1, -1, 1, 1)
+        ref = ref + torch.softmax(m(torch.nan_to_num(z, nan=0.0)), 1)
+    out = torch.softmax(ens(x), 1)
+    assert torch.allclose(out, ref / 2, atol=1e-5) and torch.isfinite(out).all()
+
+
+def test_raw_prep_marks_nodata_nan():
+    task = MultiSourceSegTask(torch.nn.Identity(), lr=0, weight_decay=0, mean=np.zeros(3), std=np.ones(3),
+                              class_weights=np.ones(17), normalise=False)
+    x = torch.ones(1, 2, 2, 3, dtype=torch.int8)
+    s = torch.tensor([[[0.5, float("nan")], [2.0, 1.0]]])
+    out = task.prep(x, s)
+    assert torch.isnan(out[0, :, 0, 1]).all() and out[0, 0, 1, 0] == 2.0

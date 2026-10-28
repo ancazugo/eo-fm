@@ -19,7 +19,13 @@ best checkpoint is scored with dihedral TTA on val B (WUDAPT val polygons), val 
 (So2Sat culture-10 *validation* patches, 2018), test B (WUDAPT held-out blocks, at
 each polygon's label year) and test A (So2Sat culture-10 *testing* patches, 2018),
 written to ``<run_dir>/metrics.json`` and ``<run_dir>/<set>_units.parquet``.
-``--rescore RUN_DIR...`` repeats only that scoring for finished runs.
+``--rescore RUN_DIR...`` repeats only that scoring for finished runs, and
+``--ensemble RUN_DIR... --run-name NAME`` scores the mean softmax of finished seed
+runs the same way. Unit tables carry the mean probability per class (``p01``-``p17``).
+
+S1.4 holdouts: ``--holdout-region`` / ``--holdout-koppen`` drop every training AOI of
+one region / Koppen main group (``data/global_split_design/aoi_table.parquet``) and
+restrict early stopping to val polygons outside it; scoring still covers everything.
 
 Example::
 
@@ -55,7 +61,10 @@ from datasets.multisource_seg import (  # noqa: E402
 from models import build_model  # noqa: E402
 from training.lcz_metrics import load_similarity_matrix  # noqa: E402
 from training.loop import run_training_loop  # noqa: E402
-from training.multisource import MultiSourceSegTask, patch_frame, polygon_frame  # noqa: E402
+from datasets.registry import provenance  # noqa: E402
+from training.multisource import (  # noqa: E402
+    MultiSourceSegTask, load_member, load_seed_ensemble, patch_frame, polygon_frame,
+)
 from training.polygon_eval import score_units  # noqa: E402
 from utils.runtime import init_run, resolve_device  # noqa: E402
 
@@ -143,9 +152,11 @@ def final_scoring(task: MultiSourceSegTask, device, args, run_dir: Path, wclass:
         vi = LabelIndex(args.index_dir, "val")
         val_crops = EvalCrops.cached(vi, wudapt_items(vi, wclass), args.index_dir / "val" / f"eval_{args.eval_crop}",
                                      size=args.eval_crop)
-    counts, _ = task.predict_crops(val_crops, device, tta=True)
-    m, _ = score_units(polygon_frame(val_crops.items, counts, val_crops.setmask), "val_tta", args.min_city_n)
+    counts, meanp = task.predict_crops(val_crops, device, tta=True)
+    df = polygon_frame(val_crops.items, counts, val_crops.setmask)
+    m, cities = score_units(df, "val_tta", args.min_city_n)
     metrics.update(m)
+    _write_units(df, meanp, cities, run_dir, "val_tta")
     ta = LabelIndex(args.index_dir, "test_A")
     sets = [("val_A", ta, lambda: so2sat_items(ta, WINDOWS_ROOT, "validation"), f"eval_{args.eval_crop}_box_val")]
     if not args.no_test:
@@ -161,31 +172,120 @@ def final_scoring(task: MultiSourceSegTask, device, args, run_dir: Path, wclass:
               else polygon_frame(crops.items, counts, crops.setmask))
         m, cities = score_units(df, name, args.min_city_n)
         metrics.update(m)
-        df.drop(columns=[c for c in ("r", "c", "br0", "br1", "bc0", "bc1") if c in df]).to_parquet(
-            run_dir / f"{name}_units.parquet", index=False)
-        cities.to_csv(run_dir / f"{name}_cities.csv", index=False)
+        _write_units(df, meanp, cities, run_dir, name)
     return metrics
+
+
+def _write_units(df: pd.DataFrame, meanp: np.ndarray, cities: pd.DataFrame, run_dir: Path, name: str) -> None:
+    df = df.drop(columns=[c for c in ("r", "c", "br0", "br1", "bc0", "bc1") if c in df])
+    df = df.assign(**{f"p{c + 1:02d}": meanp[:, c] for c in range(meanp.shape[1])})
+    df.to_parquet(run_dir / f"{name}_units.parquet", index=False)
+    cities.to_csv(run_dir / f"{name}_cities.csv", index=False)
+
+
+def _wudapt_classes() -> pd.Series:
+    wclass = pd.read_parquet(WINDOWS_ROOT / "footprints.parquet", columns=["source", "pid", "class"])
+    return wclass[wclass.source == "wudapt"].drop_duplicates("pid").set_index("pid")["class"]
+
+
+def ensemble(run_dirs: list[Path], args) -> None:
+    """Score the mean softmax of finished seed runs like a single run (dihedral TTA per member)."""
+    model, cfg = load_seed_ensemble(run_dirs)
+    task = MultiSourceSegTask(model, lr=0.0, weight_decay=0.0, mean=np.zeros(1), std=np.ones(1),
+                              class_weights=np.ones(17), normalise=False)
+    device = resolve_device("auto")
+    task.to(device)
+    args.eval_crop, args.min_city_n = cfg.get("eval_crop", 96), cfg.get("min_city_n", 10)
+    run_dir = args.output_dir / args.run_name
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "config.json").write_text(json.dumps({**cfg, "ensemble": [str(d) for d in run_dirs],
+                                                     "run_name": args.run_name}, indent=2))
+    m = final_scoring(task, device, args, run_dir, _wudapt_classes())
+    (run_dir / "metrics.json").write_text(json.dumps(m, indent=2))
+    logger.info(f"ensemble {args.run_name}: " + " ".join(f"{k}={v:.4f}" for k, v in m.items()
+                                                       if k.endswith(("_kappa", "_kappa_w", "city_kappa"))))
 
 
 def rescore(run_dir: Path, args) -> None:
     """Re-run final_scoring on a finished run's best checkpoint; merges into its metrics.json."""
-    cfg = json.loads((run_dir / "config.json").read_text())
-    ckpt_path = next(run_dir.glob("*-best.pt"))
-    ck = torch.load(ckpt_path, map_location="cpu")
-    model = build_model(cfg["family"], cfg["preset"], in_channels=len(ck["channel_mean"]), num_classes=17)
-    model.load_state_dict(ck["model_state_dict"])
-    task = MultiSourceSegTask(model, lr=0.0, weight_decay=0.0, mean=ck["channel_mean"].numpy(),
-                              std=ck["channel_std"].numpy(), class_weights=np.ones(17))
+    cfg, model, mean, std = load_member(run_dir)
+    task = MultiSourceSegTask(model, lr=0.0, weight_decay=0.0, mean=mean.numpy(), std=std.numpy(),
+                              class_weights=np.ones(17))
     device = resolve_device("auto")
     task.to(device)
     args.eval_crop, args.min_city_n = cfg.get("eval_crop", 96), cfg.get("min_city_n", 10)
-    wclass = pd.read_parquet(WINDOWS_ROOT / "footprints.parquet", columns=["source", "pid", "class"])
-    wclass = wclass[wclass.source == "wudapt"].drop_duplicates("pid").set_index("pid")["class"]
-    m = final_scoring(task, device, args, run_dir, wclass)
+    m = final_scoring(task, device, args, run_dir, _wudapt_classes())
     old = json.loads((run_dir / "metrics.json").read_text()) if (run_dir / "metrics.json").exists() else {}
     (run_dir / "metrics.json").write_text(json.dumps({**old, **m}, indent=2))
     logger.info(f"rescored {run_dir.name}: " + " ".join(f"{k}={v:.4f}" for k, v in m.items()
                                                        if k.endswith(("_kappa", "_kappa_w", "city_kappa"))))
+
+
+def fit_temperature(run_dirs: list[Path], args) -> None:
+    """S1.5.2: one temperature for the seed ensemble's per-pixel probabilities.
+
+    Minimises the set-marginal NLL (-log of the probability mass on the unit's label
+    set, as in the loss) over pixels of val B (WUDAPT val polygons, eroded) and val A
+    (So2Sat validation patch boxes), without TTA, as the map runs. Up to ``--temp-px``
+    pixels per unit. Writes ``<output-dir>/<run-name>/temperature.json`` with the NLL
+    and the top-1 ECE (hard-labelled pixels, 15 bins) before and after.
+    """
+    model, cfg = load_seed_ensemble(run_dirs)
+    task = MultiSourceSegTask(model, lr=0.0, weight_decay=0.0, mean=np.zeros(1), std=np.ones(1),
+                              class_weights=np.ones(17), normalise=False)
+    device = resolve_device("auto")
+    task.to(device).eval()
+    size = cfg.get("eval_crop", 96)
+    wclass = _wudapt_classes()
+    vi, ta = LabelIndex(args.index_dir, "val"), LabelIndex(args.index_dir, "test_A")
+    sets = [EvalCrops.cached(vi, wudapt_items(vi, wclass), args.index_dir / "val" / f"eval_{size}", size=size),
+            EvalCrops.cached(ta, so2sat_items(ta, WINDOWS_ROOT, "validation"),
+                             args.index_dir / "test_A" / f"eval_{size}_box_val", size=size, erode=False)]
+    rng = np.random.default_rng(0)
+    bits = np.arange(17)
+    zs, allowed = [], []
+    for crops in sets:
+        for b in crops.batches(task.eval_batch):
+            with torch.no_grad():
+                z = task.model(task.prep(b["x"].to(device), b["s"].to(device))).cpu().numpy()
+            m = b["mask"].numpy()
+            for j, i in enumerate(b["i"].numpy()):
+                rr, cc = np.nonzero(m[j])
+                if not len(rr):
+                    continue
+                k = rng.choice(len(rr), min(args.temp_px, len(rr)), replace=False)
+                zs.append(z[j][:, rr[k], cc[k]].T)
+                allowed.append(np.repeat((((int(crops.setmask[i]) >> bits) & 1) > 0)[None], len(k), 0))
+    z, a = torch.from_numpy(np.concatenate(zs)), torch.from_numpy(np.concatenate(allowed))
+    hard = a.sum(1) == 1
+
+    def nll(t: float) -> float:
+        logp = torch.log_softmax(z / t, 1)
+        return float(-torch.logsumexp(logp.masked_fill(~a, float("-inf")), 1).mean())
+
+    def ece(t: float, n_bins: int = 15) -> float:
+        p = torch.softmax(z[hard] / t, 1)
+        conf, pred = p.max(1)
+        acc = a[hard].gather(1, pred[:, None])[:, 0].float()
+        edges = torch.linspace(0, 1, n_bins + 1)
+        out = 0.0
+        for lo, hi in zip(edges[:-1], edges[1:]):
+            sel = (conf > lo) & (conf <= hi)
+            if sel.any():
+                out += float(sel.float().mean() * (conf[sel].mean() - acc[sel].mean()).abs())
+        return out
+
+    grid = np.exp(np.linspace(np.log(0.25), np.log(4.0), 121))
+    losses = [nll(t) for t in grid]
+    t_best = float(grid[int(np.argmin(losses))])
+    res = {"temperature": t_best, "n_px": int(len(z)), "n_hard_px": int(hard.sum()),
+           "nll_T1": nll(1.0), "nll_T": nll(t_best), "ece_T1": ece(1.0), "ece_T": ece(t_best),
+           "members": [str(d) for d in run_dirs], "px_per_unit": args.temp_px, "tta": False}
+    out = args.output_dir / args.run_name
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "temperature.json").write_text(json.dumps(res, indent=2))
+    logger.info(f"temperature {t_best:.3f} over {len(z):,} val px: NLL {res['nll_T1']:.4f} -> {res['nll_T']:.4f}, "
+                f"ECE {res['ece_T1']:.4f} -> {res['ece_T']:.4f}")
 
 
 def main() -> None:
@@ -226,10 +326,27 @@ def main() -> None:
                     help="class weight = train frequency^-power (0.5 = sqrt inverse frequency, 0 = none)")
     ap.add_argument("--rescore", type=Path, nargs="+", metavar="RUN_DIR",
                     help="only re-score these finished runs (adds val A to older runs)")
+    ap.add_argument("--ensemble", type=Path, nargs="+", metavar="RUN_DIR",
+                    help="score the mean softmax of these finished runs into --output-dir/--run-name")
+    ap.add_argument("--fit-temperature", type=Path, nargs="+", metavar="RUN_DIR",
+                    help="fit the seed ensemble's temperature on val into --output-dir/--run-name")
+    ap.add_argument("--temp-px", type=int, default=16, help="--fit-temperature: pixels sampled per unit")
+    ap.add_argument("--holdout-region", help="S1.4 LORO: drop this region's training AOIs")
+    ap.add_argument("--holdout-koppen", help="S1.4 LOKO: drop this Koppen main group's training AOIs")
     args = ap.parse_args()
     if args.rescore:
         for d in args.rescore:
             rescore(d, args)
+        return
+    if args.fit_temperature:
+        if not args.run_name:
+            ap.error("--fit-temperature needs --run-name")
+        fit_temperature(args.fit_temperature, args)
+        return
+    if args.ensemble:
+        if not args.run_name:
+            ap.error("--ensemble needs --run-name")
+        ensemble(args.ensemble, args)
         return
     if len(args.source_mix) != len(args.sources):
         ap.error("--source-mix needs one weight per --sources entry")
@@ -257,9 +374,22 @@ def main() -> None:
     logger.info(f"{len(anchors):,} anchors, {anchors.aoi.nunique():,} AOIs; class weights "
                 + " ".join(f"{c + 1}:{w:.2f}" for c, w in enumerate(cw)))
 
-    aoi_table = pd.read_parquet(REPO / "data/global_split_design/aoi_table.parquet", columns=["aoi", "region"])
+    aoi_table = pd.read_parquet(REPO / "data/global_split_design/aoi_table.parquet",
+                                columns=["aoi", "region", "koppen"])
     regions = sorted(aoi_table.region.dropna().unique())
     region_code = {a: regions.index(r) + 1 for a, r in zip(aoi_table.aoi, aoi_table.region) if r in regions}
+    held = set()
+    if args.holdout_region:
+        held |= set(aoi_table.aoi[aoi_table.region == args.holdout_region])
+    if args.holdout_koppen:
+        held |= set(aoi_table.aoi[aoi_table.koppen.astype(str).str[0] == args.holdout_koppen])
+    if args.holdout_region or args.holdout_koppen:
+        if not held:
+            raise SystemExit(f"holdout {args.holdout_region or args.holdout_koppen}: no AOI matches")
+        n0 = len(anchors)
+        anchors = anchors[~anchors.aoi.isin(held)].reset_index(drop=True)
+        logger.info(f"holdout: {len(held):,} AOIs held out, {n0 - len(anchors):,} of {n0:,} anchors dropped "
+                    "(class frequencies stay the full-train ones)")
 
     roots, year_of_window = None, None
     if args.train_year:
@@ -288,8 +418,7 @@ def main() -> None:
     loader = DataLoader(ds, batch_sampler=sampler, num_workers=args.workers, collate_fn=collate_crops,
                         persistent_workers=True, prefetch_factor=4, pin_memory=True)
 
-    wclass = pd.read_parquet(WINDOWS_ROOT / "footprints.parquet", columns=["source", "pid", "class"])
-    wclass = wclass[wclass.source == "wudapt"].drop_duplicates("pid").set_index("pid")["class"]
+    wclass = _wudapt_classes()
     val = LabelIndex(args.index_dir, "val")
     val_items = wudapt_items(val, wclass)
     val_crops = EvalCrops.cached(val, val_items, args.index_dir / "val" / f"eval_{args.eval_crop}",
@@ -301,18 +430,21 @@ def main() -> None:
     # ── model ────────────────────────────────────────────────────────────────
     model = build_model(args.family, args.preset, in_channels=len(mean), num_classes=17)
     names = {"src": {v: k for k, v in SOURCES.items()}, "region": {i + 1: r for i, r in enumerate(regions)}}
+    val_keep = ~val_items.aoi.isin(held).to_numpy() if held else None
+    if val_keep is not None:
+        logger.info(f"early stopping on {int(val_keep.sum()):,} of {len(val_keep):,} val polygons (holdout excluded)")
     task = MultiSourceSegTask(model, lr=args.lr, weight_decay=args.weight_decay, mean=mean, std=std,
                               class_weights=cw, smoothing_eps=args.smoothing_eps,
                               cost_lambda=args.cost_lambda, similarity=load_similarity_matrix(),
-                              val_crops=val_crops, val_items=val_items, code_names=names)
+                              val_crops=val_crops, val_items=val_items, code_names=names, val_keep=val_keep)
     cfg = {**{k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
            "embedding": "tesserav1.1_dclimate", "labels": "v5", "n_anchors": len(anchors),
            "n_params": sum(p.numel() for p in model.parameters())}
     run_dir = init_run(args.output_dir, cfg, args.run_name, args.run_name or "multisource_seg",
                        no_wandb=args.no_wandb)
     (run_dir / "config.json").write_text(json.dumps(cfg, indent=2))
-    norm_meta = {"normalize": "channel", "channel_mean": mean, "channel_std": std,
-                 "family": args.family, "preset": args.preset, "embedding": "tesserav1.1_dclimate"}
+    norm_meta = {"normalize": "channel", "channel_mean": mean, "channel_std": std, "nodata_mode": "zero",
+                 "family": args.family, "preset": args.preset, **provenance("tesserav1.1_dclimate")}
     task, ckpt = run_training_loop(task, _DataModule(loader), device, args.max_epochs, args.patience, run_dir,
                                    f"{args.family}_{args.preset}", warmup_epochs=args.warmup_epochs,
                                    norm_meta=norm_meta, min_epochs=args.min_epochs)
