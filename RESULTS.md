@@ -1889,3 +1889,11 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
     - 20 representative maps were made (full 2024 mapping on hold).
     - **The maps show cell-edge seams** (edge change-rate ratio median 1.09, up to 2.6×). The cause is per-cell inference with no halo; fix that before multi-year maps.
   - Full readout: `docs/multitemporal_stage1_gates.md` § GATE S1 and `diagnostics/multitemporal_s14/report.md`.
+
+- **Stage 2, 2026-10-29** (`docs/multitemporal_stage2_gates.md`):
+  - **Seam halo fix** in `infer_roi` (`--cell-halo-px`, default half a window). On all 20 stage-1 maps the worst seam ratio drops 2.57 → 1.24 (Dar es Salaam 2.57 → 1.02); the median goes 1.086 → 1.077. The ~8% median excess left is not in the embeddings (edge/control jump 0.99), so it comes from the output path; to check before S2.4.
+  - **S2.1 OSM-history stability rule:** the rule extends 7.6% of the 566,682 label units (R2 27.7k, R1 12.3k, R3 3.0k). R4 abstains on 40%. 0.51 TB of extra-year windows fetched. **GATE S2.1 open:** the 294-site manual precision check is pending.
+  - **S2.2 drift on 3,310 stable units:**
+    - cosine distance to 2018 goes 0.049 → 0.075, with the S1B step in 2022;
+    - the stage-1 model flips 6–9% of stable units per year pair, and 20% at least once over 2018–25;
+    - affine alignment onto 2018 cuts flips 15% but costs ~1.5 accuracy points; channel normalisation does nothing; neither is adopted.

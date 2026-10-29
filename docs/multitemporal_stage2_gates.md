@@ -1,0 +1,150 @@
+# PLAN-multitemporal — stage-2 gate reports
+
+Stage 2 started 2026-10-28 on the user's go after GATE S1 ("commit, apply the seam fix
+and then stage 2").
+
+## Seam fix (carried over from GATE S1)
+
+`infer_roi.TileProbSource` now reads each streamed 0.1° cell with a halo of its
+neighbours (`--cell-halo-px`, default half a window: 64 px for the U-Net) and keeps
+only the cell's own core (`zone_zarr.cell_core_mask`: pixel centres partitioned on the
+global 0.1° lattice, so every pixel is predicted by exactly one cell). The clip margin
+grows to the halo, so ROI-edge cells get context too.
+
+- Test (`tests/test_zone_zarr.py::test_tile_prob_source_is_seamless_across_cells`): a local
+  shift-equivariant model on the synthetic store. At the cell edge the halo run matches
+  one pass over the whole grid to 0.010 (interior blend noise 0.017); a cell read alone
+  is off by 0.85–0.89.
+- Real maps (seam ratio = class-change rate across 0.1° cell edges / across non-edge
+  lines; 1 = no seam), all 20 stage-1 maps re-run into `maps/stage1_halo/`:
+  - Median 1.086 → 1.077, **max 2.57 → 1.24**, range 0.82–2.57 → 0.88–1.24.
+  - Big fixes: **Dar es Salaam 2.57 → 1.02**, Ankara 1.27 → 1.04, Jakarta 1.19/1.14 → 0.97/1.00,
+    Nairobi 1.41/1.38 → 1.20/1.09.
+  - Maps that were *below* 1 rise to about 1 (Aracaju 0.82 → 0.88, Phoenix 0.88 → 1.03): a
+    cell read alone can also be over-smooth at its edge.
+  - A few rise slightly: Surabaya 1.04 → 1.24, Munich 1.09/1.12 → 1.19/1.19, Adelaide
+    1.05 → 1.13.
+- **The residual is not in the embeddings.** On 60 label windows, the L2 jump between
+  neighbouring pixels across 0.1° edges vs across control lines has median ratio 0.994
+  (IQR 0.95–1.07). The store has no embedding-level cell seam, so the ~8% median excess
+  left in the maps comes from the output path (each cell's probabilities are
+  sum-reprojected onto the output grid separately). **To check before the S2.4 yearly
+  maps.**
+
+## S2.1 — OSM-history stability rule
+
+**Data.** The OSM full-history planet (`history-261019.osm.pbf`, 153 GB) was cut to the
+label footprints + 1.5 km: planet → union of extents (19.8 GB) → 24 regional files →
+1,105 cluster extracts (`osmium extract --with-history`, 1.5 h). It was then frozen
+into 9,945 yearly snapshots at 1 January 2017–2025 (46 GB). From the 2017 and 2025
+snapshots, the buildings, water, park/cemetery/aerodrome/industrial land use and
+heritage areas were exported with ids and the tags the rules read
+(`osm_history.py features`).
+
+**Rule.** `lcz_labels/change_mask.py::osm_stability`, thresholds in
+`ChangeMaskParams`. It was rewritten from the Google-Temporal design (D5). Google
+Temporal is kept only as the S2.5 comparator. The rules, as planned:
+
+| Rule | Implementation |
+|---|---|
+| R1 water | LCZ G units only. Water ≥ 0.8 of the unit in both 2017 and 2025, IoU ≥ 0.9 between the two years' water. Excluded: reservoirs with `start_date` ≥ 2015, intermittent, seasonal and tidal water. Valid 2017–2025, erode 2 px. |
+| R2 old fabric | Built classes 1–10 only. 2017 building area ≥ 0.95 × the 2025 area, or 0.90 when boosted by a heritage tag or area or `start_date` < 2000. No building id deleted, and ≥ 5 buildings in 2017. |
+| R3 large land use | The 2025 park/cemetery/aerodrome/industrial polygon holding most of the unit is ≥ 10 ha and covers ≥ 0.8 of it. The same OSM id existed in 2017 with geometry IoU ≥ 0.9. No building added or deleted in the unit. |
+| R4 abstain | In the ~1 km cell around the unit, the 2017 building count < 0.8 × the 2025 count. Blocks R2/R3. R1 is not building-based and is not affected. |
+| Height guard | R2/R3 on classes 1–6 without unchanged `building:levels`/`height` tags (≥ 50% of the area) or a heritage tag get label year ± 3 only. |
+
+Unit tests: `lcz_labels/tests/test_change_mask.py`, 22 synthetic histories. They
+include a mapped-late building, a deleted building, a new reservoir, intermittent and
+tidal water, R4 abstaining, a grown park and the height guard.
+
+**Readout** (`diagnostics/multitemporal_s21/report.md`, all 566,682 label units):
+
+- **The rule extends 7.6% of units** (43,025 units: R2 27,743, R1 12,307, R3 2,975). R4
+  abstains on 40%, and for 52% there is no evidence either way.
+  - Built units: R2 fires on 9.7% (So2Sat) and 7.0% (WUDAPT).
+  - Water: R1 fires on 14.8% (So2Sat) and 38.5% (WUDAPT). So2Sat G patches are mostly
+    sea, which OSM maps only as a coastline line, so R1 cannot fire there.
+  - Natural classes A–F: only R3 can fire (0.6–0.7%). OSM cannot prove that a
+    vegetated area stayed vegetated.
+- **R4 is the main limit, as expected.**
+  - It abstains on 33–52% of the labelled area in every region.
+  - R2 is strongest in America-North (10.8% of area), Asia-South (6.4%) and Europe
+    (5.6%), and ≤ 1.5% in Africa, America-South, Asia-East and Asia-Southeast.
+  - Propagated area beyond the source years: ~4,500–5,500 km² per year, 2019–2025.
+- **Height guard:** 38.8% of R2/R3 units are limited to label year ± 3.
+- **R2 ratio sweep** (built units passing): 0.90 → 29,478; 0.95 → 27,743; 1.00 → 16,192.
+  R2 is not very sensitive between 0.90 and 0.95.
+- **Revisit pairs** (S1.1, val/test AOIs, different label years) **cannot measure rule
+  precision**:
+  - Pairs the rule does not extend already agree 0.896, against 0.71 same-year
+    inter-annotator agreement. About half are the same polygon re-submitted
+    (overlap ≥ 0.99, agreement 0.93).
+  - R1 pairs agree 1.000 (383) and R3 pairs 0.904 (73).
+  - R2 pairs agree 0.799 (249). 70% of the R2 disagreements are neighbouring built
+    classes (8↔10, 7→8, 6↔2/3, 9→6), i.e. annotator noise rather than change. One
+    rural AOI near Bari (`rural:18_40`) holds 44 pairs at 0.52; without it, R2 pairs
+    agree ~0.86.
+- **Manual check sample:** `diagnostics/multitemporal_s21/manual_sample.{csv,kml}`.
+  - 294 sites, rule × region strata, ≥ 10 per stratum where units exist. That is
+    30 strata × 10, hence more than the ~200 planned.
+  - Label each in Google Earth historical imagery, 2017 against 2024, as
+    `unchanged` / `changed` / `cant_tell`.
+  - `python src/diagnostics/s21_report.py --precision <labelled csv>` adds precision
+    with Wilson CIs.
+  - Targets: R1 ≥ 0.95, R2/R3 ≥ 0.90.
+
+**GATE S2.1 — open.** Rule precision needs the manual check (a person, not code). The
+plan also suggests running it in one session with the S2.5 change sample. Until the
+check is done, the extended years are used only for **measurement** (S2.2 drift on
+stable sites), not for training (S2.3).
+
+**Download for the extended years.** `extract_label_windows.py plan-extend` plans tight
+windows around just the extended units, for each extra year 2018–2025:
+28,411 window-years, **0.51 TB**, fetched with `fetch --manifest windows_extend.parquet`.
+Re-fetching the stage-1 windows whole would have cost 9.6 TB.
+
+## S2.2 — Embedding drift and flip rate (measured)
+
+`src/diagnostics/s22_drift.py`, `diagnostics/multitemporal_s22/report.md`.
+
+**Sample.**
+- 3,310 stable units: R1/R2/R3, valid 2018–2025, every year on disk; up to 400 per
+  region; 32 pixels each, the same lattice pixels every year.
+- The reference year is **2018**, the first year the windows hold (2017 is gappy in
+  this product). The plan says 2017.
+- The stage-1 map model (R2, 3-seed ensemble) was run on a 96 px crop per unit-year,
+  taking the unit's majority class.
+
+**Drift.**
+- Median cosine distance to the same pixel in 2018 grows steadily:
+  0.049 (2019) → 0.061 (2021) → 0.074 (2022) → 0.075 (2025).
+- Matched-channel r falls 0.875 → 0.787.
+- The L2 norm is flat (13.9–14.3), so this is direction drift, not magnitude drift.
+- **The 2021→2022 step is real but modest:** the mean channel shift jumps
+  0.053 → 0.095 in 2022 and settles at 0.06–0.07 after, the Sentinel-1B signature.
+- Regions differ little. Oceania and Europe drift earliest; Africa, Asia-East and
+  Asia-South end highest (≈ 0.09).
+
+**Flip rate** (stable sites, consecutive years, held-out fold, no mitigation):
+- 0.058–0.089 per year pair; 2021→22 is 0.075.
+- **20% of stable units change class at least once over 2018–2025.** This is the
+  spurious change the HMM (S2.4) and the temporal rungs (S2.3) must remove.
+- Accuracy against the label is flat across years (0.82–0.84 held-out), so drift moves
+  predictions between similar classes rather than degrading them. It is worst in
+  Asia-South (0.58–0.63).
+
+**Mitigations** (fitted on half the AOIs, scored on the other half):
+
+| | mean held-out flip rate | any change 2018–25 | held-out accuracy (2019–25) |
+|---|---|---|---|
+| none | 0.074 | 0.204 | 0.830 |
+| per-year channel normalisation | 0.071 | 0.202 | 0.828 |
+| per-year affine alignment onto 2018 | **0.063** | **0.163** | 0.815 |
+
+- **Channel normalisation does nothing: drop it.**
+- **The affine alignment cuts flips by 15% but costs about 1.5 points of accuracy on
+  stable sites**, up to −2.9 in 2021. The model was trained on all label years, so
+  pulling every year onto 2018 moves inputs off its training distribution. This is
+  likely more than the ≤ 0.01 test-B κ that open decision 7 allows, so it is not
+  adopted. The temporal training rungs (S2.3 R4/R4b) attack the same drift from the
+  model side instead.
