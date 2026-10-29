@@ -307,6 +307,9 @@ def main() -> None:
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--smoothing-eps", type=float, default=0.0)
     ap.add_argument("--cost-lambda", type=float, default=0.0)
+    ap.add_argument("--consistency-lambda", type=float, default=0.0,
+                    help="S2.3 R4b: weight of the symmetric KL between two years' predictions on "
+                         "stable pixels (needs an index with ext windows, label_index_ext)")
     ap.add_argument("--epoch-crops", type=int, default=20000)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--max-epochs", type=int, default=50)
@@ -362,7 +365,8 @@ def main() -> None:
     anchors = pd.read_parquet(train.anchors_path)
     anchors = anchors[anchors.source.isin(src_codes)].reset_index(drop=True)
     win = train.windows
-    aoi_px = (win.off1 - win.off0).groupby(win.aoi).sum()
+    stage1 = ~win.window_id.str.startswith("ext_")      # ext windows (S2.3 R4) repeat stage-1 units
+    aoi_px = (win.off1 - win.off0)[stage1].groupby(win.aoi[stage1]).sum()
     freq_path = args.index_dir / "train" / f"class_freq_{'_'.join(args.sources)}.npy"
     if freq_path.exists():
         freq = np.load(freq_path)
@@ -407,8 +411,15 @@ def main() -> None:
         year_of_window = np.full(len(win), args.train_year)
     paths = window_paths(train, roots)
     crop_px = {SOURCES["so2sat"]: args.crop_so2sat, SOURCES["wudapt"]: args.crop_wudapt}
+    pairs = None
+    if args.consistency_lambda > 0:
+        wins = anchors.groupby("pid").win.unique()
+        pairs = {int(p): np.asarray(w, np.int64) for p, w in wins.items() if len(w) > 1}
+        if not pairs:
+            raise SystemExit("--consistency-lambda needs pids in several year-windows (label_index_ext)")
+        logger.info(f"R4b: {len(pairs):,} pids have windows in several years")
     ds = CropDataset(train, anchors, paths, crop_px, args.min_label_px, args.min_valid,
-                     region_code, year_of_window)
+                     region_code, year_of_window, pairs)
     mix = dict(zip(src_codes, args.source_mix))
     n_batches = args.epoch_crops // args.batch_size
     sampler = HierBatchSampler(anchors, aoi_px, freq, mix, args.alpha, args.beta, args.batch_size,
@@ -436,6 +447,7 @@ def main() -> None:
     task = MultiSourceSegTask(model, lr=args.lr, weight_decay=args.weight_decay, mean=mean, std=std,
                               class_weights=cw, smoothing_eps=args.smoothing_eps,
                               cost_lambda=args.cost_lambda, similarity=load_similarity_matrix(),
+                              consistency_lambda=args.consistency_lambda,
                               val_crops=val_crops, val_items=val_items, code_names=names, val_keep=val_keep)
     cfg = {**{k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
            "embedding": "tesserav1.1_dclimate", "labels": "v5", "n_anchors": len(anchors),

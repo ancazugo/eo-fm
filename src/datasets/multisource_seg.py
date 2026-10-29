@@ -32,6 +32,12 @@ rejected (None) unless it has >= ``min_label_px`` loss pixels and >= ``min_valid
 finite embedding pixels. Raw int8 + scales are returned; dequantising and
 normalising happen on the GPU (``training/multisource.py``).
 
+**Stage-2 extended index** (``build-index-ext``, S2.3 rung R4): the stage-1 train
+windows plus the ``ext_*`` windows of ``build_extended_labels.py`` (the same unit's
+labels in the other years its S2.1 rule makes valid), with val / test linked from the
+stage-1 index. Each anchor carries ``w`` = 1 / (windows of its pid), so a unit keeps its
+stage-1 sampling mass, spread uniformly over its valid years (year jitter).
+
 **Eval crops** (``EvalCrops``): one crop per polygon / patch centred on it,
 built once into an on-disk cache and memory-mapped by every run.
 
@@ -118,9 +124,11 @@ def lowest_class(bitmask: np.ndarray) -> np.ndarray:
 
 def build_index(split: str, windows: pd.DataFrame, labels_root: Path, out_dir: Path,
                 wudapt_class: pd.Series, workers: int) -> None:
-    """Write the sparse index of one split (see module docstring)."""
+    """Write the sparse index of one split (see module docstring). A ``labels_root``
+    column in ``windows`` overrides ``labels_root`` per window."""
     win = windows[windows.split == split].copy()
-    win["path"] = [labels_root / str(y) / f"{w}.labels.npz" for w, y in zip(win.window_id, win.year)]
+    roots = win.labels_root if "labels_root" in win else pd.Series(str(labels_root), index=win.index)
+    win["path"] = [Path(r) / str(y) / f"{w}.labels.npz" for r, w, y in zip(roots, win.window_id, win.year)]
     missing = ~win.path.map(Path.exists)
     if missing.any():
         logger.warning(f"{split}: {int(missing.sum())} windows have no labels file; skipped")
@@ -145,7 +153,8 @@ def build_index(split: str, windows: pd.DataFrame, labels_root: Path, out_dir: P
         np.save(d / f"{k}.npy", np.concatenate(parts[k]) if parts[k] else np.zeros(0, ARRAYS[k]))
         parts[k] = None
     win["off0"], win["off1"] = offs[:-1], offs[1:]
-    win.drop(columns="path").to_parquet(d / "windows.parquet", index=False)
+    win.drop(columns=[c for c in ("path", "labels_root") if c in win]).to_parquet(d / "windows.parquet",
+                                                                                 index=False)
     pol = pd.concat(polys, ignore_index=True)
     pol.to_parquet(d / "polygons.parquet", index=False)
     if anchors:
@@ -154,6 +163,7 @@ def build_index(split: str, windows: pd.DataFrame, labels_root: Path, out_dir: P
                             a.pid.map(wudapt_class).fillna(0).astype(int), lowest_class(a.bitmask.to_numpy()))
         a["aoi"] = win.aoi.to_numpy()[a.win.to_numpy()]
         a = a[a.cls > 0].drop(columns="bitmask").reset_index(drop=True)
+        a["w"] = 1.0 / a.groupby("pid").win.transform("nunique")      # 1 in stage 1: one window per pid
         a.to_parquet(d / "anchors.parquet", index=False)
         logger.info(f"{split}: {len(a):,} anchors over {a.pid.nunique():,} pids")
     logger.info(f"{split}: {len(win):,} windows, {offs[-1] / 1e6:,.1f} M labelled px, {len(pol):,} pids -> {d}")
@@ -212,7 +222,8 @@ class LabelIndex:
 # ── sampling ─────────────────────────────────────────────────────────────────
 
 class HierBatchSampler:
-    """Batches of anchor rows: source -> AOI ∝ px^alpha -> class ∝ freq^-beta -> anchor."""
+    """Batches of anchor rows: source -> AOI ∝ px^alpha -> class ∝ freq^-beta -> anchor
+    (uniform, or ∝ the anchors' ``w`` column when present)."""
 
     def __init__(self, anchors: pd.DataFrame, aoi_px: pd.Series, class_freq: np.ndarray,
                  source_mix: dict[int, float], alpha: float, beta: float, batch_size: int,
@@ -220,6 +231,7 @@ class HierBatchSampler:
         self.batch_size, self.n_batches, self.pid_cap = batch_size, n_batches, pid_cap
         self.rng = np.random.default_rng(seed)
         self.pid = anchors.pid.to_numpy()
+        wt = anchors.w.to_numpy(float) if "w" in anchors else None
         srcs = [s for s in source_mix if (anchors.source == s).any()]
         p = np.array([source_mix[s] for s in srcs], float)
         self.sources, self.p_source = srcs, p / p.sum()
@@ -237,7 +249,9 @@ class HierBatchSampler:
             for x in aois:
                 cls = np.array(sorted(by_aoi[x]))
                 pc = cw[cls - 1]
-                per_aoi.append((cls, np.cumsum(pc / pc.sum()), [by_aoi[x][c] for c in cls]))
+                members = [by_aoi[x][c] for c in cls]
+                cum_w = None if wt is None else [np.cumsum(wt[m]) / wt[m].sum() for m in members]
+                per_aoi.append((cls, np.cumsum(pc / pc.sum()), members, cum_w))
             self.tables[s] = (np.cumsum(px / px.sum()), per_aoi)
 
     def __len__(self) -> int:
@@ -246,10 +260,12 @@ class HierBatchSampler:
     def _draw(self, s: int) -> int:
         cum_aoi, per_aoi = self.tables[s]
         i = min(int(np.searchsorted(cum_aoi, self.rng.random())), len(per_aoi) - 1)
-        cls, cum_cls, members = per_aoi[i]
+        cls, cum_cls, members, cum_w = per_aoi[i]
         j = min(int(np.searchsorted(cum_cls, self.rng.random())), len(cls) - 1)
         m = members[j]
-        return int(m[self.rng.integers(len(m))])
+        if cum_w is None:
+            return int(m[self.rng.integers(len(m))])
+        return int(m[min(int(np.searchsorted(cum_w[j], self.rng.random())), len(m) - 1)])
 
     def __iter__(self):
         used = defaultdict(int)
@@ -326,8 +342,15 @@ class CropDataset(Dataset):
 
     def __init__(self, index: LabelIndex, anchors: pd.DataFrame, paths: list[tuple[Path, Path]],
                  crop_px: dict[int, int], min_label_px: int = 200, min_valid: float = 0.75,
-                 region_code: dict[str, int] | None = None, year_of_window: np.ndarray | None = None):
+                 region_code: dict[str, int] | None = None, year_of_window: np.ndarray | None = None,
+                 pairs: dict[int, np.ndarray] | None = None):
+        """``pairs`` (S2.3 R4b): pid -> index windows holding it in other years. When given,
+        every crop also carries ``x2``/``s2`` (the same lattice crop in another year of its
+        pid, or all-NaN) and ``cons`` (the stable pids' labelled px, finite in both)."""
         self.index, self.paths, self.crop_px = index, paths, crop_px
+        self.pairs, self.pid = pairs, anchors.pid.to_numpy()
+        self.stable_pids = np.fromiter(pairs, np.int64) if pairs else None
+        self.row0, self.col0 = index.windows.row0.to_numpy(), index.windows.col0.to_numpy()
         self.min_label_px, self.min_valid = min_label_px, min_valid
         self.win = anchors.win.to_numpy()
         self.r, self.c = anchors.r.to_numpy(), anchors.c.to_numpy()
@@ -358,9 +381,23 @@ class CropDataset(Dataset):
         valid = lab["eroded"] & (lab["weight"] > 0) & finite
         if valid.sum() < self.min_label_px or finite.mean() < self.min_valid:
             return None
-        return {"x": x, "s": s, "bitmask": lab["bitmask"].astype(np.int32),
-                "weight": lab["weight"].astype(np.float32), "valid": valid,
-                "meta": np.array([src, int(self.cls[a]), int(self.year[a]), int(self.region[a])], np.int32)}
+        out = {"x": x, "s": s, "bitmask": lab["bitmask"].astype(np.int32),
+               "weight": lab["weight"].astype(np.float32), "valid": valid,
+               "meta": np.array([src, int(self.cls[a]), int(self.year[a]), int(self.region[a])], np.int32)}
+        if self.pairs is not None:
+            others = self.pairs.get(int(self.pid[a]))
+            others = others[others != wi] if others is not None else None
+            if others is not None and len(others):
+                w2 = int(others[self._rng.integers(len(others))])
+                ep2, sp2 = self.paths[w2]
+                x2, s2 = read_raw(self._cache, ep2, sp2, int(self.index.height[w2]), int(self.index.width[w2]),
+                                  r0 + int(self.row0[wi] - self.row0[w2]), c0 + int(self.col0[wi] - self.col0[w2]),
+                                  S)
+                cons = np.isin(lab["pid"], self.stable_pids) & (lab["bitmask"] > 0) & finite & np.isfinite(s2)
+            else:
+                x2, s2, cons = np.zeros_like(x), np.full_like(s, np.nan), np.zeros(s.shape, bool)
+            out.update({"x2": x2, "s2": s2, "cons": cons})
+        return out
 
 
 def collate_crops(items):
@@ -485,13 +522,34 @@ def main() -> None:
     b.add_argument("--out", type=Path, default=INDEX_ROOT)
     b.add_argument("--splits", nargs="*", default=["train", "val", "test_B", "test_A"])
     b.add_argument("--workers", type=int, default=32)
+    e = sub.add_parser("build-index-ext", help="stage-1 train + stability-extended windows (S2.3 R4)")
+    e.add_argument("--windows-root", type=Path, default=WINDOWS_ROOT)
+    e.add_argument("--labels-root", type=Path, default=LABELS_ROOT)
+    e.add_argument("--ext-labels-root", type=Path, default=LABELS_ROOT.parent / "labels_ext")
+    e.add_argument("--stage1-index", type=Path, default=INDEX_ROOT)
+    e.add_argument("--out", type=Path, default=INDEX_ROOT.parent / "label_index_ext")
+    e.add_argument("--workers", type=int, default=32)
     args = ap.parse_args()
 
     win = pd.read_parquet(args.windows_root / "windows.parquet")
     fp = pd.read_parquet(args.windows_root / "footprints.parquet", columns=["source", "pid", "class"])
     wclass = fp[fp.source == "wudapt"].drop_duplicates("pid").set_index("pid")["class"]
-    for split in args.splits:
-        build_index(split, win, args.labels_root, args.out, wclass, args.workers)
+    if args.cmd == "build-index":
+        for split in args.splits:
+            build_index(split, win, args.labels_root, args.out, wclass, args.workers)
+        return
+    ext = pd.read_parquet(args.windows_root / "windows_extend.parquet")
+    have = [(args.ext_labels_root / str(y) / f"{w}.labels.npz").exists() for w, y in zip(ext.window_id, ext.year)]
+    ext = ext[have].assign(split="train", labels_root=str(args.ext_labels_root))
+    both = pd.concat([win.assign(labels_root=str(args.labels_root)), ext], ignore_index=True)
+    build_index("train", both, args.labels_root, args.out, wclass, args.workers)
+    for f in (args.stage1_index / "train").glob("class_freq_*.npy"):     # stage-1 frequencies, not inflated
+        (args.out / "train" / f.name).write_bytes(f.read_bytes())
+    for split in ("val", "test_A", "test_B"):
+        link = args.out / split
+        if not link.exists():
+            link.symlink_to(args.stage1_index / split, target_is_directory=True)
+    logger.info(f"{len(ext):,} ext windows added to train; val/test linked to {args.stage1_index}")
 
 
 if __name__ == "__main__":

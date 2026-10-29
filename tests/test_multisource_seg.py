@@ -187,3 +187,15 @@ def test_raw_prep_marks_nodata_nan():
     s = torch.tensor([[[0.5, float("nan")], [2.0, 1.0]]])
     out = task.prep(x, s)
     assert torch.isnan(out[0, :, 0, 1]).all() and out[0, 0, 1, 0] == 2.0
+
+
+def test_sampler_anchor_weights_spread_a_unit_over_its_years():
+    """One pid in 4 year-windows with w = 1/4 is drawn as often as a pid in one window."""
+    a = pd.DataFrame({"pid": [1, 1, 1, 1, 2], "win": [0, 1, 2, 3, 4], "source": 2, "cls": 6, "aoi": "A",
+                      "r": 0, "c": 0, "w": [0.25, 0.25, 0.25, 0.25, 1.0]})
+    s = HierBatchSampler(a, pd.Series({"A": 1}), np.ones(17), {2: 1.0}, 0.4, 0.5, 100, 40, 10 ** 6, 0)
+    draws = np.concatenate(list(s))
+    pid = a.pid.to_numpy()[draws]
+    assert abs((pid == 1).mean() - 0.5) < 0.05                 # unit mass kept, not 4x
+    years = np.bincount(a.win.to_numpy()[draws][pid == 1], minlength=4)
+    assert years.min() > 0.6 * years.mean()                    # spread over its years

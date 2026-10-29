@@ -104,7 +104,7 @@ class MultiSourceSegTask(nn.Module):
                  cost_lambda: float = 0.0, similarity: np.ndarray | None = None,
                  val_crops=None, val_items: pd.DataFrame | None = None, eval_batch: int = 64,
                  code_names: dict | None = None, val_keep: np.ndarray | None = None,
-                 normalise: bool = True):
+                 normalise: bool = True, consistency_lambda: float = 0.0):
         super().__init__()
         self.model = model
         self.normalise, self.val_keep = normalise, val_keep
@@ -115,6 +115,7 @@ class MultiSourceSegTask(nn.Module):
         sim = similarity if similarity is not None else np.eye(N_LCZ)
         self.register_buffer("sim", torch.as_tensor(sim, dtype=torch.float32))
         self.smoothing_eps, self.cost_lambda = smoothing_eps, cost_lambda
+        self.consistency_lambda = consistency_lambda
         self.val_crops, self.val_items, self.eval_batch = val_crops, val_items, eval_batch
         self.code_names = code_names or {}
         self.history: list[dict] = []
@@ -163,12 +164,25 @@ class MultiSourceSegTask(nn.Module):
         w = batch["weight"].to(device)
         v = batch["valid"].to(device)
         # one random dihedral transform per sample, applied to input and labels alike
+        pair = self.consistency_lambda > 0 and "x2" in batch
+        if pair:
+            x2 = self.prep(batch["x2"].to(device, non_blocking=True), batch["s2"].to(device, non_blocking=True))
+            cons = batch["cons"].to(device)
         ks = torch.randint(0, 8, (x.shape[0],))
         for k in ks.unique().tolist():
             i = (ks == k).nonzero().squeeze(1).to(device)
             x[i] = dihedral(x[i], k)
             bm[i], w[i], v[i] = dihedral(bm[i], k), dihedral(w[i], k), dihedral(v[i], k)
-        loss = self.loss(self.model(x), bm, w, v)
+            if pair:
+                x2[i], cons[i] = dihedral(x2[i], k), dihedral(cons[i], k)
+        logits = self.model(x)
+        loss = self.loss(logits, bm, w, v)
+        if pair and cons.any():
+            # S2.3 R4b: symmetric KL between the two years' predictions on stable pixels (label-free)
+            lp1, lp2 = torch.log_softmax(logits, 1), torch.log_softmax(self.model(x2), 1)
+            skl = 0.5 * ((lp1.exp() * (lp1 - lp2)).sum(1) + (lp2.exp() * (lp2 - lp1)).sum(1))
+            c = cons.float()
+            loss = loss + self.consistency_lambda * (skl * c).sum() / c.sum()
         if not torch.isfinite(loss):
             return None
         self._loss_sum += loss.item()

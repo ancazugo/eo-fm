@@ -55,11 +55,13 @@ REF = 2018
 CROP = 96
 
 
-def stable_units(n_per_region: int, seed: int) -> pd.DataFrame:
+def stable_units(n_per_region: int, seed: int, splits: list[str] | None = None) -> pd.DataFrame:
     """Stable units valid 2018-2025 with a window for every year; one row per unit-year."""
     st = pd.read_parquet(STABILITY)
     full = sum(1 << (y - 2017) for y in YEARS)
     st = st[st.rule.isin(["R1", "R2", "R3"]) & ((st.valid_years & full) == full)]
+    if splits:
+        st = st[st.split.isin(splits)]
     fp = gpd.read_parquet(WROOT / "footprints.parquet", columns=["window_id", "geometry"])
     ext = pd.read_parquet(WROOT / "footprints_extend.parquet", columns=["fp_row", "year", "window_id"])
     rows = [st[["fp_row", "label_year"]].assign(year=st.label_year,
@@ -159,11 +161,15 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--runs", type=Path, nargs="+", default=SEEDS, help="seed runs scored as one ensemble")
+    ap.add_argument("--splits", nargs="*", default=None,
+                    help="only units of these splits (val test_B test_A: never trained on in other years)")
+    ap.add_argument("--mitigations", nargs="+", default=["none", "norm", "affine"])
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(args.seed)
 
-    units, uy, win = stable_units(args.per_region, args.seed)
+    units, uy, win = stable_units(args.per_region, args.seed, args.splits)
     crops, px = {}, {}
     for i, u in enumerate(units.itertuples()):
         d = read_unit(u, uy[uy.fp_row == u.fp_row], win, args.px, rng)
@@ -198,13 +204,13 @@ def main() -> None:
     # ── model: majority class per unit-year, flips, accuracy, per mitigation ──
     from training.multisource import load_seed_ensemble
 
-    model, _ = load_seed_ensemble(SEEDS)
+    model, _ = load_seed_ensemble(args.runs)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(dev).eval()
     mit = fit_mitigations(px, units)
     keys = list(units.fp_row)
     preds = []
-    for how in ("none", "norm", "affine"):
+    for how in args.mitigations:
         for y in YEARS:
             for s in range(0, len(keys), args.batch):
                 ks = keys[s:s + args.batch]
