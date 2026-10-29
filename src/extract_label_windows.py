@@ -24,6 +24,14 @@ Three steps, each resumable:
     A window's JSON sidecar is written last, with finite / NaN / +inf / -inf
     pixel counts; ``--skip-existing`` skips windows that have one.
 
+``plan-extend``  (stage 2, after ``osm_history.py stability``)
+    For every unit whose stability rule extended its ``valid_years`` (S2.1), plans
+    tight windows around just those units for each extra year (2018-2025; 2017 is
+    gappy in this product). Ids are prefixed ``ext_`` so they never collide with a
+    stage-1 window of the same AOI and year. Writes ``windows_extend.parquet`` and
+    ``footprints_extend.parquet`` (``fp_row`` = the unit's row in ``footprints.parquet``);
+    ``fetch --manifest windows_extend.parquet`` downloads them.
+
 ``report``
     Valid-pixel coverage per AOI x year (whole window and labelled pixels),
     NaN vs +inf inside LCZ G labels, and labelled pixels near a zone edge.
@@ -266,6 +274,32 @@ def cmd_plan(args) -> None:
     print("\n".join(lines))
 
 
+def cmd_plan_extend(args) -> None:
+    out = args.out_root
+    st = pd.read_parquet(args.stability, columns=["fp_row", "rule", "valid_years", "source_years"])
+    st = st[st.rule.isin(["R1", "R2", "R3"])]
+    years = np.asarray(args.years or list(range(2018, 2026)))
+    bit = lambda v: ((v.to_numpy(np.int64)[:, None] >> (years - min(YEARS))) & 1).astype(bool)  # noqa: E731
+    extra = bit(st.valid_years) & ~bit(st.source_years)
+    fp = gpd.read_parquet(out / "footprints.parquet").iloc[st.fp_row.to_numpy()]
+    fp = fp.drop(columns=["window_id", "zone", "buffer_m"]).assign(fp_row=st.fp_row.to_numpy())
+    wins, fps = [], []
+    for k, y in enumerate(years):
+        if not extra[:, k].any():
+            continue
+        win, f = plan_windows(fp[extra[:, k]].assign(year=int(y)))
+        win["window_id"], f["window_id"] = "ext_" + win.window_id, "ext_" + f.window_id
+        wins.append(win)
+        fps.append(f)
+    win = pd.concat(wins, ignore_index=True)
+    fpx = gpd.GeoDataFrame(pd.concat(fps, ignore_index=True), crs=4326)
+    win.to_parquet(out / "windows_extend.parquet", index=False)
+    fpx.to_parquet(out / "footprints_extend.parquet")
+    by = win.groupby("year").agg(windows=("window_id", "size"), GB=("bytes", lambda s: s.sum() / 1e9))
+    logger.info(f"{len(st):,} extended units -> {len(win):,} window-years, {win.bytes.sum() / 1e12:.3f} TB\n"
+                + by.round(1).to_string())
+
+
 # ── fetch ────────────────────────────────────────────────────────────────────
 
 _BULK_CONFIG = {"async.concurrency": 32}   # coalescing ON: windows read whole runs of chunks
@@ -350,7 +384,7 @@ def select_windows(win: pd.DataFrame, args) -> pd.DataFrame:
 
 def cmd_fetch(args) -> None:
     root = args.out_root
-    win = select_windows(pd.read_parquet(root / "windows.parquet"), args)
+    win = select_windows(pd.read_parquet(root / getattr(args, "manifest", "windows.parquet")), args)
     todo = [Window.from_row(r) for r in win.itertuples(index=False)]
     scales_only = getattr(args, "scales_only", False)
     if args.skip_existing:
@@ -557,6 +591,11 @@ def cmd_report(args) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("plan-extend")
+    p.add_argument("--out-root", type=Path, default=DATA_DIR / "input/GeoTessera/v1.1-dclimate_windows")
+    p.add_argument("--stability", type=Path,
+                   default=DATA_DIR / "output/lcz_multitemporal/labels/stability.parquet")
+    p.add_argument("--years", type=int, nargs="*", help="extra years to plan (default 2018-2025)")
     for name in ("plan", "fetch", "report", "verify"):
         p = sub.add_parser(name)
         p.add_argument("--out-root", type=Path, default=DATA_DIR / "input/GeoTessera/v1.1-dclimate_windows")
@@ -581,6 +620,8 @@ def main() -> None:
             p.add_argument("--workers", type=int, default=24)
             p.add_argument("--cache-dir", type=Path, default=DATA_DIR / "input/GeoTessera/v1.1-dclimate_cache")
         if name == "fetch":
+            p.add_argument("--manifest", default="windows.parquet",
+                           help="window table under --out-root (windows_extend.parquet: stage-2 years)")
             p.add_argument("--skip-existing", action="store_true")
             p.add_argument("--scales-only", action="store_true",
                            help="store only the scales (4 B/px): enough for coverage / water / seam checks")
@@ -590,7 +631,8 @@ def main() -> None:
         if name in ("report", "verify"):
             p.add_argument("--tag", default="all")
     args = ap.parse_args()
-    {"plan": cmd_plan, "fetch": cmd_fetch, "report": cmd_report, "verify": cmd_verify}[args.cmd](args)
+    {"plan": cmd_plan, "plan-extend": cmd_plan_extend, "fetch": cmd_fetch, "report": cmd_report,
+     "verify": cmd_verify}[args.cmd](args)
 
 
 if __name__ == "__main__":
