@@ -215,6 +215,78 @@ def test_crop_patch_across_two_cells(store, env, tmp_path):
     np.testing.assert_array_equal(arr, _dequantised(store, ti=0)[:, r:r + 32, c:c + 32])
 
 
+# ── Cell halo (seamless inference across 0.1° cells) ─────────────────────────
+
+def _offset(store, da) -> tuple[int, int]:
+    """(row, col) of a DataArray's top-left pixel in the synthetic store."""
+    return (round((store["y0"] - float(da.y[0])) / PX - 0.5),
+            round((float(da.x[0]) - store["x0"]) / PX - 0.5))
+
+
+def test_open_cell_halo_reads_the_neighbours(store, env):
+    cell = zone_zarr.cell_path(zone_zarr.SOURCES["tesserav1.1_dclimate"], env, 2017, 2168, 887)
+    assert cell.name == "grid_36.85_-1.25"
+    alone, padded = open_tile(cell), open_tile(cell, halo_px=8)
+    (r, c), (rp, cp) = _offset(store, alone), _offset(store, padded)
+    assert (r - rp, c - cp) == (8, 8)
+    assert padded.shape[1:] == (alone.shape[1] + 16, alone.shape[2] + 16)
+    full = _dequantised(store, ti=0)
+    np.testing.assert_array_equal(padded.values, full[:, rp:rp + padded.shape[1], cp:cp + padded.shape[2]])
+
+
+def test_cell_cores_partition_the_lattice(store, env):
+    """Two neighbouring cells' cores share no pixel and leave no gap between them."""
+    from rasterio.transform import from_origin
+
+    src = zone_zarr.SOURCES["tesserav1.1_dclimate"]
+    shape = store["emb"].shape[2:]
+    t = from_origin(store["x0"], store["y0"], PX, PX)
+    west = zone_zarr.cell_core_mask(zone_zarr.cell_path(src, env, 2017, 2168, 887), CRS, t, shape)
+    east = zone_zarr.cell_core_mask(zone_zarr.cell_path(src, env, 2017, 2169, 887), CRS, t, shape)
+    assert west.any() and east.any() and not (west & east).any()
+    row = shape[0] // 2
+    assert np.flatnonzero(west[row]).max() + 1 == np.flatnonzero(east[row]).min()
+
+
+def test_tile_prob_source_is_seamless_across_cells(store, env):
+    """With the halo, predictions at a cell edge match one pass over the whole grid."""
+    import torch
+    from pyproj import Transformer
+
+    from infer_roi import TileProbSource, _sliding_window_seg
+
+    torch.manual_seed(0)
+    model = torch.nn.Conv2d(N_BANDS, 17, 7, padding=3, bias=False)   # a local, shift-equivariant model
+    full = np.nan_to_num(_dequantised(store, ti=0))
+    ref = _sliding_window_seg(model, full, 64, 32, torch.device("cpu"), 17, 64)
+
+    e, _ = Transformer.from_crs("EPSG:4326", CRS, always_xy=True).transform(36.9, -1.25)
+    edge = round((e - store["x0"]) / PX)                    # store column of lon 36.9
+
+    def edge_error(halo):
+        src = TileProbSource(model, "unet", "tesserav1.1_dclimate", env, (36.81, -1.29, 36.99, -1.21),
+                             year="2017", patch_size=64, overlap=32, batch_size=64,
+                             device=torch.device("cpu"), margin_m=0.0, cell_halo_px=halo)
+        err, owners = 0.0, np.zeros(store["emb"].shape[2:], int)
+        for probs, _, t in src:
+            r0, c0 = round((store["y0"] - t.f) / PX), round((t.c - store["x0"]) / PX)
+            h, w = probs.shape[1:]
+            ok = probs.sum(0) > 0
+            owners[r0:r0 + h, c0:c0 + w] += ok
+            band = np.zeros_like(ok)
+            band[200:-200, max(0, edge - 4 - c0):max(0, edge + 4 - c0)] = True
+            d = np.abs(probs - ref[:, r0:r0 + h, c0:c0 + w])[:, ok & band]
+            err = max(err, float(d.max()) if d.size else 0.0)
+        return err, owners
+
+    err_halo, owners = edge_error(None)
+    err_alone, _ = edge_error(0)
+    assert owners.max() == 1                                # each pixel predicted by one cell only
+    # Windows sit at other offsets than in the reference pass, so blending differs by
+    # ~0.02 anywhere (interior max 0.017); a cell read alone is off by ~0.9 at its edge.
+    assert err_halo < 0.05 and err_alone > 0.5
+
+
 # ── OlmoEarth ────────────────────────────────────────────────────────────────
 
 OLMO_BANDS = 128

@@ -664,11 +664,16 @@ def cell_window(zone: dict, lon: float, lat: float) -> tuple[tuple[int, int], tu
     return (r0, r1), (c0, c1)
 
 
-def open_cell(path: Path) -> xr.DataArray:
+def open_cell(path: Path, halo_px: int = 0) -> xr.DataArray:
     """Open a virtual cell as a lazy ``(band, y, x)`` float32 DataArray, CRS set.
 
     North-up, pixel-centre coords in the zone's UTM CRS — the ``open_tile``
     contract. Raises ``ValueError`` if the store lacks the year.
+
+    ``halo_px`` widens the window by that many pixels of the same zone lattice on
+    every side (clamped to the zone grid), so a sliding window at the cell edge
+    sees the neighbouring cells' data; ``cell_core_mask`` gives back the cell's
+    own pixels.
     """
     import rioxarray  # noqa: F401 — registers .rio
     from xarray.core import indexing
@@ -688,6 +693,10 @@ def open_cell(path: Path) -> xr.DataArray:
     (r0, r1), (c0, c1) = cell_window(zone, lon, lat)
     if r1 <= r0 or c1 <= c0:
         raise ValueError(f"{path.name} lies outside utm{zone_no:02d}'s grid")
+    if halo_px:
+        n_rows, n_cols = zone["shape"]
+        r0, r1 = max(0, r0 - halo_px), min(n_rows, r1 + halo_px)
+        c0, c1 = max(0, c0 - halo_px), min(n_cols, c1 + halo_px)
     px = zone["px"]
     backend = _CellBackend(source, zone, ti, (r0, r1), (c0, c1))
     var = xr.Variable(("band", "y", "x"), indexing.LazilyIndexedArray(backend))
@@ -700,3 +709,22 @@ def open_cell(path: Path) -> xr.DataArray:
         },
     )
     return da.rio.write_crs(zone["crs"])
+
+
+def cell_core_mask(path: Path, crs, transform, shape: tuple[int, int]) -> np.ndarray:
+    """``(H, W)`` bool: pixels of a grid (in the cell's zone CRS) whose centre lies in
+    the virtual cell's own 0.1° box.
+
+    The test is on the global lattice indices (``floor(lon * 10)``), so the cores of
+    neighbouring cells partition their shared pixels exactly: no gap, no overlap.
+    """
+    from pyproj import Transformer
+
+    _, _, _, lon, lat = parse_cell_path(path)
+    col, row = math.floor(lon * PER_DEGREE), math.floor(lat * PER_DEGREE)
+    h, w = shape
+    xs = transform.c + (np.arange(w) + 0.5) * transform.a
+    ys = transform.f + (np.arange(h) + 0.5) * transform.e
+    t = Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
+    plon, plat = t.transform(*np.meshgrid(xs, ys))
+    return (np.floor(plon * PER_DEGREE) == col) & (np.floor(plat * PER_DEGREE) == row)

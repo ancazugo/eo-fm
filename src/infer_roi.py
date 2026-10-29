@@ -77,6 +77,7 @@ from loguru import logger
 
 from datasets.registry import EMBEDDING_REGISTRY, get_nodata_predicate
 from datasets.tiles import build_coop_valid_bbox_map, build_tile_index, open_tile
+from datasets.zone_zarr import cell_core_mask, is_cell_path
 from utils.lcz_smoothing import (
     DEFAULT_SIGMA_BY_CLASS,
     repair_seams,
@@ -314,6 +315,11 @@ class TileProbSource:
     predictions several ways — ``coarsen_bakeoff.py``, sweeping ``aggregate`` ×
     ``target_res`` — pays for one GPU pass rather than one per combination.
     Iterating twice re-runs the model; iterate once and fan out.
+
+    Virtual zone-zarr cells (the streamed products) are read with a halo of
+    ``cell_halo_px`` neighbouring pixels (default: half a window) and keep only
+    their own 0.1° core: each cell opened alone left the windows at its edge with
+    one-sided context, a visible seam along every cell edge (GATE S1, 2026-10-28).
     """
 
     def __init__(
@@ -337,6 +343,7 @@ class TileProbSource:
         patch_physical_stride_m: float | None = None,
         target_res_m: float | None = None,
         roi_geom_4326=None,
+        cell_halo_px: int | None = None,
     ):
         from shapely.geometry import box
 
@@ -426,6 +433,8 @@ class TileProbSource:
         else:
             self.default_target_m = DEFAULT_SEG_TARGET_RES_M
 
+        window_px = self.patch_size if self.is_seg else self.extract_px
+        self.cell_halo_px = window_px // 2 if cell_halo_px is None else cell_halo_px
         self.n_done = self.n_skip = 0
 
     def __len__(self) -> int:
@@ -441,10 +450,13 @@ class TileProbSource:
         for i, tile_path in enumerate(self.matched_paths):
             logger.info(f"Tile {i + 1}/{len(self.matched_paths)}: {tile_path.name}")
 
+            # The margin must not cut the halo off again at the ROI edge.
+            halo = self.cell_halo_px if is_cell_path(tile_path) else 0
+            margin_m = max(self.margin_m, halo * self.embedding_res_m)
             result = _open_and_clip(
-                tile_path, self.bbox, margin_m=self.margin_m,
+                tile_path, self.bbox, margin_m=margin_m,
                 dequantize_fn=self.dequantize_fn, normalize=self.normalize,
-                valid_bbox_4326=self.path_to_valid_bbox.get(tile_path),
+                valid_bbox_4326=self.path_to_valid_bbox.get(tile_path), halo_px=halo,
             )
             if result is None:
                 logger.warning("  Skipped — no valid data after clip")
@@ -474,8 +486,9 @@ class TileProbSource:
                 # raw array: re-reading a streamed tile would double its download.
                 raw = ((arr,) if self.dequantize_fn is None and self.normalize is None
                        else _open_and_clip(
-                           tile_path, self.bbox, margin_m=self.margin_m,
+                           tile_path, self.bbox, margin_m=margin_m,
                            valid_bbox_4326=self.path_to_valid_bbox.get(tile_path),
+                           halo_px=halo,
                        ))
                 invalid = self.nodata_predicate(raw[0])
                 if invalid.shape != arr.shape[1:] or not invalid.any():
@@ -509,6 +522,8 @@ class TileProbSource:
             if nan_px is not None:
                 probs[:, nan_px] = 0.0
                 logger.info(f"  masked {nan_px.mean():.1%} non-finite px")
+            if halo:
+                probs[:, ~cell_core_mask(tile_path, tile_crs, tile_transform, probs.shape[1:])] = 0.0
             self.n_done += 1
             yield probs, tile_crs, tile_transform
 
@@ -590,6 +605,7 @@ def infer_roi(
     gaussian_sigma: float | None = None,
     roi_geom_4326=None,
     save_probs: bool = False,
+    cell_halo_px: int | None = None,
 ) -> Path:
     """Run model inference over a bbox directly from raw source embedding tiles.
 
@@ -675,6 +691,8 @@ def infer_roi(
         save_probs: Also write ``<output>_probs.tif``: the pooled ``(classes, H, W)``
             probability volume of the primary map, uint8-scaled (value / 255),
             all-zero where the cell is nodata.
+        cell_halo_px: Neighbouring pixels read around each virtual zone-zarr cell
+            (``None`` = half a window, 0 = the cell alone); see ``TileProbSource``.
 
     Returns:
         Path to the saved GeoTIFF.
@@ -690,6 +708,7 @@ def infer_roi(
         patch_physical_res_m=patch_physical_res_m,
         patch_physical_stride_m=patch_physical_stride_m,
         target_res_m=target_res_m, roi_geom_4326=roi_geom_4326,
+        cell_halo_px=cell_halo_px,
     )
     first_crs = source.first_crs
     resolved_crs = out_crs or first_crs
@@ -1054,6 +1073,10 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--margin-m", type=float, default=200.0,
                    help="Extra metres clipped around the bbox per tile for edge context "
                         "(default: 200).")
+    p.add_argument("--cell-halo-px", type=int, default=None,
+                   help="Streamed (zone-zarr) products: pixels of the neighbouring cells "
+                        "read around each 0.1 deg cell for edge context (default: half a "
+                        "window; 0 = each cell alone, the pre-2026-10-29 behaviour).")
     p.add_argument("--normalize", choices=["auto", "none", "channel"], default="auto",
                    help="Input normalisation. 'auto' (default) takes the mode and "
                         "statistics from the checkpoint and errors if it has none; "
@@ -1400,6 +1423,7 @@ def main() -> None:
         coarsen_method=args.coarsen_method,
         gaussian_sigma=args.gaussian_sigma,
         save_probs=args.save_probs,
+        cell_halo_px=args.cell_halo_px,
     )
 
 

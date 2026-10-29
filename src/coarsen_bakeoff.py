@@ -104,6 +104,8 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--overlap", type=int, default=None)
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--margin-m", type=float, default=200.0)
+    p.add_argument("--cell-halo-px", type=int, default=None,
+                   help="Neighbour pixels around each streamed 0.1 deg cell (as infer_roi).")
     p.add_argument("--min-coverage", type=float, default=0.5)
     p.add_argument("--gaussian-sigma", type=float, default=None)
     p.add_argument("--normalize", choices=["auto", "none", "channel"], default="auto")
@@ -231,6 +233,7 @@ def main() -> None:
         dequantize_fn=dequantize_fn, normalize=normalize, margin_m=args.margin_m,
         patch_physical_res_m=args.patch_physical_res,
         patch_physical_stride_m=stride_m,   # read only for classification families
+        cell_halo_px=args.cell_halo_px,
     )
     crs = source.first_crs
     native_res_m = source.embedding_res_m

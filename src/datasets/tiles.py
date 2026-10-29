@@ -531,8 +531,12 @@ def _open_tile_aux_struct(path: Path) -> xr.DataArray:
     return rxr.open_rasterio(path, chunks={"band": -1, "x": 512, "y": 512})
 
 
-def open_tile(path: Path) -> xr.DataArray:
-    """Open a .zarr or .tif tile as a (band, y, x) DataArray with CRS set."""
+def open_tile(path: Path, halo_px: int = 0) -> xr.DataArray:
+    """Open a .zarr or .tif tile as a (band, y, x) DataArray with CRS set.
+
+    ``halo_px`` widens a virtual zone-zarr cell into its neighbours (see
+    ``zone_zarr.open_cell``); file tiles have no neighbours to read and ignore it.
+    """
     import rioxarray as rxr
 
     from datasets.zone_zarr import is_cell_path, open_cell
@@ -540,7 +544,7 @@ def open_tile(path: Path) -> xr.DataArray:
     # Virtual zone-zarr cell: nothing exists at the path, so test it before any
     # filesystem-based branch.
     if is_cell_path(path):
-        return open_cell(path)
+        return open_cell(path, halo_px)
 
     # .zarr FIRST: a zarr store is itself a directory, so this must be tested
     # before the is_dir() branch below — otherwise every zarr tile is misrouted
@@ -805,6 +809,7 @@ def open_and_clip(
     dequantize_fn=None,
     normalize: tuple | None = None,
     valid_bbox_4326: tuple[float, float, float, float] | None = None,
+    halo_px: int = 0,
 ) -> tuple[np.ndarray, str, Any] | None:
     """Open a source tile, clip to roi_4326 + margin, return (arr, crs, transform).
 
@@ -818,13 +823,14 @@ def open_and_clip(
         and intersecting here discards the contaminated overhang so that
         UTM31 tile predictions never overwrite UTM30 clean predictions west
         of lon=0° (and vice-versa).
+    halo_px: passed to ``open_tile``; the margin still bounds what is kept.
     """
     from pyproj import Transformer
     from shapely.geometry import box
     from shapely.ops import transform as shapely_transform
 
     try:
-        da = open_tile(path)
+        da = open_tile(path, halo_px)
     except Exception as e:
         logger.warning(f"Failed to open tile {path.name}: {e} — skipping")
         return None
