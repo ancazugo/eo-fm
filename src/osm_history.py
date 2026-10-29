@@ -14,11 +14,17 @@ take days. The cut is hierarchical instead: planet -> the union of all extents
 (``labelled_areas.osh.pbf``, one polygon) -> ~24 regional files (k-means on the
 cluster centroids) -> chunks of <= 40 clusters per regional file, run in parallel.
 
+Then, for the S2.1 stability rule (``lcz_labels/change_mask.py``), each snapshot's
+buildings, water, large land use and heritage areas are exported with their ids and
+the tags the rules read, and the rule is run over every label unit of the windows.
+
 Subcommands (osmium-tool lives in its own conda env, ``OSMIUM``)::
 
     python src/osm_history.py plan        # extents, regions, osmium configs; no OSM read
     python src/osm_history.py extract     # planet -> labelled areas -> regions -> clusters
     python src/osm_history.py snapshots   # osmium time-filter -> <cluster>/<year>.osm.pbf
+    python src/osm_history.py features    # -> features/<cluster>/<year>.parquet (2017, 2025)
+    python src/osm_history.py stability   # -> labels/stability.parquet, one row per label unit
 
 Every step skips outputs that already exist, so a stopped run resumes.
 """
@@ -43,6 +49,14 @@ OSM_ROOT = DATA_DIR / "input/OSM/history"
 FOOTPRINTS = DATA_DIR / "input/GeoTessera/v1.1-dclimate_windows/footprints.parquet"
 OSMIUM = "/maps/acz25/miniconda3/envs/osm-env/bin/osmium"
 YEARS = range(2017, 2026)
+STABILITY = DATA_DIR / "output/lcz_multitemporal/labels/stability.parquet"
+# What the S2.1 rules read: areas only, with these tags (osmium export include_tags).
+FEATURE_FILTER = ["a/building", "a/natural=water", "a/waterway=riverbank", "a/water",
+                  "a/landuse=reservoir,basin,cemetery,industrial", "a/leisure=park",
+                  "a/aeroway=aerodrome", "a/heritage", "a/historic", "a/boundary=protected_area"]
+FEATURE_TAGS = ["building", "building:levels", "height", "start_date", "historic", "heritage",
+                "natural", "water", "waterway", "landuse", "leisure", "aeroway", "boundary",
+                "protect_class", "intermittent", "seasonal", "tidal"]
 
 
 def clusters(fp: gpd.GeoDataFrame, bbox_pad: float) -> pd.Series:
@@ -181,6 +195,111 @@ def snapshots(args) -> None:
                 logger.info(f"  {i + 1:,} / {len(jobs):,}")
 
 
+def _features_one(src: Path, dst: Path) -> str:
+    """One snapshot -> GeoParquet of its rule features (EPSG:4326, ``osm_type``/``osm_id``)."""
+    import pyogrio
+
+    tmp = dst.parent / f".{dst.stem}.tmp"
+    tmp.mkdir(parents=True, exist_ok=True)
+    flt, seq, cfg = tmp / "f.osm.pbf", tmp / "f.geojsonseq", tmp / "export.json"
+    cfg.write_text(json.dumps({"attributes": {"type": True, "id": True}, "include_tags": FEATURE_TAGS}))
+    subprocess.run([OSMIUM, "tags-filter", str(src), *FEATURE_FILTER, "-o", str(flt), "--overwrite"],
+                   check=True, capture_output=True)
+    subprocess.run([OSMIUM, "export", str(flt), "-c", str(cfg), "-f", "geojsonseq",
+                    "--geometry-types=polygon", "-o", str(seq), "--overwrite"], check=True, capture_output=True)
+    with open(seq, "rb") as fh:
+        has_features = b"{" in fh.read(4096)      # a snapshot with none exports a bare newline
+    if has_features:
+        gdf = pyogrio.read_dataframe(seq).rename(columns={"@type": "osm_type", "@id": "osm_id"})
+    else:
+        gdf = gpd.GeoDataFrame({"osm_type": [], "osm_id": []}, geometry=[], crs=4326)
+    gdf = gdf[[c for c in ["osm_type", "osm_id", *FEATURE_TAGS] if c in gdf] + ["geometry"]]
+    gdf.to_parquet(dst.with_suffix(".part"))
+    dst.with_suffix(".part").rename(dst)
+    for f in (flt, seq, cfg):
+        f.unlink()
+    tmp.rmdir()
+    return f"{dst.parent.name}/{dst.name}: {len(gdf):,}"
+
+
+def features(args) -> None:
+    snap, feat = args.root / "snapshots", args.root / "features"
+    jobs = [(snap / c / f"{y}.osm.pbf", feat / c / f"{y}.parquet")
+            for c in sorted(p.name for p in snap.glob("c*")) for y in args.years]
+    jobs = [(s_, d) for s_, d in jobs if s_.exists() and not d.exists()]
+    jobs.sort(key=lambda j: -j[0].stat().st_size)          # big clusters first
+    logger.info(f"{len(jobs):,} snapshots to export, {args.workers} at a time")
+    for _, d in jobs:
+        d.parent.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(args.workers) as ex:
+        for i, msg in enumerate(ex.map(lambda j: _features_one(*j), jobs)):
+            if (i + 1) % 100 == 0 or i + 1 == len(jobs):
+                logger.info(f"  {i + 1:,} / {len(jobs):,} ({msg})")
+
+
+def _stability_one(job) -> pd.DataFrame:
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from lcz_labels.change_mask import osm_stability
+    from lcz_labels.config import ChangeMaskParams
+
+    cluster, units, root, params = job
+    params = ChangeMaskParams(**params)
+    utm = units.estimate_utm_crs()
+    units = units.to_crs(utm)
+    snap = [root / "features" / cluster / f"{y}.parquet" for y in (params.first_year, params.last_year)]
+    first, last = ((gpd.read_parquet(snap[0]).to_crs(utm), gpd.read_parquet(snap[1]).to_crs(utm))
+                   if all(f.exists() for f in snap) else (None, None))
+    st = osm_stability(units, first, last, params)
+    return pd.concat([units.drop(columns="geometry"), st, pd.Series(units.area.to_numpy(), index=units.index,
+                                                                    name="area_m2")], axis=1)
+
+
+def stability(args) -> None:
+    """Run the S2.1 rules over every label unit of the windows (footprints.parquet)."""
+    import sys
+    from concurrent.futures import ProcessPoolExecutor
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from lcz_labels.change_mask import year_bits
+    from lcz_labels.config import ChangeMaskParams
+
+    params = ChangeMaskParams(**({"r2_area_ratio": args.r2_ratio} if args.r2_ratio else {}))
+    fp = gpd.read_parquet(FOOTPRINTS, columns=["source", "aoi", "year", "role", "split", "class", "pid",
+                                               "label_key", "clipped_from", "window_id", "geometry"])
+    fp = fp.rename(columns={"class": "cls", "year": "label_year"})
+    first = params.first_year
+    so2sat = year_bits([2017, 2018], first)     # D3: So2Sat labels describe 2017-18
+    clip = fp.clipped_from.where(fp.clipped_from.between(first, params.last_year))
+    own = np.left_shift(1, fp.label_year.to_numpy(int) - first)
+    orig = np.where(clip.notna(), np.left_shift(1, clip.fillna(first).to_numpy(int) - first), 0)
+    fp["source_years"] = np.where(fp.source == "so2sat", so2sat, own | orig)
+    cl = pd.read_csv(args.root / "extracts" / "clusters.csv")
+    aoi_cluster = {a: c for c, aois in zip(cl.cluster, cl.aois) for a in aois.split(";")}
+    fp["cluster"] = fp.aoi.map(aoi_cluster)
+    if fp.cluster.isna().any():
+        logger.warning(f"{int(fp.cluster.isna().sum()):,} units in no cluster: source years only")
+    fp["cluster"] = fp.cluster.fillna("none")
+    sizes = {c: sum(f.stat().st_size for f in (args.root / "features" / c).glob("*.parquet"))
+             for c in fp.cluster.unique() if (args.root / "features" / c).is_dir()}
+    groups = sorted(fp.groupby("cluster"), key=lambda kv: -sizes.get(kv[0], 0))
+    jobs = [(c, g, args.root, params.model_dump()) for c, g in groups]
+    logger.info(f"{len(fp):,} units in {len(jobs):,} clusters, {args.workers} at a time")
+    parts = []
+    with ProcessPoolExecutor(args.workers) as ex:
+        for i, df in enumerate(ex.map(_stability_one, jobs)):
+            parts.append(df)
+            if (i + 1) % 100 == 0 or i + 1 == len(jobs):
+                logger.info(f"  {i + 1:,} / {len(jobs):,} clusters")
+    out = pd.concat(parts).sort_index().rename_axis("fp_row").reset_index()   # row in footprints.parquet
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    out.to_parquet(args.out, index=False)
+    fired = out.rule.isin(["R1", "R2", "R3"])
+    logger.info(f"{args.out}: {len(out):,} units; " + ", ".join(
+        f"{r or 'none'} {n:,}" for r, n in out.rule.value_counts().items()) + f"; extended {fired.mean():.1%}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=OSM_ROOT)
@@ -196,8 +315,16 @@ def main() -> None:
     e.add_argument("--workers", type=int, default=4)
     s = sub.add_parser("snapshots")
     s.add_argument("--workers", type=int, default=16)
+    f = sub.add_parser("features")
+    f.add_argument("--years", type=int, nargs="+", default=[2017, 2025])
+    f.add_argument("--workers", type=int, default=16)
+    st = sub.add_parser("stability")
+    st.add_argument("--out", type=Path, default=STABILITY)
+    st.add_argument("--r2-ratio", type=float, default=None, help="override r2_area_ratio (sweep)")
+    st.add_argument("--workers", type=int, default=24)
     args = ap.parse_args()
-    {"plan": plan, "extract": extract, "snapshots": snapshots}[args.cmd](args)
+    {"plan": plan, "extract": extract, "snapshots": snapshots, "features": features,
+     "stability": stability}[args.cmd](args)
 
 
 if __name__ == "__main__":

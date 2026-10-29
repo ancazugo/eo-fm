@@ -156,13 +156,16 @@ class RasterPaths(BaseModel):
 
     Defaults point at the repo's existing ``aux_struct`` tile tree
     (``{dir}/{prefix}_{lon}_{lat}.tif`` on a 0.5-degree grid, matching
-    ``src/extract_aux_features.py``). ``google_temporal_dir`` is optional: when
-    absent, Stage 7 degrades gracefully (every patch ``stable=False``).
+    ``src/extract_aux_features.py``). ``osm_history_dir`` (the root written by
+    ``src/osm_history.py``) feeds Stage 7; when absent, Stage 7 degrades gracefully
+    (every zone keeps its source year only). ``google_temporal_dir`` feeds only the
+    S2.5 comparator, never the stability decision.
     """
 
     ghs_built_h_dir: Path = Field(default_factory=lambda: _data_dir() / "input/aux_struct/ghs_built_h")
     ghs_built_s_dir: Path = Field(default_factory=lambda: _data_dir() / "input/aux_struct/ghs_built_s")
     google_temporal_dir: Path | None = None
+    osm_history_dir: Path | None = None
     # Optional Million Neighborhoods (Mansueto) block layer — informality/low-access
     # scores. When None/absent, the router degrades gracefully (mn_informal_frac=NaN).
     million_neighborhoods_path: Path | None = None
@@ -221,9 +224,36 @@ class ExportParams(BaseModel):
 
 
 class ChangeMaskParams(BaseModel):
-    """Stage 7 — temporal stability thresholds."""
+    """Stage 7 — OSM-history stability rules (PLAN-multitemporal S2.1).
 
-    built_delta_max: float = 0.10          # stable iff |built fraction delta| < this
+    The snapshots compared are 1 January of ``first_year`` and ``last_year``.
+    """
+
+    first_year: int = 2017
+    last_year: int = 2025
+    # R1 water: water covers the zone in both snapshots, same geometry
+    r1_cover_min: float = 0.8              # water area / zone area, each snapshot
+    r1_iou_min: float = 0.9
+    r1_reservoir_since: int = 2015         # reservoirs with start_date >= this never count
+    r1_erode_px: int = 2
+    # R2 old fabric: first-year building area >= ratio x last-year area, nothing deleted
+    r2_area_ratio: float = 0.95            # swept 0.90-0.95
+    r2_area_ratio_boosted: float = 0.90    # heritage tags / start_date < r2_old_before
+    r2_old_before: int = 2000
+    r2_min_buildings: int = 5              # completeness floor, first-year count in zone
+    r2_heritage_cover_min: float = 0.5     # zone fraction inside a heritage area -> boosted
+    # R3 stable large land use (park, cemetery, aerodrome, industrial)
+    r3_min_ha: float = 10.0
+    r3_cover_min: float = 0.8              # zone fraction inside the land-use polygon
+    r3_iou_min: float = 0.9
+    # R4 abstain: first-year count < ratio x last-year count in the surrounding cell
+    r4_cell_m: float = 1000.0
+    r4_count_ratio: float = 0.8
+    # Height guard (classes 1-6): +-years unless height-tag history or heritage
+    height_guard_years: int = 3
+    height_tag_frac: float = 0.5           # first-year building area with unchanged levels/height
+    # S2.5 comparator only (Google Open Buildings Temporal): |built fraction delta| < this
+    built_delta_max: float = 0.10
 
 
 # ── Top-level config ──────────────────────────────────────────────────────────
