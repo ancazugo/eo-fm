@@ -39,6 +39,19 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", "/maps/acz25/phd-thesis-data"))
 STABILITY = DATA_DIR / "output/lcz_multitemporal/labels/stability.parquet"
 FOOTPRINTS = DATA_DIR / "input/GeoTessera/v1.1-dclimate_windows/footprints.parquet"
 OUT = REPO / "diagnostics/multitemporal_s21"
+LCZ_NAMES = {1: "1 compact high-rise", 2: "2 compact mid-rise", 3: "3 compact low-rise", 4: "4 open high-rise",
+             5: "5 open mid-rise", 6: "6 open low-rise", 7: "7 lightweight low-rise", 8: "8 large low-rise",
+             9: "9 sparsely built", 10: "10 heavy industry", 11: "A dense trees", 12: "B scattered trees",
+             13: "C bush, scrub", 14: "D low plants", 15: "E bare rock or paved", 16: "F bare soil or sand",
+             17: "G water"}
+CHECK = {   # what "changed" means for the rule that fired, 2017 vs 2024 historical imagery
+    "R1": "Still open water over (almost) the whole polygon in both years? changed = drained, filled, "
+          "reclaimed, built on, or the shoreline moved across a sizeable part of it.",
+    "R2": "Same buildings in both years? changed = any building demolished, new building, extension, "
+          "or a building visibly taller (redevelopment on the same footprint).",
+    "R3": "Same park / cemetery / airport / industrial land in both years? changed = new buildings or "
+          "paving, demolition, cleared trees, or a different land use over part of it.",
+}
 SAME_YEAR_AGREEMENT = 0.71      # WUDAPT inter-annotator agreement, pooled by area (S1.2)
 P = ChangeMaskParams()
 YEARS = np.arange(P.first_year, P.last_year + 1)
@@ -128,10 +141,13 @@ def manual_sample(st: pd.DataFrame, total: int, per_cell: int, seed: int) -> gpd
     s["lon"], s["lat"] = pt.x.round(6), pt.y.round(6)
     s["site_id"] = [f"s21-{i:03d}" for i in range(len(s))]
     s["google_maps"] = [f"https://www.google.com/maps/@{y},{x},400m/data=!3m1!1e3" for x, y in zip(s.lon, s.lat)]
+    s["lcz"] = s.cls.map(LCZ_NAMES)
+    s["check"] = s.rule.map(CHECK)
     s["verdict"] = ""            # unchanged / changed / cant_tell, 2017 vs 2024 historical imagery
+    s["imagery_years"] = ""      # the two image dates actually compared, e.g. 2017-03/2024-08
     s["notes"] = ""
-    return s[["site_id", "rule", "region", "aoi", "source", "cls", "label_year", "lon", "lat",
-              "google_maps", "verdict", "notes", "geometry"]]
+    return s[["site_id", "rule", "region", "aoi", "lcz", "label_year", "lon", "lat", "google_maps",
+              "check", "verdict", "imagery_years", "notes", "geometry"]]
 
 
 def write_kml(s: gpd.GeoDataFrame, path: Path) -> None:
@@ -145,7 +161,7 @@ def write_kml(s: gpd.GeoDataFrame, path: Path) -> None:
         polys = getattr(r.geometry, "geoms", [r.geometry])
         geo = "".join(f"<Polygon><outerBoundaryIs><LinearRing><coordinates>{ring(p.exterior.coords)}"
                       "</coordinates></LinearRing></outerBoundaryIs></Polygon>" for p in polys)
-        desc = escape(f"rule {r.rule}, LCZ {r.cls}, label year {r.label_year}, {r.aoi}")
+        desc = escape(f"{r.site_id} | rule {r.rule} | LCZ {r.lcz} | {r.aoi}. {r.check}")
         marks.append(f"<Placemark><name>{r.site_id}</name><description>{desc}</description>"
                      f"<MultiGeometry><Point><coordinates>{r.lon},{r.lat},0</coordinates></Point>{geo}"
                      "</MultiGeometry></Placemark>")
@@ -155,6 +171,7 @@ def write_kml(s: gpd.GeoDataFrame, path: Path) -> None:
 
 def precision(path: Path) -> pd.DataFrame:
     s = pd.read_csv(path)
+    s["verdict"] = s.verdict.astype(str).str.strip().str.lower()
     s = s[s.verdict.isin(["unchanged", "changed"])]
     rows = []
     for key, g in [*s.groupby("rule"), ("all", s)]:

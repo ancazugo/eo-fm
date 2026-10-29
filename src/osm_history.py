@@ -149,6 +149,11 @@ def _extract_chunk(out: Path, region: int, names: list[str]) -> str:
 def extract(args) -> None:
     out = args.root / "extracts"
     (out / "pbf").mkdir(parents=True, exist_ok=True)
+    clusters_ = pd.read_csv(out / "clusters.csv").cluster
+    if all((out / "pbf" / f"{n}.osh.pbf").exists() for n in clusters_):
+        # the planet and the intermediate cuts may be deleted once every cluster is cut
+        logger.info(f"all {len(clusters_):,} cluster extracts exist; nothing to cut")
+        return
     labelled = out / "labelled_areas.osh.pbf"
     if not labelled.exists():
         geoms = [shapely.geometry.shape(json.loads(f.read_text())["geometry"])

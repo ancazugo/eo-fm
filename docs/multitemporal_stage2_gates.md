@@ -148,3 +148,49 @@ Re-fetching the stage-1 windows whole would have cost 9.6 TB.
   likely more than the ≤ 0.01 test-B κ that open decision 7 allows, so it is not
   adopted. The temporal training rungs (S2.3 R4/R4b) attack the same drift from the
   model side instead.
+
+## S2.3 — Temporal training rungs (running since 2026-10-29)
+
+The user decided to start S2.3 while the S2.1 manual check is pending. The rules run
+with the thresholds above: R1, R3, and R2 at 0.95.
+
+**Data.**
+- `src/build_extended_labels.py` copies each extended *training* unit's stage-1 label
+  pixels onto its `ext_*` window in every extra valid year:
+  - a pure pixel copy on the shared zone lattice;
+  - weights, veto and sets unchanged;
+  - R1 eroded 2 px;
+  - every labelled pixel under the footprint, whichever polygon it came from.
+- Result: 35,261 units, 17,747 windows, 225 M px. 89.8% of unit-years got pixels.
+  - So2Sat units all get pixels.
+  - WUDAPT R1 22%, R2 55% and R3 51% are empty, because stage-1 v5 left those areas
+    unlabelled (consensus conflict, the set gate, or WUDAPT not admitted inside a
+    non-sparse So2Sat city). Nothing is invented for them.
+- `datasets/multisource_seg.py build-index-ext` → `label_index_ext`:
+  - 38,183 train windows = the 20,436 stage-1 ones + 17,747 `ext_`;
+  - val/test linked from the stage-1 index, so scoring is identical;
+  - stage-1 class frequencies;
+  - AOI sizes from the stage-1 windows only.
+- Each anchor carries `w` = 1/(year-windows of its pid), and the sampler draws ∝ `w`. A
+  unit keeps its stage-1 sampling mass, spread uniformly over its valid years
+  (`test_sampler_anchor_weights_spread_a_unit_over_its_years`).
+- **R4b** (`--consistency-lambda 0.3`):
+  - Each crop of a multi-year pid (24,411 pids) also reads the same lattice crop in
+    another of its years. On real crops, the median cosine distance is 0.055 aligned
+    vs 0.181 when shifted by 8 px.
+  - Symmetric KL between the two predictions on the stable unit's pixels, label-free in
+    the second year.
+  - *Deviation:* the plan says "stable pixels with no label in the drawn year". In this
+    construction every stable unit pixel is labelled in all its valid years, so the term
+    is applied to the stable pixels themselves. λ 0.3 is unswept.
+
+**Runs** (`run_multitemporal_s23.sh`, tmux `s23_chain`):
+- `s23-r4-unet-small-s{0,1,2}` and `s23-r4b-unet-small-s{0,1,2}`, with the R2 recipe
+  otherwise;
+- their 3-seed ensembles `s23-{r4,r4b}-ens3`;
+- the stable-site flip rate of R2 / R4 / R4b on the **same OSM-stable val/test units**
+  (5,357 exist, ≤ 400 per region sampled). Training never sees them in other years.
+
+Report: `src/diagnostics/s23_report.py` → `diagnostics/multitemporal_s23/report.md`.
+**Keep rule:** as stage 1 (test A, test B) and judged on the flip rate; a rung may be
+kept for temporal stability at equal accuracy.
