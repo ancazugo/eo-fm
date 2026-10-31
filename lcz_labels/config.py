@@ -241,9 +241,13 @@ class ChangeMaskParams(BaseModel):
     r2_area_ratio_boosted: float = 0.90    # heritage tags / start_date < r2_old_before
     r2_old_before: int = 2000
     r2_min_buildings: int = 5              # completeness floor, first-year count in zone
+    # GATE S2.1 (manual check, 2026-10-31): LCZ 9/10 precision 0.79/0.71 -> R2 on LCZ 1-8 only
+    r2_classes: list[int] = Field(default_factory=lambda: list(range(1, 9)))
     r2_heritage_cover_min: float = 0.5     # zone fraction inside a heritage area -> boosted
     # R3 stable large land use (park, cemetery, aerodrome, industrial)
     r3_min_ha: float = 10.0
+    # GATE S2.1: industrial land use 49/56 = 0.875 (OSM not updated after rebuilds) -> dropped
+    r3_kinds: list[str] = Field(default_factory=lambda: ["park", "cemetery", "aerodrome"])
     r3_cover_min: float = 0.8              # zone fraction inside the land-use polygon
     r3_iou_min: float = 0.9
     # R4 abstain: first-year count < ratio x last-year count in the surrounding cell

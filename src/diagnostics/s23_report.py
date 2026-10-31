@@ -21,7 +21,13 @@ REPO = Path(__file__).resolve().parents[2]
 DATA_DIR = Path(os.environ.get("DATA_DIR", "/maps/acz25/phd-thesis-data"))
 RUNS = DATA_DIR / "output/lcz_multitemporal/seg_runs"
 OUT = REPO / "diagnostics/multitemporal_s23"
-RUNGS = {"R2": ("s13b-r2", "s14-r2-ens3"), "R4": ("s23-r4", "s23-r4-ens3"), "R4b": ("s23-r4b", "s23-r4b-ens3")}
+# rung: (seed-run prefix, ensemble run, flips dir). v2 = rules tightened at GATE S2.1 (R1 + embedding
+# veto, R2 on LCZ 1-8, R3 without industrial); R4b λ in the name (0.3 for the first round).
+RUNGS = {"R2": ("s13b-r2", "s14-r2-ens3", "r2"), "R4": ("s23-r4", "s23-r4-ens3", "r4"),
+         "R4b λ0.3": ("s23-r4b", "s23-r4b-ens3", "r4b"),
+         "R4 v2": ("s23v2-r4", "s23v2-r4-ens3", "v2_r4"),
+         "R4b v2 λ0.1": ("s23v2-r4b0.1", "s23v2-r4b0.1-ens3", "v2_r4b0.1"),
+         "R4b v2 λ0.03": ("s23v2-r4b0.03", "s23v2-r4b0.03-ens3", "v2_r4b0.03")}
 KEYS = ["test_B_city_kappa", "test_B_kappa", "test_A_kappa", "val_tta_kappa_w", "val_A_kappa_w"]
 
 
@@ -30,8 +36,8 @@ def metrics(name: str) -> dict:
     return json.loads(f.read_text()) if f.exists() else {}
 
 
-def flips(rung: str) -> dict:
-    d = OUT / f"flips_{rung.lower()}"
+def flips(tag: str) -> dict:
+    d = OUT / f"flips_{tag}"
     if not (d / "flips.csv").exists():
         return {}
     f = pd.read_csv(d / "flips.csv")
@@ -48,7 +54,7 @@ def flips(rung: str) -> dict:
 
 def main() -> None:
     rows = []
-    for rung, (prefix, ens) in RUNGS.items():
+    for rung, (prefix, ens, tag) in RUNGS.items():
         seeds = [metrics(f"{prefix}-unet-small-s{s}") for s in range(3)]
         seeds = [m for m in seeds if m]
         row = {"rung": rung, "seeds": len(seeds)}
@@ -59,7 +65,7 @@ def main() -> None:
         e = metrics(ens)
         row["ens test_B_city_kappa"] = e.get("test_B_city_kappa", np.nan)
         row["ens test_A_kappa"] = e.get("test_A_kappa", np.nan)
-        row.update({f"ens {k}": v for k, v in flips(rung).items()})
+        row.update({f"ens {k}": v for k, v in flips(tag).items()})
         rows.append(row)
     df = pd.DataFrame(rows).set_index("rung")
     acc = df[[c for c in df if not c.startswith("ens ") and c != "seeds"]]

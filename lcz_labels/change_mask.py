@@ -15,11 +15,12 @@ else -- mapping growth is still not urban growth, and is never read as change:
   zones only; the label is valid 2017-2025, eroded by ``r1_erode_px``.
 * **R2 old fabric** -- first-year building area >= 0.95 (0.90 when boosted by a
   heritage tag/area or ``start_date`` < 2000) x last-year area, no building
-  deleted, and at least ``r2_min_buildings`` mapped in the first year. Built
-  classes (1-10) only.
-* **R3 stable large land use** -- the zone lies in a park, cemetery, aerodrome or
-  industrial polygon of >= 10 ha whose geometry kept IoU >= 0.9, with no building
-  added or deleted in the zone.
+  deleted, and at least ``r2_min_buildings`` mapped in the first year. Classes
+  ``r2_classes`` only (LCZ 1-8: 9 sparsely built and 10 heavy industry failed the
+  GATE S2.1 manual check, 0.79 / 0.71).
+* **R3 stable large land use** -- the zone lies in a polygon of ``r3_kinds`` (park,
+  cemetery, aerodrome; industrial failed the check at 0.875) of >= 10 ha whose
+  geometry kept IoU >= 0.9, with no building added or deleted in the zone.
 * **R4 abstain** -- in the surrounding ~1 km cell the first year has < 0.8 x the
   last year's buildings: OSM was not complete, so R2/R3 cannot be read. R1 does
   not depend on building completeness and is not affected.
@@ -218,7 +219,7 @@ def osm_stability(units: gpd.GeoDataFrame, first: gpd.GeoDataFrame | None,
                                / shapely.area(shapely.union(w0[both], w1[both])))
 
     # R3: the last-year land-use polygon holding most of the zone, matched by id
-    lu1 = k1["landuse"][k1["landuse"].area >= p.r3_min_ha * 1e4]
+    lu1 = k1["landuse"][(k1["landuse"].area >= p.r3_min_ha * 1e4) & k1["landuse"].kind.isin(p.r3_kinds)]
     lu0 = k0["landuse"].drop_duplicates("key").set_index("key")
     lu_kind = np.full(n, "", dtype=object)
     lu_cover, lu_ha, lu_iou = np.zeros(n), np.zeros(n), np.zeros(n)
@@ -237,7 +238,7 @@ def osm_stability(units: gpd.GeoDataFrame, first: gpd.GeoDataFrame | None,
                                / shapely.area(shapely.union(geom0, geom1[has0])))
 
     is_water = cls == WATER if cls is not None else np.ones(n, bool)
-    is_built = np.isin(cls, BUILT) if cls is not None else np.ones(n, bool)
+    is_built = np.isin(cls, p.r2_classes) if cls is not None else np.ones(n, bool)
     ratio = np.where(boosted, p.r2_area_ratio_boosted, p.r2_area_ratio)
     r1 = (is_water & (water_cover0 >= p.r1_cover_min) & (water_cover1 >= p.r1_cover_min)
           & (water_iou >= p.r1_iou_min))

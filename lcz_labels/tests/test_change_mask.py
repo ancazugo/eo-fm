@@ -152,3 +152,14 @@ def test_source_years_are_always_kept():
     z = zone(6).assign(source_years=year_bits([2017, 2018], 2017))
     r = osm_stability(z, None, None, P).iloc[0]
     assert r.valid_years == year_bits([2017, 2018], 2017)
+
+
+def test_r2_skips_sparse_and_industrial_classes():
+    assert run(zone(9), houses(6), houses(6)).rule == ""
+    assert run(zone(10), houses(6), houses(6)).rule == ""
+    assert run(zone(8), houses(6), houses(6)).rule == "R2"
+
+
+def test_industrial_land_use_does_not_propagate():
+    r = run(zone(8), [(PARK, 7, {"landuse": "industrial"})], [(PARK, 7, {"landuse": "industrial"})])
+    assert r.rule != "R3" and r.lu_kind == ""

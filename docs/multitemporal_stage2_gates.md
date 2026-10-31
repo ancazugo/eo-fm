@@ -258,3 +258,23 @@ units (≤ 400 per region), none of them trained on in other years.
     pairs (26,842 of 35,261 extended units). It likely pulls predictions toward a
     temporal mean that suits WUDAPT but not the So2Sat test cities.
   - A smaller λ is the obvious next step.
+
+## GATE S2.1 — decided (user, 2026-10-31): tightened rules
+
+Decision: R1 + embedding veto at p95, R2 on LCZ 1–8 (`r2_classes`), R3 for
+park/cemetery/aerodrome only (`r3_kinds`); R2 ratio stays at 0.95. Applied as follows:
+
+- `labels/stability_v2.parquet`: R2 23,757 units (from 27,743) and R3 1,236 (from 2,975).
+- `src/stability_veto.py` sets the p95 threshold over all R1 units at 0.280 and vetoes 615
+  of 12,307 (5.0%; rule `R1x`, source years only).
+- 6.6% of all units are now extended.
+
+Rebuilt from that table: `labels_ext_v2` (30,360 training units, 188.5 M px, 14,833
+windows; no new download) → `label_index_ext_v2`.
+
+**S2.3 round 2** (`run_multitemporal_s23v2.sh`, tmux `s23v2_chain2`, started 15:43):
+- R4 v2, and R4b v2 at λ 0.1 and 0.03, 3 seeds each;
+- their ensembles;
+- the flip rate on the same stable val/test units as round 1.
+
+The report (`s23_report.py`) shows rounds 1 and 2 together.
