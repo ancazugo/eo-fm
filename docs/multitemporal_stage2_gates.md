@@ -194,3 +194,67 @@ with the thresholds above: R1, R3, and R2 at 0.95.
 Report: `src/diagnostics/s23_report.py` → `diagnostics/multitemporal_s23/report.md`.
 **Keep rule:** as stage 1 (test A, test B) and judged on the flip rate; a rung may be
 kept for temporal stability at equal accuracy.
+
+## GATE S2.1 — manual check result (2026-10-31)
+
+The user labelled all 294 sites (`diagnostics/multitemporal_s21/manual_sample_labelled.csv`):
+273 unchanged, 21 changed, 0 can't tell. Image pairs were mostly 2016–17 against 2025–26,
+which is stricter than the 2017/2024 asked for.
+
+*Incident:* `s21_report.py --precision` regenerated `manual_sample.csv` before reading it
+and wiped the labelled sheet. The verdicts were rebuilt exactly from the session log:
+- the 21 changed sites with their dates and notes, and the per-rule counts, had been
+  printed, and they match;
+- the imagery dates of 268 unchanged rows are lost.
+
+The report now never overwrites a sheet that holds verdicts.
+
+| rule | n | precision | Wilson 95% CI | target |
+|---|---|---|---|---|
+| R1 water | 100 | 0.930 | 0.863–0.966 | ≥ 0.95: **missed** |
+| R2 old fabric | 100 | 0.930 | 0.863–0.966 | ≥ 0.90: met |
+| R3 large land use | 94 | 0.926 | 0.854–0.963 | ≥ 0.90: met |
+
+Where the failures are:
+
+- **R3:** all 7 are `industrial`, where buildings were added or demolished but OSM was not
+  updated (49/56 = 0.875). Park, cemetery and aerodrome: 38/38 = 1.00.
+- **R2:** 5 of 7 are LCZ 9 sparsely built (11/14) or 10 heavy industry (5/7), where OSM
+  building completeness is weakest. Without LCZ 9/10: 77/79 = 0.975.
+- **R1:** water-level dynamics (drained, filled, reclaimed). OSM keeps the polygon, so the
+  OSM inputs cannot separate them: failing sites have cover ≈ 1.0 and IoU 1.0, and
+  stricter thresholds stay at 0.93–0.94.
+  - The plan's optional **embedding veto** does separate them. It vetoes a site whose
+    max-over-years median cosine distance to its label-year embedding exceeds the p95 of
+    800 *other* R1 units (0.302).
+  - It vetoes 5% of R1 units, catches 4 of the 7 failures, and gives precision
+    **0.968** (n = 94).
+
+These three tightenings are chosen on the check itself (the veto threshold is not), so
+their precisions are optimistic. Together they keep ~36,700 of the 43,025 extended units
+(85%):
+- R2 loses 14% (3,986 units);
+- R3 loses 59% (1,745 units);
+- R1 loses ~5%.
+
+**Proposed decision (the user's):** R1 + embedding veto at p95, R2 for LCZ 1–8 at ratio
+0.95, R3 for park/cemetery/aerodrome only.
+
+## S2.3 — readout (rules as run: before the GATE S2.1 tightening)
+
+`diagnostics/multitemporal_s23/report.md`. Flip rates are on 2,236 OSM-stable val/test
+units (≤ 400 per region), none of them trained on in other years.
+
+| | test B city κ | test A κ | ensemble test B / A | flip rate | any change 2018–25 | stable-site acc |
+|---|---|---|---|---|---|---|
+| R2 | 0.530 ± 0.007 | 0.654 ± 0.018 | 0.549 / 0.675 | 0.100 | 25.6% | 0.738 |
+| R4 | 0.536 ± 0.006 | 0.647 ± 0.028 | 0.559 / 0.666 | 0.096 | 24.9% | 0.734 |
+| R4b (λ 0.3) | 0.527 ± 0.017 | 0.587 ± 0.022 | 0.559 / 0.616 | 0.077 | 20.4% | 0.729 |
+
+- **R4:** equal accuracy, within seed noise (test B +0.006, test A −0.007), and 4% fewer
+  flips. Marginal, but keepable under "temporal stability at equal accuracy".
+- **R4b at λ 0.3: not kept.** It removes 24% of the flips, but test A drops 0.067.
+  - The consistency term has no So2Sat-specific target, yet So2Sat units are 76% of the
+    pairs (26,842 of 35,261 extended units). It likely pulls predictions toward a
+    temporal mean that suits WUDAPT but not the So2Sat test cities.
+  - A smaller λ is the obvious next step.
