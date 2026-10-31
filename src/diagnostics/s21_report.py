@@ -147,7 +147,7 @@ def manual_sample(st: pd.DataFrame, total: int, per_cell: int, seed: int) -> gpd
     s["imagery_years"] = ""      # the two image dates actually compared, e.g. 2017-03/2024-08
     s["notes"] = ""
     return s[["site_id", "rule", "region", "aoi", "lcz", "label_year", "lon", "lat", "google_maps",
-              "check", "verdict", "imagery_years", "notes", "geometry"]]
+              "check", "verdict", "imagery_years", "notes", "fp_row", "geometry"]]
 
 
 def write_kml(s: gpd.GeoDataFrame, path: Path) -> None:
@@ -234,8 +234,14 @@ def main() -> None:
               f"{SAME_YEAR_AGREEMENT:.2f}.", "", md(by), "", "By region (size / agreement):", "", md(reg), ""]
 
     sample = manual_sample(st, args.sample_total, args.sample_per_cell, args.seed)
-    sample.drop(columns="geometry").to_csv(args.out / "manual_sample.csv", index=False)
-    write_kml(sample, args.out / "manual_sample.kml")
+    csv = args.out / "manual_sample.csv"
+    labelled = csv.exists() and pd.read_csv(csv).verdict.notna().any()
+    if labelled or args.precision:
+        # never overwrite a sheet someone has labelled (this once wiped a finished check)
+        print(f"kept {csv}: it holds verdicts or --precision was given")
+    else:
+        sample.drop(columns="geometry").to_csv(csv, index=False)
+        write_kml(sample, args.out / "manual_sample.kml")
     lines += ["## 7. Manual-check sample", "",
               f"{len(sample)} sites in `manual_sample.csv` / `.kml` (rule × region strata, ≥ "
               f"{args.sample_per_cell} each where units exist). Label each in Google Earth historical "
