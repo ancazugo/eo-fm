@@ -1907,3 +1907,8 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   - R4b λ 0.3: test A −0.059, not kept.
   - Year jitter alone does not cut flips; only the consistency term does.
   - Candidate: R4b v2 λ 0.1, to be decided against R2 on HMM-smoothed series in S2.4.
+- **S2.4 HMM sweep on label units, 2026-11-01** (`diagnostics/multitemporal_s24/report.md`):
+  - **Plan stay range 0.95–0.99 kills all change** (0/21 verified changes survive). The revisit pairs cannot rank settings: raw recall 0.24 vs 0.175 false.
+  - **Pick: built → bare "clearing" moves + stay 0.5.** For R4b, stable units ever changing go 0.215 → 0.012 at equal accuracy (0.726); verified changes 4/21 kept, 0/273 false (R2: 2/273).
+  - Fixed an LCZ-1 row-normalisation bug that let paths launder implausible moves.
+  - Maps for both models launched; the stay can be re-decoded from the saved probabilities.

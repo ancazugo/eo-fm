@@ -13,7 +13,9 @@ probability ``stay`` and spreads ``1 - stay`` over *plausible* moves only:
   S2.1 manual check found drained and filled lakes).
 
 De-urbanisation (built -> natural) and other reversals get ``eps`` of the off-diagonal
-mass: possible, never favoured. Emission probabilities stand in for likelihoods
+mass: possible, never favoured. ``clearing=True`` also makes built -> bare (E, F)
+plausible: demolition leaves bare ground before anything is rebuilt, and 3 of the ~6
+class-level changes in the S2.1 manual check were exactly that. Emission probabilities stand in for likelihoods
 (posterior / uniform prior), as usual for hybrid HMMs.
 """
 
@@ -29,9 +31,14 @@ _UP = {                                # plausible moves between built classes (
 }
 
 
-def plausible_moves() -> np.ndarray:
+BARE = [15, 16]                        # E bare rock / paved, F bare soil / sand
+
+
+def plausible_moves(clearing: bool = False) -> np.ndarray:
     """``(17, 17)`` bool, [from, to] (0-based): the moves that get the off-diagonal mass."""
     m = np.zeros((N_LCZ, N_LCZ), bool)
+    if clearing:
+        m[:10, [b - 1 for b in BARE]] = True               # built -> bare (demolition)
     for a, tos in _UP.items():
         m[a - 1, [t - 1 for t in tos]] = True
     for a in NATURAL:
@@ -40,19 +47,21 @@ def plausible_moves() -> np.ndarray:
     return m
 
 
-def transition_matrix(stay: float, eps: float = 1e-3) -> np.ndarray:
-    """Row-stochastic ``(17, 17)``: ``stay`` on the diagonal, ``1 - stay`` over the
-    plausible moves, ``eps`` (relative) on every other move."""
-    m = plausible_moves()
+def transition_matrix(stay: float, eps: float = 1e-3, clearing: bool = False) -> np.ndarray:
+    """Row-stochastic ``(17, 17)``: ``1 - stay`` shared over the plausible moves, ``eps``
+    of one such share on every other move, the rest on the diagonal (``~stay``). A class
+    with no plausible move (LCZ 1) keeps ~all its mass instead of spreading it evenly,
+    which would let a path launder an implausible move through it (8 -> 1 -> F)."""
+    m = plausible_moves(clearing)
     off = np.where(m, 1.0, eps)
     np.fill_diagonal(off, 0.0)
-    off /= off.sum(1, keepdims=True)
-    t = off * (1.0 - stay)
-    np.fill_diagonal(t, stay)
+    t = off * (1.0 - stay) / np.maximum(m.sum(1, keepdims=True), 1)
+    np.fill_diagonal(t, 1.0 - t.sum(1))
     return t
 
 
-def viterbi(probs: np.ndarray, stay: float, eps: float = 1e-3, floor: float = 1e-6) -> np.ndarray:
+def viterbi(probs: np.ndarray, stay: float, eps: float = 1e-3, floor: float = 1e-6,
+            clearing: bool = False) -> np.ndarray:
     """Most likely class path per cell.
 
     ``probs``: ``(T, K, N)`` yearly probabilities (``K`` = 17 classes, ``N`` cells); a
@@ -64,7 +73,7 @@ def viterbi(probs: np.ndarray, stay: float, eps: float = 1e-3, floor: float = 1e
     missing = p.sum(1, keepdims=True) <= 0
     p = np.where(missing, 1.0 / K, p)
     logp = np.log(np.maximum(p, floor))
-    logt = np.log(transition_matrix(stay, eps))           # [from, to]
+    logt = np.log(transition_matrix(stay, eps, clearing))           # [from, to]
     delta = logp[0] - np.log(K)
     back = np.zeros((T, K, N), np.int16)
     for t in range(1, T):

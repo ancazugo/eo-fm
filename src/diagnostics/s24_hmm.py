@@ -47,7 +47,10 @@ from utils.lcz_temporal import viterbi  # noqa: E402
 DATA_DIR = WROOT.parents[2]
 OUT = REPO / "diagnostics/multitemporal_s24"
 STAB_V2 = DATA_DIR / "output/lcz_multitemporal/labels/stability_v2.parquet"
-STAYS = (0.80, 0.90, 0.95, 0.97, 0.99)
+STAYS = (0.30, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95)
+# The user's S2.1 manual check (2026-10-31): 294 sites compared in imagery ~2016-17 vs
+# 2025-26, 21 changed / 273 unchanged -- the only verified change reference here.
+VERIFIED = OUT / "verified_sites.parquet"
 
 
 def cmd_units(args) -> None:
@@ -94,7 +97,9 @@ def cmd_series(args) -> None:
     st, _, _ = stable_units(400, 0, ["val", "test_B", "test_A"])                  # the S2.3 flip-rate units
     rev = pd.read_parquet(OUT / "revisit_units.parquet").fp_row.to_numpy()
     sets = [("stable", st.fp_row.to_numpy(), ["footprints_extend.parquet"]),
-            ("revisit", rev, ["footprints_rev.parquet"])]
+            ("revisit", rev, ["footprints_rev.parquet"]),
+            ("verified", pd.read_parquet(VERIFIED).fp_row.to_numpy(), ["footprints_extend.parquet"])]
+    sets = [x for x in sets if x[0] in args.sets]
     model, _ = load_seed_ensemble(args.runs, args.temperature)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(dev).eval()
@@ -130,11 +135,15 @@ def cmd_series(args) -> None:
                                            enumerate(pj[:, rr[ok], cc[ok]].mean(1))}})
             logger.info(f"  {name}: {min(s + args.chunk, len(rows)):,} / {len(rows):,} units")
     df = pd.DataFrame(out)
-    df.to_parquet(OUT / f"series_{args.tag}.parquet", index=False)
+    df.to_parquet(OUT / f"series_{args.tag}{_suffix(args.sets)}.parquet", index=False)
     logger.info(f"series_{args.tag}: {df.fp_row.nunique():,} units, {len(df):,} unit-years")
 
 
-def _paths(series: pd.DataFrame, stay: float | None) -> pd.DataFrame:
+def _suffix(sets) -> str:
+    return "" if set(sets) == {"stable", "revisit"} else "_" + "_".join(sets)
+
+
+def _paths(series: pd.DataFrame, stay: float | None, clearing: bool = False) -> pd.DataFrame:
     """Class per unit-year (1-based): argmax (stay None) or the Viterbi path."""
     pcols = [f"p{c:02d}" for c in range(1, 18)]
     units = np.sort(series.fp_row.unique())
@@ -142,20 +151,21 @@ def _paths(series: pd.DataFrame, stay: float | None) -> pd.DataFrame:
     ui = np.searchsorted(units, series.fp_row.to_numpy())
     yi = np.searchsorted(YEARS, series.year.to_numpy())
     vol[yi, :, ui] = series[pcols].to_numpy()
-    cls = (vol.argmax(1) if stay is None else viterbi(vol, stay)) + 1
+    cls = (vol.argmax(1) if stay is None else viterbi(vol, stay, clearing=clearing)) + 1
     have = vol.sum(1) > 0
     return pd.DataFrame(np.where(have, cls, 0), index=YEARS, columns=units).T
 
 
-def score(series: pd.DataFrame, pairs: pd.DataFrame, labels: pd.Series, stay: float | None) -> dict:
+def score(series: pd.DataFrame, pairs: pd.DataFrame, labels: pd.Series, stay: float | None,
+          clearing: bool = False) -> dict:
     st, rv = series[series.set == "stable"], series[series.set == "revisit"]
-    ps = _paths(st, stay)
+    ps = _paths(st, stay, clearing)
     a, b = ps.iloc[:, :-1].to_numpy(), ps.iloc[:, 1:].to_numpy()
     ok = (a > 0) & (b > 0)
     flips = (a != b)[ok].mean()
     lab = labels.loc[ps.index].to_numpy()[:, None]
     acc = ((ps.to_numpy() == lab) & (ps.to_numpy() > 0)).sum() / max((ps.to_numpy() > 0).sum(), 1)
-    pr = _paths(rv, stay)
+    pr = _paths(rv, stay, clearing)
     res = {"stay": "raw" if stay is None else stay, "stable_flip_rate": flips,
            "stable_any_change": float(((ps.nunique(axis=1) > 1)).mean()), "stable_acc": acc}
     for kind, g in pairs[pairs.fp_late.isin(pr.index)].groupby("kind"):
@@ -171,6 +181,15 @@ def score(series: pd.DataFrame, pairs: pd.DataFrame, labels: pd.Series, stay: fl
         else:
             res["false_change"] = moved
             res["n_unchanged"] = int(valid.sum())
+    vs = series[series.set == "verified"]
+    if len(vs):
+        pv = _paths(vs, stay, clearing)
+        ver = pd.read_parquet(VERIFIED).drop_duplicates("fp_row").set_index("fp_row").ok
+        moved = pd.Series([(r[r > 0][0] != r[r > 0][-1]) if (r > 0).sum() >= 2 else np.nan
+                           for r in pv.to_numpy()], index=pv.index)
+        ok = ver.reindex(pv.index)
+        res["verified_recall"] = float(moved[ok == 0].mean())       # changed on the ground, path moved
+        res["verified_false"] = float(moved[ok == 1].mean())        # unchanged on the ground, path moved
     return res
 
 
@@ -179,17 +198,23 @@ def cmd_sweep(args) -> None:
     labels = pd.read_parquet(WROOT / "footprints.parquet", columns=["class"])["class"]
     rows = []
     for tag in args.tags:
-        s = pd.read_parquet(OUT / f"series_{tag}.parquet")
-        for stay in (None, *STAYS):
-            rows.append({"model": tag, **score(s, pairs, labels, stay)})
+        s = pd.concat([pd.read_parquet(f) for f in sorted(OUT.glob(f"series_{tag}*.parquet"))])
+        rows.append({"model": tag, "moves": "-", **score(s, pairs, labels, None)})
+        for clearing in (False, True):
+            for stay in STAYS:
+                rows.append({"model": tag, "moves": "clearing" if clearing else "plan",
+                             **score(s, pairs, labels, stay, clearing)})
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "hmm_sweep.csv", index=False)
     lines = ["# S2.4 — HMM stay-probability sweep on label units", "",
              "Stable = OSM-stable val/test units (any change is spurious); revisit = WUDAPT val/test pairs "
              "labelled in two years (later polygon read 2018-2025). `change_recall` = the path changes "
              "class between the two label years on changed pairs; `change_correct` = and matches both "
-             "labels; `false_change` = it changes on unchanged pairs. raw = per-year argmax.", "",
-             df.set_index(["model", "stay"]).to_markdown(floatfmt=".3f"), ""]
+             "labels; `false_change` = it changes on unchanged pairs. `verified_recall` / "
+             "`verified_false` = the path differs between its first and last year on the 21 changed / "
+             "273 unchanged sites of the user's S2.1 imagery check. raw = per-year argmax. moves: "
+             "plan = the plan's plausible moves; clearing = + built -> bare (E, F).", "",
+             df.set_index(["model", "moves", "stay"]).to_markdown(floatfmt=".3f"), ""]
     (OUT / "report.md").write_text("\n".join(lines))
     print("\n".join(lines))
 
@@ -201,6 +226,7 @@ def main() -> None:
     u.add_argument("--unchanged", type=int, default=2000)
     s = sub.add_parser("series")
     s.add_argument("--tag", required=True)
+    s.add_argument("--sets", nargs="+", default=["stable", "revisit"], choices=["stable", "revisit", "verified"])
     s.add_argument("--runs", type=Path, nargs="+", required=True)
     s.add_argument("--temperature", type=float, default=1.0)
     s.add_argument("--chunk", type=int, default=128)

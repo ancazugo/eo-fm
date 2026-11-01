@@ -3,7 +3,9 @@
 Input: one AOI's ``<stem>_<year>_probs.tif`` from ``infer_roi.py --save-probs`` (the
 pooled per-class probabilities of the primary map, uint8 / 255). Every year shares one
 grid, because the bbox, CRS and resolution are fixed. Each cell's 2018-2025 series is
-decoded with ``utils.lcz_temporal.viterbi`` at ``--stay``.
+decoded with ``utils.lcz_temporal.viterbi`` at ``--stay`` (``--clearing`` also allows
+built -> bare, the S2.4 sweep's pick). The yearly probabilities are kept, so re-running
+this with another stay is seconds per AOI, not another GPU pass.
 
 Writes, beside the inputs:
 - ``<stem>_<year>_hmm.tif``: the smoothed class per year;
@@ -60,6 +62,7 @@ def main() -> None:
     ap.add_argument("--stem", type=Path, required=True, help="maps are <stem>_<year>_probs.tif")
     ap.add_argument("--years", default="2018-2025")
     ap.add_argument("--stay", type=float, default=0.95)
+    ap.add_argument("--clearing", action="store_true", help="also allow built -> bare (E, F)")
     ap.add_argument("--rows", type=int, default=256, help="rows decoded per chunk")
     args = ap.parse_args()
     years = _years(args.years)
@@ -86,9 +89,9 @@ def main() -> None:
         vol = np.stack(parts).astype(np.float32) / 255.0                  # (T, 17, h, W)
         have = vol.sum(1) > 0
         raw[:, r0:r1] = np.where(have, vol.argmax(1) + 1, 0)
-        path = viterbi(vol.reshape(len(years), 17, -1), args.stay).reshape(len(years), r1 - r0, W) + 1
+        path = viterbi(vol.reshape(len(years), 17, -1), args.stay, clearing=args.clearing).reshape(len(years), r1 - r0, W) + 1
         smooth[:, r0:r1] = np.where(have, path, 0)
-    stats = {"stay": args.stay, "years": years, "cells": int((raw > 0).all(0).sum()),
+    stats = {"stay": args.stay, "clearing": args.clearing, "years": years, "cells": int((raw > 0).all(0).sum()),
              "raw": flip_stats(raw, years), "hmm": flip_stats(smooth, years),
              "seconds": round(time.time() - t0, 1)}
     prof = {**profile, "count": 1, "dtype": "uint8", "nodata": 0, "compress": "deflate"}

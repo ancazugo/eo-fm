@@ -347,3 +347,52 @@ What remains in whole maps:
   0.22–1.37; 3/14 and 1/6 lines above p90).
   - Neither the embeddings show a cause (adjacent-pixel jump 0.97 / 1.06; mean signed
     offset 0.9 / 1.1 vs control) nor the output path (the block above).
+
+## S2.4 — HMM sweep on label units (2026-11-01)
+
+`src/diagnostics/s24_hmm.py` scores the HMM on unit series 2018–2025, without maps. It
+uses the calibrated 3-seed ensembles (R2 T 0.912, R4b v2 λ 0.1 T 0.776) and three
+reference sets:
+- **stable:** OSM-stable val/test units; any change there is spurious.
+- **revisit:** 1,118 changed and 1,996 unchanged WUDAPT label pairs.
+- **verified:** the 21 changed and 273 unchanged sites from the user's S2.1 imagery check.
+
+Full table: `diagnostics/multitemporal_s24/report.md`.
+
+| model | moves | stay | stable sites ever changing | stable acc | verified changed: path moves | verified unchanged: path moves |
+|---|---|---|---|---|---|---|
+| R2 | raw argmax | – | 0.252 | 0.738 | 9/21 | 29/273 |
+| R2 | plan | 0.5 | 0.019 | 0.737 | 3/21 | 3/273 |
+| R2 | clearing | 0.5 | 0.013 | 0.737 | 4/21 | 2/273 |
+| R4b | raw argmax | – | 0.215 | 0.721 | 10/21 | 19/273 |
+| R4b | plan | 0.5 | 0.015 | 0.725 | 2/21 | 1/273 |
+| **R4b** | **clearing** | **0.5** | **0.012** | **0.726** | **4/21** | **0/273** |
+| R4b | plan | 0.95 (plan range) | 0.005 | 0.727 | 0/21 | 0/273 |
+
+Findings:
+- **The plan's stay range (0.95–0.99) removes all change.** Even verified change leaves
+  0/21 sites moving. The sweep was extended down to stay 0.3.
+- **The revisit pairs cannot rank settings.** Even raw argmax moves on 24% of changed
+  pairs against 17.5% of unchanged ones. Their label differences are mostly annotator
+  disagreement, not change on the ground.
+- **Most "changed" verified sites do not change LCZ class.** About 15 of the 21 are
+  partial changes: part of a lake drained, or some new buildings. Roughly 6 are
+  class-level changes, and 3 of those are demolitions to bare ground (s21-189, -205,
+  -236). The plan gives built → natural near zero, so the HMM erased them.
+- **`clearing` adds built → E/F (demolition) as a plausible move.** It raises verified
+  recall at equal or lower false change, and it lowers the stable-site change rate.
+- **Bug fixed: LCZ 1 had no plausible move, so its off-diagonal mass was spread evenly.**
+  That let paths launder implausible moves through it (8 → 1 → F). Off-diagonal mass is
+  now shared per plausible move, with the remainder on the diagonal.
+- **The HMM is a consistency smoother, not a change detector.** Smoothing cuts spurious
+  change about 20× (stable units ever changing 0.215 → 0.012), at equal accuracy. It keeps
+  only strong, sustained changes (4/21; for example s21-008 drained lake G → D,
+  s21-082 filled G). Weak shifts confined to the last 1–2 years are lost.
+- **After smoothing, R4b's flip advantage over R2 is gone.** R4b keeps its edge on
+  verified sites (0/273 false vs 2/273), but its stable-unit accuracy is 1.1 points lower.
+  The maps run both.
+
+Choice for the GATE S2.4 maps: **clearing, stay 0.5**, for both models. The maps keep the
+yearly probabilities, so `temporal_maps.py` can re-decode any stay in seconds per AOI.
+Only the model choice costs GPU time. Runtime from the stage-1 maps is about 11 min per
+AOI-year, so about 22 h per model for 15 AOIs × 8 years. Both models run concurrently.

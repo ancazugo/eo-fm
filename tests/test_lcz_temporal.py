@@ -20,7 +20,8 @@ def onehot(seq, conf=0.6):
 
 def test_transition_rows_and_plausibility():
     t = transition_matrix(0.95)
-    assert np.allclose(t.sum(1), 1) and np.allclose(np.diag(t), 0.95)
+    assert np.allclose(t.sum(1), 1) and np.allclose(np.diag(t)[1:], 0.95, atol=1e-3)
+    assert t[0, 0] > 0.999                                     # LCZ 1 has no plausible move
     m = plausible_moves()
     assert m[13, 5] and m[5, 2] and m[8, 5]            # D -> 6, 6 -> 3 (open -> compact), 9 -> 6
     assert not m[2, 5] and not m[5, 13]                 # 3 -> 6 (compact -> open), 6 -> D (de-urbanisation)
@@ -48,3 +49,14 @@ def test_missing_years_carry_the_path():
     p = onehot([2, 2, 2, 2, 2, 2, 2, 2])
     p[3:5] = 0.0
     assert (viterbi(p, stay=0.9)[:, 0] + 1 == 2).all()
+
+
+def test_clearing_makes_demolition_to_bare_plausible():
+    plan, clear = plausible_moves(), plausible_moves(clearing=True)
+    assert not plan[7, 15] and clear[7, 15] and clear[0, 14]   # 8 -> F, 1 -> E
+    assert not clear[7, 10]                                    # 8 -> A stays a reversal
+    # an 8 -> F demolition seen for four years survives decoding only with clearing
+    p = np.full((8, 17, 1), 0.04)
+    p[:4, 7], p[4:, 15] = 0.3, 0.3
+    assert (viterbi(p, 0.5)[4:, 0] != 15).all()                # the plan moves never reach F
+    assert list(viterbi(p, 0.5, clearing=True)[:, 0]) == [7] * 4 + [15] * 4
