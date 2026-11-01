@@ -47,7 +47,7 @@ from infer_roi import (
     AGGREGATE_METHODS,
     REPROJECT_BAND_CHUNK,
     TileProbSource,
-    build_aggregate_volume,
+    core_volume,
     load_model_and_normalize,
     load_seed_runs,
 )
@@ -274,8 +274,8 @@ def main() -> None:
         for res_m, g in grids.items()
     }
 
-    for probs, tile_crs, tile_transform in source:
-        valid = (probs.sum(axis=0) > 0).astype(np.float32)
+    for probs, tile_crs, tile_transform, core in source:
+        valid = ((probs.sum(axis=0) > 0) & (core if core is not None else True)).astype(np.float32)
         for res_m, (transform, H, W, _) in grids.items():
             warp = dict(src_transform=tile_transform, src_crs=tile_crs,
                         dst_transform=transform, dst_crs=crs,
@@ -289,7 +289,7 @@ def main() -> None:
                 accum[(agg, res_m)][1] += mask_buf[0]
 
         for agg in args.aggregate:
-            vol = build_aggregate_volume(probs, agg, native_res_m, args.gaussian_sigma)
+            vol, _ = core_volume(probs, core, agg, native_res_m, args.gaussian_sigma)
             for res_m, (transform, H, W, _) in grids.items():
                 warp = dict(src_transform=tile_transform, src_crs=tile_crs,
                             dst_transform=transform, dst_crs=crs,

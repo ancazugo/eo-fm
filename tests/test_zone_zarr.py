@@ -248,8 +248,19 @@ def test_cell_cores_partition_the_lattice(store, env):
     assert np.flatnonzero(west[row]).max() + 1 == np.flatnonzero(east[row]).min()
 
 
+def test_aligned_starts_cover_the_core_on_a_shared_lattice():
+    from infer_roi import _aligned_starts
+
+    a = _aligned_starts(300, 64, 32, offset=5, core=(64, 236))
+    assert all((x + 5) % 32 == 0 for x in a)                   # on the lattice: no edge windows needed
+    assert a[0] <= 64 and a[-1] + 64 >= 236
+    b = _aligned_starts(300, 64, 32, offset=5, core=(0, 300))   # core at the array edge -> edge windows
+    assert b[0] == 0 and b[-1] == 300 - 64
+
+
 def test_tile_prob_source_is_seamless_across_cells(store, env):
-    """With the halo, predictions at a cell edge match one pass over the whole grid."""
+    """Lattice-aligned windows + a one-window halo: every core pixel equals one pass over
+    the whole grid on the same lattice, at the cell edge as everywhere else."""
     import torch
     from pyproj import Transformer
 
@@ -258,33 +269,42 @@ def test_tile_prob_source_is_seamless_across_cells(store, env):
     torch.manual_seed(0)
     model = torch.nn.Conv2d(N_BANDS, 17, 7, padding=3, bias=False)   # a local, shift-equivariant model
     full = np.nan_to_num(_dequantised(store, ti=0))
-    ref = _sliding_window_seg(model, full, 64, 32, torch.device("cpu"), 17, 64)
+    align = (int(round(-store["y0"] / PX)), int(round(store["x0"] / PX)))
+    ref = _sliding_window_seg(model, full, 64, 32, torch.device("cpu"), 17, 64, align=align)
 
-    e, _ = Transformer.from_crs("EPSG:4326", CRS, always_xy=True).transform(36.9, -1.25)
+    to_utm = Transformer.from_crs("EPSG:4326", CRS, always_xy=True)
+    e, _ = to_utm.transform(36.9, -1.25)
     edge = round((e - store["x0"]) / PX)                    # store column of lon 36.9
+    roi = (36.81, -1.29, 36.99, -1.21)
+    x0, y0, x1, y1 = to_utm.transform_bounds(*roi)
+    # compare >= 100 px inside the ROI: at its border the clip cuts the halo (ROI-edge effect, not a seam)
+    rc_lo = (round((store["y0"] - y1) / PX) + 100, round((x0 - store["x0"]) / PX) + 100)
+    rc_hi = (round((store["y0"] - y0) / PX) - 100, round((x1 - store["x0"]) / PX) - 100)
 
-    def edge_error(halo):
-        src = TileProbSource(model, "unet", "tesserav1.1_dclimate", env, (36.81, -1.29, 36.99, -1.21),
+    def errors(halo):
+        src = TileProbSource(model, "unet", "tesserav1.1_dclimate", env, roi,
                              year="2017", patch_size=64, overlap=32, batch_size=64,
                              device=torch.device("cpu"), margin_m=0.0, cell_halo_px=halo)
-        err, owners = 0.0, np.zeros(store["emb"].shape[2:], int)
-        for probs, _, t in src:
+        err_edge = err_all = 0.0
+        owners = np.zeros(store["emb"].shape[2:], int)
+        for probs, _, t, core in src:
             r0, c0 = round((store["y0"] - t.f) / PX), round((t.c - store["x0"]) / PX)
             h, w = probs.shape[1:]
-            ok = probs.sum(0) > 0
+            ok = (probs.sum(0) > 0) & (core if core is not None else True)
             owners[r0:r0 + h, c0:c0 + w] += ok
-            band = np.zeros_like(ok)
-            band[200:-200, max(0, edge - 4 - c0):max(0, edge + 4 - c0)] = True
-            d = np.abs(probs - ref[:, r0:r0 + h, c0:c0 + w])[:, ok & band]
-            err = max(err, float(d.max()) if d.size else 0.0)
-        return err, owners
+            rr, cc = np.arange(r0, r0 + h)[:, None], np.arange(c0, c0 + w)[None, :]
+            inner = (rr >= rc_lo[0]) & (rr < rc_hi[0]) & (cc >= rc_lo[1]) & (cc < rc_hi[1])
+            band = np.broadcast_to(np.abs(cc - edge) < 4, ok.shape)              # store columns at lon 36.9
+            d = np.abs(probs - ref[:, r0:r0 + h, c0:c0 + w]).max(0)
+            err_all = max(err_all, float(d[ok & inner].max(initial=0)))
+            err_edge = max(err_edge, float(d[ok & inner & band].max(initial=0)))
+        return err_edge, err_all, owners
 
-    err_halo, owners = edge_error(None)
-    err_alone, _ = edge_error(0)
+    err_edge, err_all, owners = errors(None)
+    alone_edge, _, _ = errors(0)
     assert owners.max() == 1                                # each pixel predicted by one cell only
-    # Windows sit at other offsets than in the reference pass, so blending differs by
-    # ~0.02 anywhere (interior max 0.017); a cell read alone is off by ~0.9 at its edge.
-    assert err_halo < 0.05 and err_alone > 0.5
+    assert err_edge < 1e-5 and err_all < 1e-5               # exact, up to float summation
+    assert alone_edge > 0.5                                 # a cell read alone is far off at its edge
 
 
 # ── OlmoEarth ────────────────────────────────────────────────────────────────

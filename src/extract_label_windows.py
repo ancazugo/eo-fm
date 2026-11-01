@@ -32,6 +32,12 @@ Three steps, each resumable:
     ``footprints_extend.parquet`` (``fp_row`` = the unit's row in ``footprints.parquet``);
     ``fetch --manifest windows_extend.parquet`` downloads them.
 
+``plan-years``  (stage 2, S2.4)
+    The same tight windows for any set of units (``--units``: a parquet with
+    ``fp_row``) in every year of ``--years`` they lack, under the id prefix
+    ``<tag>_`` -> ``windows_<tag>.parquet`` / ``footprints_<tag>.parquet``. S2.4
+    uses it for the revisit-pair polygons (change detection by the HMM).
+
 ``report``
     Valid-pixel coverage per AOI x year (whole window and labelled pixels),
     NaN vs +inf inside LCZ G labels, and labelled pixels near a zone edge.
@@ -298,6 +304,27 @@ def cmd_plan_extend(args) -> None:
     by = win.groupby("year").agg(windows=("window_id", "size"), GB=("bytes", lambda s: s.sum() / 1e9))
     logger.info(f"{len(st):,} extended units -> {len(win):,} window-years, {win.bytes.sum() / 1e12:.3f} TB\n"
                 + by.round(1).to_string())
+
+
+def cmd_plan_years(args) -> None:
+    out = args.out_root
+    rows = pd.read_parquet(args.units, columns=["fp_row"]).fp_row.unique()
+    fp = gpd.read_parquet(out / "footprints.parquet").iloc[rows]
+    fp = fp.drop(columns=["window_id", "zone", "buffer_m"]).assign(fp_row=rows)
+    wins, fps = [], []
+    for y in args.years or list(range(2018, 2026)):
+        g = fp[fp.year != y]                       # the unit's own label year is a stage-1 window
+        if g.empty:
+            continue
+        win, f = plan_windows(g.assign(year=int(y)))
+        win["window_id"], f["window_id"] = f"{args.tag}_" + win.window_id, f"{args.tag}_" + f.window_id
+        wins.append(win)
+        fps.append(f)
+    win = pd.concat(wins, ignore_index=True)
+    win.to_parquet(out / f"windows_{args.tag}.parquet", index=False)
+    gpd.GeoDataFrame(pd.concat(fps, ignore_index=True), crs=4326).to_parquet(out / f"footprints_{args.tag}.parquet")
+    logger.info(f"{len(rows):,} units -> {len(win):,} window-years, {win.bytes.sum() / 1e12:.3f} TB "
+                f"-> windows_{args.tag}.parquet")
 
 
 # ── fetch ────────────────────────────────────────────────────────────────────
@@ -596,6 +623,11 @@ def main() -> None:
     p.add_argument("--stability", type=Path,
                    default=DATA_DIR / "output/lcz_multitemporal/labels/stability.parquet")
     p.add_argument("--years", type=int, nargs="*", help="extra years to plan (default 2018-2025)")
+    p = sub.add_parser("plan-years")
+    p.add_argument("--out-root", type=Path, default=DATA_DIR / "input/GeoTessera/v1.1-dclimate_windows")
+    p.add_argument("--units", type=Path, required=True, help="parquet with an fp_row column")
+    p.add_argument("--tag", required=True, help="window id prefix and manifest suffix, e.g. rev")
+    p.add_argument("--years", type=int, nargs="*", help="default 2018-2025")
     for name in ("plan", "fetch", "report", "verify"):
         p = sub.add_parser(name)
         p.add_argument("--out-root", type=Path, default=DATA_DIR / "input/GeoTessera/v1.1-dclimate_windows")
@@ -631,8 +663,8 @@ def main() -> None:
         if name in ("report", "verify"):
             p.add_argument("--tag", default="all")
     args = ap.parse_args()
-    {"plan": cmd_plan, "plan-extend": cmd_plan_extend, "fetch": cmd_fetch, "report": cmd_report,
-     "verify": cmd_verify}[args.cmd](args)
+    {"plan": cmd_plan, "plan-extend": cmd_plan_extend, "plan-years": cmd_plan_years, "fetch": cmd_fetch,
+     "report": cmd_report, "verify": cmd_verify}[args.cmd](args)
 
 
 if __name__ == "__main__":

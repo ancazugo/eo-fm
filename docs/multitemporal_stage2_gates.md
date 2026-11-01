@@ -317,3 +317,33 @@ The seed means tell the same story:
 - Its 11% flip reduction is small next to the 20%+ of stable units that still change.
   The S2.4 HMM is the main remedy.
 - So take R2 and R4b v2 λ 0.1 both into S2.4 and decide on HMM-smoothed series.
+
+## S2.4 — seam fix, round 2 (2026-11-01)
+
+The half-window halo left a residual (median ratio 1.077). Its cause: each cell ran its
+own sliding-window grid, so a pixel at a cell edge was blended from different windows on
+either side. The fix:
+- the windows sit on the zone lattice (`_aligned_starts`);
+- the halo is one full window (128 px, about +20% compute), so every window touching a
+  core is available in both cells;
+- the per-class Gaussian pooling runs before the cut to the core (`core_volume`).
+
+The test `test_tile_prob_source_is_seamless_across_cells` now demands exactness: at the
+cell edge, every core pixel equals one pass over the whole grid to < 1e-5. A cell read
+alone is off by > 0.5.
+
+| Munich 2024, same 16-cell block | seam ratio (written 10 m map) |
+|---|---|
+| no halo | 1.078 |
+| half-window halo | 1.049 |
+| **aligned windows, one-window halo** | **1.000** |
+
+What remains in whole maps:
+- **UTM-zone boundaries:** 12°E in Munich at 2.03. Each zone's cells are predicted on
+  their own lattice and then reprojected, so the boundary keeps a seam. A cross-zone
+  merge would be needed; it is not done.
+- **A small excess on some other 0.1° lines** (within-zone median 1.10 Munich, 1.17
+  Surabaya), but mostly inside the scatter of the control lines (p10–p90 0.77–1.32 /
+  0.22–1.37; 3/14 and 1/6 lines above p90).
+  - Neither the embeddings show a cause (adjacent-pixel jump 0.97 / 1.06; mean signed
+    offset 0.9 / 1.1 vs control) nor the output path (the block above).

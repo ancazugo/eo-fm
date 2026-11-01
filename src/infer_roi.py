@@ -168,6 +168,27 @@ def _patch_positions(H: int, W: int, patch_size: int, stride: int) -> list[tuple
     return [(r, c) for r in rows for c in cols]
 
 
+def _aligned_starts(n: int, patch_size: int, stride: int, offset: int, core: tuple[int, int]) -> list[int]:
+    """Window starts along one axis on a grid fixed to an absolute lattice.
+
+    ``offset`` is the lattice index of pixel 0, so starts fall where
+    ``(start + offset) % stride == 0`` in every array cut from that lattice. Two
+    neighbouring cells then share their windows, and a pixel is blended from the
+    same windows whichever cell predicts it. Edge windows (not aligned) are added
+    only where the core ``[lo, hi)`` would otherwise be uncovered: a halo that
+    reaches ``stride`` past the core makes them unnecessary.
+    """
+    if n <= patch_size:
+        return [0]
+    lo, hi = core
+    starts = list(range((-offset) % stride, n - patch_size + 1, stride))
+    if not starts or starts[0] > lo:
+        starts.insert(0, 0)
+    if starts[-1] + patch_size < hi:
+        starts.append(n - patch_size)
+    return starts
+
+
 def _sliding_window_seg(
     model: nn.Module,
     arr: np.ndarray,
@@ -176,12 +197,18 @@ def _sliding_window_seg(
     device: torch.device,
     num_classes: int,
     batch_size: int,
+    align: tuple[int, int] | None = None,
+    core_box: tuple[int, int, int, int] | None = None,
 ) -> np.ndarray:
     """Run segmentation model with Hanning-blended sliding window.
 
     Args:
         model: U-Net (takes (B, C, H, W) → (B, num_classes, H, W)).
         arr: (C, H, W) float32 embedding.
+        align: lattice ``(row, col)`` of pixel (0, 0). Window positions then sit on
+            that lattice (``_aligned_starts``), so arrays cut from it with a halo
+            predict identically where they overlap; ``core_box`` = ``(r0, r1, c0,
+            c1)``, the pixels that must be covered (default all).
 
     Returns:
         (num_classes, H, W) float32 per-pixel softmax probabilities. Pixels no
@@ -205,7 +232,13 @@ def _sliding_window_seg(
     weight_sum = np.zeros((H_pad, W_pad), dtype=np.float32)
     hann = _hanning_2d(patch_size, patch_size)
 
-    positions = _patch_positions(H_pad, W_pad, patch_size, stride)
+    if align is None or pad_h or pad_w:
+        positions = _patch_positions(H_pad, W_pad, patch_size, stride)
+    else:
+        r0, r1, c0, c1 = core_box or (0, H_pad, 0, W_pad)
+        rows = _aligned_starts(H_pad, patch_size, stride, align[0], (r0, r1))
+        cols = _aligned_starts(W_pad, patch_size, stride, align[1], (c0, c1))
+        positions = [(r, c) for r in rows for c in cols]
     model.eval()
 
     with torch.no_grad():
@@ -317,9 +350,13 @@ class TileProbSource:
     Iterating twice re-runs the model; iterate once and fan out.
 
     Virtual zone-zarr cells (the streamed products) are read with a halo of
-    ``cell_halo_px`` neighbouring pixels (default: half a window) and keep only
-    their own 0.1° core: each cell opened alone left the windows at its edge with
-    one-sided context, a visible seam along every cell edge (GATE S1, 2026-10-28).
+    ``cell_halo_px`` neighbouring pixels (default: one window) and the sliding
+    windows sit on the zone lattice, so neighbouring cells blend every core pixel
+    from the same windows: seamless within a UTM zone. Each cell opened alone had
+    one-sided context at its edge (GATE S1, 2026-10-28), and a half-window halo
+    with per-cell window grids still left a ~8% seam excess (S2.4, 2026-11-01).
+    Each item carries the cell's ``core`` mask; aggregate the full ``probs``
+    (``core_volume``) before cutting to it, so pooling kernels see the halo too.
     """
 
     def __init__(
@@ -434,17 +471,19 @@ class TileProbSource:
             self.default_target_m = DEFAULT_SEG_TARGET_RES_M
 
         window_px = self.patch_size if self.is_seg else self.extract_px
-        self.cell_halo_px = window_px // 2 if cell_halo_px is None else cell_halo_px
+        self.cell_halo_px = window_px if cell_halo_px is None else cell_halo_px
         self.n_done = self.n_skip = 0
 
     def __len__(self) -> int:
         return len(self.matched_paths)
 
     def __iter__(self):
-        """Yield ``(probs, tile_crs, tile_transform)`` per covering tile.
+        """Yield ``(probs, tile_crs, tile_transform, core)`` per covering tile.
 
         ``probs`` is ``(num_classes, H, W)`` float32; pixels no window covered
-        are all-zero, so ``probs.sum(axis=0) > 0`` is the validity mask.
+        are all-zero, so ``probs.sum(axis=0) > 0`` is the validity mask. ``core``
+        is the bool ``(H, W)`` mask of the pixels this tile owns (its 0.1° cell;
+        the halo around it is context only), or None when all of them are.
         """
         self.n_done = self.n_skip = 0
         for i, tile_path in enumerate(self.matched_paths):
@@ -505,10 +544,21 @@ class TileProbSource:
                     arr = arr[:, iy, ix]
                     del iy, ix
 
+            core = align = box = None
+            if halo:
+                core = cell_core_mask(tile_path, tile_crs, tile_transform, arr.shape[1:])
+                rows, cols = np.flatnonzero(core.any(axis=1)), np.flatnonzero(core.any(axis=0))
+                if not len(rows):
+                    self.n_skip += 1
+                    continue
+                box = (int(rows[0]), int(rows[-1]) + 1, int(cols[0]), int(cols[-1]) + 1)
+                # lattice indices of pixel (0, 0): consistent across every cell of a zone
+                align = (int(round(tile_transform.f / tile_transform.e)),
+                         int(round(tile_transform.c / tile_transform.a)))
             if self.is_seg:
                 probs = _sliding_window_seg(
                     self.model, arr, self.patch_size, self.stride, self.device,
-                    self.num_classes, self.batch_size,
+                    self.num_classes, self.batch_size, align=align, core_box=box,
                 )
             else:
                 probs = _sliding_window_cls(
@@ -522,10 +572,8 @@ class TileProbSource:
             if nan_px is not None:
                 probs[:, nan_px] = 0.0
                 logger.info(f"  masked {nan_px.mean():.1%} non-finite px")
-            if halo:
-                probs[:, ~cell_core_mask(tile_path, tile_crs, tile_transform, probs.shape[1:])] = 0.0
             self.n_done += 1
-            yield probs, tile_crs, tile_transform
+            yield probs, tile_crs, tile_transform, core
 
         logger.info(f"Tiles processed: {self.n_done} done, {self.n_skip} skipped")
 
@@ -567,6 +615,22 @@ def build_aggregate_volume(
         )
     vol *= valid  # the kernel leaks mass into pixels no window covered
     return vol
+
+
+def core_volume(probs: np.ndarray, core: np.ndarray | None, aggregate: str, native_res_m: float,
+                sigma=None) -> tuple[np.ndarray, np.ndarray]:
+    """``(volume, valid)`` of one ``TileProbSource`` item, cut to the tile's core.
+
+    The aggregate is built on the full halo-wide probabilities first, so a pooling
+    kernel at the core edge sees the neighbouring cell's predictions instead of
+    zeros (the gaussian kernels differ per class, so zeros would bias the class).
+    """
+    vol = build_aggregate_volume(probs, aggregate, native_res_m, sigma)
+    valid = probs.sum(axis=0) > 0
+    if core is not None:
+        vol = vol * core
+        valid &= core
+    return vol, valid
 
 
 # ---------------------------------------------------------------------------
@@ -692,7 +756,7 @@ def infer_roi(
             probability volume of the primary map, uint8-scaled (value / 255),
             all-zero where the cell is nodata.
         cell_halo_px: Neighbouring pixels read around each virtual zone-zarr cell
-            (``None`` = half a window, 0 = the cell alone); see ``TileProbSource``.
+            (``None`` = one window, 0 = the cell alone); see ``TileProbSource``.
 
     Returns:
         Path to the saved GeoTIFF.
@@ -784,9 +848,10 @@ def infer_roi(
         logger.info(f"Native sidecar: {nat_H}×{nat_W} px @ {native_res:.8g} units/px")
 
     # ── Process each tile ─────────────────────────────────────────────────────
-    for probs, tile_crs, tile_transform in source:
-        valid = probs.sum(axis=0) > 0
-        vol = build_aggregate_volume(probs, aggregate, embedding_res_m, gaussian_sigma)
+    for probs, tile_crs, tile_transform, core in source:
+        vol, valid = core_volume(probs, core, aggregate, embedding_res_m, gaussian_sigma)
+        if core is not None:
+            probs = probs * core              # the sidecar and confidence below read it
 
         # Resampling.sum gives the exact sum of contributing source pixels per
         # output cell, so summing the volume AND the validity mask and dividing
@@ -1075,8 +1140,9 @@ def _parse_args() -> argparse.Namespace:
                         "(default: 200).")
     p.add_argument("--cell-halo-px", type=int, default=None,
                    help="Streamed (zone-zarr) products: pixels of the neighbouring cells "
-                        "read around each 0.1 deg cell for edge context (default: half a "
-                        "window; 0 = each cell alone, the pre-2026-10-29 behaviour).")
+                        "read around each 0.1 deg cell for edge context (default: one "
+                        "window, with lattice-aligned windows; 0 = each cell alone, the "
+                        "pre-2026-10-29 behaviour).")
     p.add_argument("--normalize", choices=["auto", "none", "channel"], default="auto",
                    help="Input normalisation. 'auto' (default) takes the mode and "
                         "statistics from the checkpoint and errors if it has none; "
