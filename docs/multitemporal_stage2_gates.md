@@ -278,3 +278,42 @@ windows; no new download) → `label_index_ext_v2`.
 - the flip rate on the same stable val/test units as round 1.
 
 The report (`s23_report.py`) shows rounds 1 and 2 together.
+
+## S2.3 — round 2 readout (2026-11-01)
+
+`diagnostics/multitemporal_s23/report.md`. Flip rates are on the same 2,236 OSM-stable
+val/test units as round 1. These are 3-seed ensembles (the map model) against R2:
+
+| rung | test B city κ | test A κ | flip rate | any change 2018–25 | stable-site acc |
+|---|---|---|---|---|---|
+| R2 | 0.549 | 0.675 | 0.100 | 25.6% | 0.738 |
+| R4 v2 | **0.566** (+0.018) | 0.666 (−0.009) | 0.110 (+10%) | 26.3% | 0.736 |
+| R4b v2 λ 0.1 | **0.563** (+0.015) | 0.662 (−0.013) | **0.089** (−11%) | **22.2%** (−13%) | 0.719 (−0.019) |
+| R4b v2 λ 0.03 | 0.550 (+0.002) | 0.662 (−0.013) | 0.090 (−11%) | 23.3% | 0.739 |
+| R4b v1 λ 0.3 | 0.559 | 0.616 (−0.059) | 0.077 (−24%) | 20.4% | 0.729 |
+
+The seed means tell the same story:
+- test B: R4 v2 0.542 ± 0.005 and R4b v2 λ 0.1 0.538 ± 0.005, against 0.530 ± 0.007;
+- test A: 0.632 ± 0.029 and 0.633 ± 0.020, against 0.654 ± 0.018, within the wide test-A spread;
+- R4b v2 λ 0.03: test B 0.517 ± 0.010, *below* R2.
+
+**Readout.**
+- **The tightened labels help test B.** R4 goes from +0.006 (round 1) to +0.012 (seed
+  mean) / +0.018 (ensemble).
+- **Year jitter alone does not make the model temporally stable:** R4 v2 flips 10% *more*
+  than R2.
+- **Only the consistency term reduces flips.** The trade-off in λ is monotone, and λ 0.1
+  is the knee:
+  - it keeps the test-B gain;
+  - it costs test A ~0.013 (within noise);
+  - it removes 11% of the flips and 13% of the units that ever change;
+  - but stable-site accuracy drops 0.019 (predictions held constant, sometimes constantly
+    wrong).
+- **No rung is a clear win on every criterion.**
+
+**Recommendation:**
+- R4b v2 λ 0.1 is the candidate yearly-map model under "kept for temporal stability at
+  equal accuracy". Test B is up, and test A is within noise.
+- Its 11% flip reduction is small next to the 20%+ of stable units that still change.
+  The S2.4 HMM is the main remedy.
+- So take R2 and R4b v2 λ 0.1 both into S2.4 and decide on HMM-smoothed series.

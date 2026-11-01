@@ -1897,3 +1897,13 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
     - cosine distance to 2018 goes 0.049 → 0.075, with the S1B step in 2022;
     - the stage-1 model flips 6–9% of stable units per year pair, and 20% at least once over 2018–25;
     - affine alignment onto 2018 cuts flips 15% but costs ~1.5 accuracy points; channel normalisation does nothing; neither is adopted.
+
+- **GATE S2.1 decided, 2026-10-31:**
+  - Manual check (294 sites): R1 0.930, R2 0.930, R3 0.926.
+  - Tightened: R1 + embedding veto (0.968), R2 on LCZ 1–8, R3 without industrial. 6.6% of units extended.
+- **S2.3 rounds 1+2, 2026-11-01** (3-seed ensembles vs R2: test B 0.549 / test A 0.675 / stable-site flip rate 0.100):
+  - R4 v2: 0.566 / 0.666 / 0.110.
+  - R4b v2 λ 0.1: 0.563 / 0.662 / 0.089, with stable-site acc −0.019.
+  - R4b λ 0.3: test A −0.059, not kept.
+  - Year jitter alone does not cut flips; only the consistency term does.
+  - Candidate: R4b v2 λ 0.1, to be decided against R2 on HMM-smoothed series in S2.4.
