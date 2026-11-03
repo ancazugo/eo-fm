@@ -11,10 +11,14 @@ per-year argmax, ``_hmm.tif`` = Viterbi path, ``_probs.tif`` = calibrated probab
 A unit's predicted class is the mode of the 100 m cells under it (its centroid cell if it
 covers none). Per AOI x model x year x {raw, hmm}: kappa and OA over all units, and over
 the units S2.1 (stability_v2) calls stable in that year; plus kappa at the label year.
+The paired per-year check scores the same units twice: the units S2.1 calls stable both in
+their evaluation year and in year y, on the evaluation-year map and on the year-y map, pooled
+per group (per-AOI stable sets are too small). Its delta is the plan's per-year accuracy check.
 The stay sensitivity re-decodes a cell subsample (every 3rd row and column) from the
 saved probabilities at several stays. Runtime per AOI-year comes from the chain logs.
 
-Writes ``diagnostics/multitemporal_s24/maps_{scores,flips,stays}.csv`` and ``maps_report.md``.
+Writes ``diagnostics/multitemporal_s24/maps_{scores,flips,stays,runtime}.csv``, the per-unit
+predictions ``maps_units.parquet`` and ``maps_report.md``.
 
 Example::
 
@@ -97,6 +101,27 @@ def _kappa(y: np.ndarray, p: np.ndarray) -> tuple[float, float, int]:
     return float(k), float((y == p).mean()), int(ok.sum())
 
 
+def group_of(aoi: str) -> str:
+    return "culture-10 (test A)" if aoi in CULTURE10 else "test B"
+
+
+def paired(units: pd.DataFrame) -> pd.DataFrame:
+    """Kappa on the evaluation-year map vs the year-y map, on units stable in both years."""
+    vy, ey = units.valid_years.to_numpy(), units.eval_year.to_numpy()
+    at_eval = units.lookup_eval.to_numpy()
+    rows = []
+    for yr in YEARS:
+        both = ((vy >> (ey - 2017)) & 1 == 1) & ((vy >> (yr - 2017)) & 1 == 1)
+        p_y = units[f"p{yr}"].to_numpy()
+        both &= (at_eval > 0) & (p_y > 0)
+        y = units["class"].to_numpy()[both]
+        k0, oa0, n = _kappa(y, at_eval[both])
+        k1, oa1, _ = _kappa(y, p_y[both])
+        rows.append({"year": yr, "n": n, "aois": units.aoi[both].nunique(),
+                     "kappa_eval": k0, "kappa_year": k1, "delta": k1 - k0})
+    return pd.DataFrame(rows)
+
+
 def stay_curve(stem: Path, step: int = 3) -> list[dict]:
     vol = []
     for y in YEARS:
@@ -133,7 +158,7 @@ def main() -> None:
     fp = gpd.read_parquet(FOOTPRINTS)
     stab = pd.read_parquet(STABILITY, columns=["fp_row", "valid_years", "rule"]).drop_duplicates("fp_row").set_index("fp_row")
     names = pd.read_csv(MAPS / args.models[0] / "aoi_list.tsv", sep="\t", header=None)[0].tolist()
-    scores, flips, stays = [], [], []
+    scores, flips, stays, unit_rows = [], [], [], []
     for name in names:
         units = aoi_units(name, fp, stab)
         stem_name = re.sub(r"[:/]", "_", name)
@@ -144,6 +169,11 @@ def main() -> None:
             y = units["class"].to_numpy()
             ey = np.searchsorted(YEARS, units.eval_year.to_numpy())
             for kind, P in preds.items():
+                unit_rows.append(pd.DataFrame({"aoi": name, "model": model, "kind": kind, "class": y,
+                                               "eval_year": units.eval_year.to_numpy(),
+                                               "valid_years": units.valid_years.to_numpy(),
+                                               "lookup_eval": P[ey, np.arange(len(units))],
+                                               **{f"p{yr}": P[t] for t, yr in enumerate(YEARS)}}))
                 k, oa, n = _kappa(y, P[ey, np.arange(len(units))])
                 scores.append({"aoi": name, "model": model, "kind": kind, "year": "label", "kappa": k, "oa": oa, "n": n})
                 for t, yr in enumerate(YEARS):
@@ -162,14 +192,15 @@ def main() -> None:
         print(f"{name}: {len(units)} units", flush=True)
     sc, fl, sy = pd.DataFrame(scores), pd.DataFrame(flips), pd.DataFrame(stays)
     rt = pd.concat([runtimes(m).assign(model=m) for m in args.models])
+    un = pd.concat(unit_rows, ignore_index=True)
+    un.to_parquet(OUT / "maps_units.parquet", index=False)
     for df, f in ((sc, "maps_scores.csv"), (fl, "maps_flips.csv"), (sy, "maps_stays.csv"), (rt, "maps_runtime.csv")):
         df.to_csv(OUT / f, index=False)
-    report(sc, fl, sy, rt, args.models)
+    report(sc, fl, sy, rt, un, args.models)
 
 
-def report(sc, fl, sy, rt, models) -> None:
-    group = lambda a: "culture-10 (test A)" if a in CULTURE10 else "test B"   # noqa: E731
-    sc["group"] = sc.aoi.map(group)
+def report(sc, fl, sy, rt, un, models) -> None:
+    sc["group"] = sc.aoi.map(group_of)
     L = ["# GATE S2.4 — yearly maps 2018-2025, raw vs HMM (clearing, stay 0.5)", "",
          "Units: So2Sat test-A patches (culture-10, label 2017, scored at 2018) and WUDAPT test-B "
          "polygons (scored at clip(label year, 2018, 2025)); a unit's class = mode of the 100 m "
@@ -180,12 +211,19 @@ def report(sc, fl, sy, rt, models) -> None:
     L += ["Mean over AOIs:", "", m.to_markdown(floatfmt=".3f"), ""]
     yr = sc[sc.year != "label"].copy()
     yr["year"] = yr.year.astype(int)
-    for col, title in (("kappa", "all units"), ("kappa_stable", "S2.1-stable units only")):
-        t = yr.pivot_table(index=["group", "model", "kind"], columns="year", values=col, aggfunc="mean")
-        L += [f"## Mean AOI kappa per map year, {title}", "",
-              "Labels are fixed, so on all units the curve mixes model drift with real change; "
-              "the stable-unit curve is the plan's per-year accuracy check (target: no year more "
-              "than ~0.03 below the label year).", "", t.to_markdown(floatfmt=".3f"), ""]
+    t = yr.pivot_table(index=["group", "model", "kind"], columns="year", values="kappa", aggfunc="mean")
+    L += ["## Mean AOI kappa per map year, all units", "",
+          "Labels are fixed, so this curve mixes model drift with real change.", "",
+          t.to_markdown(floatfmt=".3f"), ""]
+    pr = pd.concat([paired(g).assign(group=k[0], model=k[1], kind=k[2])
+                    for k, g in un.assign(group=un.aoi.map(group_of)).groupby(["group", "model", "kind"])])
+    pr.to_csv(OUT / "maps_paired.csv", index=False)
+    L += ["## Paired per-year check (plan target: delta >= -0.03)", "",
+          "Units S2.1 marks stable in both their evaluation year and year y, pooled per group; "
+          "kappa on the evaluation-year map vs on the year-y map, same units.", "",
+          pr.pivot_table(index=["group", "model", "kind"], columns="year", values="delta").to_markdown(floatfmt="+.3f"), "",
+          "Units (n) and AOIs behind each column:", "",
+          pr[(pr.kind == "raw")].pivot_table(index=["group", "model"], columns="year", values=["n", "aois"]).to_markdown(floatfmt=".0f"), ""]
     ch = sc[sc.year == 2025][["aoi", "model", "kind", "unit_any_change"]].pivot_table(
         index="aoi", columns=["model", "kind"], values="unit_any_change")
     L += ["## Units whose class ever changes 2018-2025", "", ch.to_markdown(floatfmt=".3f"), ""]

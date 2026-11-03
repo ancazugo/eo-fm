@@ -494,3 +494,35 @@ from the saved probabilities):
 3. Whether to replace the unusable stable-unit curve with a paired check: units stable in
    both the label year and year y, scored on both maps. This is a scorer change only and
    needs no GPU.
+
+## GATE S2.4 — decided (user, 2026-11-03)
+
+- **Model: R2** (`s14-r2-ens3-calib`, T 0.912). R4b's consistency term is not carried
+  forward.
+- **HMM: clearing moves, stay 0.5.** It is re-decodable from the saved `_probs.tif` if S2.5
+  argues for a lower stay.
+- **Per-year accuracy check:** the S2.1-stable-only curve is replaced by the paired check
+  in `s24_maps.py` (`maps_paired.csv`), which uses the same units on both maps.
+
+**Paired per-year check result** (`maps_paired.csv`): units S2.1 marks stable in both their
+evaluation year and year y, pooled per group. The table shows Δκ = κ(year-y map) −
+κ(evaluation-year map) on the same units. The target is Δκ ≥ −0.03.
+
+| | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|---|---|
+| culture-10 R2 raw | −0.053 | −0.017 | −0.025 | −0.012 | −0.049 | −0.028 | −0.019 |
+| culture-10 R4b raw | −0.086 | −0.059 | −0.040 | −0.079 | −0.112 | −0.129 | −0.119 |
+| test B R2 raw | −0.002 | −0.000 | −0.001 | −0.011 | −0.011 | −0.003 | +0.008 |
+| test B R4b raw | +0.002 | +0.000 | −0.003 | −0.007 | −0.009 | −0.006 | −0.034 |
+| R2 / R4b HMM (both groups) | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+- **Sample size.** Culture-10 has n = 1,452 units in 2019–21 and 938 in 2022–25, mostly
+  Munich and Mumbai. Nairobi has no stable units after 2018. Test B has n = 205–1,908
+  across 9–10 AOIs.
+- **Raw R2 fails the target only in culture-10, in 2019 and 2023.** These are the same
+  bad years as on all units. On test B, raw R2 passes in every year.
+- **Raw R4b drifts more than R2 on stable units:** −0.13 by 2024 in culture-10. This
+  supports the R2 choice.
+- **The HMM passes trivially.** No stable unit changes class along its path, so Δκ = 0.
+  This shows the HMM does not degrade stable ground. It says nothing about whether the
+  HMM detects real change; that is S2.5's change sample.

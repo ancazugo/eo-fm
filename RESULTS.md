@@ -1925,3 +1925,8 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   - **Runtime:** median 12.8 min per AOI-year (3.7–32 min, area-bound streaming); about 34 h per model.
   - Dortmund 2024/25 store timeouts had been masked by an rc-capture bug; fixed with a retry loop.
   - **Recommendation: R2 + HMM.** After smoothing, R4b's consistency term adds nothing and costs 0.2–0.7 kappa points.
+  - **Decided by the user 2026-11-03: R2 + HMM (clearing, stay 0.5).**
+  - **Paired per-year check**, on the same S2.1-stable units on both maps (target Δκ ≥ −0.03):
+    - HMM Δ = 0 every year: no stable unit flips.
+    - Raw R2: culture-10 −0.053 (2019) and −0.049 (2023); test B within ±0.011.
+    - Raw R4b drifts more: culture-10 down to −0.129 (2024).
