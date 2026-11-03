@@ -1,8 +1,9 @@
 """GATE S2.4: score the yearly maps 2018-2025, raw and HMM-smoothed (PLAN-multitemporal S2.4).
 
-Reads the maps of ``run_multitemporal_s24.sh`` (``maps/stage2/<model>/<stem>_<year>.tif`` =
-per-year argmax, ``_hmm.tif`` = Viterbi path, ``_probs.tif`` = calibrated probabilities,
-``_temporal.json``) and scores them against the test labels inside each AOI:
+Reads the maps of ``run_multitemporal_s24.sh`` (``maps/stage2/<model>/<stem>_<year>_raw.tif`` =
+per-year argmax, ``_hmm.tif`` = the smoothed path of ``temporal_maps.py``, ``_raw_probs.tif`` =
+calibrated probabilities, ``_temporal.json``) and scores them against the test labels inside
+each AOI:
 
 - the 5 culture-10 cities: So2Sat test-A patches (label year 2017, scored at 2018, the
   first dClimate year with full coverage);
@@ -15,7 +16,8 @@ The paired per-year check scores the same units twice: the units S2.1 calls stab
 their evaluation year and in year y, on the evaluation-year map and on the year-y map, pooled
 per group (per-AOI stable sets are too small). Its delta is the plan's per-year accuracy check.
 The stay sensitivity re-decodes a cell subsample (every 3rd row and column) from the
-saved probabilities at several stays. Runtime per AOI-year comes from the chain logs.
+saved probabilities at several stays, for the clearing and conservative move sets (before
+the minimum change patch, which needs the full map). Runtime per AOI-year comes from the chain logs.
 
 Writes ``diagnostics/multitemporal_s24/maps_{scores,flips,stays,runtime}.csv``, the per-unit
 predictions ``maps_units.parquet`` and ``maps_report.md``.
@@ -42,7 +44,7 @@ from sklearn.metrics import cohen_kappa_score
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
-from utils.lcz_temporal import viterbi  # noqa: E402
+from utils.lcz_temporal import MOVES, viterbi  # noqa: E402
 
 DATA = Path("/maps/acz25/phd-thesis-data")
 MT = DATA / "output/lcz_multitemporal"
@@ -53,7 +55,8 @@ LOGS = Path("/maps/acz25/logs/multitemporal")
 OUT = REPO / "diagnostics/multitemporal_s24"
 YEARS = list(range(2018, 2026))
 CULTURE10 = ["Nairobi", "Munich", "Mumbai", "Jakarta", "Santiago"]
-STAYS = (0.3, 0.5, 0.7, 0.9)
+STAYS = (0.3, 0.5, 0.7, 0.8, 0.9)
+CURVE_MOVES = ("clearing", "conservative")
 
 
 def aoi_units(name: str, fp: gpd.GeoDataFrame, stab: pd.DataFrame) -> gpd.GeoDataFrame:
@@ -125,7 +128,7 @@ def paired(units: pd.DataFrame) -> pd.DataFrame:
 def stay_curve(stem: Path, step: int = 3) -> list[dict]:
     vol = []
     for y in YEARS:
-        with rasterio.open(f"{stem}_{y}_probs.tif") as d:
+        with rasterio.open(f"{stem}_{y}_raw_probs.tif") as d:
             vol.append(d.read()[:, ::step, ::step].reshape(17, -1))
     vol = np.stack(vol).astype(np.float32) / 255.0
     have = (vol.sum(1) > 0).all(0)
@@ -133,10 +136,10 @@ def stay_curve(stem: Path, step: int = 3) -> list[dict]:
     rows = []
     raw = vol.argmax(1)
     rows.append({"stay": "raw", "any_change": float((np.diff(raw, axis=0) != 0).any(0).mean())})
-    for clearing in (False, True):
+    for moves in CURVE_MOVES:
         for s in STAYS:
-            p = viterbi(vol, s, clearing=clearing)
-            rows.append({"stay": s, "clearing": clearing,
+            p = viterbi(vol, s, **MOVES[moves])
+            rows.append({"stay": s, "moves": moves,
                          "any_change": float((np.diff(p, axis=0) != 0).any(0).mean()),
                          "net_change": float((p[0] != p[-1]).mean())})
     return rows
@@ -164,7 +167,7 @@ def main() -> None:
         stem_name = re.sub(r"[:/]", "_", name)
         for model in args.models:
             stem = MAPS / model / stem_name
-            preds = {kind: np.stack([unit_classes(units, Path(f"{stem}_{y}{'' if kind == 'raw' else '_hmm'}.tif"))
+            preds = {kind: np.stack([unit_classes(units, Path(f"{stem}_{y}_{kind}.tif"))
                                      for y in YEARS]) for kind in ("raw", "hmm")}
             y = units["class"].to_numpy()
             ey = np.searchsorted(YEARS, units.eval_year.to_numpy())
@@ -186,7 +189,8 @@ def main() -> None:
                 scores[-1]["unit_any_change"] = float(ch.any(0).mean())
             t = json.loads(Path(f"{stem}_temporal.json").read_text())
             flips.append({"aoi": name, "model": model, "cells": t["cells"],
-                          **{f"raw_{k}": v for k, v in t["raw"].items()}, **{f"hmm_{k}": v for k, v in t["hmm"].items()}})
+                          **{f"{kind}_{k}": v for kind in ("raw", "hmm", "raw_10m", "hmm_10m") for k, v in t.get(kind, {}).items()}})
+            settings = {k: t.get(k) for k in ("stay", "moves", "min_change_ha")}
             for r in stay_curve(stem):
                 stays.append({"aoi": name, "model": model, **r})
         print(f"{name}: {len(units)} units", flush=True)
@@ -196,12 +200,13 @@ def main() -> None:
     un.to_parquet(OUT / "maps_units.parquet", index=False)
     for df, f in ((sc, "maps_scores.csv"), (fl, "maps_flips.csv"), (sy, "maps_stays.csv"), (rt, "maps_runtime.csv")):
         df.to_csv(OUT / f, index=False)
-    report(sc, fl, sy, rt, un, args.models)
+    report(sc, fl, sy, rt, un, args.models, settings)
 
 
-def report(sc, fl, sy, rt, un, models) -> None:
+def report(sc, fl, sy, rt, un, models, settings) -> None:
     sc["group"] = sc.aoi.map(group_of)
-    L = ["# GATE S2.4 — yearly maps 2018-2025, raw vs HMM (clearing, stay 0.5)", "",
+    L = [f"# GATE S2.4 — yearly maps 2018-2025, raw vs HMM ({settings['moves']} moves, stay "
+         f"{settings['stay']}, change patches >= {settings['min_change_ha']} ha)", "",
          "Units: So2Sat test-A patches (culture-10, label 2017, scored at 2018) and WUDAPT test-B "
          "polygons (scored at clip(label year, 2018, 2025)); a unit's class = mode of the 100 m "
          "cells under it. 'stable' = units S2.1 (stability_v2) marks valid in that year.", ""]
@@ -227,11 +232,12 @@ def report(sc, fl, sy, rt, un, models) -> None:
     ch = sc[sc.year == 2025][["aoi", "model", "kind", "unit_any_change"]].pivot_table(
         index="aoi", columns=["model", "kind"], values="unit_any_change")
     L += ["## Units whose class ever changes 2018-2025", "", ch.to_markdown(floatfmt=".3f"), ""]
-    f = fl.set_index(["aoi", "model"])[["cells", "raw_mean_flip_rate", "hmm_mean_flip_rate", "raw_2021-2022",
-                                         "hmm_2021-2022", "raw_any_change", "hmm_any_change"]]
+    cols = ["cells", "raw_mean_flip_rate", "hmm_mean_flip_rate", "raw_2021-2022", "hmm_2021-2022",
+            "raw_any_change", "hmm_any_change", "raw_10m_any_change", "hmm_10m_any_change"]
+    f = fl.set_index(["aoi", "model"])[[c for c in cols if c in fl]]
     L += ["## Map cells: flip rate per year pair and share ever changing", "", f.to_markdown(floatfmt=".4f"), ""]
     s = sy.copy()
-    s["moves"] = np.where(s.stay.astype(str) == "raw", "-", np.where(s.clearing == True, "clearing", "plan"))  # noqa: E712
+    s["moves"] = np.where(s.stay.astype(str) == "raw", "-", s.moves)
     s = s.pivot_table(index=["moves", "stay"], columns="model", values="any_change", aggfunc="median")
     L += ["## Stay sensitivity: median over AOIs of the share of cells ever changing (1/9 cell subsample)",
           "", s.to_markdown(floatfmt=".4f"), ""]

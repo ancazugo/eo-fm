@@ -60,3 +60,24 @@ def test_clearing_makes_demolition_to_bare_plausible():
     p[:4, 7], p[4:, 15] = 0.3, 0.3
     assert (viterbi(p, 0.5)[4:, 0] != 15).all()                # the plan moves never reach F
     assert list(viterbi(p, 0.5, clearing=True)[:, 0]) == [7] * 4 + [15] * 4
+
+
+def test_conservative_moves_keep_only_large_changes():
+    from utils.lcz_temporal import MOVES
+    m = plausible_moves(**MOVES["conservative"])
+    assert m[13, 7] and m[15, 2] and m[7, 15]        # D -> 8, F -> 3 (expansion), 8 -> F (demolition)
+    assert not m[6, 2] and not m[5, 4] and not m[2, 1]   # 7 -> 3, 6 -> 5, 3 -> 2: Bechtel-similar
+    assert not m[12, 15] and not m[13, 15]           # B -> F, D -> F: natural swaps
+    assert m[16, 13] and m[13, 16]                   # G <-> D: water change is kept
+    t = transition_matrix(0.8, **MOVES["conservative"])
+    assert np.allclose(t.sum(1), 1) and np.allclose(np.diag(t), 0.8, atol=2e-3)
+
+
+def test_sustained_drift_between_similar_classes_is_not_change():
+    """Four years of 7 then four of 3 (similar classes): kept as change with the clearing
+    moves, smoothed to one class with the conservative ones (an implausible move still
+    happens on overwhelming evidence, so the evidence here is moderate)."""
+    from utils.lcz_temporal import MOVES
+    p = onehot([7] * 4 + [3] * 4, conf=0.3)
+    assert len(set(viterbi(p, 0.8, **MOVES["clearing"])[:, 0])) == 2
+    assert len(set(viterbi(p, 0.8, **MOVES["conservative"])[:, 0])) == 1

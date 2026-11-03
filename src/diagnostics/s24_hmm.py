@@ -42,12 +42,13 @@ for p in (str(SRC), str(REPO)):
         sys.path.insert(0, p)
 
 from diagnostics.s22_drift import WROOT, YEARS, read_unit, stable_units  # noqa: E402
-from utils.lcz_temporal import viterbi  # noqa: E402
+from utils.lcz_temporal import MOVES, viterbi  # noqa: E402
 
 DATA_DIR = WROOT.parents[2]
 OUT = REPO / "diagnostics/multitemporal_s24"
 STAB_V2 = DATA_DIR / "output/lcz_multitemporal/labels/stability_v2.parquet"
 STAYS = (0.30, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95)
+SWEEP_MOVES = ("plan", "clearing", "conservative")
 # The user's S2.1 manual check (2026-10-31): 294 sites compared in imagery ~2016-17 vs
 # 2025-26, 21 changed / 273 unchanged -- the only verified change reference here.
 VERIFIED = OUT / "verified_sites.parquet"
@@ -143,7 +144,7 @@ def _suffix(sets) -> str:
     return "" if set(sets) == {"stable", "revisit"} else "_" + "_".join(sets)
 
 
-def _paths(series: pd.DataFrame, stay: float | None, clearing: bool = False) -> pd.DataFrame:
+def _paths(series: pd.DataFrame, stay: float | None, moves: str = "plan") -> pd.DataFrame:
     """Class per unit-year (1-based): argmax (stay None) or the Viterbi path."""
     pcols = [f"p{c:02d}" for c in range(1, 18)]
     units = np.sort(series.fp_row.unique())
@@ -151,21 +152,21 @@ def _paths(series: pd.DataFrame, stay: float | None, clearing: bool = False) -> 
     ui = np.searchsorted(units, series.fp_row.to_numpy())
     yi = np.searchsorted(YEARS, series.year.to_numpy())
     vol[yi, :, ui] = series[pcols].to_numpy()
-    cls = (vol.argmax(1) if stay is None else viterbi(vol, stay, clearing=clearing)) + 1
+    cls = (vol.argmax(1) if stay is None else viterbi(vol, stay, **MOVES[moves])) + 1
     have = vol.sum(1) > 0
     return pd.DataFrame(np.where(have, cls, 0), index=YEARS, columns=units).T
 
 
 def score(series: pd.DataFrame, pairs: pd.DataFrame, labels: pd.Series, stay: float | None,
-          clearing: bool = False) -> dict:
+          moves: str = "plan") -> dict:
     st, rv = series[series.set == "stable"], series[series.set == "revisit"]
-    ps = _paths(st, stay, clearing)
+    ps = _paths(st, stay, moves)
     a, b = ps.iloc[:, :-1].to_numpy(), ps.iloc[:, 1:].to_numpy()
     ok = (a > 0) & (b > 0)
     flips = (a != b)[ok].mean()
     lab = labels.loc[ps.index].to_numpy()[:, None]
     acc = ((ps.to_numpy() == lab) & (ps.to_numpy() > 0)).sum() / max((ps.to_numpy() > 0).sum(), 1)
-    pr = _paths(rv, stay, clearing)
+    pr = _paths(rv, stay, moves)
     res = {"stay": "raw" if stay is None else stay, "stable_flip_rate": flips,
            "stable_any_change": float(((ps.nunique(axis=1) > 1)).mean()), "stable_acc": acc}
     for kind, g in pairs[pairs.fp_late.isin(pr.index)].groupby("kind"):
@@ -183,7 +184,7 @@ def score(series: pd.DataFrame, pairs: pd.DataFrame, labels: pd.Series, stay: fl
             res["n_unchanged"] = int(valid.sum())
     vs = series[series.set == "verified"]
     if len(vs):
-        pv = _paths(vs, stay, clearing)
+        pv = _paths(vs, stay, moves)
         ver = pd.read_parquet(VERIFIED).drop_duplicates("fp_row").set_index("fp_row").ok
         moved = pd.Series([(r[r > 0][0] != r[r > 0][-1]) if (r > 0).sum() >= 2 else np.nan
                            for r in pv.to_numpy()], index=pv.index)
@@ -200,10 +201,9 @@ def cmd_sweep(args) -> None:
     for tag in args.tags:
         s = pd.concat([pd.read_parquet(f) for f in sorted(OUT.glob(f"series_{tag}*.parquet"))])
         rows.append({"model": tag, "moves": "-", **score(s, pairs, labels, None)})
-        for clearing in (False, True):
+        for moves in SWEEP_MOVES:
             for stay in STAYS:
-                rows.append({"model": tag, "moves": "clearing" if clearing else "plan",
-                             **score(s, pairs, labels, stay, clearing)})
+                rows.append({"model": tag, "moves": moves, **score(s, pairs, labels, stay, moves)})
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "hmm_sweep.csv", index=False)
     lines = ["# S2.4 — HMM stay-probability sweep on label units", "",
@@ -213,7 +213,9 @@ def cmd_sweep(args) -> None:
              "labels; `false_change` = it changes on unchanged pairs. `verified_recall` / "
              "`verified_false` = the path differs between its first and last year on the 21 changed / "
              "273 unchanged sites of the user's S2.1 imagery check. raw = per-year argmax. moves: "
-             "plan = the plan's plausible moves; clearing = + built -> bare (E, F).", "",
+             "plan = the plan's plausible moves; clearing = + built -> bare (E, F); conservative = "
+             "clearing without natural <-> natural swaps (water kept) and without moves between "
+             "classes >= 0.67 Bechtel-similar (`utils.lcz_temporal.MOVES`).", "",
              df.set_index(["model", "moves", "stay"]).to_markdown(floatfmt=".3f"), ""]
     (OUT / "report.md").write_text("\n".join(lines))
     print("\n".join(lines))

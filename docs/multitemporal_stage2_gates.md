@@ -526,3 +526,64 @@ evaluation year and year y, pooled per group. The table shows Δκ = κ(year-y m
 - **The HMM passes trivially.** No stable unit changes class along its path, so Δκ = 0.
   This shows the HMM does not degrade stable ground. It says nothing about whether the
   HMM detects real change; that is S2.5's change sample.
+
+## S2.4 — conservative change (user, 2026-11-03)
+
+**What prompted it.** Looking at 2018 vs 2025 maps, the user saw classes change where the
+ground had not, for example in Munich.
+- Most of what they saw was the **raw** per-year maps. Before this change, the PNGs and the
+  plain `<city>_<year>.tif` / `_10m.tif` files were the independent per-year predictions:
+  8–45% of cells differ between 2018 and 2025, and 8.3% in Munich.
+- The smoothed maps still kept change caused by drift. The S2.2 drift is gradual, so the
+  HMM reads it as lasting change. Two kinds remained:
+  - similar built classes, e.g. Nairobi, where 41% of the remaining change was 7 → 3;
+  - natural ↔ natural swaps, e.g. Santiago, where they were 81% of the remaining change.
+
+**Decided setting** (default in `temporal_maps.py` and `run_multitemporal_s24.sh`):
+- **Stay 0.8.**
+- **`conservative` moves** (`utils.lcz_temporal.MOVES`): the clearing set, minus natural ↔
+  natural swaps (water kept), minus every move between classes ≥ 0.67 similar on the
+  Bechtel matrix (water exempt). This removes 7 → 3, 6 → 5, 3 → 2, B → F, D → F and similar
+  moves. Those moves now get only the small residual (eps) probability: possible on
+  overwhelming evidence, never favoured.
+- **Change patches < 9 ha revert.** These are 8-connected cells whose path changes; each
+  reverts to its best constant class, argmax Σ_t log p_t.
+
+**File layout** (`maps/stage2/<model>/`):
+- **Per-year model output:** `<city>_<year>_raw*` (`.tif`, `.png`, `_probs`, `_conf`,
+  `_10m`). The 1,680 existing files were renamed; the mapping is in
+  `/maps/acz25/logs/multitemporal/rename_raw_2026-11-03.tsv`.
+- **The product:** `<city>_<year>_hmm.tif` and `.png`.
+- **Change:** `<city>_change_hmm.tif` (number of changes) and `.png` (changed cells,
+  coloured by their 2025 class).
+- **R2 only, 10 m:** `<city>_<year>_hmm_10m.tif` and `.png`. Each 10 m pixel takes its most
+  frequent raw 10 m class within each segment of its 100 m cell's smoothed path, so it
+  changes only where and when its cell does.
+
+**Results, R2** (`maps_report.md`, `report.md`, `hmm_sweep.csv`):
+
+| | raw | previous (clearing, stay 0.5) | conservative |
+|---|---|---|---|
+| label-year κ, culture-10 / test B (mean over AOIs) | 0.658 / 0.517 | 0.674 / 0.524 | **0.673 / 0.524** |
+| worst year vs label year, culture-10 (all units) | −0.070 | −0.009 | **−0.002** |
+| cells ever changing 2018–25, median over AOIs (100 m) | 44% | 1.0% | **0.16%** |
+| stable label units ever changing | 25.2% | 1.3% | **0.7%** |
+| verified sites: changed kept / unchanged moved | 9/21, 29/273 | 4/21, 2/273 | **3/21, 0/273** |
+
+- **Cells ever changing, per area:**
+  - Phoenix 1.3%, Suzhou 1.1%, Jakarta 0.5%, Nairobi 0.4%, the rest ≤ 0.23%. The largest
+    are the fastest-growing peripheries.
+  - Munich 0.01%; Río Piedras: none.
+- **The 10 m product** changes on the same share of pixels as its 100 m map, to within 0.03
+  percentage points. Raw 10 m: 15–82%.
+- **Paired per-year check:** Δκ = 0 in every year.
+- **R4b** gives the same picture (κ 0.665 / 0.523), and R2 stays the model.
+
+**What this gives up.** Changes between similar classes (densification such as 6 → 5, or
+3 → 2) and vegetation-only changes are almost never mapped. The change layer is urban
+expansion, demolition and water. The verified sites lose one detected change (4 → 3 of 21),
+and most of those 21 are partial changes anyway. The S2.5 change sample measures what this
+misses.
+
+**Runtime:** smoothing is CPU-only, about 0.5–3 min per AOI for 8 years (100 m), plus the
+10 m step.

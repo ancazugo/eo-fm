@@ -1930,3 +1930,8 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
     - HMM Δ = 0 every year: no stable unit flips.
     - Raw R2: culture-10 −0.053 (2019) and −0.049 (2023); test B within ±0.011.
     - Raw R4b drifts more: culture-10 down to −0.129 (2024).
+- **S2.4 conservative change, 2026-11-03 (user: maps changed where the ground had not).** The default is now stay 0.8, `conservative` moves (no natural↔natural swaps except water, no moves between classes ≥ 0.67 Bechtel-similar) and change patches < 9 ha reverted.
+  - Raw maps are now `<city>_<year>_raw*`. The product `_hmm.tif` gets PNGs, a change map, and, for R2, a 10 m smoothed version.
+  - **R2 cells ever changing 2018–25, median over AOIs:** 44% raw → 1.0% previous → **0.16%** (max Phoenix 1.3%, Munich 0.01%).
+  - **κ unchanged:** 0.673 / 0.524. Paired per-year Δκ = 0.
+  - **Verified sites:** 3/21 changes kept, 0/273 false. Stable units ever changing 0.7%.
