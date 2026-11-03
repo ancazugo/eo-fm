@@ -396,3 +396,101 @@ Choice for the GATE S2.4 maps: **clearing, stay 0.5**, for both models. The maps
 yearly probabilities, so `temporal_maps.py` can re-decode any stay in seconds per AOI.
 Only the model choice costs GPU time. Runtime from the stage-1 maps is about 11 min per
 AOI-year, so about 22 h per model for 15 AOIs × 8 years. Both models run concurrently.
+
+## GATE S2.4 — yearly maps 2018–2025, raw vs HMM (2026-11-03)
+
+Maps: 15 AOIs × 8 years × 2 models (R2, R4b v2 λ 0.1), with calibrated 3-seed ensembles,
+100 m and gaussian aggregation. The HMM uses clearing moves and stay 0.5. All 240
+AOI-years are present with rc=0.
+- Dortmund 2024 (both models) and Dortmund 2025 (R2) first failed on store HTTP timeouts.
+  The run script logged them as rc=0 because the `rc=$?` capture was wrong.
+- Fixed: the run script now captures rc correctly and retries 3 times. The three maps
+  were re-run.
+
+Scorer: `src/diagnostics/s24_maps.py`. Full report:
+`diagnostics/multitemporal_s24/maps_report.md`, with CSVs alongside.
+- Units are So2Sat test-A patches for the culture-10 subset (label 2017, scored on the
+  2018 map) and WUDAPT test-B polygons (scored at clip(label year, 2018, 2025)).
+- A unit's class is the mode of the 100 m cells under it.
+
+**Kappa at the label year, mean over AOIs:**
+
+| group | R2 raw | R2 HMM | R4b raw | R4b HMM |
+|---|---|---|---|---|
+| culture-10 (test A, 5 AOIs) | 0.658 | **0.674** | 0.643 | 0.667 |
+| test B (10 AOIs) | 0.517 | **0.524** | 0.516 | 0.522 |
+
+- The HMM helps 12 of 15 AOIs for R2, and 10 of 15 for R4b (1 tie).
+- It hurts mainly where raw kappa is already low: Mumbai (R2 −0.05), Phoenix and Río
+  Piedras (both models), Ardakan (R4b). There it carries a wrong but confident majority
+  class through all 8 years.
+- Munich R4b also drops slightly (−0.012).
+
+**Mean AOI kappa per map year, all units (labels fixed):**
+
+| | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|---|---|---|
+| culture-10 R2 raw | 0.658 | 0.589 | 0.647 | 0.663 | 0.633 | 0.588 | 0.633 | 0.647 |
+| culture-10 R2 HMM | 0.674 | 0.674 | 0.674 | 0.674 | 0.670 | 0.668 | 0.665 | 0.665 |
+| culture-10 R4b raw | 0.643 | 0.590 | 0.655 | 0.642 | 0.624 | 0.586 | 0.621 | 0.636 |
+| culture-10 R4b HMM | 0.667 | 0.667 | 0.667 | 0.666 | 0.664 | 0.659 | 0.655 | 0.655 |
+| test B R2 raw | 0.510 | 0.516 | 0.500 | 0.516 | 0.505 | 0.499 | 0.489 | 0.489 |
+| test B R2 HMM | 0.524 | 0.524 | 0.525 | 0.525 | 0.523 | 0.522 | 0.521 | 0.522 |
+
+- **Raw maps fail the plan's per-year target**, which is no year more than about 0.03
+  below the label year. Culture-10 drops about 0.07 in 2019 and in 2023 for both models.
+  These are model-side bad years, the same on both rungs.
+- **The HMM maps pass:** the worst year is −0.009 (R2) and −0.012 (R4b).
+- **Caveat:** the S2.1-stable-only curve in the report cannot be used. Its unit set
+  changes every year, with n from 0 to 900. For example, Nairobi has 0 stable units after
+  2018 and Jakarta has 9–10. Its swings are composition effects, not accuracy.
+
+**Temporal consistency, share of 100 m cells ever changing 2018–2025:**
+- Raw: 9–81%, median 44%.
+- HMM: 0.1–5.0%, median 0.8% (R2) and 0.7% (R4b).
+- The mean year-to-year flip rate falls 0.02–0.42 → 0.0001–0.007.
+- Highest HMM change: Nairobi R2 5.0%, Santiago 3.9%, Phoenix 2.9%, Ankara 2.2–2.9%,
+  Suzhou 2.7–2.9%. These are plausibly growing peripheries.
+- Lowest: Munich and Río Piedras about 0.1%, Ardakan 0.2%. Dar es Salaam is 0.6% (R4b)
+  and 1.2% (R2), which is low for a fast-growing city. The HMM is conservative, as the
+  verified-site sweep found (4 of 21 changes kept).
+
+**Stay sensitivity** (median AOI share of cells ever changing, 1/9 subsample, re-decoded
+from the saved probabilities):
+
+| moves | stay | R2 | R4b |
+|---|---|---|---|
+| raw | – | 0.438 | 0.441 |
+| clearing | 0.3 | 0.031 | 0.025 |
+| **clearing** | **0.5** | **0.011** | **0.007** |
+| clearing | 0.7 | 0.004 | 0.004 |
+| clearing | 0.9 | 0.001 | 0.001 |
+| plan | 0.5 | 0.015 | 0.008 |
+
+- The curve is smooth, with no cliff. Each step of 0.2 in stay changes the share of cells
+  ever changing by about 2.5–3×.
+- `clearing` changes less than `plan` at equal stay. The extra plausible moves absorb mass
+  that plan sends on built → built detours.
+
+**Runtime per AOI-year** (both models concurrently on one GPU, streaming from source.coop):
+- Median 12.8 min, mean 17 min. About 34 h per model for 120 maps, run in parallel.
+- It scales with area: Nairobi and Río Piedras 3.7 min, Suzhou 32 min, Mumbai 31 min.
+- The time is mostly I/O-bound streaming.
+
+**R2 vs R4b after smoothing:**
+- They are indistinguishable on these maps: label-year kappa differs by +0.007 (culture-10)
+  and +0.002 (test B), both in favour of R2, and the cell-change medians are 1.1% vs 0.7%.
+- R4b's remaining edges are verified unchanged sites (0/273 vs 2/273 false moves) and
+  slightly lower cell churn.
+- R2's edges are the higher kappa, stable-unit accuracy in the sweep (+1.1 points), and
+  no extra training term.
+- **Recommendation: R2 + HMM (clearing, stay 0.5).** The consistency loss in R4b buys
+  nothing that the HMM does not already deliver, and it costs accuracy.
+
+**Open for the user at the gate:**
+1. Model: R2 (recommended) or R4b.
+2. Stay: 0.5. Go lower (0.3) if Dar es Salaam-type growth should show, at about 3× the
+   spurious change.
+3. Whether to replace the unusable stable-unit curve with a paired check: units stable in
+   both the label year and year y, scored on both maps. This is a scorer change only and
+   needs no GPU.

@@ -1,0 +1,210 @@
+"""GATE S2.4: score the yearly maps 2018-2025, raw and HMM-smoothed (PLAN-multitemporal S2.4).
+
+Reads the maps of ``run_multitemporal_s24.sh`` (``maps/stage2/<model>/<stem>_<year>.tif`` =
+per-year argmax, ``_hmm.tif`` = Viterbi path, ``_probs.tif`` = calibrated probabilities,
+``_temporal.json``) and scores them against the test labels inside each AOI:
+
+- the 5 culture-10 cities: So2Sat test-A patches (label year 2017, scored at 2018, the
+  first dClimate year with full coverage);
+- the 10 test-B AOIs: WUDAPT test-B polygons at ``clip(label_year, 2018, 2025)``.
+
+A unit's predicted class is the mode of the 100 m cells under it (its centroid cell if it
+covers none). Per AOI x model x year x {raw, hmm}: kappa and OA over all units, and over
+the units S2.1 (stability_v2) calls stable in that year; plus kappa at the label year.
+The stay sensitivity re-decodes a cell subsample (every 3rd row and column) from the
+saved probabilities at several stays. Runtime per AOI-year comes from the chain logs.
+
+Writes ``diagnostics/multitemporal_s24/maps_{scores,flips,stays}.csv`` and ``maps_report.md``.
+
+Example::
+
+    python src/diagnostics/s24_maps.py --models r4b r2
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import rasterio
+import rasterio.features
+from sklearn.metrics import cohen_kappa_score
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "src"))
+from utils.lcz_temporal import viterbi  # noqa: E402
+
+DATA = Path("/maps/acz25/phd-thesis-data")
+MT = DATA / "output/lcz_multitemporal"
+MAPS = MT / "maps/stage2"
+FOOTPRINTS = DATA / "input/GeoTessera/v1.1-dclimate_windows/footprints.parquet"
+STABILITY = MT / "labels/stability_v2.parquet"
+LOGS = Path("/maps/acz25/logs/multitemporal")
+OUT = REPO / "diagnostics/multitemporal_s24"
+YEARS = list(range(2018, 2026))
+CULTURE10 = ["Nairobi", "Munich", "Mumbai", "Jakarta", "Santiago"]
+STAYS = (0.3, 0.5, 0.7, 0.9)
+
+
+def aoi_units(name: str, fp: gpd.GeoDataFrame, stab: pd.DataFrame) -> gpd.GeoDataFrame:
+    if name in CULTURE10:
+        u = fp[(fp.aoi == f"so2sat:{name}") & (fp.split == "test_A")].copy()
+        u["eval_year"] = 2018
+    else:
+        u = fp[(fp.aoi == name) & (fp.split == "test_B")].copy()
+        u["eval_year"] = u.year.clip(YEARS[0], YEARS[-1])
+    u = u.join(stab, how="left")
+    u["valid_years"] = u.valid_years.fillna(0).astype(int)
+    return u
+
+
+def unit_classes(units: gpd.GeoDataFrame, path: Path) -> np.ndarray:
+    """Mode of the map cells under each unit (0 = no data)."""
+    with rasterio.open(path) as d:
+        arr, tr, crs = d.read(1), d.transform, d.crs
+    g = units.to_crs(crs)
+    ids = rasterio.features.rasterize(((geom, i + 1) for i, geom in enumerate(g.geometry)),
+                                      out_shape=arr.shape, transform=tr, fill=0, dtype="int32")
+    out = np.zeros(len(g), np.int64)
+    m = (ids > 0) & (arr > 0)
+    if m.any():
+        tab = np.zeros((len(g) + 1, 18), np.int64)
+        np.add.at(tab, (ids[m], arr[m]), 1)
+        has = tab[1:].sum(1) > 0
+        out[has] = tab[1:][has].argmax(1)
+    miss = np.flatnonzero(out == 0)
+    if len(miss):
+        c = g.geometry.iloc[miss].representative_point()
+        rows, cols = rasterio.transform.rowcol(tr, c.x.to_numpy(), c.y.to_numpy())
+        rows, cols = np.asarray(rows), np.asarray(cols)
+        ok = (rows >= 0) & (rows < arr.shape[0]) & (cols >= 0) & (cols < arr.shape[1])
+        out[miss[ok]] = arr[rows[ok], cols[ok]]
+    return out
+
+
+def _kappa(y: np.ndarray, p: np.ndarray) -> tuple[float, float, int]:
+    ok = p > 0
+    if ok.sum() < 10:
+        return np.nan, np.nan, int(ok.sum())
+    y, p = y[ok], p[ok]
+    k = cohen_kappa_score(y, p) if len(np.union1d(y, p)) > 1 else np.nan
+    return float(k), float((y == p).mean()), int(ok.sum())
+
+
+def stay_curve(stem: Path, step: int = 3) -> list[dict]:
+    vol = []
+    for y in YEARS:
+        with rasterio.open(f"{stem}_{y}_probs.tif") as d:
+            vol.append(d.read()[:, ::step, ::step].reshape(17, -1))
+    vol = np.stack(vol).astype(np.float32) / 255.0
+    have = (vol.sum(1) > 0).all(0)
+    vol = vol[:, :, have]
+    rows = []
+    raw = vol.argmax(1)
+    rows.append({"stay": "raw", "any_change": float((np.diff(raw, axis=0) != 0).any(0).mean())})
+    for clearing in (False, True):
+        for s in STAYS:
+            p = viterbi(vol, s, clearing=clearing)
+            rows.append({"stay": s, "clearing": clearing,
+                         "any_change": float((np.diff(p, axis=0) != 0).any(0).mean()),
+                         "net_change": float((p[0] != p[-1]).mean())})
+    return rows
+
+
+def runtimes(model: str) -> pd.DataFrame:
+    """The last logged run per AOI-year, over the chain log and any re-run logs."""
+    rx = re.compile(r"== \S+ (\S+) (\d{4}) rc=(\d+)(?: try=\d+)? (\d+) s")
+    rows = [m.groups() for f in sorted(LOGS.glob(f"s24_maps_{model}*.log"))
+            for m in map(rx.match, f.read_text().splitlines()) if m]
+    df = pd.DataFrame(rows, columns=["aoi", "year", "rc", "seconds"]).astype({"year": int, "rc": int, "seconds": int})
+    return df.drop_duplicates(["aoi", "year"], keep="last")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--models", nargs="+", default=["r4b", "r2"])
+    args = ap.parse_args()
+    fp = gpd.read_parquet(FOOTPRINTS)
+    stab = pd.read_parquet(STABILITY, columns=["fp_row", "valid_years", "rule"]).drop_duplicates("fp_row").set_index("fp_row")
+    names = pd.read_csv(MAPS / args.models[0] / "aoi_list.tsv", sep="\t", header=None)[0].tolist()
+    scores, flips, stays = [], [], []
+    for name in names:
+        units = aoi_units(name, fp, stab)
+        stem_name = re.sub(r"[:/]", "_", name)
+        for model in args.models:
+            stem = MAPS / model / stem_name
+            preds = {kind: np.stack([unit_classes(units, Path(f"{stem}_{y}{'' if kind == 'raw' else '_hmm'}.tif"))
+                                     for y in YEARS]) for kind in ("raw", "hmm")}
+            y = units["class"].to_numpy()
+            ey = np.searchsorted(YEARS, units.eval_year.to_numpy())
+            for kind, P in preds.items():
+                k, oa, n = _kappa(y, P[ey, np.arange(len(units))])
+                scores.append({"aoi": name, "model": model, "kind": kind, "year": "label", "kappa": k, "oa": oa, "n": n})
+                for t, yr in enumerate(YEARS):
+                    k, oa, n = _kappa(y, P[t])
+                    st = (units.valid_years.to_numpy() >> (yr - 2017)) & 1 == 1
+                    ks, oas, ns = _kappa(y[st], P[t][st])
+                    scores.append({"aoi": name, "model": model, "kind": kind, "year": yr, "kappa": k, "oa": oa, "n": n,
+                                   "kappa_stable": ks, "oa_stable": oas, "n_stable": ns})
+                ch = (np.diff(P, axis=0) != 0) & (P[1:] > 0) & (P[:-1] > 0)
+                scores[-1]["unit_any_change"] = float(ch.any(0).mean())
+            t = json.loads(Path(f"{stem}_temporal.json").read_text())
+            flips.append({"aoi": name, "model": model, "cells": t["cells"],
+                          **{f"raw_{k}": v for k, v in t["raw"].items()}, **{f"hmm_{k}": v for k, v in t["hmm"].items()}})
+            for r in stay_curve(stem):
+                stays.append({"aoi": name, "model": model, **r})
+        print(f"{name}: {len(units)} units", flush=True)
+    sc, fl, sy = pd.DataFrame(scores), pd.DataFrame(flips), pd.DataFrame(stays)
+    rt = pd.concat([runtimes(m).assign(model=m) for m in args.models])
+    for df, f in ((sc, "maps_scores.csv"), (fl, "maps_flips.csv"), (sy, "maps_stays.csv"), (rt, "maps_runtime.csv")):
+        df.to_csv(OUT / f, index=False)
+    report(sc, fl, sy, rt, args.models)
+
+
+def report(sc, fl, sy, rt, models) -> None:
+    group = lambda a: "culture-10 (test A)" if a in CULTURE10 else "test B"   # noqa: E731
+    sc["group"] = sc.aoi.map(group)
+    L = ["# GATE S2.4 — yearly maps 2018-2025, raw vs HMM (clearing, stay 0.5)", "",
+         "Units: So2Sat test-A patches (culture-10, label 2017, scored at 2018) and WUDAPT test-B "
+         "polygons (scored at clip(label year, 2018, 2025)); a unit's class = mode of the 100 m "
+         "cells under it. 'stable' = units S2.1 (stability_v2) marks valid in that year.", ""]
+    lab = sc[sc.year == "label"].pivot_table(index=["group", "aoi"], columns=["model", "kind"], values="kappa")
+    L += ["## Kappa at the label year, per AOI", "", lab.to_markdown(floatfmt=".3f"), ""]
+    m = lab.groupby(level=0).mean()
+    L += ["Mean over AOIs:", "", m.to_markdown(floatfmt=".3f"), ""]
+    yr = sc[sc.year != "label"].copy()
+    yr["year"] = yr.year.astype(int)
+    for col, title in (("kappa", "all units"), ("kappa_stable", "S2.1-stable units only")):
+        t = yr.pivot_table(index=["group", "model", "kind"], columns="year", values=col, aggfunc="mean")
+        L += [f"## Mean AOI kappa per map year, {title}", "",
+              "Labels are fixed, so on all units the curve mixes model drift with real change; "
+              "the stable-unit curve is the plan's per-year accuracy check (target: no year more "
+              "than ~0.03 below the label year).", "", t.to_markdown(floatfmt=".3f"), ""]
+    ch = sc[sc.year == 2025][["aoi", "model", "kind", "unit_any_change"]].pivot_table(
+        index="aoi", columns=["model", "kind"], values="unit_any_change")
+    L += ["## Units whose class ever changes 2018-2025", "", ch.to_markdown(floatfmt=".3f"), ""]
+    f = fl.set_index(["aoi", "model"])[["cells", "raw_mean_flip_rate", "hmm_mean_flip_rate", "raw_2021-2022",
+                                         "hmm_2021-2022", "raw_any_change", "hmm_any_change"]]
+    L += ["## Map cells: flip rate per year pair and share ever changing", "", f.to_markdown(floatfmt=".4f"), ""]
+    s = sy.copy()
+    s["moves"] = np.where(s.stay.astype(str) == "raw", "-", np.where(s.clearing == True, "clearing", "plan"))  # noqa: E712
+    s = s.pivot_table(index=["moves", "stay"], columns="model", values="any_change", aggfunc="median")
+    L += ["## Stay sensitivity: median over AOIs of the share of cells ever changing (1/9 cell subsample)",
+          "", s.to_markdown(floatfmt=".4f"), ""]
+    r = rt.groupby("model").seconds.agg(["count", "median", "mean", "sum"])
+    r["sum"] = r["sum"] / 3600
+    L += ["## Runtime per AOI-year (both models concurrently on one GPU)", "",
+          r.rename(columns={"count": "maps", "median": "median s", "mean": "mean s", "sum": "total h"}).to_markdown(floatfmt=".0f"),
+          "", rt.groupby("aoi").seconds.median().div(60).rename("median min").to_frame().to_markdown(floatfmt=".1f"), ""]
+    (OUT / "maps_report.md").write_text("\n".join(L))
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

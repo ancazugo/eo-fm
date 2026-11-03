@@ -1912,3 +1912,16 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   - **Pick: built → bare "clearing" moves + stay 0.5.** For R4b, stable units ever changing go 0.215 → 0.012 at equal accuracy (0.726); verified changes 4/21 kept, 0/273 false (R2: 2/273).
   - Fixed an LCZ-1 row-normalisation bug that let paths launder implausible moves.
   - Maps for both models launched; the stay can be re-decoded from the saved probabilities.
+- **GATE S2.4 yearly maps, 2026-11-03** (`diagnostics/multitemporal_s24/maps_report.md`). 15 AOIs × 2018–2025 × {R2, R4b}; HMM clearing, stay 0.5.
+  - **Label-year kappa, raw → HMM:**
+    - culture-10: R2 0.658 → **0.674**; R4b 0.643 → 0.667.
+    - test B: R2 0.517 → **0.524**; R4b 0.516 → 0.522.
+    - The HMM hurts low-kappa AOIs (Mumbai, Phoenix, Río Piedras).
+  - **Per-year target (no year below label year −0.03):**
+    - Raw maps fail it. Culture-10 dips about −0.07 in 2019 and 2023.
+    - HMM maps pass: worst −0.009 (R2) / −0.012 (R4b).
+    - The stable-unit curve is composition-dominated (n 0–900 per year), so it cannot be used.
+  - **Cells ever changing:** raw median 44% → HMM 0.8% (R2) / 0.7% (R4b). The stay curve is smooth (0.3: 3%; 0.9: 0.1%).
+  - **Runtime:** median 12.8 min per AOI-year (3.7–32 min, area-bound streaming); about 34 h per model.
+  - Dortmund 2024/25 store timeouts had been masked by an rc-capture bug; fixed with a retry loop.
+  - **Recommendation: R2 + HMM.** After smoothing, R4b's consistency term adds nothing and costs 0.2–0.7 kappa points.

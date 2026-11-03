@@ -30,11 +30,14 @@ while IFS=$'\t' read -r name bbox; do
   for year in 2018 2019 2020 2021 2022 2023 2024 2025; do
     [ -f "${stem}_${year}.tif" ] && continue
     t0=$(date +%s)
+    for try in 1 2 3; do                   # the store sometimes times out (HTTP body timeout)
     python src/infer_roi.py --seed-runs $SEEDS --temperature "$T" \
       --embedding-name tesserav1.1_dclimate --embedding-dir "$DATA_DIR/input/GeoTessera/v1.1-dclimate_cache" \
       --year "$year" --bbox="$bbox" --city-name "$name $year" --output "${stem}_${year}.tif" \
       --target-res 100 --aggregate gaussian --save-probs --save-confidence --batch-size 16 > "${stem}_${year}.log" 2>&1
-    echo "== $(date -Is) $name $year rc=$? $(( $(date +%s) - t0 )) s"
+      rc=$?; [ $rc = 0 ] && break
+    done
+    echo "== $(date -Is) $name $year rc=$rc try=$try $(( $(date +%s) - t0 )) s"
   done
   python src/temporal_maps.py --stem "$stem" --years 2018-2025 --stay "$STAY" $([ "$CLEARING" = 1 ] && echo --clearing)
 done < "$OUT/aoi_list.tsv"
