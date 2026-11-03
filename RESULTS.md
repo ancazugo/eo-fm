@@ -1935,3 +1935,9 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   - **R2 cells ever changing 2018–25, median over AOIs:** 44% raw → 1.0% previous → **0.16%** (max Phoenix 1.3%, Munich 0.01%).
   - **κ unchanged:** 0.673 / 0.524. Paired per-year Δκ = 0.
   - **Verified sites:** 3/21 changes kept, 0/273 false. Stable units ever changing 0.7%.
+- **S2.4 growth allowed, 2026-11-03 (user's second map check: too strict, some cities barely changed).** The 0.67 gate also blocked urban-fringe moves (B, C → 9; A, B → 6).
+  - The default is now `growth` moves (conservative, but natural → built is never similarity-gated), stay 0.6, change patches ≥ 9 ha.
+  - **R2 cells ever changing 2018–25, median over AOIs:** 0.16% → **0.41%**. Nairobi 1.25%, Dar es Salaam 0.5%, Munich 0.02%.
+  - **κ unchanged:** 0.673 / 0.524. Paired per-year Δκ = 0.
+  - **Verified sites:** 3/21 kept, 2/273 false. Stable units ever changing 1.2%.
+  - **Rejected:** opening the gate to 0.8 brings back single-year mass 7 → 3 (drift). Details: `docs/multitemporal_stage2_gates.md`.

@@ -24,6 +24,12 @@ looks like a sustained change, which a stay probability alone does not remove. T
 drops natural <-> natural swaps except to or from water, and every move between classes at
 least 0.67 similar in the Bechtel et al. (2020) matrix (water moves exempt), e.g. 7 -> 3,
 6 -> 5, 3 -> 2. What remains is urban expansion, demolition and water change.
+
+That gate also caught the commonest urban-fringe moves (B, C -> 9 and A, B -> 6 are 0.67-0.75
+similar), so the maps barely changed where cities grow. The ``growth`` set (adopted after a
+second map check, used with stay 0.6) exempts natural -> built from the similarity gate;
+built <-> built and natural <-> natural stay gated, because opening them (e.g. 7 -> 3 at
+< 0.8) brings back drift that arrives in a single year over whole districts.
 """
 
 from __future__ import annotations
@@ -41,22 +47,25 @@ _UP = {                                # plausible moves between built classes (
 
 BARE = [15, 16]                        # E bare rock / paved, F bare soil / sand
 
-# Move sets by name: the plan's, + demolition to bare (the S2.4 sweep's pick), and the
-# conservative set of the S2.4 map check (2026-11-03). Pass as ``viterbi(..., **MOVES[name])``.
+# Move sets by name: the plan's, + demolition to bare (the S2.4 sweep's pick), the
+# conservative set of the S2.4 map check, and the growth set of the second map check (both
+# 2026-11-03). Pass as ``viterbi(..., **MOVES[name])``.
 MOVES = {
     "plan": {},
     "clearing": {"clearing": True},
     "conservative": {"clearing": True, "natural_swaps": False, "max_similarity": 0.67},
+    "growth": {"clearing": True, "natural_swaps": False, "max_similarity": 0.67, "gate_growth": False},
 }
 
 
 def plausible_moves(clearing: bool = False, natural_swaps: bool = True,
-                    max_similarity: float | None = None) -> np.ndarray:
+                    max_similarity: float | None = None, gate_growth: bool = True) -> np.ndarray:
     """``(17, 17)`` bool, [from, to] (0-based): the moves that get the off-diagonal mass.
 
     ``natural_swaps=False`` keeps natural <-> natural moves only to or from water.
     ``max_similarity`` drops the moves between classes at least that similar in the
-    Bechtel matrix, except to or from water (drained and filled lakes are real changes).
+    Bechtel matrix, except to or from water (drained and filled lakes are real changes)
+    and, with ``gate_growth=False``, natural -> built (urban expansion).
     """
     m = np.zeros((N_LCZ, N_LCZ), bool)
     if clearing:
@@ -70,17 +79,19 @@ def plausible_moves(clearing: bool = False, natural_swaps: bool = True,
         from training.lcz_metrics import load_similarity_matrix   # lazy: the training package imports torch
         keep = load_similarity_matrix() < max_similarity
         keep[WATER - 1, :] = keep[:, WATER - 1] = True
+        if not gate_growth:
+            keep[10:, :10] = True
         m &= keep
     return m
 
 
 def transition_matrix(stay: float, eps: float = 1e-3, clearing: bool = False, natural_swaps: bool = True,
-                      max_similarity: float | None = None) -> np.ndarray:
+                      max_similarity: float | None = None, gate_growth: bool = True) -> np.ndarray:
     """Row-stochastic ``(17, 17)``: ``1 - stay`` shared over the plausible moves, ``eps``
     of one such share on every other move, the rest on the diagonal (``~stay``). A class
     with no plausible move (LCZ 1) keeps ~all its mass instead of spreading it evenly,
     which would let a path launder an implausible move through it (8 -> 1 -> F)."""
-    m = plausible_moves(clearing, natural_swaps, max_similarity)
+    m = plausible_moves(clearing, natural_swaps, max_similarity, gate_growth)
     off = np.where(m, 1.0, eps)
     np.fill_diagonal(off, 0.0)
     t = off * (1.0 - stay) / np.maximum(m.sum(1, keepdims=True), 1)
@@ -90,7 +101,7 @@ def transition_matrix(stay: float, eps: float = 1e-3, clearing: bool = False, na
 
 def viterbi(probs: np.ndarray, stay: float, eps: float = 1e-3, floor: float = 1e-6,
             clearing: bool = False, natural_swaps: bool = True,
-            max_similarity: float | None = None) -> np.ndarray:
+            max_similarity: float | None = None, gate_growth: bool = True) -> np.ndarray:
     """Most likely class path per cell.
 
     ``probs``: ``(T, K, N)`` yearly probabilities (``K`` = 17 classes, ``N`` cells); a
@@ -102,7 +113,7 @@ def viterbi(probs: np.ndarray, stay: float, eps: float = 1e-3, floor: float = 1e
     missing = p.sum(1, keepdims=True) <= 0
     p = np.where(missing, 1.0 / K, p)
     logp = np.log(np.maximum(p, floor))
-    logt = np.log(transition_matrix(stay, eps, clearing, natural_swaps, max_similarity))   # [from, to]
+    logt = np.log(transition_matrix(stay, eps, clearing, natural_swaps, max_similarity, gate_growth))   # [from, to]
     delta = logp[0] - np.log(K)
     back = np.zeros((T, K, N), np.int16)
     for t in range(1, T):

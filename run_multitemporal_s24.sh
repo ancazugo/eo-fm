@@ -4,8 +4,8 @@
 #   per region); the full ~1,250-AOI mapping stays on hold (user, 2026-10-28).
 #   MODEL=r2|r4b picks the seed ensemble (with its own temperature; r2 = GATE S2.4 decision).
 #   infer_roi writes the per-year model output as <stem>_<year>_raw*; temporal_maps.py then
-#   writes the smoothed <stem>_<year>_hmm* (STAY, MOVES and MIN_CHANGE_HA: the conservative
-#   setting of the S2.4 map check; FINE=1 also smooths the 10 m maps). The smoothing step only
+#   writes the smoothed <stem>_<year>_hmm* (STAY, MOVES and MIN_CHANGE_HA: the growth setting
+#   of the second S2.4 map check; FINE=1 also smooths the 10 m maps). The smoothing step only
 #   reads the saved probabilities, so it can be re-run with other settings in seconds.
 # A map whose raw GeoTIFF exists is skipped. Usage: MODEL=r4b FINE=0 bash run_multitemporal_s24.sh
 set -uo pipefail
@@ -14,8 +14,8 @@ source /maps/acz25/envs/eo_fm-env/bin/activate
 source .env
 export NUMPY_MADVISE_HUGEPAGE=0
 MODEL=${MODEL:-r2}
-STAY=${STAY:-0.8}
-MOVES=${MOVES:-conservative}
+STAY=${STAY:-0.6}
+MOVES=${MOVES:-growth}
 MIN_CHANGE_HA=${MIN_CHANGE_HA:-9}
 FINE=${FINE:-1}
 RUNS=$DATA_DIR/output/lcz_multitemporal/seg_runs

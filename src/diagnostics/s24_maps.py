@@ -16,7 +16,7 @@ The paired per-year check scores the same units twice: the units S2.1 calls stab
 their evaluation year and in year y, on the evaluation-year map and on the year-y map, pooled
 per group (per-AOI stable sets are too small). Its delta is the plan's per-year accuracy check.
 The stay sensitivity re-decodes a cell subsample (every 3rd row and column) from the
-saved probabilities at several stays, for the clearing and conservative move sets (before
+saved probabilities at several stays, for the clearing, conservative and growth move sets (before
 the minimum change patch, which needs the full map). Runtime per AOI-year comes from the chain logs.
 
 Writes ``diagnostics/multitemporal_s24/maps_{scores,flips,stays,runtime}.csv``, the per-unit
@@ -55,8 +55,8 @@ LOGS = Path("/maps/acz25/logs/multitemporal")
 OUT = REPO / "diagnostics/multitemporal_s24"
 YEARS = list(range(2018, 2026))
 CULTURE10 = ["Nairobi", "Munich", "Mumbai", "Jakarta", "Santiago"]
-STAYS = (0.3, 0.5, 0.7, 0.8, 0.9)
-CURVE_MOVES = ("clearing", "conservative")
+STAYS = (0.3, 0.5, 0.6, 0.7, 0.8, 0.9)
+CURVE_MOVES = ("clearing", "conservative", "growth")
 
 
 def aoi_units(name: str, fp: gpd.GeoDataFrame, stab: pd.DataFrame) -> gpd.GeoDataFrame:

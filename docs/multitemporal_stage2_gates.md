@@ -587,3 +587,59 @@ misses.
 
 **Runtime:** smoothing is CPU-only, about 0.5–3 min per AOI for 8 years (100 m), plus the
 10 m step.
+
+## S2.4 — growth allowed (user, 2026-11-03, second map check)
+
+**What prompted it.** With the conservative setting the user found the maps too strict:
+some cities barely changed. The 0.67 similarity gate was the cause in growing cities. It
+blocked drift between similar classes, as intended, but also the commonest urban-fringe
+moves: B → 9 and C → 9 (0.67–0.75 similar), A → 6 and B → 6.
+
+**Levels tried** (10 settings × change patches ≥ 0 / 4 / 9 ha on the R2 probabilities, no GPU;
+`maps_levels_summary.csv`, `maps_levels_aoi.csv`; prototype and figures in
+`/maps/acz25/tmp/multitemporal/s24_middle/`). Medians over the 15 AOIs, ≥ 9 ha:
+
+| setting | cells ever changing | Nairobi / Dar es Salaam | Munich / Dortmund | what it adds |
+|---|---|---|---|---|
+| conservative, stay 0.8 (previous) | 0.16% | 0.42 / 0.11% | 0.01 / 0.03% | — |
+| **growth, stay 0.6 (decided)** | **0.41%** | **1.25 / 0.50%** | **0.02 / 0.06%** | natural → built (D, C, B → 9; F → 8), spread over the years |
+| + gate at 0.8 instead of 0.67 | 0.40% | 3.25 / 0.78% | 0.02 / 0.05% | mass 7 → 3, in one year: 2024 Nairobi (1,005 cells), 2022 Dar es Salaam (712): drift |
+| clearing, stay 0.5 (before the conservative change) | 0.64% | 4.31 / 0.98% | 0.04 / 0.20% | + vegetation swaps (Santiago C → F/D/B ~3%, Ankara D → F) |
+
+Label-year κ is the same at every level (±0.001). So is "verified changed kept": 3/21
+(4/21 for clearing 0.5). The model sees few of those changes even before smoothing (raw
+9/21), so these sites cannot pick a level.
+
+**Decided setting** (default in `temporal_maps.py` and `run_multitemporal_s24.sh`):
+- **`growth` moves** (`utils.lcz_temporal.MOVES`): the conservative set, but natural →
+  built is never similarity-gated (`gate_growth=False`). Built ↔ built and natural ↔ natural
+  (water exempt) stay gated at 0.67.
+- **Stay 0.6.**
+- **Change patches ≥ 9 ha.**
+
+**Results, R2** (`maps_report.md`, `report.md`, `hmm_sweep.csv`):
+
+| | raw | conservative, stay 0.8 | **growth, stay 0.6** |
+|---|---|---|---|
+| label-year κ, culture-10 / test B (mean over AOIs) | 0.658 / 0.517 | 0.673 / 0.524 | **0.673 / 0.524** |
+| worst year vs label year, culture-10 (all units) | −0.070 | −0.002 | **−0.002** |
+| cells ever changing 2018–25, median over AOIs (100 m) | 44% | 0.16% | **0.41%** |
+| stable label units ever changing | 25.2% | 0.7% | **1.2%** |
+| verified sites: changed kept / unchanged moved | 9/21, 29/273 | 3/21, 0/273 | **3/21, 2/273** |
+
+- **Cells ever changing, per area:**
+  - Phoenix 1.8%, Suzhou 1.8%, Nairobi 1.25%, Jakarta 0.8%, Dar es Salaam 0.5%, Mumbai
+    0.5%, Santiago 0.5%, Ankara 0.4%, Surabaya 0.4%;
+  - Aracaju 0.2%, Ardakan 0.1%, Dortmund 0.06%, Adelaide 0.04%, Munich 0.02%, Río
+    Piedras 0.02%.
+- **The 10 m product** changes on the same share of pixels as its 100 m map, to within
+  0.08 percentage points.
+- **Paired per-year check:** Δκ = 0 in every year.
+- **R4b:** κ 0.665 / 0.523, median 0.24%.
+
+**Still given up.**
+- Densification between similar built classes (6 → 5, 3 → 2, 7 → 3) and vegetation-only
+  change are not mapped.
+- Change starting in 2025 has a single year of evidence and is mostly held back.
+
+The S2.5 change sample measures both.

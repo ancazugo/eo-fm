@@ -48,7 +48,7 @@ DATA_DIR = WROOT.parents[2]
 OUT = REPO / "diagnostics/multitemporal_s24"
 STAB_V2 = DATA_DIR / "output/lcz_multitemporal/labels/stability_v2.parquet"
 STAYS = (0.30, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95)
-SWEEP_MOVES = ("plan", "clearing", "conservative")
+SWEEP_MOVES = ("plan", "clearing", "conservative", "growth")
 # The user's S2.1 manual check (2026-10-31): 294 sites compared in imagery ~2016-17 vs
 # 2025-26, 21 changed / 273 unchanged -- the only verified change reference here.
 VERIFIED = OUT / "verified_sites.parquet"
@@ -215,7 +215,8 @@ def cmd_sweep(args) -> None:
              "273 unchanged sites of the user's S2.1 imagery check. raw = per-year argmax. moves: "
              "plan = the plan's plausible moves; clearing = + built -> bare (E, F); conservative = "
              "clearing without natural <-> natural swaps (water kept) and without moves between "
-             "classes >= 0.67 Bechtel-similar (`utils.lcz_temporal.MOVES`).", "",
+             "classes >= 0.67 Bechtel-similar; growth = conservative, but natural -> built is never "
+             "similarity-gated (`utils.lcz_temporal.MOVES`).", "",
              df.set_index(["model", "moves", "stay"]).to_markdown(floatfmt=".3f"), ""]
     (OUT / "report.md").write_text("\n".join(lines))
     print("\n".join(lines))

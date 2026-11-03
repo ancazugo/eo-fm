@@ -4,7 +4,8 @@ Input: one AOI's ``<stem>_<year>_raw_probs.tif`` from ``infer_roi.py --save-prob
 pooled per-class probabilities of the primary map, uint8 / 255; ``_raw`` = the per-year
 model output). Every year shares one grid, because the bbox, CRS and resolution are fixed.
 Each cell's 2018-2025 series is decoded with ``utils.lcz_temporal.viterbi`` at ``--stay``
-with the ``--moves`` set (default ``conservative``, the pick of the S2.4 map check). Change
+with the ``--moves`` set (default ``growth`` at stay 0.6, the pick of the second S2.4 map
+check; ``conservative`` at 0.8 was the first, and too strict where cities grow). Change
 patches under ``--min-change-ha`` (8-connected cells whose path changes) then revert to
 each cell's best constant class. The yearly probabilities are kept, so re-running this
 with other settings is seconds per AOI, not another GPU pass.
@@ -156,8 +157,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stem", type=Path, required=True, help="maps are <stem>_<year>_raw_probs.tif")
     ap.add_argument("--years", default="2018-2025")
-    ap.add_argument("--stay", type=float, default=0.8)
-    ap.add_argument("--moves", choices=list(MOVES), default="conservative",
+    ap.add_argument("--stay", type=float, default=0.6)
+    ap.add_argument("--moves", choices=list(MOVES), default="growth",
                     help="plausible-move set (utils.lcz_temporal.MOVES)")
     ap.add_argument("--min-change-ha", type=float, default=9.0,
                     help="revert change patches smaller than this to their best constant class (0 = off)")

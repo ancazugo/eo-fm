@@ -81,3 +81,17 @@ def test_sustained_drift_between_similar_classes_is_not_change():
     p = onehot([7] * 4 + [3] * 4, conf=0.3)
     assert len(set(viterbi(p, 0.8, **MOVES["clearing"])[:, 0])) == 2
     assert len(set(viterbi(p, 0.8, **MOVES["conservative"])[:, 0])) == 1
+
+
+def test_growth_moves_keep_urban_expansion_but_not_built_drift():
+    """The growth set = conservative, but natural -> built is never similarity-gated."""
+    from utils.lcz_temporal import MOVES
+    m, cons = plausible_moves(**MOVES["growth"]), plausible_moves(**MOVES["conservative"])
+    assert m[11, 8] and m[12, 8] and m[10, 5]               # B -> 9, C -> 9, A -> 6: the urban fringe
+    assert not cons[11, 8] and not cons[12, 8]
+    assert not m[6, 2] and not m[5, 4] and not m[13, 15] and not m[11, 15]   # 7 -> 3, 6 -> 5, D -> F, B -> F
+    assert np.allclose(transition_matrix(0.6, **MOVES["growth"]).sum(1), 1)
+    # four years of scrub then four of sparsely built, moderate evidence
+    p = onehot([13] * 4 + [9] * 4, conf=0.3)
+    assert len(set(viterbi(p, 0.6, **MOVES["conservative"])[:, 0])) == 1
+    assert list(viterbi(p, 0.6, **MOVES["growth"])[:, 0] + 1) == [13] * 4 + [9] * 4
