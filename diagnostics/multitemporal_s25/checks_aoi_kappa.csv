@@ -1,0 +1,61 @@
+model,kind,aoi,group,kappa,n
+r2,hmm,Adelaide__30_227,test B,0.8528534499900576,74
+r2,hmm,Ankara__30_11981,test B,0.5576140985088116,356
+r2,hmm,Aracaju__30_1067,test B,0.5474013474494706,247
+r2,hmm,Ardakan__30_8734,test B,0.33181874766587827,190
+r2,hmm,Dar_Es_Salaam__30_12129,test B,0.5857365578288594,776
+r2,hmm,Dortmund__30_3448,test B,0.6821808949121245,521
+r2,hmm,Jakarta,culture-10 (test A),0.8005102521390225,4546
+r2,hmm,Mumbai,culture-10 (test A),0.3648347037270432,4589
+r2,hmm,Munich,culture-10 (test A),0.8541421542058352,4081
+r2,hmm,Nairobi,culture-10 (test A),0.6237178265537102,4565
+r2,hmm,Phoenix__30_12303,test B,0.337347909824393,741
+r2,hmm,Río_Piedras_San_Juan__30_11016,test B,0.24342105263157887,35
+r2,hmm,Santiago,culture-10 (test A),0.7207277496625659,4779
+r2,hmm,Surabaya__30_5180,test B,0.4789972202203233,349
+r2,hmm,Suzhou__30_2824,test B,0.6249477375928499,2126
+r2,raw,Adelaide__30_227,test B,0.8232132191917181,74
+r2,raw,Ankara__30_11981,test B,0.5568349801602739,356
+r2,raw,Aracaju__30_1067,test B,0.5430241808662188,247
+r2,raw,Ardakan__30_8734,test B,0.3292092354797388,190
+r2,raw,Dar_Es_Salaam__30_12129,test B,0.5456573775820798,776
+r2,raw,Dortmund__30_3448,test B,0.6283037308601145,521
+r2,raw,Jakarta,culture-10 (test A),0.7807814070695417,4546
+r2,raw,Mumbai,culture-10 (test A),0.4145614505119989,4590
+r2,raw,Munich,culture-10 (test A),0.8459702646536162,4081
+r2,raw,Nairobi,culture-10 (test A),0.5789954068706606,4565
+r2,raw,Phoenix__30_12303,test B,0.3702072135700347,741
+r2,raw,Río_Piedras_San_Juan__30_11016,test B,0.30856067732831605,35
+r2,raw,Santiago,culture-10 (test A),0.6696675400826835,4780
+r2,raw,Surabaya__30_5180,test B,0.4668969900762733,349
+r2,raw,Suzhou__30_2824,test B,0.6012213040442671,2126
+r4b,hmm,Adelaide__30_227,test B,0.8073302623673142,74
+r4b,hmm,Ankara__30_11981,test B,0.4986303016771291,356
+r4b,hmm,Aracaju__30_1067,test B,0.5972502733050455,247
+r4b,hmm,Ardakan__30_8734,test B,0.2803484628495677,190
+r4b,hmm,Dar_Es_Salaam__30_12129,test B,0.6151527320033087,776
+r4b,hmm,Dortmund__30_3448,test B,0.630921049921952,521
+r4b,hmm,Jakarta,culture-10 (test A),0.8116372676689949,4546
+r4b,hmm,Mumbai,culture-10 (test A),0.40488977038675733,4589
+r4b,hmm,Munich,culture-10 (test A),0.8105592212655395,4081
+r4b,hmm,Nairobi,culture-10 (test A),0.6236459230183728,4565
+r4b,hmm,Phoenix__30_12303,test B,0.4117367346938776,741
+r4b,hmm,Río_Piedras_San_Juan__30_11016,test B,0.296160877513711,35
+r4b,hmm,Santiago,culture-10 (test A),0.674419496290482,4779
+r4b,hmm,Surabaya__30_5180,test B,0.45076438848920863,349
+r4b,hmm,Suzhou__30_2824,test B,0.6407946534300601,2126
+r4b,raw,Adelaide__30_227,test B,0.8072916666666667,74
+r4b,raw,Ankara__30_11981,test B,0.4816762446364796,356
+r4b,raw,Aracaju__30_1067,test B,0.5699335025098635,247
+r4b,raw,Ardakan__30_8734,test B,0.3008447459362601,190
+r4b,raw,Dar_Es_Salaam__30_12129,test B,0.5942547381412518,776
+r4b,raw,Dortmund__30_3448,test B,0.6070485053558254,521
+r4b,raw,Jakarta,culture-10 (test A),0.7890914037945673,4546
+r4b,raw,Mumbai,culture-10 (test A),0.4009002023128906,4590
+r4b,raw,Munich,culture-10 (test A),0.8229158018377741,4081
+r4b,raw,Nairobi,culture-10 (test A),0.5357418729835578,4565
+r4b,raw,Phoenix__30_12303,test B,0.4199970162247887,741
+r4b,raw,Río_Piedras_San_Juan__30_11016,test B,0.32506887052341593,35
+r4b,raw,Santiago,culture-10 (test A),0.6667511389931267,4780
+r4b,raw,Surabaya__30_5180,test B,0.4340272850742941,349
+r4b,raw,Suzhou__30_2824,test B,0.6180934254120816,2126

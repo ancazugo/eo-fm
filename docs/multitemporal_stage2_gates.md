@@ -643,3 +643,143 @@ Label-year κ is the same at every level (±0.001). So is "verified changed kept
 - Change starting in 2025 has a single year of evidence and is mostly held back.
 
 The S2.5 change sample measures both.
+
+## S2.5 — time-series checks and the change sample (2026-11-03/04)
+
+**User decision (2026-11-03).**
+- Draw the change sample from the 15 GATE S2.4 areas, plus extra areas likely to have changed.
+- Defer the built-up comparators (GHSL, Open Buildings Temporal). The user doubts what they
+  would add, and as AI products they carry their own biases and errors (D5).
+
+Code: `src/diagnostics/s25_change.py` (`checks`, `sample`, `estimate`); tests
+`tests/test_s25_change.py`. Outputs: `diagnostics/multitemporal_s25/`.
+
+### Checks that need no new labels (`report_checks.md`)
+
+R2 with the growth HMM (stay 0.6, ≥ 9 ha), the 15 areas.
+
+| measure | result | target |
+|---|---|---|
+| per-year κ, test-B polygons at their own label year | 2018 0.559, 2019 0.561, 2020 0.531, 2021 0.540, 2022 0.553, 2023 0.596, 2024 0.654 (n 234–1,700, different polygons each year) | no year > ~0.03 below 2018: worst −0.028 (2020), within target |
+| paired check, S2.1-stable units, label year vs year y | HMM Δκ = 0 every year; raw culture-10 down to −0.053 (2019), −0.049 (2023); raw R4b down to −0.129 | passes (HMM) |
+| per-area spread | culture-10 κ 0.673 ± 0.193, test B 0.524 ± 0.183. Weakest: Río Piedras 0.24, Ardakan 0.33, Phoenix 0.34, Mumbai 0.37 | sd ≈ 0.18–0.23 in stage 1: unchanged |
+| flip rate on S2.1-stable cells, per year pair | HMM 0–0.22% (0 in 2021→22); raw 17.6% (2018→19) falling to 4.5–5.4% after 2021 | 2021→22 not worse than other years |
+| revisit pairs | HMM changes on 0.6% of labelled-change pairs (n 341) against 0.1% of agreeing pairs (n 1,921); raw 28% against 20% | weak reference: same-year annotator agreement is only 0.71 |
+| So2Sat vs WUDAPT, area-weighted agreement | 0.936 where S2.1 shows the So2Sat patch stable to the WUDAPT year (2,247 km²), 0.859 where it cannot (21,468 km²), 0.902 where the WUDAPT year is ≤ 2018 (6,852 km²) | part of the disagreement is real change (possibly confounded by class) |
+
+- So2Sat footprints are all at year 2018 (the S1 decision on the 2017 gaps). Stability is
+  therefore read from 2018 to `clip(label_year, 2018, 2025)`.
+- S2.1 has no stability rows for WUDAPT polygons in So2Sat cities, because they were never
+  label units. That is why stability comes from the So2Sat side.
+
+### 12 enriched areas, chosen for documented change since 2018
+
+`diagnostics/multitemporal_s25/extra_aois.tsv`. Mapped with the same model and settings into
+`maps/stage2/r2/` (`AOI_LIST=` in `run_multitemporal_s24.sh`): 96 area-years, all first try,
+about 10,300 km² in total, 2026-11-03 20:20 to 2026-11-04 00:12.
+
+| area | region | why | flip rate raw → HMM | cells ever changing (HMM) |
+|---|---|---|---|---|
+| Noida_Jewar | Asia-South | farmland → built, Noida airport at Jewar 2021–25 | 0.104 → 0.003 | 1.7% |
+| Mexico_City_AIFA | America-North | AIFA airport 2019–22; Texcoco bare, then a lake park | 0.191 → 0.003 | 2.1% |
+| Ho_Chi_Minh_Thu_Duc | Asia-Southeast | Vinhomes Grand Park, Thu Thiem, Long Thanh airport | 0.202 → 0.010 | 4.5% |
+| Jeddah | Asia-West | ~60 districts demolished 2021–23 | 0.182 → 0.009 | 6.1% |
+| Dhaka_Purbachal | Asia-South | wetland sand-fill for Purbachal | 0.326 → 0.009 | 5.1% |
+| Berlin_Gruenheide | Europe | Tesla factory 2020–22 | 0.080 → 0.001 | 0.6% |
+| Lagos_Lekki | Africa | Dangote refinery, Lekki port, Eko Atlantic | 0.154 → 0.003 | 1.4% |
+| Xiongan | Asia-East | Rongdong new town, Baiyangdian lake | 0.188 → 0.014 | 8.7% |
+| Addis_Ababa | Africa | fringe condominiums, 2024 corridor demolitions | 0.224 → 0.002 | 1.4% |
+| Cairo_NAC | Africa | New Administrative Capital | 0.077 → 0.012 | 8.3% |
+| Phnom_Penh | Asia-Southeast | Boeung Tamok and Cheung Ek lake infill | 0.230 → 0.011 | 6.8% |
+| Nusantara | Asia-Southeast | new capital 2022–25 (some 2021 cloud gaps) | 0.305 → 0.009 | 4.8% |
+
+Spot checks of `_change_hmm.png`: the Tesla factory shows as 8 plus bare soil; the Cairo
+capital shows widespread 2/3/5 and a compact high-rise patch at the business district.
+
+### The change sample (`report_sample.md`, `sample_design.csv`)
+
+- **Two populations, reported apart.**
+  - *Representative*: the 15 areas. This group gives the area estimates and accuracies.
+  - *Enriched*: the 12 extras. They were chosen for their change, so they add real-change
+    sites for user's accuracy and to-class agreement. They never feed an area estimate.
+- **Strata**, from each 100 m cell's 2018 → 2025 HMM path:
+  - natural > built, built > bare (to E/F), water change (G involved), other change;
+  - **held back**: the HMM path never changes, but raw 2018 = raw 2019 = a and raw 2024 =
+    raw 2025 = b with a ≠ b, over ≥ 9 ha. This is where the smoothing may be too strict;
+  - buffer: stable cells within 300 m of change;
+  - stable built, stable natural, stable water.
+- **Rules.**
+  - Cells within 500 m of a training label are left out.
+  - Sites are spread evenly over areas within each population × stratum, drawn at random
+    at least 500 m apart.
+  - Design weight = cells / sites per area × stratum.
+- **Achieved: 300 sites, every stratum at its target.**
+
+| stratum | cells, rep | cells, enriched | sites, rep | sites, enriched |
+|---|---|---|---|---|
+| natural > built | 21,878 | 18,556 | 25 | 25 |
+| built > bare | 1,796 | 6,842 | 15 | 20 |
+| water change | 2,356 | 5,965 | 15 | 20 |
+| other change | 7,358 | 7,189 | 20 | 15 |
+| held back | 143,157 | 52,460 | 25 | 25 |
+| buffer | 110,245 | 69,133 | 15 | 10 |
+| stable built | 1,527,548 | 201,121 | 25 | 10 |
+| stable natural | 2,247,416 | 432,229 | 20 | 5 |
+| stable water | 549,371 | 85,089 | 7 | 3 |
+
+- **Change years** on the sampled change sites run from 2019 to 2025, and peak in 2021–23.
+- **Training labels cover part of the enriched areas.** The 500 m exclusion removes 146k
+  of their 1.02 M cells (14%). Most of it falls on stable built (28% of that stratum) and
+  held back (15%); built > bare loses 0.5%. By area: Addis Ababa 57%, Ho Chi Minh City 25%,
+  Dhaka 23%, Mexico City 22%. Change in central Addis Ababa is therefore under-represented.
+  The representative areas lose only 1.2k cells (Suzhou, Dortmund).
+- **The sheet is blind**: map classes are only in `change_sample_key.csv`.
+
+**Labelling** (`change_sample.csv`, with `change_sample.kml` for Google Earth Pro):
+- Compare the 300 m square (outer box) in the earliest 2018 imagery, or the latest before
+  it, with the newest available.
+- Judge the LCZ covering most of the square. The inner box is the 100 m map cell.
+- Fill `verdict`:
+  - `same`;
+  - `changed`, with `from_lcz` and `to_lcz` (1–10, A–G) and `change_year` if visible;
+  - `cant_tell`.
+- Fill `imagery_years`, e.g. `2018-03/2025-06`.
+
+**After labelling:** back up and commit the labelled sheet, then run
+`python src/diagnostics/s25_change.py estimate <sheet>`. Outputs:
+- user's and producer's accuracy, with bootstrap 95% CIs;
+- area-adjusted change in ha (representative only);
+- per-stratum rates with Wilson CIs;
+- to-class agreement, exact and Bechtel ≥ 0.67;
+- the omissions found in held back and buffer.
+
+## S2.5 — the smoothing calibrated from data (user request, 2026-11-09)
+
+The user asked for the HMM's numbers to rest on data rather than on hand-set values. Full
+report: `diagnostics/multitemporal_s25/report_calibration.md`
+(`src/diagnostics/s25_hmm_calibration.py`; library in `utils.lcz_temporal`, `temporal_maps.py --bar`).
+
+- **Bar decoding.** The S2.4 HMM splits `1 − stay` evenly over a class's plausible moves, so a
+  move's penalty depended on how many moves the class has: 1.1 nats for 3 → E/F, 2.8 for
+  B or D → built, 3.2 for water. Bar decoding charges every plausible move the same bar *c*
+  (others *c* + log 1000). `critical_bar` gives each cell the largest bar at which its path
+  still changes, exactly, so one pass gives the whole curve.
+- **The null:** val/test units that did not change 2018–2025, as 100 m map cells (15 areas)
+  and as unit series (global), plus the user's 273 verified unchanged sites.
+
+| false change at bar | 0.5 | 1.0 | 2.0 | 3.0 | current (stay 0.6) |
+|---|---|---|---|---|---|
+| verified-stable ground (series v2 + verified unchanged, 799 units) | 1.97% | 0.74% | 0.25% | 0 | 0.37% |
+| urban fringe, LCZ 9/10 (pessimistic null, map cells, 484 units) | 11.1% | 3.71% | 0.12% | 0 | 0.06% |
+| median share of cells changing, 15 areas | 3.43% | 1.75% | 0.62% | 0.36% | 0.41% |
+| median share of cells changing, 12 enriched areas | 10.4% | 7.48% | 5.46% | 4.24% | 4.63% |
+
+- Water never changes spuriously at any bar. Built and natural stable ground behave alike, so
+  one bar for every move is supported.
+- 2022 (Sentinel-1B) holds the fake changes at low bars; at bar 2 they nearly vanish.
+- Label-year κ does not move with the bar (culture-10 0.663–0.666, test B 0.560), so accuracy
+  cannot choose it. Recall on the 18 verified changes with all 8 years: 22–39%; most give the
+  model little evidence at any bar.
+- **Proposed: bar 2 (×7).** Not adopted: GATE S2.5 chooses between the current setting and bars
+  1, 2 and 3 on the user's change sheet (`PLAN-multitemporal.md`, GATE S2.5).
+

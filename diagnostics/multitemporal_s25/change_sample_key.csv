@@ -1,0 +1,301 @@
+site_id,population,aoi,region,stratum,map_from,map_to,map_change_year,raw_2018_19,raw_2024_25,weight,row,col,lon,lat
+s25-000,enriched,Addis_Ababa,Africa,built>bare,9,F,2023,F,D,19.5,13,233,38.86226,9.087931
+s25-001,enriched,Addis_Ababa,Africa,natural>built,D,9,2021,D,9,170.0,114,240,38.868664,8.996579
+s25-002,enriched,Addis_Ababa,Africa,stable water,G,G,0,F,G,1.0,169,198,38.830476,8.946815
+s25-003,enriched,Addis_Ababa,Africa,held back,A,A,0,B,A,1396.0,21,92,38.733953,9.080624
+s25-004,enriched,Addis_Ababa,Africa,stable built,3,3,0,6,3,8599.0,56,198,38.830428,9.049024
+s25-005,enriched,Addis_Ababa,Africa,built>bare,9,F,2024,9,D,19.5,35,221,38.851348,9.068028
+s25-006,enriched,Addis_Ababa,Africa,held back,D,D,0,F,D,1396.0,267,195,38.827788,8.858172
+s25-007,enriched,Addis_Ababa,Africa,natural>built,D,8,2024,D,8,170.0,207,182,38.815938,8.912437
+s25-008,enriched,Addis_Ababa,Africa,other change,9,3,2022,9,3,194.0,87,7,38.656661,9.020863
+s25-009,representative,Adelaide__30_227,Oceania,stable built,9,9,0,9,9,34434.0,431,341,138.820454,-35.046396
+s25-010,representative,Adelaide__30_227,Oceania,other change,A,B,2021,A,B,10.0,284,312,138.792239,-34.913363
+s25-011,representative,Adelaide__30_227,Oceania,stable water,G,G,0,G,G,21549.0,95,97,138.562101,-34.738581
+s25-012,representative,Adelaide__30_227,Oceania,held back,C,C,0,A,C,3926.0,437,196,138.661436,-35.048843
+s25-013,representative,Adelaide__30_227,Oceania,water change,C,G,2021,C,F,14.0,20,10,138.469212,-34.669075
+s25-014,representative,Adelaide__30_227,Oceania,natural>built,D,8,2024,D,7,20.5,32,89,138.555042,-34.681645
+s25-015,representative,Adelaide__30_227,Oceania,buffer,D,D,0,D,F,363.0,3,62,138.526371,-34.654923
+s25-016,representative,Adelaide__30_227,Oceania,stable natural,B,B,0,A,B,57469.0,306,305,138.784049,-34.933047
+s25-017,representative,Adelaide__30_227,Oceania,natural>built,D,9,2021,D,6,20.5,12,181,138.655896,-34.665597
+s25-018,representative,Adelaide__30_227,Oceania,stable built,9,9,0,9,9,34434.0,217,327,138.810251,-34.853286
+s25-019,representative,Ankara__30_11981,Asia-West,stable built,9,9,0,9,F,21390.0,345,151,32.839286,39.770377
+s25-020,representative,Ankara__30_11981,Asia-West,held back,5,5,0,5,2,4138.0,2,222,32.921835,40.079502
+s25-021,representative,Ankara__30_11981,Asia-West,buffer,C,C,0,9,F,3417.0,241,155,32.843744,39.864088
+s25-022,representative,Ankara__30_11981,Asia-West,other change,8,4,2023,9,4,164.5,258,105,32.785332,39.848677
+s25-023,representative,Ankara__30_11981,Asia-West,held back,F,F,0,D,F,4138.0,413,304,33.017914,39.709217
+s25-024,representative,Ankara__30_11981,Asia-West,natural>built,F,8,2023,D,9,230.0,399,128,32.812563,39.721682
+s25-025,representative,Ankara__30_11981,Asia-West,water change,E,G,2022,D,G,77.0,81,233,32.934805,40.008333
+s25-026,representative,Ankara__30_11981,Asia-West,stable natural,D,D,0,D,D,133178.0,387,83,32.76002,39.732397
+s25-027,representative,Ankara__30_11981,Asia-West,other change,8,4,2019,8,4,164.5,192,106,32.786317,39.908145
+s25-028,representative,Ankara__30_11981,Asia-West,built>bare,9,F,2024,9,5,135.0,279,78,32.753839,39.829694
+s25-029,representative,Ankara__30_11981,Asia-West,stable built,2,2,0,2,2,21390.0,109,156,32.844645,39.98302
+s25-030,representative,Aracaju__30_1067,America-South,built>bare,9,F,2020,C,9,24.0,221,145,-37.130815,-10.929964
+s25-031,representative,Aracaju__30_1067,America-South,natural>built,C,9,2023,C,9,110.5,185,292,-36.996581,-10.896574
+s25-032,representative,Aracaju__30_1067,America-South,natural>built,C,9,2022,D,9,110.5,191,275,-37.012092,-10.902098
+s25-033,representative,Aracaju__30_1067,America-South,other change,D,F,2021,D,F,1.0,212,262,-37.023855,-10.921156
+s25-034,representative,Aracaju__30_1067,America-South,held back,C,C,0,F,C,4307.0,91,359,-36.935894,-10.811208
+s25-035,representative,Aracaju__30_1067,America-South,stable natural,B,B,0,C,C,89358.0,222,40,-37.226854,-10.93144
+s25-036,representative,Aracaju__30_1067,America-South,stable built,4,4,0,4,4,18066.0,233,233,-37.050255,-10.940308
+s25-037,representative,Aracaju__30_1067,America-South,buffer,F,F,0,F,F,1366.0,221,272,-37.014655,-10.929231
+s25-038,representative,Aracaju__30_1067,America-South,water change,C,G,2023,C,G,78.0,438,55,-37.211953,-11.126615
+s25-039,representative,Ardakan__30_8734,Asia-South,buffer,F,F,0,F,F,1212.0,190,6,53.734259,32.396549
+s25-040,representative,Ardakan__30_8734,Asia-South,natural>built,F,8,2022,F,8,134.0,426,209,53.942956,32.179061
+s25-041,representative,Ardakan__30_8734,Asia-South,other change,F,E,2021,F,E,2.0,218,32,53.761104,32.370716
+s25-042,representative,Ardakan__30_8734,Asia-South,built>bare,5,F,2023,5,F,109.0,521,439,54.183598,32.087581
+s25-043,representative,Ardakan__30_8734,Asia-South,stable water,G,G,0,F,G,186.0,624,572,54.320954,31.991196
+s25-044,representative,Ardakan__30_8734,Asia-South,held back,F,F,0,F,E,3039.5,395,580,54.336906,32.19722
+s25-045,representative,Ardakan__30_8734,Asia-South,water change,F,G,2021,F,G,19.0,624,581,54.330466,31.990946
+s25-046,representative,Ardakan__30_8734,Asia-South,stable natural,F,F,0,F,F,359609.0,165,53,53.784868,32.417982
+s25-047,representative,Ardakan__30_8734,Asia-South,natural>built,F,8,2022,F,8,134.0,222,78,53.809833,32.366032
+s25-048,representative,Ardakan__30_8734,Asia-South,stable built,3,3,0,3,3,6761.5,290,280,54.022225,32.299809
+s25-049,representative,Ardakan__30_8734,Asia-South,stable built,6,6,0,6,6,6761.5,400,289,54.028477,32.200483
+s25-050,representative,Ardakan__30_8734,Asia-South,held back,F,F,0,F,E,3039.5,353,86,53.814671,32.247806
+s25-051,enriched,Berlin_Gruenheide,Europe,other change,A,F,2021,A,E,57.0,88,131,13.811039,52.402506
+s25-052,enriched,Berlin_Gruenheide,Europe,water change,B,G,2022,A,G,9.0,162,121,13.79815,52.335843
+s25-053,enriched,Berlin_Gruenheide,Europe,stable natural,A,A,0,A,A,25674.0,125,69,13.720891,52.368298
+s25-054,enriched,Berlin_Gruenheide,Europe,other change,A,F,2023,A,C,57.0,88,121,13.796344,52.402357
+s25-055,enriched,Berlin_Gruenheide,Europe,natural>built,A,8,2022,A,E,55.5,96,124,13.800947,52.395211
+s25-056,enriched,Berlin_Gruenheide,Europe,natural>built,A,8,2021,A,8,55.5,99,115,13.787797,52.39238
+s25-057,enriched,Berlin_Gruenheide,Europe,held back,B,B,0,B,D,209.5,149,149,13.83893,52.347939
+s25-058,enriched,Berlin_Gruenheide,Europe,held back,D,D,0,B,D,209.5,101,93,13.755526,52.390246
+s25-059,enriched,Berlin_Gruenheide,Europe,buffer,A,A,0,A,A,277.0,81,117,13.790293,52.408589
+s25-060,enriched,Cairo_NAC,Africa,built>bare,8,F,2020,8,F,16.0,10,142,31.644998,30.112102
+s25-061,enriched,Cairo_NAC,Africa,stable natural,F,F,0,F,F,58793.0,214,328,31.840165,29.929888
+s25-062,enriched,Cairo_NAC,Africa,held back,F,F,0,F,8,2248.0,13,356,31.86711,30.111499
+s25-063,enriched,Cairo_NAC,Africa,natural>built,F,5,2022,F,5,3570.0,91,268,31.776653,30.040304
+s25-064,enriched,Cairo_NAC,Africa,built>bare,8,F,2019,8,F,16.0,10,149,31.652262,30.112177
+s25-065,enriched,Cairo_NAC,Africa,natural>built,F,3,2020,F,3,3570.0,158,216,31.723503,29.979342
+s25-066,enriched,Cairo_NAC,Africa,other change,F,C,2023,F,C,19.0,225,161,31.667311,29.918328
+s25-067,enriched,Cairo_NAC,Africa,held back,5,5,0,5,2,2248.0,164,17,31.517359,29.971768
+s25-068,enriched,Cairo_NAC,Africa,stable built,6,6,0,F,6,4523.0,0,7,31.504776,30.119603
+s25-069,representative,Dar_Es_Salaam__30_12129,Africa,natural>built,B,9,2021,C,9,753.0,545,354,39.265982,-7.061668
+s25-070,representative,Dar_Es_Salaam__30_12129,Africa,stable built,6,6,0,9,6,62371.0,410,258,39.179008,-6.93959
+s25-071,representative,Dar_Es_Salaam__30_12129,Africa,held back,9,9,0,9,6,4658.5,403,188,39.115638,-6.933277
+s25-072,representative,Dar_Es_Salaam__30_12129,Africa,natural>built,C,9,2023,C,9,753.0,162,97,39.033246,-6.715281
+s25-073,representative,Dar_Es_Salaam__30_12129,Africa,stable natural,B,B,0,B,B,44355.0,451,79,39.016968,-6.976712
+s25-074,representative,Dar_Es_Salaam__30_12129,Africa,stable natural,B,B,0,C,C,44355.0,412,25,38.968082,-6.941432
+s25-075,representative,Dar_Es_Salaam__30_12129,Africa,water change,D,G,2024,G,G,23.0,24,231,39.154455,-6.590422
+s25-076,representative,Dar_Es_Salaam__30_12129,Africa,other change,B,F,2022,C,F,10.0,352,295,39.212479,-6.88711
+s25-077,representative,Dar_Es_Salaam__30_12129,Africa,buffer,C,C,0,C,B,6094.0,28,225,39.149029,-6.594042
+s25-078,representative,Dar_Es_Salaam__30_12129,Africa,stable built,9,9,0,9,9,62371.0,264,118,39.052257,-6.807549
+s25-079,representative,Dar_Es_Salaam__30_12129,Africa,stable water,G,G,0,G,G,79251.0,93,330,39.244042,-6.652804
+s25-080,representative,Dar_Es_Salaam__30_12129,Africa,held back,6,6,0,9,6,4658.5,421,403,39.310277,-6.949473
+s25-081,representative,Dar_Es_Salaam__30_12129,Africa,built>bare,9,F,2022,9,F,18.0,405,494,39.392644,-6.934938
+s25-082,enriched,Dhaka_Purbachal,Asia-South,water change,D,G,2024,D,G,46.5,223,109,90.45735,23.720073
+s25-083,enriched,Dhaka_Purbachal,Asia-South,water change,G,D,2023,G,D,46.5,156,108,90.455195,23.780515
+s25-084,enriched,Dhaka_Purbachal,Asia-South,natural>built,E,9,2019,E,9,694.0,134,109,90.455789,23.800383
+s25-085,enriched,Dhaka_Purbachal,Asia-South,stable built,6,6,0,6,5,14236.0,85,38,90.385275,23.843432
+s25-086,enriched,Dhaka_Purbachal,Asia-South,held back,B,B,0,B,9,2934.5,2,144,90.487816,23.920059
+s25-087,enriched,Dhaka_Purbachal,Asia-South,other change,D,E,2021,D,E,592.0,185,144,90.490997,23.754924
+s25-088,enriched,Dhaka_Purbachal,Asia-South,built>bare,9,E,2022,D,E,13.0,180,143,90.48993,23.75942
+s25-089,enriched,Dhaka_Purbachal,Asia-South,held back,9,9,0,B,9,2934.5,3,117,90.46133,23.918721
+s25-090,enriched,Dhaka_Purbachal,Asia-South,buffer,B,B,0,B,B,5551.0,84,142,90.487283,23.846033
+s25-091,enriched,Dhaka_Purbachal,Asia-South,natural>built,B,9,2021,B,9,694.0,216,190,90.536622,23.727675
+s25-092,representative,Dortmund__30_3448,Europe,stable built,5,5,0,5,5,147299.0,347,462,7.214997,51.461687
+s25-093,representative,Dortmund__30_3448,Europe,water change,D,G,2020,D,G,58.0,276,60,6.63348,51.515242
+s25-094,representative,Dortmund__30_3448,Europe,held back,9,9,0,9,5,10752.0,288,783,7.675385,51.520847
+s25-095,representative,Dortmund__30_3448,Europe,built>bare,8,F,2022,8,F,89.0,180,650,7.480521,51.615602
+s25-096,representative,Dortmund__30_3448,Europe,stable natural,D,D,0,D,D,141323.0,338,786,7.681006,51.475949
+s25-097,representative,Dortmund__30_3448,Europe,other change,8,4,2023,8,5,20.0,529,317,7.013492,51.294771
+s25-098,representative,Dortmund__30_3448,Europe,natural>built,F,10,2022,F,4,45.5,344,492,7.258057,51.465033
+s25-099,representative,Dortmund__30_3448,Europe,other change,A,B,2021,A,B,20.0,557,754,7.640786,51.278555
+s25-100,representative,Dortmund__30_3448,Europe,buffer,D,D,0,D,F,1717.0,141,51,6.614176,51.636261
+s25-101,representative,Dortmund__30_3448,Europe,stable natural,B,B,0,B,B,141323.0,517,280,6.959981,51.304643
+s25-102,representative,Dortmund__30_3448,Europe,natural>built,F,8,2022,F,8,45.5,288,402,7.126502,51.513364
+s25-103,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,natural>built,F,5,2023,D,4,264.0,58,203,106.865814,10.848497
+s25-104,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,stable built,7,7,0,7,7,29314.0,147,13,106.691613,10.769044
+s25-105,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,held back,9,9,0,9,6,2231.0,72,341,106.991917,10.835053
+s25-106,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,natural>built,B,9,2022,B,9,264.0,114,347,106.997152,10.797055
+s25-107,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,other change,A,F,2020,A,F,2253.0,114,407,107.052003,10.796696
+s25-108,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,water change,B,G,2023,B,F,15.0,157,359,107.007865,10.758118
+s25-109,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,water change,B,G,2023,B,G,15.0,148,363,107.011575,10.766229
+s25-110,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,stable water,G,G,0,G,G,2693.0,189,81,106.753564,10.730731
+s25-111,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,built>bare,9,F,2023,9,F,130.0,148,413,107.057279,10.765929
+s25-112,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,buffer,A,A,0,B,A,4268.0,170,424,107.067199,10.745978
+s25-113,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,built>bare,9,F,2023,9,F,130.0,116,428,107.071188,10.79476
+s25-114,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,built>bare,9,F,2024,9,F,130.0,124,432,107.074795,10.787505
+s25-115,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,held back,7,7,0,6,7,2231.0,118,290,106.945018,10.793772
+s25-116,enriched,Ho_Chi_Minh_Thu_Duc,Asia-Southeast,natural>built,F,7,2023,C,7,264.0,104,351,107.000869,10.80607
+s25-117,representative,Jakarta,Asia-Southeast,natural>built,F,10,2022,F,8,669.0,11,116,106.695058,-6.041326
+s25-118,representative,Jakarta,Asia-Southeast,other change,8,4,2020,8,4,140.5,138,284,106.847193,-6.155659
+s25-119,representative,Jakarta,Asia-Southeast,buffer,3,3,0,3,3,7206.0,145,412,106.962845,-6.161575
+s25-120,representative,Jakarta,Asia-Southeast,other change,9,8,2023,9,8,140.5,264,17,106.60632,-6.270377
+s25-121,representative,Jakarta,Asia-Southeast,water change,G,F,2022,G,D,360.5,3,70,106.653486,-6.034219
+s25-122,representative,Jakarta,Asia-Southeast,stable built,9,9,0,B,9,189392.0,501,77,106.661231,-6.484512
+s25-123,representative,Jakarta,Asia-Southeast,built>bare,9,F,2023,9,F,51.0,285,23,106.611801,-6.28935
+s25-124,representative,Jakarta,Asia-Southeast,held back,G,G,0,G,1,7256.5,70,222,106.790978,-6.094365
+s25-125,representative,Jakarta,Asia-Southeast,stable natural,D,D,0,D,D,56603.0,19,64,106.64811,-6.048704
+s25-126,representative,Jakarta,Asia-Southeast,held back,6,6,0,9,6,7256.5,498,518,107.059857,-6.480338
+s25-127,representative,Jakarta,Asia-Southeast,natural>built,F,10,2022,F,B,669.0,60,181,106.753912,-6.085445
+s25-128,representative,Jakarta,Asia-Southeast,built>bare,9,F,2019,9,6,51.0,418,329,106.888757,-6.408673
+s25-129,representative,Jakarta,Asia-Southeast,water change,G,10,2019,G,10,360.5,16,118,106.696879,-6.045841
+s25-130,enriched,Jeddah,Asia-West,water change,G,F,2024,G,F,17.0,128,18,39.117785,21.534129
+s25-131,enriched,Jeddah,Asia-West,other change,F,E,2019,F,E,2.0,11,54,39.15266,21.639811
+s25-132,enriched,Jeddah,Asia-West,held back,10,10,0,10,8,2699.0,112,93,39.19023,21.548519
+s25-133,enriched,Jeddah,Asia-West,natural>built,F,8,2021,F,8,177.0,265,189,39.282676,21.410151
+s25-134,enriched,Jeddah,Asia-West,built>bare,8,F,2023,10,F,1277.0,131,103,39.199864,21.531341
+s25-135,enriched,Jeddah,Asia-West,water change,G,8,2022,G,8,17.0,4,1,39.101447,21.646174
+s25-136,enriched,Jeddah,Asia-West,held back,8,8,0,8,F,2699.0,132,200,39.29353,21.530299
+s25-137,enriched,Jeddah,Asia-West,built>bare,8,F,2023,8,F,1277.0,179,185,39.278964,21.487859
+s25-138,enriched,Jeddah,Asia-West,built>bare,8,F,2023,8,F,1277.0,187,159,39.253852,21.480671
+s25-139,enriched,Jeddah,Asia-West,buffer,8,8,0,10,8,5217.0,209,152,39.247061,21.460804
+s25-140,enriched,Jeddah,Asia-West,natural>built,F,8,2022,F,8,177.0,94,140,39.235647,21.564724
+s25-141,enriched,Lagos_Lekki,Africa,stable built,7,7,0,7,7,9886.0,114,106,3.476233,6.437447
+s25-142,enriched,Lagos_Lekki,Africa,water change,C,G,2022,C,G,124.0,113,707,4.019693,6.437555
+s25-143,enriched,Lagos_Lekki,Africa,held back,9,9,0,B,9,1042.5,7,553,3.880611,6.533692
+s25-144,enriched,Lagos_Lekki,Africa,water change,G,F,2023,G,F,124.0,73,134,3.50159,6.47451
+s25-145,enriched,Lagos_Lekki,Africa,natural>built,F,7,2020,F,8,562.5,88,707,4.019738,6.460167
+s25-146,enriched,Lagos_Lekki,Africa,held back,B,B,0,B,D,1042.5,124,326,3.675165,6.428177
+s25-147,enriched,Lagos_Lekki,Africa,other change,7,8,2020,7,8,25.0,90,230,3.588391,6.459039
+s25-148,enriched,Lagos_Lekki,Africa,natural>built,B,9,2022,B,9,562.5,97,328,3.677006,6.452598
+s25-149,enriched,Lagos_Lekki,Africa,built>bare,7,F,2022,7,F,15.5,128,203,3.563936,6.424693
+s25-150,enriched,Lagos_Lekki,Africa,built>bare,7,F,2020,F,8,15.5,91,188,3.550408,6.458177
+s25-151,enriched,Lagos_Lekki,Africa,buffer,F,F,0,F,E,4531.0,108,703,4.016085,6.442085
+s25-152,enriched,Mexico_City_AIFA,America-North,built>bare,9,F,2021,9,F,59.0,54,179,-98.978996,19.750811
+s25-153,enriched,Mexico_City_AIFA,America-North,other change,9,8,2023,9,8,169.0,160,5,-99.144989,19.654961
+s25-154,enriched,Mexico_City_AIFA,America-North,buffer,D,D,0,D,F,3592.0,360,139,-99.017146,19.474276
+s25-155,enriched,Mexico_City_AIFA,America-North,water change,G,D,2022,G,G,273.0,41,20,-99.130768,19.762512
+s25-156,enriched,Mexico_City_AIFA,America-North,held back,3,3,0,6,3,2454.5,224,191,-98.967573,19.59718
+s25-157,enriched,Mexico_City_AIFA,America-North,water change,E,G,2025,F,F,273.0,322,161,-98.996182,19.508618
+s25-158,enriched,Mexico_City_AIFA,America-North,held back,F,F,0,D,F,2454.5,81,140,-99.016218,19.726411
+s25-159,enriched,Mexico_City_AIFA,America-North,stable natural,B,B,0,B,B,31201.0,398,111,-99.043816,19.43993
+s25-160,enriched,Mexico_City_AIFA,America-North,water change,G,D,2022,G,G,273.0,21,2,-99.147966,19.780572
+s25-161,enriched,Mexico_City_AIFA,America-North,stable water,G,G,0,G,G,733.0,361,196,-98.962833,19.47337
+s25-162,enriched,Mexico_City_AIFA,America-North,natural>built,F,8,2021,D,8,414.0,42,163,-98.994267,19.761656
+s25-163,enriched,Mexico_City_AIFA,America-North,stable built,9,9,0,9,9,48087.0,69,14,-99.136473,19.737204
+s25-164,enriched,Mexico_City_AIFA,America-North,natural>built,F,8,2021,D,8,414.0,72,153,-99.003812,19.734545
+s25-165,enriched,Mexico_City_AIFA,America-North,built>bare,9,F,2022,9,F,59.0,47,173,-98.984722,19.757137
+s25-166,representative,Mumbai,Asia-South,other change,10,4,2020,10,2,52.0,284,262,72.973162,19.26853
+s25-167,representative,Mumbai,Asia-South,stable natural,A,A,0,A,A,101063.5,439,332,73.041395,19.129258
+s25-168,representative,Mumbai,Asia-South,stable built,2,2,0,2,2,72912.0,326,148,72.865236,19.229365
+s25-169,representative,Mumbai,Asia-South,built>bare,10,F,2022,10,F,21.0,600,378,73.086778,18.984294
+s25-170,representative,Mumbai,Asia-South,natural>built,F,7,2023,F,7,813.5,150,147,72.86222,19.388301
+s25-171,representative,Mumbai,Asia-South,buffer,10,10,0,E,10,8012.0,215,396,73.09989,19.332223
+s25-172,representative,Mumbai,Asia-South,held back,D,D,0,F,D,6283.5,667,453,73.158657,18.924495
+s25-173,representative,Mumbai,Asia-South,natural>built,F,10,2021,F,8,813.5,273,442,73.14425,19.280285
+s25-174,representative,Mumbai,Asia-South,stable natural,B,B,0,B,B,101063.5,147,42,72.76226,19.389807
+s25-175,representative,Mumbai,Asia-South,water change,G,F,2021,G,F,90.5,597,90,72.813313,18.983975
+s25-176,representative,Mumbai,Asia-South,water change,G,B,2020,F,B,90.5,414,411,73.116215,19.152624
+s25-177,representative,Mumbai,Asia-South,other change,10,4,2020,10,2,52.0,179,145,72.860659,19.362088
+s25-178,representative,Mumbai,Asia-South,built>bare,10,F,2022,10,F,21.0,693,297,73.010867,18.899483
+s25-179,representative,Mumbai,Asia-South,held back,F,F,0,F,D,6283.5,816,362,73.073819,18.789031
+s25-180,representative,Munich,Europe,buffer,D,D,0,D,D,281.0,350,89,11.402492,48.151338
+s25-181,representative,Munich,Europe,natural>built,D,8,2022,D,8,54.0,337,367,11.776482,48.154605
+s25-182,representative,Munich,Europe,held back,A,A,0,B,A,1830.5,469,231,11.587846,48.040236
+s25-183,representative,Munich,Europe,other change,8,4,2023,10,4,17.0,362,93,11.407361,48.140439
+s25-184,representative,Munich,Europe,stable built,2,2,0,2,2,33732.5,376,236,11.598757,48.123671
+s25-185,representative,Munich,Europe,stable water,G,G,0,G,G,8795.0,603,18,11.296974,47.92585
+s25-186,representative,Munich,Europe,stable natural,D,D,0,D,D,346990.0,35,82,11.406365,48.434683
+s25-187,representative,Munich,Europe,stable built,9,9,0,9,9,33732.5,612,412,11.823373,47.906009
+s25-188,representative,Munich,Europe,held back,B,B,0,B,A,1830.5,445,192,11.536635,48.062974
+s25-189,representative,Nairobi,Africa,held back,D,D,0,D,9,11480.0,243,95,36.807585,-1.417119
+s25-190,representative,Nairobi,Africa,stable water,G,G,0,G,G,19.0,0,175,36.879634,-1.197489
+s25-191,representative,Nairobi,Africa,stable built,9,9,0,9,9,16274.0,202,4,36.725879,-1.379975
+s25-192,representative,Nairobi,Africa,built>bare,7,E,2020,7,E,20.0,212,235,36.933375,-1.389207
+s25-193,representative,Nairobi,Africa,stable natural,C,C,0,C,B,28581.0,248,157,36.863276,-1.421692
+s25-194,representative,Nairobi,Africa,natural>built,C,9,2023,C,9,766.0,243,280,36.973777,-1.417271
+s25-195,representative,Nairobi,Africa,buffer,D,D,0,C,B,2629.0,151,92,36.804967,-1.333943
+s25-196,representative,Nairobi,Africa,stable built,9,9,0,9,6,16274.0,44,63,36.779001,-1.237187
+s25-197,representative,Nairobi,Africa,other change,9,3,2022,9,6,84.5,19,277,36.971246,-1.214738
+s25-198,representative,Nairobi,Africa,other change,9,3,2022,9,3,84.5,16,203,36.904775,-1.211974
+s25-199,enriched,Noida_Jewar,Asia-South,held back,9,9,0,D,9,3310.5,264,206,77.605273,28.363234
+s25-200,enriched,Noida_Jewar,Asia-South,water change,D,G,2024,D,F,16.5,466,190,77.584559,28.181388
+s25-201,enriched,Noida_Jewar,Asia-South,natural>built,D,4,2023,D,9,943.0,47,35,77.435419,28.562158
+s25-202,enriched,Noida_Jewar,Asia-South,water change,F,G,2024,D,G,16.5,489,237,77.631883,28.159736
+s25-203,enriched,Noida_Jewar,Asia-South,stable built,6,6,0,6,6,13168.0,377,72,77.466305,28.263869
+s25-204,enriched,Noida_Jewar,Asia-South,buffer,D,D,0,D,D,6120.0,71,107,77.50845,28.539175
+s25-205,enriched,Noida_Jewar,Asia-South,natural>built,F,9,2022,F,9,943.0,357,169,77.565537,28.280085
+s25-206,enriched,Noida_Jewar,Asia-South,other change,8,4,2020,E,4,165.5,191,87,77.485489,28.431333
+s25-207,enriched,Noida_Jewar,Asia-South,held back,9,9,0,D,9,3310.5,247,16,77.411908,28.382133
+s25-208,enriched,Noida_Jewar,Asia-South,other change,8,4,2020,F,4,165.5,177,79,77.477621,28.444108
+s25-209,enriched,Noida_Jewar,Asia-South,built>bare,10,F,2020,8,F,24.0,163,75,77.473834,28.456808
+s25-210,enriched,Nusantara,Asia-Southeast,water change,G,A,2019,F,A,21.0,76,17,116.615721,-0.919195
+s25-211,enriched,Nusantara,Asia-Southeast,held back,A,A,0,A,B,1048.0,25,132,116.719084,-0.873064
+s25-212,enriched,Nusantara,Asia-Southeast,natural>built,A,9,2024,A,B,178.5,161,92,116.683122,-0.996103
+s25-213,enriched,Nusantara,Asia-Southeast,natural>built,A,9,2024,A,B,178.5,148,100,116.690313,-0.984342
+s25-214,enriched,Nusantara,Asia-Southeast,buffer,A,A,0,F,A,4256.0,75,22,116.620215,-0.918291
+s25-215,enriched,Nusantara,Asia-Southeast,stable built,9,9,0,9,9,506.0,14,214,116.792783,-0.863117
+s25-216,enriched,Nusantara,Asia-Southeast,stable natural,B,B,0,A,B,28483.0,14,161,116.745149,-0.863114
+s25-217,enriched,Nusantara,Asia-Southeast,other change,A,C,2021,A,C,1488.0,106,46,116.641783,-0.946339
+s25-218,enriched,Nusantara,Asia-Southeast,water change,G,A,2019,F,A,21.0,61,66,116.659762,-0.905629
+s25-219,enriched,Nusantara,Asia-Southeast,held back,A,A,0,A,B,1048.0,23,58,116.652575,-0.871249
+s25-220,enriched,Nusantara,Asia-Southeast,held back,A,A,0,A,B,1048.0,80,73,116.666052,-0.922819
+s25-221,enriched,Phnom_Penh,Asia-Southeast,natural>built,D,8,2021,D,8,809.0,269,122,104.9123,11.476331
+s25-222,enriched,Phnom_Penh,Asia-Southeast,stable built,8,8,0,7,8,24941.0,284,163,104.949895,11.462774
+s25-223,enriched,Phnom_Penh,Asia-Southeast,water change,G,F,2021,G,F,1001.5,192,173,104.959051,11.545977
+s25-224,enriched,Phnom_Penh,Asia-Southeast,water change,D,G,2022,G,G,1001.5,123,173,104.959042,11.608379
+s25-225,enriched,Phnom_Penh,Asia-Southeast,natural>built,F,8,2022,F,3,809.0,86,112,104.903074,11.641827
+s25-226,enriched,Phnom_Penh,Asia-Southeast,other change,B,F,2022,B,F,695.0,252,172,104.958142,11.491715
+s25-227,enriched,Phnom_Penh,Asia-Southeast,buffer,9,9,0,9,F,10388.0,292,131,104.920558,11.455532
+s25-228,enriched,Phnom_Penh,Asia-Southeast,held back,8,8,0,7,8,1859.5,177,9,104.808636,11.559483
+s25-229,enriched,Phnom_Penh,Asia-Southeast,built>bare,9,F,2022,9,F,40.0,247,206,104.989318,11.49624
+s25-230,enriched,Phnom_Penh,Asia-Southeast,held back,D,D,0,D,F,1859.5,236,116,104.906789,11.506173
+s25-231,enriched,Phnom_Penh,Asia-Southeast,built>bare,9,F,2021,9,F,40.0,297,130,104.919642,11.45101
+s25-232,representative,Phoenix__30_12303,America-North,held back,3,3,0,6,3,6391.5,294,777,-111.638612,33.463887
+s25-233,representative,Phoenix__30_12303,America-North,stable natural,E,E,0,E,C,256757.0,226,853,-111.557222,33.525612
+s25-234,representative,Phoenix__30_12303,America-North,natural>built,D,8,2022,D,8,4188.5,226,182,-112.279713,33.520254
+s25-235,representative,Phoenix__30_12303,America-North,buffer,F,F,0,F,6,24441.0,27,74,-112.398876,33.698432
+s25-236,representative,Phoenix__30_12303,America-North,water change,F,G,2023,F,G,107.0,354,232,-112.22426,33.405373
+s25-237,representative,Phoenix__30_12303,America-North,built>bare,3,F,2024,F,C,193.5,18,366,-112.083959,33.709714
+s25-238,representative,Phoenix__30_12303,America-North,stable built,3,3,0,3,3,239772.0,545,573,-111.855908,33.236188
+s25-239,representative,Phoenix__30_12303,America-North,held back,F,F,0,F,D,6391.5,496,532,-111.900363,33.28007
+s25-240,representative,Phoenix__30_12303,America-North,built>bare,3,F,2023,3,C,193.5,478,732,-111.685732,33.297675
+s25-241,representative,Phoenix__30_12303,America-North,natural>built,F,8,2021,9,8,4188.5,208,62,-112.409161,33.535082
+s25-242,representative,Phoenix__30_12303,America-North,stable water,G,G,0,G,G,1292.0,237,733,-111.686365,33.515042
+s25-243,representative,Phoenix__30_12303,America-North,other change,D,F,2021,D,3,1154.0,354,142,-112.321024,33.40438
+s25-244,representative,Río_Piedras_San_Juan__30_11016,America-Central,buffer,10,10,0,10,10,103.0,103,64,-66.129013,18.382281
+s25-245,representative,Río_Piedras_San_Juan__30_11016,America-Central,other change,9,8,2019,9,6,11.0,98,65,-66.127993,18.38678
+s25-246,representative,Río_Piedras_San_Juan__30_11016,America-Central,stable natural,B,B,0,B,9,12415.0,221,136,-66.062741,18.27473
+s25-247,representative,Río_Piedras_San_Juan__30_11016,America-Central,stable water,G,G,0,G,G,7879.0,32,69,-66.12322,18.4463
+s25-248,representative,Río_Piedras_San_Juan__30_11016,America-Central,natural>built,B,8,2022,9,6,4.0,97,60,-66.132706,18.387754
+s25-249,representative,Río_Piedras_San_Juan__30_11016,America-Central,stable natural,A,A,0,A,A,12415.0,150,153,-66.045591,18.338569
+s25-250,representative,Río_Piedras_San_Juan__30_11016,America-Central,held back,B,B,0,B,A,2118.0,187,106,-66.090574,18.305854
+s25-251,representative,Río_Piedras_San_Juan__30_11016,America-Central,held back,3,3,0,3,8,2118.0,100,24,-66.166789,18.385557
+s25-252,representative,Río_Piedras_San_Juan__30_11016,America-Central,stable built,6,6,0,6,6,18477.0,119,94,-66.100891,18.367408
+s25-253,representative,Río_Piedras_San_Juan__30_11016,America-Central,stable built,8,8,0,8,8,18477.0,67,50,-66.141714,18.414978
+s25-254,representative,Santiago,America-South,stable built,3,3,0,8,3,51637.5,262,249,-70.68142,-33.471152
+s25-255,representative,Santiago,America-South,natural>built,C,9,2022,F,9,560.5,106,84,-70.855919,-33.327982
+s25-256,representative,Santiago,America-South,stable natural,C,C,0,C,C,136693.0,120,494,-70.415754,-33.346406
+s25-257,representative,Santiago,America-South,built>bare,7,F,2024,F,8,4.0,427,327,-70.600248,-33.621027
+s25-258,representative,Santiago,America-South,stable built,3,3,0,3,3,51637.5,295,247,-70.684148,-33.500875
+s25-259,representative,Santiago,America-South,natural>built,C,9,2022,F,9,560.5,108,296,-70.628265,-33.332979
+s25-260,representative,Santiago,America-South,held back,C,C,0,C,B,5331.5,316,11,-70.938516,-33.516092
+s25-261,representative,Santiago,America-South,water change,F,G,2020,F,G,41.0,398,444,-70.47371,-33.596447
+s25-262,representative,Santiago,America-South,buffer,9,9,0,B,9,6009.0,443,396,-70.526141,-33.636393
+s25-263,representative,Santiago,America-South,held back,6,6,0,3,6,5331.5,314,394,-70.526248,-33.520056
+s25-264,representative,Santiago,America-South,other change,9,3,2022,9,3,22.0,379,109,-70.834247,-33.574492
+s25-265,representative,Surabaya__30_5180,Asia-Southeast,stable built,3,3,0,3,3,27082.5,175,195,112.708673,-7.337563
+s25-266,representative,Surabaya__30_5180,Asia-Southeast,water change,G,A,2020,G,A,275.0,323,333,112.8342,-7.470879
+s25-267,representative,Surabaya__30_5180,Asia-Southeast,natural>built,D,8,2022,D,8,224.0,306,235,112.745364,-7.455868
+s25-268,representative,Surabaya__30_5180,Asia-Southeast,held back,D,D,0,G,B,5024.0,25,98,112.620337,-7.202255
+s25-269,representative,Surabaya__30_5180,Asia-Southeast,stable built,3,3,0,3,3,27082.5,201,228,112.73865,-7.360956
+s25-270,representative,Surabaya__30_5180,Asia-Southeast,stable natural,B,B,0,B,B,31405.0,103,131,112.650472,-7.272677
+s25-271,representative,Surabaya__30_5180,Asia-Southeast,buffer,A,A,0,G,A,2218.0,185,337,112.837306,-7.346096
+s25-272,representative,Suzhou__30_2824,Asia-East,other change,8,4,2023,8,5,2604.0,712,418,120.611507,31.116987
+s25-273,representative,Suzhou__30_2824,Asia-East,stable built,8,8,0,8,8,157893.5,211,624,120.816975,31.572521
+s25-274,representative,Suzhou__30_2824,Asia-East,other change,9,1,2023,9,1,2604.0,258,308,120.48539,31.524038
+s25-275,representative,Suzhou__30_2824,Asia-East,stable natural,B,B,0,D,B,76230.0,562,107,120.281812,31.245724
+s25-276,representative,Suzhou__30_2824,Asia-East,water change,B,G,2023,B,G,381.0,193,570,120.759722,31.587765
+s25-277,representative,Suzhou__30_2824,Asia-East,stable natural,D,D,0,D,G,76230.0,720,555,120.755243,31.112357
+s25-278,representative,Suzhou__30_2824,Asia-East,natural>built,D,1,2024,9,1,3005.0,351,498,120.687407,31.443974
+s25-279,representative,Suzhou__30_2824,Asia-East,buffer,9,9,0,9,9,45177.0,90,209,120.376977,31.673364
+s25-280,representative,Suzhou__30_2824,Asia-East,stable built,8,8,0,8,8,157893.5,498,897,121.109703,31.318304
+s25-281,representative,Suzhou__30_2824,Asia-East,held back,D,D,0,D,10,12786.5,583,683,120.886641,31.238155
+s25-282,representative,Suzhou__30_2824,Asia-East,natural>built,D,10,2022,D,10,3005.0,768,773,120.984625,31.072852
+s25-283,representative,Suzhou__30_2824,Asia-East,built>bare,9,F,2021,9,F,433.0,425,224,120.401163,31.371747
+s25-284,representative,Suzhou__30_2824,Asia-East,water change,G,B,2021,G,B,381.0,800,183,120.367477,31.032866
+s25-285,representative,Suzhou__30_2824,Asia-East,held back,9,9,0,9,D,12786.5,651,663,120.867031,31.176495
+s25-286,representative,Suzhou__30_2824,Asia-East,built>bare,5,F,2022,5,C,433.0,422,318,120.499844,31.376416
+s25-287,enriched,Xiongan,Asia-East,natural>built,B,1,2024,6,F,1308.5,62,144,115.96288,39.065245
+s25-288,enriched,Xiongan,Asia-East,water change,D,G,2020,D,G,1327.0,218,218,116.050285,38.925416
+s25-289,enriched,Xiongan,Asia-East,built>bare,3,F,2021,3,F,1142.0,72,8,115.80586,39.054732
+s25-290,enriched,Xiongan,Asia-East,held back,D,D,0,D,F,4273.0,127,82,115.892142,39.006023
+s25-291,enriched,Xiongan,Asia-East,buffer,D,D,0,D,D,11405.0,183,189,116.016399,38.956675
+s25-292,enriched,Xiongan,Asia-East,other change,D,F,2020,D,8,653.5,127,158,115.979903,39.006824
+s25-293,enriched,Xiongan,Asia-East,water change,F,G,2023,F,G,1327.0,154,148,115.968708,38.982395
+s25-294,enriched,Xiongan,Asia-East,stable natural,D,D,0,D,D,48745.0,247,18,115.820035,38.897184
+s25-295,enriched,Xiongan,Asia-East,held back,3,3,0,6,3,4273.0,258,140,115.960842,38.88861
+s25-296,enriched,Xiongan,Asia-East,built>bare,9,F,2021,9,B,1142.0,41,88,115.897867,39.083571
+s25-297,enriched,Xiongan,Asia-East,natural>built,D,4,2019,D,5,1308.5,80,304,116.147997,39.050524
+s25-298,enriched,Xiongan,Asia-East,stable built,3,3,0,3,3,17429.0,167,28,115.830381,38.969376
+s25-299,enriched,Xiongan,Asia-East,other change,8,4,2021,8,4,653.5,6,224,116.054666,39.116487

@@ -7,6 +7,8 @@
 #   writes the smoothed <stem>_<year>_hmm* (STAY, MOVES and MIN_CHANGE_HA: the growth setting
 #   of the second S2.4 map check; FINE=1 also smooths the 10 m maps). The smoothing step only
 #   reads the saved probabilities, so it can be re-run with other settings in seconds.
+#   AOI_LIST=<tsv> (name, bbox[, note]) maps other AOIs into the same folder instead, leaving
+#   aoi_list.tsv (the GATE S2.4 set that s24_maps.py scores) alone: the S2.5 change-sample extras.
 # A map whose raw GeoTIFF exists is skipped. Usage: MODEL=r4b FINE=0 bash run_multitemporal_s24.sh
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -27,9 +29,10 @@ esac
 T=$(python -c "import json; print(json.load(open('$RUNS/$CAL/temperature.json'))['temperature'])")
 OUT=$DATA_DIR/output/lcz_multitemporal/maps/stage2/$MODEL
 mkdir -p "$OUT"
-cut -f1,3 $DATA_DIR/output/lcz_multitemporal/maps/stage1_halo/map_list.tsv | sort -u > "$OUT/aoi_list.tsv"
-echo "== $MODEL (T=$T), stay $STAY, $MOVES moves, change >= $MIN_CHANGE_HA ha, $(wc -l < "$OUT/aoi_list.tsv") AOIs x 2018-2025"
-while IFS=$'\t' read -r name bbox; do
+LIST=${AOI_LIST:-$OUT/aoi_list.tsv}
+[ -n "${AOI_LIST:-}" ] || cut -f1,3 $DATA_DIR/output/lcz_multitemporal/maps/stage1_halo/map_list.tsv | sort -u > "$LIST"
+echo "== $MODEL (T=$T), stay $STAY, $MOVES moves, change >= $MIN_CHANGE_HA ha, $(wc -l < "$LIST") AOIs x 2018-2025"
+while IFS=$'\t' read -r name bbox _; do
   stem="$OUT/${name//[:\/]/_}"
   for year in 2018 2019 2020 2021 2022 2023 2024 2025; do
     [ -f "${stem}_${year}_raw.tif" ] && continue
@@ -45,5 +48,5 @@ while IFS=$'\t' read -r name bbox; do
   done
   python src/temporal_maps.py --stem "$stem" --years 2018-2025 --stay "$STAY" --moves "$MOVES" \
     --min-change-ha "$MIN_CHANGE_HA" $([ "$FINE" = 1 ] && echo --fine)
-done < "$OUT/aoi_list.tsv"
+done < "$LIST"
 echo "== S2.4 maps done"

@@ -1,0 +1,66 @@
+bar,source,null,year,changes
+0.5,map,v1-only,2019,34
+0.5,map,v1-only,2020,14
+0.5,map,v1-only,2021,6
+0.5,map,v1-only,2022,70
+0.5,map,v1-only,2023,7
+0.5,map,v1-only,2024,22
+0.5,map,v1-only,2025,9
+0.5,map,v2,2019,5
+0.5,map,v2,2020,3
+0.5,map,v2,2021,3
+0.5,map,v2,2025,1
+0.5,series,v1-only,2019,19
+0.5,series,v1-only,2020,13
+0.5,series,v1-only,2021,12
+0.5,series,v1-only,2022,15
+0.5,series,v1-only,2023,6
+0.5,series,v1-only,2024,9
+0.5,series,v1-only,2025,3
+0.5,series,v2,2021,1
+0.5,series,v2,2022,2
+0.5,series,v2,2024,1
+0.5,series,v2,2025,4
+0.5,verified,verified changed,2019,1
+0.5,verified,verified changed,2022,1
+0.5,verified,verified changed,2024,2
+0.5,verified,verified changed,2025,3
+0.5,verified,verified unchanged,2020,1
+0.5,verified,verified unchanged,2023,6
+0.5,verified,verified unchanged,2025,2
+1.0,map,v1-only,2020,6
+1.0,map,v1-only,2021,6
+1.0,map,v1-only,2022,22
+1.0,map,v1-only,2023,5
+1.0,map,v1-only,2024,10
+1.0,map,v2,2021,1
+1.0,series,v1-only,2019,6
+1.0,series,v1-only,2020,11
+1.0,series,v1-only,2021,10
+1.0,series,v1-only,2022,8
+1.0,series,v1-only,2023,4
+1.0,series,v1-only,2024,5
+1.0,series,v1-only,2025,2
+1.0,series,v2,2022,1
+1.0,series,v2,2025,1
+1.0,verified,verified changed,2019,1
+1.0,verified,verified changed,2022,1
+1.0,verified,verified changed,2024,1
+1.0,verified,verified changed,2025,2
+1.0,verified,verified unchanged,2023,2
+1.0,verified,verified unchanged,2025,2
+2.0,map,v1-only,2022,2
+2.0,map,v1-only,2023,2
+2.0,series,v1-only,2019,2
+2.0,series,v1-only,2020,6
+2.0,series,v1-only,2021,8
+2.0,series,v1-only,2022,2
+2.0,series,v1-only,2023,2
+2.0,series,v1-only,2024,2
+2.0,series,v1-only,2025,2
+2.0,series,v2,2022,1
+2.0,verified,verified changed,2019,1
+2.0,verified,verified changed,2022,1
+2.0,verified,verified changed,2024,1
+2.0,verified,verified changed,2025,1
+2.0,verified,verified unchanged,2025,1

@@ -1,0 +1,421 @@
+aoi,group,model,kind,pair,cells,flips
+Adelaide__30_227,test B,r2,raw,2018-2019,113,0
+Adelaide__30_227,test B,r2,raw,2019-2020,113,0
+Adelaide__30_227,test B,r2,raw,2020-2021,113,0
+Adelaide__30_227,test B,r2,raw,2021-2022,104,0
+Adelaide__30_227,test B,r2,raw,2022-2023,104,0
+Adelaide__30_227,test B,r2,raw,2023-2024,104,0
+Adelaide__30_227,test B,r2,raw,2024-2025,104,0
+Adelaide__30_227,test B,r2,hmm,2018-2019,113,0
+Adelaide__30_227,test B,r2,hmm,2019-2020,113,0
+Adelaide__30_227,test B,r2,hmm,2020-2021,113,0
+Adelaide__30_227,test B,r2,hmm,2021-2022,104,0
+Adelaide__30_227,test B,r2,hmm,2022-2023,104,0
+Adelaide__30_227,test B,r2,hmm,2023-2024,104,0
+Adelaide__30_227,test B,r2,hmm,2024-2025,104,0
+Adelaide__30_227,test B,r4b,raw,2018-2019,113,1
+Adelaide__30_227,test B,r4b,raw,2019-2020,113,0
+Adelaide__30_227,test B,r4b,raw,2020-2021,113,0
+Adelaide__30_227,test B,r4b,raw,2021-2022,104,0
+Adelaide__30_227,test B,r4b,raw,2022-2023,104,0
+Adelaide__30_227,test B,r4b,raw,2023-2024,104,0
+Adelaide__30_227,test B,r4b,raw,2024-2025,104,0
+Adelaide__30_227,test B,r4b,hmm,2018-2019,113,0
+Adelaide__30_227,test B,r4b,hmm,2019-2020,113,0
+Adelaide__30_227,test B,r4b,hmm,2020-2021,113,0
+Adelaide__30_227,test B,r4b,hmm,2021-2022,104,0
+Adelaide__30_227,test B,r4b,hmm,2022-2023,104,0
+Adelaide__30_227,test B,r4b,hmm,2023-2024,104,0
+Adelaide__30_227,test B,r4b,hmm,2024-2025,104,0
+Ankara__30_11981,test B,r2,raw,2018-2019,492,38
+Ankara__30_11981,test B,r2,raw,2019-2020,631,50
+Ankara__30_11981,test B,r2,raw,2020-2021,713,43
+Ankara__30_11981,test B,r2,raw,2021-2022,623,41
+Ankara__30_11981,test B,r2,raw,2022-2023,822,143
+Ankara__30_11981,test B,r2,raw,2023-2024,567,21
+Ankara__30_11981,test B,r2,raw,2024-2025,567,55
+Ankara__30_11981,test B,r2,hmm,2018-2019,492,0
+Ankara__30_11981,test B,r2,hmm,2019-2020,631,0
+Ankara__30_11981,test B,r2,hmm,2020-2021,713,0
+Ankara__30_11981,test B,r2,hmm,2021-2022,623,0
+Ankara__30_11981,test B,r2,hmm,2022-2023,822,0
+Ankara__30_11981,test B,r2,hmm,2023-2024,567,0
+Ankara__30_11981,test B,r2,hmm,2024-2025,567,0
+Ankara__30_11981,test B,r4b,raw,2018-2019,492,78
+Ankara__30_11981,test B,r4b,raw,2019-2020,631,46
+Ankara__30_11981,test B,r4b,raw,2020-2021,713,59
+Ankara__30_11981,test B,r4b,raw,2021-2022,623,103
+Ankara__30_11981,test B,r4b,raw,2022-2023,822,154
+Ankara__30_11981,test B,r4b,raw,2023-2024,567,47
+Ankara__30_11981,test B,r4b,raw,2024-2025,567,70
+Ankara__30_11981,test B,r4b,hmm,2018-2019,492,0
+Ankara__30_11981,test B,r4b,hmm,2019-2020,631,0
+Ankara__30_11981,test B,r4b,hmm,2020-2021,713,0
+Ankara__30_11981,test B,r4b,hmm,2021-2022,623,0
+Ankara__30_11981,test B,r4b,hmm,2022-2023,822,0
+Ankara__30_11981,test B,r4b,hmm,2023-2024,567,0
+Ankara__30_11981,test B,r4b,hmm,2024-2025,567,0
+Aracaju__30_1067,test B,r2,raw,2018-2019,15,0
+Aracaju__30_1067,test B,r2,raw,2019-2020,15,0
+Aracaju__30_1067,test B,r2,raw,2020-2021,15,0
+Aracaju__30_1067,test B,r2,raw,2021-2022,533,35
+Aracaju__30_1067,test B,r2,raw,2022-2023,15,0
+Aracaju__30_1067,test B,r2,raw,2023-2024,15,0
+Aracaju__30_1067,test B,r2,raw,2024-2025,15,0
+Aracaju__30_1067,test B,r2,hmm,2018-2019,15,0
+Aracaju__30_1067,test B,r2,hmm,2019-2020,15,0
+Aracaju__30_1067,test B,r2,hmm,2020-2021,15,0
+Aracaju__30_1067,test B,r2,hmm,2021-2022,533,0
+Aracaju__30_1067,test B,r2,hmm,2022-2023,15,0
+Aracaju__30_1067,test B,r2,hmm,2023-2024,15,0
+Aracaju__30_1067,test B,r2,hmm,2024-2025,15,0
+Aracaju__30_1067,test B,r4b,raw,2018-2019,15,0
+Aracaju__30_1067,test B,r4b,raw,2019-2020,15,0
+Aracaju__30_1067,test B,r4b,raw,2020-2021,15,0
+Aracaju__30_1067,test B,r4b,raw,2021-2022,533,10
+Aracaju__30_1067,test B,r4b,raw,2022-2023,15,0
+Aracaju__30_1067,test B,r4b,raw,2023-2024,15,0
+Aracaju__30_1067,test B,r4b,raw,2024-2025,15,0
+Aracaju__30_1067,test B,r4b,hmm,2018-2019,15,0
+Aracaju__30_1067,test B,r4b,hmm,2019-2020,15,0
+Aracaju__30_1067,test B,r4b,hmm,2020-2021,15,0
+Aracaju__30_1067,test B,r4b,hmm,2021-2022,533,0
+Aracaju__30_1067,test B,r4b,hmm,2022-2023,15,0
+Aracaju__30_1067,test B,r4b,hmm,2023-2024,15,0
+Aracaju__30_1067,test B,r4b,hmm,2024-2025,15,0
+Ardakan__30_8734,test B,r2,raw,2018-2019,692,65
+Ardakan__30_8734,test B,r2,raw,2019-2020,0,0
+Ardakan__30_8734,test B,r2,raw,2020-2021,0,0
+Ardakan__30_8734,test B,r2,raw,2021-2022,0,0
+Ardakan__30_8734,test B,r2,raw,2022-2023,0,0
+Ardakan__30_8734,test B,r2,raw,2023-2024,0,0
+Ardakan__30_8734,test B,r2,raw,2024-2025,0,0
+Ardakan__30_8734,test B,r2,hmm,2018-2019,692,0
+Ardakan__30_8734,test B,r2,hmm,2019-2020,0,0
+Ardakan__30_8734,test B,r2,hmm,2020-2021,0,0
+Ardakan__30_8734,test B,r2,hmm,2021-2022,0,0
+Ardakan__30_8734,test B,r2,hmm,2022-2023,0,0
+Ardakan__30_8734,test B,r2,hmm,2023-2024,0,0
+Ardakan__30_8734,test B,r2,hmm,2024-2025,0,0
+Ardakan__30_8734,test B,r4b,raw,2018-2019,692,95
+Ardakan__30_8734,test B,r4b,raw,2019-2020,0,0
+Ardakan__30_8734,test B,r4b,raw,2020-2021,0,0
+Ardakan__30_8734,test B,r4b,raw,2021-2022,0,0
+Ardakan__30_8734,test B,r4b,raw,2022-2023,0,0
+Ardakan__30_8734,test B,r4b,raw,2023-2024,0,0
+Ardakan__30_8734,test B,r4b,raw,2024-2025,0,0
+Ardakan__30_8734,test B,r4b,hmm,2018-2019,692,0
+Ardakan__30_8734,test B,r4b,hmm,2019-2020,0,0
+Ardakan__30_8734,test B,r4b,hmm,2020-2021,0,0
+Ardakan__30_8734,test B,r4b,hmm,2021-2022,0,0
+Ardakan__30_8734,test B,r4b,hmm,2022-2023,0,0
+Ardakan__30_8734,test B,r4b,hmm,2023-2024,0,0
+Ardakan__30_8734,test B,r4b,hmm,2024-2025,0,0
+Dar_Es_Salaam__30_12129,test B,r2,raw,2018-2019,652,284
+Dar_Es_Salaam__30_12129,test B,r2,raw,2019-2020,15,4
+Dar_Es_Salaam__30_12129,test B,r2,raw,2020-2021,15,0
+Dar_Es_Salaam__30_12129,test B,r2,raw,2021-2022,10,0
+Dar_Es_Salaam__30_12129,test B,r2,raw,2022-2023,10,0
+Dar_Es_Salaam__30_12129,test B,r2,raw,2023-2024,10,0
+Dar_Es_Salaam__30_12129,test B,r2,raw,2024-2025,10,0
+Dar_Es_Salaam__30_12129,test B,r2,hmm,2018-2019,652,0
+Dar_Es_Salaam__30_12129,test B,r2,hmm,2019-2020,15,0
+Dar_Es_Salaam__30_12129,test B,r2,hmm,2020-2021,15,0
+Dar_Es_Salaam__30_12129,test B,r2,hmm,2021-2022,10,0
+Dar_Es_Salaam__30_12129,test B,r2,hmm,2022-2023,10,0
+Dar_Es_Salaam__30_12129,test B,r2,hmm,2023-2024,10,0
+Dar_Es_Salaam__30_12129,test B,r2,hmm,2024-2025,10,0
+Dar_Es_Salaam__30_12129,test B,r4b,raw,2018-2019,652,225
+Dar_Es_Salaam__30_12129,test B,r4b,raw,2019-2020,15,5
+Dar_Es_Salaam__30_12129,test B,r4b,raw,2020-2021,15,0
+Dar_Es_Salaam__30_12129,test B,r4b,raw,2021-2022,10,0
+Dar_Es_Salaam__30_12129,test B,r4b,raw,2022-2023,10,0
+Dar_Es_Salaam__30_12129,test B,r4b,raw,2023-2024,10,0
+Dar_Es_Salaam__30_12129,test B,r4b,raw,2024-2025,10,3
+Dar_Es_Salaam__30_12129,test B,r4b,hmm,2018-2019,652,0
+Dar_Es_Salaam__30_12129,test B,r4b,hmm,2019-2020,15,0
+Dar_Es_Salaam__30_12129,test B,r4b,hmm,2020-2021,15,0
+Dar_Es_Salaam__30_12129,test B,r4b,hmm,2021-2022,10,0
+Dar_Es_Salaam__30_12129,test B,r4b,hmm,2022-2023,10,0
+Dar_Es_Salaam__30_12129,test B,r4b,hmm,2023-2024,10,0
+Dar_Es_Salaam__30_12129,test B,r4b,hmm,2024-2025,10,0
+Dortmund__30_3448,test B,r2,raw,2018-2019,376,21
+Dortmund__30_3448,test B,r2,raw,2019-2020,382,16
+Dortmund__30_3448,test B,r2,raw,2020-2021,545,111
+Dortmund__30_3448,test B,r2,raw,2021-2022,418,59
+Dortmund__30_3448,test B,r2,raw,2022-2023,411,26
+Dortmund__30_3448,test B,r2,raw,2023-2024,542,45
+Dortmund__30_3448,test B,r2,raw,2024-2025,341,14
+Dortmund__30_3448,test B,r2,hmm,2018-2019,376,0
+Dortmund__30_3448,test B,r2,hmm,2019-2020,382,0
+Dortmund__30_3448,test B,r2,hmm,2020-2021,542,0
+Dortmund__30_3448,test B,r2,hmm,2021-2022,415,0
+Dortmund__30_3448,test B,r2,hmm,2022-2023,411,0
+Dortmund__30_3448,test B,r2,hmm,2023-2024,542,0
+Dortmund__30_3448,test B,r2,hmm,2024-2025,341,0
+Dortmund__30_3448,test B,r4b,raw,2018-2019,376,27
+Dortmund__30_3448,test B,r4b,raw,2019-2020,382,10
+Dortmund__30_3448,test B,r4b,raw,2020-2021,545,34
+Dortmund__30_3448,test B,r4b,raw,2021-2022,418,14
+Dortmund__30_3448,test B,r4b,raw,2022-2023,411,16
+Dortmund__30_3448,test B,r4b,raw,2023-2024,542,22
+Dortmund__30_3448,test B,r4b,raw,2024-2025,341,7
+Dortmund__30_3448,test B,r4b,hmm,2018-2019,376,0
+Dortmund__30_3448,test B,r4b,hmm,2019-2020,382,0
+Dortmund__30_3448,test B,r4b,hmm,2020-2021,542,0
+Dortmund__30_3448,test B,r4b,hmm,2021-2022,415,0
+Dortmund__30_3448,test B,r4b,hmm,2022-2023,411,0
+Dortmund__30_3448,test B,r4b,hmm,2023-2024,542,0
+Dortmund__30_3448,test B,r4b,hmm,2024-2025,341,0
+Jakarta,culture-10 (test A),r2,raw,2018-2019,75,2
+Jakarta,culture-10 (test A),r2,raw,2019-2020,75,1
+Jakarta,culture-10 (test A),r2,raw,2020-2021,75,0
+Jakarta,culture-10 (test A),r2,raw,2021-2022,66,1
+Jakarta,culture-10 (test A),r2,raw,2022-2023,66,2
+Jakarta,culture-10 (test A),r2,raw,2023-2024,66,0
+Jakarta,culture-10 (test A),r2,raw,2024-2025,66,1
+Jakarta,culture-10 (test A),r2,hmm,2018-2019,75,0
+Jakarta,culture-10 (test A),r2,hmm,2019-2020,75,0
+Jakarta,culture-10 (test A),r2,hmm,2020-2021,75,0
+Jakarta,culture-10 (test A),r2,hmm,2021-2022,63,0
+Jakarta,culture-10 (test A),r2,hmm,2022-2023,63,0
+Jakarta,culture-10 (test A),r2,hmm,2023-2024,66,0
+Jakarta,culture-10 (test A),r2,hmm,2024-2025,66,0
+Jakarta,culture-10 (test A),r4b,raw,2018-2019,75,3
+Jakarta,culture-10 (test A),r4b,raw,2019-2020,75,4
+Jakarta,culture-10 (test A),r4b,raw,2020-2021,75,0
+Jakarta,culture-10 (test A),r4b,raw,2021-2022,66,1
+Jakarta,culture-10 (test A),r4b,raw,2022-2023,66,1
+Jakarta,culture-10 (test A),r4b,raw,2023-2024,66,0
+Jakarta,culture-10 (test A),r4b,raw,2024-2025,66,0
+Jakarta,culture-10 (test A),r4b,hmm,2018-2019,75,0
+Jakarta,culture-10 (test A),r4b,hmm,2019-2020,75,0
+Jakarta,culture-10 (test A),r4b,hmm,2020-2021,75,0
+Jakarta,culture-10 (test A),r4b,hmm,2021-2022,63,0
+Jakarta,culture-10 (test A),r4b,hmm,2022-2023,63,0
+Jakarta,culture-10 (test A),r4b,hmm,2023-2024,66,0
+Jakarta,culture-10 (test A),r4b,hmm,2024-2025,66,0
+Mumbai,culture-10 (test A),r2,raw,2018-2019,3227,1508
+Mumbai,culture-10 (test A),r2,raw,2019-2020,3227,1171
+Mumbai,culture-10 (test A),r2,raw,2020-2021,3227,864
+Mumbai,culture-10 (test A),r2,raw,2021-2022,1187,198
+Mumbai,culture-10 (test A),r2,raw,2022-2023,1187,207
+Mumbai,culture-10 (test A),r2,raw,2023-2024,1187,197
+Mumbai,culture-10 (test A),r2,raw,2024-2025,1187,222
+Mumbai,culture-10 (test A),r2,hmm,2018-2019,3227,0
+Mumbai,culture-10 (test A),r2,hmm,2019-2020,3227,0
+Mumbai,culture-10 (test A),r2,hmm,2020-2021,3227,0
+Mumbai,culture-10 (test A),r2,hmm,2021-2022,1187,0
+Mumbai,culture-10 (test A),r2,hmm,2022-2023,1187,0
+Mumbai,culture-10 (test A),r2,hmm,2023-2024,1187,0
+Mumbai,culture-10 (test A),r2,hmm,2024-2025,1187,0
+Mumbai,culture-10 (test A),r4b,raw,2018-2019,3227,1517
+Mumbai,culture-10 (test A),r4b,raw,2019-2020,3227,1177
+Mumbai,culture-10 (test A),r4b,raw,2020-2021,3227,717
+Mumbai,culture-10 (test A),r4b,raw,2021-2022,1187,321
+Mumbai,culture-10 (test A),r4b,raw,2022-2023,1187,358
+Mumbai,culture-10 (test A),r4b,raw,2023-2024,1187,323
+Mumbai,culture-10 (test A),r4b,raw,2024-2025,1187,284
+Mumbai,culture-10 (test A),r4b,hmm,2018-2019,3227,0
+Mumbai,culture-10 (test A),r4b,hmm,2019-2020,3227,2
+Mumbai,culture-10 (test A),r4b,hmm,2020-2021,3227,0
+Mumbai,culture-10 (test A),r4b,hmm,2021-2022,1187,0
+Mumbai,culture-10 (test A),r4b,hmm,2022-2023,1187,2
+Mumbai,culture-10 (test A),r4b,hmm,2023-2024,1187,1
+Mumbai,culture-10 (test A),r4b,hmm,2024-2025,1187,0
+Munich,culture-10 (test A),r2,raw,2018-2019,3602,193
+Munich,culture-10 (test A),r2,raw,2019-2020,3602,252
+Munich,culture-10 (test A),r2,raw,2020-2021,3602,190
+Munich,culture-10 (test A),r2,raw,2021-2022,2967,71
+Munich,culture-10 (test A),r2,raw,2022-2023,2967,119
+Munich,culture-10 (test A),r2,raw,2023-2024,2967,55
+Munich,culture-10 (test A),r2,raw,2024-2025,2967,70
+Munich,culture-10 (test A),r2,hmm,2018-2019,3602,0
+Munich,culture-10 (test A),r2,hmm,2019-2020,3602,0
+Munich,culture-10 (test A),r2,hmm,2020-2021,3602,0
+Munich,culture-10 (test A),r2,hmm,2021-2022,2967,0
+Munich,culture-10 (test A),r2,hmm,2022-2023,2967,0
+Munich,culture-10 (test A),r2,hmm,2023-2024,2967,0
+Munich,culture-10 (test A),r2,hmm,2024-2025,2967,0
+Munich,culture-10 (test A),r4b,raw,2018-2019,3602,123
+Munich,culture-10 (test A),r4b,raw,2019-2020,3602,148
+Munich,culture-10 (test A),r4b,raw,2020-2021,3602,120
+Munich,culture-10 (test A),r4b,raw,2021-2022,2967,35
+Munich,culture-10 (test A),r4b,raw,2022-2023,2967,111
+Munich,culture-10 (test A),r4b,raw,2023-2024,2967,84
+Munich,culture-10 (test A),r4b,raw,2024-2025,2967,62
+Munich,culture-10 (test A),r4b,hmm,2018-2019,3602,0
+Munich,culture-10 (test A),r4b,hmm,2019-2020,3602,0
+Munich,culture-10 (test A),r4b,hmm,2020-2021,3602,0
+Munich,culture-10 (test A),r4b,hmm,2021-2022,2967,0
+Munich,culture-10 (test A),r4b,hmm,2022-2023,2967,0
+Munich,culture-10 (test A),r4b,hmm,2023-2024,2967,0
+Munich,culture-10 (test A),r4b,hmm,2024-2025,2967,0
+Nairobi,culture-10 (test A),r2,raw,2018-2019,0,0
+Nairobi,culture-10 (test A),r2,raw,2019-2020,0,0
+Nairobi,culture-10 (test A),r2,raw,2020-2021,0,0
+Nairobi,culture-10 (test A),r2,raw,2021-2022,0,0
+Nairobi,culture-10 (test A),r2,raw,2022-2023,0,0
+Nairobi,culture-10 (test A),r2,raw,2023-2024,0,0
+Nairobi,culture-10 (test A),r2,raw,2024-2025,0,0
+Nairobi,culture-10 (test A),r2,hmm,2018-2019,0,0
+Nairobi,culture-10 (test A),r2,hmm,2019-2020,0,0
+Nairobi,culture-10 (test A),r2,hmm,2020-2021,0,0
+Nairobi,culture-10 (test A),r2,hmm,2021-2022,0,0
+Nairobi,culture-10 (test A),r2,hmm,2022-2023,0,0
+Nairobi,culture-10 (test A),r2,hmm,2023-2024,0,0
+Nairobi,culture-10 (test A),r2,hmm,2024-2025,0,0
+Nairobi,culture-10 (test A),r4b,raw,2018-2019,0,0
+Nairobi,culture-10 (test A),r4b,raw,2019-2020,0,0
+Nairobi,culture-10 (test A),r4b,raw,2020-2021,0,0
+Nairobi,culture-10 (test A),r4b,raw,2021-2022,0,0
+Nairobi,culture-10 (test A),r4b,raw,2022-2023,0,0
+Nairobi,culture-10 (test A),r4b,raw,2023-2024,0,0
+Nairobi,culture-10 (test A),r4b,raw,2024-2025,0,0
+Nairobi,culture-10 (test A),r4b,hmm,2018-2019,0,0
+Nairobi,culture-10 (test A),r4b,hmm,2019-2020,0,0
+Nairobi,culture-10 (test A),r4b,hmm,2020-2021,0,0
+Nairobi,culture-10 (test A),r4b,hmm,2021-2022,0,0
+Nairobi,culture-10 (test A),r4b,hmm,2022-2023,0,0
+Nairobi,culture-10 (test A),r4b,hmm,2023-2024,0,0
+Nairobi,culture-10 (test A),r4b,hmm,2024-2025,0,0
+Phoenix__30_12303,test B,r2,raw,2018-2019,229,14
+Phoenix__30_12303,test B,r2,raw,2019-2020,233,28
+Phoenix__30_12303,test B,r2,raw,2020-2021,748,134
+Phoenix__30_12303,test B,r2,raw,2021-2022,229,9
+Phoenix__30_12303,test B,r2,raw,2022-2023,229,36
+Phoenix__30_12303,test B,r2,raw,2023-2024,229,16
+Phoenix__30_12303,test B,r2,raw,2024-2025,229,40
+Phoenix__30_12303,test B,r2,hmm,2018-2019,229,0
+Phoenix__30_12303,test B,r2,hmm,2019-2020,233,0
+Phoenix__30_12303,test B,r2,hmm,2020-2021,748,16
+Phoenix__30_12303,test B,r2,hmm,2021-2022,229,0
+Phoenix__30_12303,test B,r2,hmm,2022-2023,229,0
+Phoenix__30_12303,test B,r2,hmm,2023-2024,229,0
+Phoenix__30_12303,test B,r2,hmm,2024-2025,229,0
+Phoenix__30_12303,test B,r4b,raw,2018-2019,229,26
+Phoenix__30_12303,test B,r4b,raw,2019-2020,233,14
+Phoenix__30_12303,test B,r4b,raw,2020-2021,748,80
+Phoenix__30_12303,test B,r4b,raw,2021-2022,229,15
+Phoenix__30_12303,test B,r4b,raw,2022-2023,229,29
+Phoenix__30_12303,test B,r4b,raw,2023-2024,229,9
+Phoenix__30_12303,test B,r4b,raw,2024-2025,229,43
+Phoenix__30_12303,test B,r4b,hmm,2018-2019,229,0
+Phoenix__30_12303,test B,r4b,hmm,2019-2020,233,0
+Phoenix__30_12303,test B,r4b,hmm,2020-2021,748,14
+Phoenix__30_12303,test B,r4b,hmm,2021-2022,229,0
+Phoenix__30_12303,test B,r4b,hmm,2022-2023,229,0
+Phoenix__30_12303,test B,r4b,hmm,2023-2024,229,0
+Phoenix__30_12303,test B,r4b,hmm,2024-2025,229,0
+Río_Piedras_San_Juan__30_11016,test B,r2,raw,2018-2019,84,11
+Río_Piedras_San_Juan__30_11016,test B,r2,raw,2019-2020,84,4
+Río_Piedras_San_Juan__30_11016,test B,r2,raw,2020-2021,84,3
+Río_Piedras_San_Juan__30_11016,test B,r2,raw,2021-2022,84,0
+Río_Piedras_San_Juan__30_11016,test B,r2,raw,2022-2023,84,5
+Río_Piedras_San_Juan__30_11016,test B,r2,raw,2023-2024,84,9
+Río_Piedras_San_Juan__30_11016,test B,r2,raw,2024-2025,84,9
+Río_Piedras_San_Juan__30_11016,test B,r2,hmm,2018-2019,83,0
+Río_Piedras_San_Juan__30_11016,test B,r2,hmm,2019-2020,84,0
+Río_Piedras_San_Juan__30_11016,test B,r2,hmm,2020-2021,84,0
+Río_Piedras_San_Juan__30_11016,test B,r2,hmm,2021-2022,84,0
+Río_Piedras_San_Juan__30_11016,test B,r2,hmm,2022-2023,84,0
+Río_Piedras_San_Juan__30_11016,test B,r2,hmm,2023-2024,84,0
+Río_Piedras_San_Juan__30_11016,test B,r2,hmm,2024-2025,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,raw,2018-2019,84,1
+Río_Piedras_San_Juan__30_11016,test B,r4b,raw,2019-2020,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,raw,2020-2021,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,raw,2021-2022,84,2
+Río_Piedras_San_Juan__30_11016,test B,r4b,raw,2022-2023,84,2
+Río_Piedras_San_Juan__30_11016,test B,r4b,raw,2023-2024,84,2
+Río_Piedras_San_Juan__30_11016,test B,r4b,raw,2024-2025,84,24
+Río_Piedras_San_Juan__30_11016,test B,r4b,hmm,2018-2019,83,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,hmm,2019-2020,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,hmm,2020-2021,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,hmm,2021-2022,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,hmm,2022-2023,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,hmm,2023-2024,84,0
+Río_Piedras_San_Juan__30_11016,test B,r4b,hmm,2024-2025,84,0
+Santiago,culture-10 (test A),r2,raw,2018-2019,183,10
+Santiago,culture-10 (test A),r2,raw,2019-2020,183,2
+Santiago,culture-10 (test A),r2,raw,2020-2021,183,2
+Santiago,culture-10 (test A),r2,raw,2021-2022,103,0
+Santiago,culture-10 (test A),r2,raw,2022-2023,103,0
+Santiago,culture-10 (test A),r2,raw,2023-2024,103,0
+Santiago,culture-10 (test A),r2,raw,2024-2025,103,0
+Santiago,culture-10 (test A),r2,hmm,2018-2019,183,0
+Santiago,culture-10 (test A),r2,hmm,2019-2020,183,0
+Santiago,culture-10 (test A),r2,hmm,2020-2021,183,0
+Santiago,culture-10 (test A),r2,hmm,2021-2022,103,0
+Santiago,culture-10 (test A),r2,hmm,2022-2023,103,0
+Santiago,culture-10 (test A),r2,hmm,2023-2024,103,0
+Santiago,culture-10 (test A),r2,hmm,2024-2025,103,0
+Santiago,culture-10 (test A),r4b,raw,2018-2019,183,4
+Santiago,culture-10 (test A),r4b,raw,2019-2020,183,3
+Santiago,culture-10 (test A),r4b,raw,2020-2021,183,3
+Santiago,culture-10 (test A),r4b,raw,2021-2022,103,3
+Santiago,culture-10 (test A),r4b,raw,2022-2023,103,1
+Santiago,culture-10 (test A),r4b,raw,2023-2024,103,1
+Santiago,culture-10 (test A),r4b,raw,2024-2025,103,0
+Santiago,culture-10 (test A),r4b,hmm,2018-2019,183,0
+Santiago,culture-10 (test A),r4b,hmm,2019-2020,183,0
+Santiago,culture-10 (test A),r4b,hmm,2020-2021,183,0
+Santiago,culture-10 (test A),r4b,hmm,2021-2022,103,0
+Santiago,culture-10 (test A),r4b,hmm,2022-2023,103,0
+Santiago,culture-10 (test A),r4b,hmm,2023-2024,103,0
+Santiago,culture-10 (test A),r4b,hmm,2024-2025,103,0
+Surabaya__30_5180,test B,r2,raw,2018-2019,304,54
+Surabaya__30_5180,test B,r2,raw,2019-2020,304,18
+Surabaya__30_5180,test B,r2,raw,2020-2021,304,23
+Surabaya__30_5180,test B,r2,raw,2021-2022,304,23
+Surabaya__30_5180,test B,r2,raw,2022-2023,23,0
+Surabaya__30_5180,test B,r2,raw,2023-2024,23,0
+Surabaya__30_5180,test B,r2,raw,2024-2025,23,0
+Surabaya__30_5180,test B,r2,hmm,2018-2019,304,0
+Surabaya__30_5180,test B,r2,hmm,2019-2020,304,0
+Surabaya__30_5180,test B,r2,hmm,2020-2021,304,0
+Surabaya__30_5180,test B,r2,hmm,2021-2022,304,0
+Surabaya__30_5180,test B,r2,hmm,2022-2023,23,0
+Surabaya__30_5180,test B,r2,hmm,2023-2024,23,0
+Surabaya__30_5180,test B,r2,hmm,2024-2025,23,0
+Surabaya__30_5180,test B,r4b,raw,2018-2019,304,14
+Surabaya__30_5180,test B,r4b,raw,2019-2020,304,15
+Surabaya__30_5180,test B,r4b,raw,2020-2021,304,13
+Surabaya__30_5180,test B,r4b,raw,2021-2022,304,19
+Surabaya__30_5180,test B,r4b,raw,2022-2023,23,0
+Surabaya__30_5180,test B,r4b,raw,2023-2024,23,0
+Surabaya__30_5180,test B,r4b,raw,2024-2025,23,0
+Surabaya__30_5180,test B,r4b,hmm,2018-2019,304,0
+Surabaya__30_5180,test B,r4b,hmm,2019-2020,304,0
+Surabaya__30_5180,test B,r4b,hmm,2020-2021,304,0
+Surabaya__30_5180,test B,r4b,hmm,2021-2022,304,0
+Surabaya__30_5180,test B,r4b,hmm,2022-2023,23,0
+Surabaya__30_5180,test B,r4b,hmm,2023-2024,23,0
+Surabaya__30_5180,test B,r4b,hmm,2024-2025,23,0
+Suzhou__30_2824,test B,r2,raw,2018-2019,2937,88
+Suzhou__30_2824,test B,r2,raw,2019-2020,3860,284
+Suzhou__30_2824,test B,r2,raw,2020-2021,3940,238
+Suzhou__30_2824,test B,r2,raw,2021-2022,3351,103
+Suzhou__30_2824,test B,r2,raw,2022-2023,2990,80
+Suzhou__30_2824,test B,r2,raw,2023-2024,2775,47
+Suzhou__30_2824,test B,r2,raw,2024-2025,2746,39
+Suzhou__30_2824,test B,r2,hmm,2018-2019,2914,0
+Suzhou__30_2824,test B,r2,hmm,2019-2020,3860,0
+Suzhou__30_2824,test B,r2,hmm,2020-2021,3940,14
+Suzhou__30_2824,test B,r2,hmm,2021-2022,3351,0
+Suzhou__30_2824,test B,r2,hmm,2022-2023,2990,0
+Suzhou__30_2824,test B,r2,hmm,2023-2024,2775,0
+Suzhou__30_2824,test B,r2,hmm,2024-2025,2746,0
+Suzhou__30_2824,test B,r4b,raw,2018-2019,2937,58
+Suzhou__30_2824,test B,r4b,raw,2019-2020,3860,260
+Suzhou__30_2824,test B,r4b,raw,2020-2021,3940,155
+Suzhou__30_2824,test B,r4b,raw,2021-2022,3351,58
+Suzhou__30_2824,test B,r4b,raw,2022-2023,2990,32
+Suzhou__30_2824,test B,r4b,raw,2023-2024,2775,37
+Suzhou__30_2824,test B,r4b,raw,2024-2025,2746,37
+Suzhou__30_2824,test B,r4b,hmm,2018-2019,2914,0
+Suzhou__30_2824,test B,r4b,hmm,2019-2020,3860,8
+Suzhou__30_2824,test B,r4b,hmm,2020-2021,3940,8
+Suzhou__30_2824,test B,r4b,hmm,2021-2022,3351,0
+Suzhou__30_2824,test B,r4b,hmm,2022-2023,2990,0
+Suzhou__30_2824,test B,r4b,hmm,2023-2024,2775,0
+Suzhou__30_2824,test B,r4b,hmm,2024-2025,2746,0

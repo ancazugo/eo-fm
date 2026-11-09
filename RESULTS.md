@@ -1941,3 +1941,16 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   - **κ unchanged:** 0.673 / 0.524. Paired per-year Δκ = 0.
   - **Verified sites:** 3/21 kept, 2/273 false. Stable units ever changing 1.2%.
   - **Rejected:** opening the gate to 0.8 brings back single-year mass 7 → 3 (drift). Details: `docs/multitemporal_stage2_gates.md`.
+- **S2.5 checks and change sample, 2026-11-03/04** (`diagnostics/multitemporal_s25/`; user: the 15 areas plus areas that likely changed; GHSL/Open Buildings comparators deferred, being AI products with their own errors).
+  - **Per-year κ** (test-B polygons at their own label year, R2 HMM): 0.531–0.654; worst 2020, −0.028 vs 2018, within the 0.03 target. Paired check on S2.1-stable units: HMM Δκ = 0 every year.
+  - **Per-area spread:** culture-10 0.673 ± 0.193, test B 0.524 ± 0.183, the same as stage 1.
+  - **Flip rate on stable cells:** HMM 0–0.22% per year pair (0 in 2021→22) against 4.5–17.6% raw.
+  - **So2Sat vs WUDAPT agreement:** 0.936 where S2.1 shows the patch stable to the WUDAPT year, against 0.859 where it cannot. Part of the disagreement is real change.
+  - **12 enriched areas** with documented change (new capitals, airports, demolitions, lake infill) mapped with the same model and settings: 96 area-years, about 10,300 km².
+  - **Blind stratified sample of 300 sites** (Olofsson 2014): 9 strata including "held back" (raw maps agree on a change the HMM kept stable), representative and enriched reported apart, 500 m from training labels. Awaiting the user's labels; `estimate` then gives user's/producer's accuracy and area-adjusted change.
+- **S2.5 smoothing calibration, 2026-11-09** (user: the HMM's numbers should come from data; `diagnostics/multitemporal_s25/report_calibration.md`).
+  - **Bar decoding** (one penalty per plausible move, in nats) replaces `stay` and its even split. The bar is read off ground that did not change 2018–2025 (val/test S2.1-stable units and the user's verified unchanged sites).
+  - **False change on verified-stable ground:** 0.74% at bar 1, 0.25% at bar 2, 0 at bar 3 (current setting 0.37%). The LCZ 9/10 fringe needs 1.5–3 nats for 1%. Water never changes spuriously.
+  - **Maps:** median cells changing 1.75% (bar 1), 0.62% (bar 2), 0.36% (bar 3), 0.41% now. Label-year κ unchanged at every bar.
+  - **Proposed bar 2; not adopted.** GATE S2.5 chooses among current / bar 1 / 2 / 3 on the change sheet.
+
