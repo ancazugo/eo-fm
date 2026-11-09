@@ -95,3 +95,35 @@ def test_growth_moves_keep_urban_expansion_but_not_built_drift():
     p = onehot([13] * 4 + [9] * 4, conf=0.3)
     assert len(set(viterbi(p, 0.6, **MOVES["conservative"])[:, 0])) == 1
     assert list(viterbi(p, 0.6, **MOVES["growth"])[:, 0] + 1) == [13] * 4 + [9] * 4
+
+
+def test_bar_decoding_charges_every_plausible_move_the_same():
+    """With a bar, a move's cost no longer depends on how many moves its class has: a
+    3 -> F demolition (2 plausible moves) and a D -> 9 expansion (11) need the same evidence."""
+    from utils.lcz_temporal import MOVES, penalty_scores
+    s = penalty_scores(2.0, **MOVES["growth"])
+    assert s[2, 15] == s[13, 8] == -2.0 and np.all(np.diag(s) == 0)
+    assert np.isclose(s[5, 13], -2.0 - np.log(1e3))                     # 6 -> D (de-urbanisation)
+    for a, b in ((3, 16), (14, 9)):
+        p = np.full((8, 17, 1), 0.02)
+        p[:4, a - 1], p[4:, b - 1] = 0.4, 0.4                            # log(0.4 / 0.02) = 3.0 nats per year
+        gain = 4 * np.log(0.4 / 0.02)                                    # four years after the change
+        assert len(set(viterbi(p, bar=gain - 0.1, **MOVES["growth"])[:, 0])) == 2
+        assert len(set(viterbi(p, bar=gain + 0.1, **MOVES["growth"])[:, 0])) == 1
+
+
+def test_critical_bar_is_where_the_decoded_path_stops_changing():
+    from utils.lcz_temporal import MOVES, critical_bar
+    rng = np.random.default_rng(1)
+    p = rng.dirichlet(np.full(17, 0.3), size=(8, 300)).transpose(0, 2, 1)   # (T, 17, N) noisy series
+    p[:4, 13, :100] += 1.5                                                  # some D -> 9 changes
+    p[4:, 8, :100] += 1.5
+    p /= p.sum(1, keepdims=True)
+    p[2:4, :, 200:220] = 0.0                                                # missing years
+    crit = critical_bar(p, **MOVES["growth"])
+    assert (crit[:100] > 0).all()
+    for c in (0.5, 2.0, 5.0):
+        path = viterbi(p, bar=c, **MOVES["growth"])
+        changes = (np.diff(path, axis=0) != 0).any(0)
+        off_tie = np.abs(crit - c) > 1e-6
+        assert (changes[off_tie] == (crit[off_tie] > c)).all()

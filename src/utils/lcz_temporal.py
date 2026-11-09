@@ -30,6 +30,15 @@ similar), so the maps barely changed where cities grow. The ``growth`` set (adop
 second map check, used with stay 0.6) exempts natural -> built from the similarity gate;
 built <-> built and natural <-> natural stay gated, because opening them (e.g. 7 -> 3 at
 < 0.8) brings back drift that arrives in a single year over whole districts.
+
+**Bar decoding** (``viterbi(..., bar=...)``, S2.5 calibration). Splitting ``1 - stay``
+evenly makes each move's penalty depend on how many moves its class happens to have
+(1.1 nats for 3 -> E/F, 3.2 for water at stay 0.6). With ``bar``, every plausible move
+costs the same ``bar`` nats and any other move ``bar + log(1 / eps)``: a cell changes only
+where the evidence for the new class, summed over the years after the change, exceeds
+the bar. ``critical_bar`` gives, per cell, the largest bar at which its path still
+changes, so the bar can be set from series known not to have changed
+(``src/diagnostics/s25_hmm_calibration.py``).
 """
 
 from __future__ import annotations
@@ -99,21 +108,43 @@ def transition_matrix(stay: float, eps: float = 1e-3, clearing: bool = False, na
     return t
 
 
-def viterbi(probs: np.ndarray, stay: float, eps: float = 1e-3, floor: float = 1e-6,
+def penalty_scores(bar: float, eps: float = 1e-3, clearing: bool = False, natural_swaps: bool = True,
+                   max_similarity: float | None = None, gate_growth: bool = True) -> np.ndarray:
+    """Log transition scores ``(17, 17)`` [from, to] of bar decoding: 0 to stay, ``-bar``
+    for a plausible move, ``-(bar + log(1 / eps))`` for any other."""
+    m = plausible_moves(clearing, natural_swaps, max_similarity, gate_growth)
+    s = np.where(m, -float(bar), -float(bar) - np.log(1.0 / eps))
+    np.fill_diagonal(s, 0.0)
+    return s
+
+
+def _log_emissions(probs: np.ndarray, floor: float) -> np.ndarray:
+    """``(T, K, N)`` log probabilities; a year with no data (all zero or NaN) emits uniformly."""
+    K = probs.shape[1]
+    p = np.nan_to_num(np.asarray(probs, np.float64), nan=0.0)
+    missing = p.sum(1, keepdims=True) <= 0
+    return np.log(np.maximum(np.where(missing, 1.0 / K, p), floor))
+
+
+def viterbi(probs: np.ndarray, stay: float | None = None, eps: float = 1e-3, floor: float = 1e-6,
             clearing: bool = False, natural_swaps: bool = True,
-            max_similarity: float | None = None, gate_growth: bool = True) -> np.ndarray:
+            max_similarity: float | None = None, gate_growth: bool = True,
+            bar: float | None = None) -> np.ndarray:
     """Most likely class path per cell.
 
     ``probs``: ``(T, K, N)`` yearly probabilities (``K`` = 17 classes, ``N`` cells); a
     year whose column is all zero or NaN (no data) emits uniformly, so the path
-    carries through gaps. Returns ``(T, N)`` 0-based classes.
+    carries through gaps. ``bar`` (nats) switches to bar decoding (``penalty_scores``)
+    and ``stay`` is then unused. Returns ``(T, N)`` 0-based classes.
     """
     T, K, N = probs.shape
-    p = np.nan_to_num(np.asarray(probs, np.float64), nan=0.0)
-    missing = p.sum(1, keepdims=True) <= 0
-    p = np.where(missing, 1.0 / K, p)
-    logp = np.log(np.maximum(p, floor))
-    logt = np.log(transition_matrix(stay, eps, clearing, natural_swaps, max_similarity, gate_growth))   # [from, to]
+    logp = _log_emissions(probs, floor)
+    if bar is not None:
+        logt = penalty_scores(bar, eps, clearing, natural_swaps, max_similarity, gate_growth)
+    elif stay is not None:
+        logt = np.log(transition_matrix(stay, eps, clearing, natural_swaps, max_similarity, gate_growth))   # [from, to]
+    else:
+        raise ValueError("viterbi needs a stay probability or a bar")
     delta = logp[0] - np.log(K)
     back = np.zeros((T, K, N), np.int16)
     for t in range(1, T):
@@ -125,3 +156,35 @@ def viterbi(probs: np.ndarray, stay: float, eps: float = 1e-3, floor: float = 1e
     for t in range(T - 1, 0, -1):
         path[t - 1] = np.take_along_axis(back[t], path[t][None], 0)[0]
     return path
+
+
+def critical_bar(probs: np.ndarray, eps: float = 1e-3, floor: float = 1e-6, max_changes: int | None = None,
+                 clearing: bool = False, natural_swaps: bool = True, max_similarity: float | None = None,
+                 gate_growth: bool = True, chunk: int = 20000) -> np.ndarray:
+    """Per cell, the largest bar (nats) at which bar decoding still changes its class.
+
+    ``S_k`` is the best path score with exactly ``k`` changes (each move that is not
+    plausible costing ``log(1 / eps)`` more); bar decoding keeps a change iff some
+    ``S_k - k * bar > S_0``, i.e. iff ``bar < max_k (S_k - S_0) / k``, which is returned
+    (<= 0: the path never changes at any bar >= 0). ``max_changes`` defaults to ``T - 1``
+    (exact). ``probs`` as in ``viterbi``; returns ``(N,)`` float32.
+    """
+    T, K, N = probs.shape
+    kmax = T - 1 if max_changes is None else min(max_changes, T - 1)
+    if kmax < 1:
+        return np.full(N, -np.inf, np.float32)
+    extra = np.where(plausible_moves(clearing, natural_swaps, max_similarity, gate_growth), 0.0, -np.log(1.0 / eps))
+    np.fill_diagonal(extra, -np.inf)                       # a change goes to another class
+    out = np.empty(N, np.float32)
+    for i in range(0, N, chunk):
+        logp = _log_emissions(probs[:, :, i:i + chunk], floor)          # (T, K, n)
+        n = logp.shape[2]
+        v = np.full((kmax + 1, K, n), -np.inf)                          # best score ending in each class with k changes
+        v[0] = logp[0]
+        for t in range(1, T):
+            moved = (v[:-1, :, None, :] + extra[None, :, :, None]).max(1)   # (k, to, n): one more change
+            v[1:] = np.maximum(v[1:], moved)
+            v += logp[t][None]
+        s = v.max(1)                                                    # (k + 1, n)
+        out[i:i + n] = ((s[1:] - s[0]) / np.arange(1, kmax + 1)[:, None]).max(0)
+    return out

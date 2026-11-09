@@ -5,8 +5,9 @@ pooled per-class probabilities of the primary map, uint8 / 255; ``_raw`` = the p
 model output). Every year shares one grid, because the bbox, CRS and resolution are fixed.
 Each cell's 2018-2025 series is decoded with ``utils.lcz_temporal.viterbi`` at ``--stay``
 with the ``--moves`` set (default ``growth`` at stay 0.6, the pick of the second S2.4 map
-check; ``conservative`` at 0.8 was the first, and too strict where cities grow). Change
-patches under ``--min-change-ha`` (8-connected cells whose path changes) then revert to
+check; ``conservative`` at 0.8 was the first, and too strict where cities grow); ``--bar``
+decodes with one penalty per change instead (``utils.lcz_temporal`` bar decoding, calibrated
+in S2.5). Change patches under ``--min-change-ha`` (8-connected cells whose path changes) then revert to
 each cell's best constant class. The yearly probabilities are kept, so re-running this
 with other settings is seconds per AOI, not another GPU pass.
 
@@ -158,6 +159,8 @@ def main() -> None:
     ap.add_argument("--stem", type=Path, required=True, help="maps are <stem>_<year>_raw_probs.tif")
     ap.add_argument("--years", default="2018-2025")
     ap.add_argument("--stay", type=float, default=0.6)
+    ap.add_argument("--bar", type=float, default=None,
+                    help="bar decoding: every plausible change costs this many nats (replaces --stay)")
     ap.add_argument("--moves", choices=list(MOVES), default="growth",
                     help="plausible-move set (utils.lcz_temporal.MOVES)")
     ap.add_argument("--min-change-ha", type=float, default=9.0,
@@ -193,18 +196,19 @@ def main() -> None:
         vol = np.stack(parts).astype(np.float32) / 255.0                  # (T, 17, h, W)
         have[:, r0:r1] = vol.sum(1) > 0
         raw[:, r0:r1] = np.where(have[:, r0:r1], vol.argmax(1) + 1, 0)
-        path[:, r0:r1] = viterbi(vol.reshape(T, 17, -1), args.stay, **MOVES[args.moves]).reshape(T, r1 - r0, W) + 1
+        path[:, r0:r1] = viterbi(vol.reshape(T, 17, -1), args.stay, bar=args.bar,
+                                 **MOVES[args.moves]).reshape(T, r1 - r0, W) + 1
         const[r0:r1] = np.log(np.maximum(vol, FLOOR)).sum(0).argmax(0) + 1
     tr = profile["transform"]
     min_cells = int(round(args.min_change_ha * 1e4 / abs(tr.a * tr.e)))
     reverted = drop_small_changes(path, const, min_cells)
     smooth = np.where(have, path, 0).astype(np.uint8)
-    stats = {"stay": args.stay, "moves": args.moves, "move_rules": MOVES[args.moves],
-             "min_change_ha": args.min_change_ha, "reverted_cells": reverted, "years": years,
+    stats = {"stay": None if args.bar is not None else args.stay, "bar": args.bar,
+             "moves": args.moves, "move_rules": MOVES[args.moves], "min_change_ha": args.min_change_ha, "reverted_cells": reverted, "years": years,
              "cells": int((raw > 0).all(0).sum()),
              "raw": flip_stats(flip_counts(raw), years), "hmm": flip_stats(flip_counts(smooth), years)}
-    title = f"smoothed: HMM stay {args.stay:g}, {args.moves} moves" + \
-        (f", change >= {args.min_change_ha:g} ha" if min_cells > 1 else "")
+    title = (f"smoothed: bar {args.bar:g} nats" if args.bar is not None else f"smoothed: HMM stay {args.stay:g}") + \
+        f", {args.moves} moves" + (f", change >= {args.min_change_ha:g} ha" if min_cells > 1 else "")
     prof = {**profile, "count": 1, "dtype": "uint8", "nodata": 0, "compress": "deflate"}
     for y, band in zip(years, smooth):
         f = Path(f"{args.stem}_{y}_hmm.tif")
