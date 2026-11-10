@@ -783,3 +783,26 @@ report: `diagnostics/multitemporal_s25/report_calibration.md`
 - **Proposed: bar 2 (×7).** Not adopted: GATE S2.5 chooses between the current setting and bars
   1, 2 and 3 on the user's change sheet (`PLAN-multitemporal.md`, GATE S2.5).
 
+### GATE S2.5 scorer (2026-11-10, before any verdict)
+
+`src/diagnostics/s25_candidates.py <labelled sheet>` → `report_candidates.md`,
+`estimate_candidates.csv`, `estimate_candidates_sites.csv`. Tests: `tests/test_s25_candidates.py`.
+
+- **Reads the user's per-year layout:** any column naming a year 2018–2025 holds that
+  year's LCZ; `NA` is missing.
+  - A site has changed if two observed years differ, and is the same if all agree.
+  - With fewer than two observed years it counts as can't tell.
+  - The change year is an interval: after the last year seen as the first class, up to the
+    first year seen as another.
+  - The original `verdict` layout still works.
+- **Re-decodes the four pre-registered candidates** at every site from the saved R2
+  probabilities: current (stay 0.6), and bar 1, 2 and 3. It uses a 21 × 21-cell window, which
+  keeps the 9 ha rule exact.
+  - Sanity check on the real sites: the re-decoded current setting reproduces the drawn
+    strata, the from/to classes and the change years on 300 of 300 sites.
+  - Share of the 300 sites each candidate maps as changed: bar 1 0.56, current 0.52, bar 2
+    0.47, bar 3 0.36.
+- **Estimates and choice:** stratified ratio estimates with the design weights of the draw,
+  a bootstrap CI on the representative population, change-year agreement within ±1 year,
+  and the plan's choice rule.
+

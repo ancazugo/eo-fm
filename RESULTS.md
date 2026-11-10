@@ -1954,3 +1954,12 @@ Full report: `docs/multitemporal_stage1_gates.md`. Branch `multitemporal/stage1`
   - **Maps:** median cells changing 1.75% (bar 1), 0.62% (bar 2), 0.36% (bar 3), 0.41% now. Label-year κ unchanged at every bar.
   - **Proposed bar 2; not adopted.** GATE S2.5 chooses among current / bar 1 / 2 / 3 on the change sheet.
 
+## PLAN-multitemporal — Stage 3 S3.0–S3.2 (2026-11-09/10)
+
+Full report: `docs/multitemporal_stage3_gates.md`. Code: `src/global_maps.py`, `infer_roi.py` (zone blend, masked reads), `src/diagnostics/s30_audit.py`, `s31_zone_seams.py`.
+
+- **S3.0.2 regional audit:** built-versus-natural accuracy 0.937–0.974 in every test-B region (pre-registered ≥ 0.90: pass). 85% of all test-B errors are between similar classes, so the low κ of Africa (0.427), Asia-South (0.461) and Asia-West (0.419) does not threaten the expansion layer.
+- **S3.1.1 UTM-zone seams:** the store's zones hold overlapping data 7–25 km wide across each boundary. A feathered cross-zone blend removes the seam where the cut made one: London 1.37 → 0.95, Accra 1.46 → 1.16, Brasília 1.43 → 0.99, Calgary 2.23 → 1.17 (probability jump at the boundary over control lines). Pre-registration 5 of 7 cities: pass. Stockholm and Shenzhen had no seam to remove.
+- **S3.1.5 throughput:** inference cost follows the 0.1° cells touched, not the domain area. The plan's ~33 GPU-days for v1 was ~3× too low. Masked reads, overlapped block reads, read-ahead and cropping before reprojection give 2.0× over whole-cell reads with identical maps (≤ 2/255): 7.2 s per cell on one T4.
+- **S3.2 domain:** GUPPD urban centres ≥ 100,000 + 5 km, plus the evaluation units and mapped areas. 2.18 M km², 7,345 tiles of 51.2 km in 52 zones, **~49 GPU-days for 8 years on one T4**; pilot (test A/B + 300 m, 7 seam cities, Rhine–Ruhr) ~4 GPU-days. At GATE S3.2.
+

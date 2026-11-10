@@ -64,6 +64,9 @@ the detail.
   that did not change; bar 2 nats proposed (≤ 0.25% false change on verified-stable ground). Not
   adopted yet: GATE S2.5 chooses between it and the current setting.
 - **Open:** the S2.5 change sample, 300 sites, being labelled by the user (per-year LCZ with `NA`).
+- **Stage 3 (2026-11-10): S3.0–S3.2 done, at GATE S3.2.** Zone-seam blend, tile grid,
+  resumable runner, QA layer, masked reads (2× faster) are built; v1 costs ~49 GPU-days on one
+  T4, the pilot ~4 (`docs/multitemporal_stage3_gates.md`).
 
 **What this revision changes, and why.** The original plan stopped at "go global only after
 S2.5 passes". It did not say what passing means, what "global" covers, what it costs, or what is
@@ -84,7 +87,7 @@ released. Those are the gaps between the current state and a global map series:
 |---|---|---|---|
 | Label the S2.5 sheet | user | – | GATE S2.5 |
 | Confirm the GATE S2.5 thresholds and D9–D12 | user | – | `estimate`, stage 3 |
-| `estimate` for the per-year sheet and the four candidates | code, CPU | – | GATE S2.5 |
+| `estimate` for the per-year sheet and the four candidates | **built 2026-11-10**: `src/diagnostics/s25_candidates.py` | the labelled sheet | GATE S2.5 |
 | S3.0 regional audit, S3.1 blockers, S3.2 domain table | code, CPU and a few GPU-hours | nothing: can start now | GATE S3.2 |
 | GATE S2.5 → GATE S3.2 → S3.3 pilot → S3.4 global run → S3.5 → S3.6 | | | release v1 |
 
@@ -965,6 +968,11 @@ time is mostly streaming, not the model.
 on 2026-11-09 from GUPPD v1 urban centres (`SMOD_LEVEL` 30), buffered in EPSG:6933 and
 dissolved. They are rough (about ±10%). GPU-days are at the measured rate, on one T4.
 
+> **Corrected 2026-11-10 (S3.1.5):** the cost scales with the area *read*, not the domain
+> area. Inference reads every whole 0.1° store cell (~120 km²) the domain touches, so the
+> first table understated the cost about 3.7×. The second table counts what is read, with
+> and without the domain-masked reads built in S3.1.5 (`docs/multitemporal_stage3_gates.md`).
+
 | Domain | Areas | km² | GPU-days, 8 years | at 2× throughput |
 |---|---|---|---|---|
 | urban centres ≥ 100,000 people (2020), polygons only | 5,460 | 0.56 M | ~9 | ~4 |
@@ -974,6 +982,17 @@ dissolved. They are rough (about ±10%). GPU-days are at the measured rate, on o
 | all urban centres + 10 km buffer | 13,135 | 6.7 M | ~105 | ~52 |
 | bounding boxes of the labelled AOIs (the old S1.5.3 scope) | ~1,250 | 3.08 M | ~48 | ~24 |
 | all land without Antarctica, wall to wall | – | ~134 M | ~2,100 | ~1,050 |
+
+**What is read** (`global_maps.py domain`; v1 = the proposed row, plus every val/test unit + 1 km
+and the 27 mapped areas):
+
+| | domain | read, whole cells (+ blend) | GPU-days | read, masked blocks | GPU-days |
+|---|---|---|---|---|---|
+| v1 (proposed) | 2.18 M km² | 6.55 M + 1.11 M km² | ~97 measured | 3.41 M km² | **~49 measured** |
+| pilot (S3.3) | 0.04 M km² | 0.52 M + 0.10 M km² | ~8 | 0.21 M km² | **~4** |
+
+Measured on four pilot tiles (S3.1.5): 7.2 s per 0.1° cell read with masked reads, read-ahead
+and cropping; 14.2 s whole. The cost follows the cells touched, not the km² read.
 
 - **Wall to wall is out of reach for v1** on this hardware: about six GPU-years. The model was
   also trained and tested on urban areas and their surroundings, so a wall-to-wall map would be
@@ -1149,7 +1168,8 @@ the model: fix it there. Stage 3 does not reopen the model.
 2. **D9: freeze R2 for v1.** The alternative is another training round first, which voids the
    216 maps, the HMM setting and the S2.5 strata.
 3. **What "global" means for v1 (D11, S3.2):** urban centres ≥ 100,000 people with a 5 km buffer
-   is proposed (2.1 M km², ~33 GPU-days at the measured rate). Wall to wall is about six GPU-years.
+   is proposed (2.2 M km²; ~49 GPU-days on one T4, measured, against ~97 reading whole
+   cells). Wall to wall is several GPU-years.
 4. **A third labelling session** of about 300 sites for the released product (S3.5, D12). Without
    it, the only change accuracy is from the 15 representative areas, on a sample that may also
    have chosen the setting.
@@ -1198,7 +1218,7 @@ the model: fix it there. Stage 3 does not reopen the model.
 | 3 | S3.0 | CPU, on existing predictions |
 | 3 | S3.1 | code; a few GPU-hours of test maps; throughput work capped at 2 days |
 | 3 | S3.2 | CPU |
-| 3 | S3.3 | a few GPU-days (all test AOIs × 8 years, plus the seam and dense-region cases); exact figure from S3.2.1 |
-| 3 | S3.4 | ~33 GPU-days on one T4 for the proposed domain, ~16 if S3.1.5 reaches 2×; other domains in the S3.2 table |
+| 3 | S3.3 | ~4 GPU-days (test-A/B units + 300 m × 8 years, the 7 seam cities, Rhine–Ruhr) |
+| 3 | S3.4 | ~49 GPU-days on one T4 for the proposed domain (measured rate, S3.1.5); other domains in the S3.2 table |
 | 3 | S3.5 | CPU scoring; one labelling session of about 300 sites |
 | 3 | S3.6 | CPU; storage of a few tens of GB without the 10 m maps |
