@@ -910,6 +910,9 @@ def open_and_clip(
     return arr, tile_crs_str, transform
 
 
+MASKED_READ_THREADS = 16
+
+
 def _read_masked(clipped, to_tile, geom_4326, dilate_px: int, block_px: int):
     """Read only the lattice-aligned blocks of *clipped* within *dilate_px* of the geometry."""
     import rasterio.features
@@ -927,17 +930,41 @@ def _read_masked(clipped, to_tile, geom_4326, dilate_px: int, block_px: int):
                                        all_touched=True, dtype="uint8").astype(bool)
     if dilate_px and need.any() and not need.all():
         need = distance_transform_edt(~need) <= dilate_px
-    arr = np.full((clipped.sizes["band"], H, W), np.nan, np.float32)
-    unread = np.ones((H, W), bool)
-    # block edges on the absolute lattice, so a block is one store chunk (or part of one)
+    # block edges on the absolute lattice, so a block is whole store chunks (or part of them)
     r_lat, c_lat = int(round((float(y[0]) - py / 2) / py)), int(round((float(x[0]) - px / 2) / px))
     rows = sorted({0, H} | set(range((-r_lat) % block_px, H, block_px)))
     cols = sorted({0, W} | set(range((-c_lat) % block_px, W, block_px)))
-    for a, b in zip(rows[:-1], rows[1:]):
-        for c, d in zip(cols[:-1], cols[1:]):
-            if need[a:b, c:d].any():
-                arr[:, a:b, c:d] = clipped.isel(y=slice(a, b), x=slice(c, d)).values
-                unread[a:b, c:d] = False
+    hit = np.array([[need[a:b, c:d].any() for c, d in zip(cols[:-1], cols[1:])]
+                    for a, b in zip(rows[:-1], rows[1:])], dtype=bool)
+    if hit.mean() >= 0.6:
+        # mostly needed: one read is cheaper than many (each read is a store round-trip)
+        return clipped.values.astype(np.float32), np.zeros((H, W), bool)
+    from concurrent.futures import ThreadPoolExecutor
+
+    arr = np.full((clipped.sizes["band"], H, W), np.nan, np.float32)
+    unread = np.ones((H, W), bool)
+    runs = []                                   # one read per run of needed blocks in a block row
+    for i, (a, b) in enumerate(zip(rows[:-1], rows[1:])):
+        j = 0
+        while j < hit.shape[1]:
+            if not hit[i, j]:
+                j += 1
+                continue
+            k = j
+            while k + 1 < hit.shape[1] and hit[i, k + 1]:
+                k += 1
+            runs.append((a, b, cols[j], cols[k + 1]))
+            j = k + 1
+
+    def load(r):
+        a, b, c, d = r
+        return r, clipped.isel(y=slice(a, b), x=slice(c, d)).values
+
+    # each read is a store round-trip: latency, not volume, is the cost, so overlap them
+    with ThreadPoolExecutor(MASKED_READ_THREADS) as ex:
+        for (a, b, c, d), v in ex.map(load, runs):
+            arr[:, a:b, c:d] = v
+            unread[a:b, c:d] = False
     return arr, unread
 
 

@@ -506,42 +506,38 @@ class TileProbSource:
         predicted from both zones and yielded twice, each ``core`` a float32
         weight, the two summing to 1 on the cell (see ``_blend_pair``).
         """
-        from datasets.zone_zarr import boundary_neighbour, cell_has_data, with_zone, zone_boundary_lon
+        from datasets.zone_zarr import zone_boundary_lon
+
+        from concurrent.futures import ThreadPoolExecutor
 
         self.n_done = self.n_skip = self.n_blend = 0
-        for i, tile_path in enumerate(self.matched_paths):
-            logger.info(f"Tile {i + 1}/{len(self.matched_paths)}: {tile_path.name}")
-            cell = is_cell_path(tile_path)
-            halo = self.cell_halo_px if cell else 0
-            nb = (boundary_neighbour(tile_path, self.zone_blend_deg)
-                  if cell and halo and self.zone_blend else None)
-            if nb is not None:
-                try:
-                    # the neighbour zone's weight on this core is 0 where it has no data
-                    nb = nb if cell_has_data(with_zone(tile_path, nb)) else None
-                except ValueError:
-                    nb = None
-            if nb is None:
-                r = self._predict(tile_path, halo)
-                if r is None:
+        paths = self.matched_paths
+        # Read-ahead: the next tile streams while this one runs on the GPU (S3.1.5:
+        # reading is about half of the time per cell, and it is latency, not CPU).
+        with ThreadPoolExecutor(1) as ex:
+            fut = ex.submit(self._load, paths[0]) if paths else None
+            for i, tile_path in enumerate(paths):
+                logger.info(f"Tile {i + 1}/{len(paths)}: {tile_path.name}")
+                plan = fut.result()
+                if i + 1 < len(paths):
+                    fut = ex.submit(self._load, paths[i + 1])
+                if plan["nb"] is None:
+                    r = self._predict(tile_path, plan["halo"], plan["read"])
+                    if r is None:
+                        self.n_skip += 1
+                        continue
+                    self.n_done += 1
+                    yield r["probs"], r["crs"], r["transform"], r["core"]
+                    continue
+                own = self._predict(tile_path, plan["halo"], plan["read"])
+                other = (self._predict(plan["other_path"], plan["halo"], plan["read_other"])
+                         if plan["read_other"] is not None else None)
+                if own is None and other is None:
                     self.n_skip += 1
                     continue
                 self.n_done += 1
-                yield r["probs"], r["crs"], r["transform"], r["core"]
-                continue
-            halo_b = halo + self.zone_ramp_px
-            own = self._predict(tile_path, halo_b)
-            try:
-                other = self._predict(with_zone(tile_path, nb), halo_b)
-            except ValueError as e:                  # the cell lies outside the other zone's grid
-                logger.info(f"  utm{nb:02d}: {e}")
-                other = None
-            if own is None and other is None:
-                self.n_skip += 1
-                continue
-            self.n_done += 1
-            for r in self._blend_pair(own, other, zone_boundary_lon(tile_path, nb)):
-                yield r["probs"], r["crs"], r["transform"], r["core"]
+                for r in self._blend_pair(own, other, zone_boundary_lon(tile_path, plan["nb"])):
+                    yield r["probs"], r["crs"], r["transform"], r["core"]
 
         logger.info(f"Tiles processed: {self.n_done} done, {self.n_skip} skipped, "
                     f"{self.n_blend} blended across a UTM-zone boundary")
@@ -607,14 +603,35 @@ class TileProbSource:
         self.n_blend += 1
         return out
 
-    def _predict(self, tile_path: Path, halo: int) -> dict | None:
-        """One tile's ``probs`` / CRS / affine / bool ``core``, plus ``data`` (finite
-        embedding pixels), or None when it has nothing to predict."""
+    def _load(self, tile_path: Path) -> dict:
+        """Everything a tile needs from the store: whether it blends across a zone boundary
+        (a scales-only probe) and the read(s). Runs in the read-ahead thread."""
+        from datasets.zone_zarr import boundary_neighbour, cell_has_data, with_zone
+
+        cell = is_cell_path(tile_path)
+        halo = self.cell_halo_px if cell else 0
+        nb = (boundary_neighbour(tile_path, self.zone_blend_deg)
+              if cell and halo and self.zone_blend else None)
+        if nb is not None:
+            try:
+                # the neighbour zone's weight on this core is 0 where it has no data
+                nb = nb if cell_has_data(with_zone(tile_path, nb)) else None
+            except ValueError:
+                nb = None
+        if nb is None:
+            return {"nb": None, "halo": halo, "read": self._read(tile_path, halo)}
+        halo_b = halo + self.zone_ramp_px
+        other_path = with_zone(tile_path, nb)
+        return {"nb": nb, "halo": halo_b, "read": self._read(tile_path, halo_b),
+                "other_path": other_path, "read_other": self._read(other_path, halo_b)}
+
+    def _read(self, tile_path: Path, halo: int):
+        """``open_and_clip`` for one tile (domain-masked when ``read_geom_4326`` is set)."""
         # The margin must not cut the halo off again at the ROI edge.
         margin_m = max(self.margin_m, halo * self.embedding_res_m)
         masked = self.read_geom_4326 is not None and is_cell_path(tile_path)
         window_px = self.patch_size if self.is_seg else self.extract_px
-        result = _open_and_clip(
+        return _open_and_clip(
             tile_path, self.bbox, margin_m=margin_m,
             dequantize_fn=self.dequantize_fn, normalize=self.normalize,
             valid_bbox_4326=self.path_to_valid_bbox.get(tile_path), halo_px=halo,
@@ -622,6 +639,15 @@ class TileProbSource:
                 "read_dilate_px": window_px + (self.zone_ramp_px if halo > self.cell_halo_px else 0),
                 "read_block_px": 64} if masked else {}),
         )
+
+    def _predict(self, tile_path: Path, halo: int, result=None) -> dict | None:
+        """One tile's ``probs`` / CRS / affine / bool ``core``, plus ``data`` (finite
+        embedding pixels), or None when it has nothing to predict. ``result`` is the
+        tile's ``_read`` when already loaded (read-ahead)."""
+        margin_m = max(self.margin_m, halo * self.embedding_res_m)
+        masked = self.read_geom_4326 is not None and is_cell_path(tile_path)
+        if result is None:
+            result = self._read(tile_path, halo)
         if result is None:
             logger.warning("  Skipped — no valid data after clip")
             return None
@@ -1020,6 +1046,17 @@ def infer_roi(
         vol, valid = core_volume(probs, core, aggregate, embedding_res_m, gaussian_sigma)
         if core is not None:
             probs = probs * core              # the sidecar and confidence below read it
+        # Crop to the pixels that carry weight: zeros add nothing to a sum, and the
+        # reprojection was ~20% of the time per cell on its whole halo-wide window (S3.1.5).
+        nz = valid > 0
+        if not nz.any():
+            continue
+        rr, cc = np.flatnonzero(nz.any(axis=1)), np.flatnonzero(nz.any(axis=0))
+        r0, r1, c0, c1 = int(rr[0]), int(rr[-1]) + 1, int(cc[0]), int(cc[-1]) + 1
+        if (r0, r1, c0, c1) != (0, nz.shape[0], 0, nz.shape[1]):
+            from rasterio.transform import Affine
+            vol, valid, probs = vol[:, r0:r1, c0:c1], valid[r0:r1, c0:c1], probs[:, r0:r1, c0:c1]
+            tile_transform = tile_transform * Affine.translation(c0, r0)
 
         # Resampling.sum gives the exact sum of contributing source pixels per
         # output cell, so summing the volume AND the validity mask and dividing

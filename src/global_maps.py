@@ -362,10 +362,11 @@ def run_order(tiles) -> list[str]:
 def read_manifest(out: Path) -> pd.DataFrame:
     """Latest record per (tile, year) from the append-only ``manifest.jsonl``."""
     f = out / "manifest.jsonl"
-    if not f.exists():
-        return pd.DataFrame(columns=["tile", "year", "status"])
+    empty = pd.DataFrame(columns=["tile", "year", "status"])
+    if not f.exists() or f.stat().st_size == 0:
+        return empty
     m = pd.read_json(f, lines=True)
-    return m.groupby(["tile", "year"], as_index=False).last()
+    return m.groupby(["tile", "year"], as_index=False).last() if len(m) else empty
 
 
 def tile_grid(zone: int, ix: int, iy: int):
