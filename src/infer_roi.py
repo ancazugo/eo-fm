@@ -199,6 +199,7 @@ def _sliding_window_seg(
     batch_size: int,
     align: tuple[int, int] | None = None,
     core_box: tuple[int, int, int, int] | None = None,
+    need: np.ndarray | None = None,
 ) -> np.ndarray:
     """Run segmentation model with Hanning-blended sliding window.
 
@@ -209,6 +210,9 @@ def _sliding_window_seg(
             that lattice (``_aligned_starts``), so arrays cut from it with a halo
             predict identically where they overlap; ``core_box`` = ``(r0, r1, c0,
             c1)``, the pixels that must be covered (default all).
+        need: optional ``(H, W)`` bool: only windows touching it run. Every window
+            covering a ``need`` pixel still runs, so those pixels are predicted
+            exactly as without it; the others may be left uncovered.
 
     Returns:
         (num_classes, H, W) float32 per-pixel softmax probabilities. Pixels no
@@ -239,6 +243,8 @@ def _sliding_window_seg(
         rows = _aligned_starts(H_pad, patch_size, stride, align[0], (r0, r1))
         cols = _aligned_starts(W_pad, patch_size, stride, align[1], (c0, c1))
         positions = [(r, c) for r in rows for c in cols]
+    if need is not None and need.shape == (H, W) and not need.all():
+        positions = [(r, c) for r, c in positions if need[r:r + patch_size, c:c + patch_size].any()]
     model.eval()
 
     with torch.no_grad():
@@ -381,6 +387,10 @@ class TileProbSource:
         target_res_m: float | None = None,
         roi_geom_4326=None,
         cell_halo_px: int | None = None,
+        zone_blend: bool = True,
+        zone_blend_deg: float = 0.5,
+        zone_ramp_px: int | None = None,
+        read_geom_4326=None,
     ):
         from shapely.geometry import box
 
@@ -472,7 +482,15 @@ class TileProbSource:
 
         window_px = self.patch_size if self.is_seg else self.extract_px
         self.cell_halo_px = window_px if cell_halo_px is None else cell_halo_px
-        self.n_done = self.n_skip = 0
+        # Cross-zone blend (S3.1.1): cells within zone_blend_deg of a UTM-zone boundary
+        # are predicted from both zones and feathered over zone_ramp_px (default one
+        # window) past one window of context; see _blend_pair.
+        self.zone_blend, self.zone_blend_deg = zone_blend, zone_blend_deg
+        self.zone_ramp_px = window_px if zone_ramp_px is None else zone_ramp_px
+        # Domain-masked reads (S3.1.5): only the store blocks within one window (plus the
+        # blend ramp) of read_geom_4326 are streamed, and only windows touching it run.
+        self.read_geom_4326 = read_geom_4326
+        self.n_done = self.n_skip = self.n_blend = 0
 
     def __len__(self) -> int:
         return len(self.matched_paths)
@@ -482,100 +500,226 @@ class TileProbSource:
 
         ``probs`` is ``(num_classes, H, W)`` float32; pixels no window covered
         are all-zero, so ``probs.sum(axis=0) > 0`` is the validity mask. ``core``
-        is the bool ``(H, W)`` mask of the pixels this tile owns (its 0.1° cell;
-        the halo around it is context only), or None when all of them are.
+        is the ``(H, W)`` mask of the pixels this tile owns (its 0.1° cell; the
+        halo around it is context only), or None when all of them are. It is bool,
+        except for cells near a UTM-zone boundary (``zone_blend``): those are
+        predicted from both zones and yielded twice, each ``core`` a float32
+        weight, the two summing to 1 on the cell (see ``_blend_pair``).
         """
-        self.n_done = self.n_skip = 0
+        from datasets.zone_zarr import boundary_neighbour, cell_has_data, with_zone, zone_boundary_lon
+
+        self.n_done = self.n_skip = self.n_blend = 0
         for i, tile_path in enumerate(self.matched_paths):
             logger.info(f"Tile {i + 1}/{len(self.matched_paths)}: {tile_path.name}")
-
-            # The margin must not cut the halo off again at the ROI edge.
-            halo = self.cell_halo_px if is_cell_path(tile_path) else 0
-            margin_m = max(self.margin_m, halo * self.embedding_res_m)
-            result = _open_and_clip(
-                tile_path, self.bbox, margin_m=margin_m,
-                dequantize_fn=self.dequantize_fn, normalize=self.normalize,
-                valid_bbox_4326=self.path_to_valid_bbox.get(tile_path), halo_px=halo,
-            )
-            if result is None:
-                logger.warning("  Skipped — no valid data after clip")
-                self.n_skip += 1
-                continue
-
-            arr, tile_crs, tile_transform = result
-            # NaN = not embedded (the streamed dClimate product's gaps). A model
-            # that declares ``accepts_nan`` (SeedEnsemble: it normalises inside)
-            # gets them as they are; any other model gets 0 after normalisation,
-            # the segmentation training convention. Either way they get no
-            # prediction below, instead of NaN logits bleeding through the convs.
-            nan_px = ~np.isfinite(arr).all(axis=0)
-            if not nan_px.any():
-                nan_px = None
-            elif not getattr(self.model, "accepts_nan", False):
-                arr = np.where(nan_px[None], np.float32(0.0), arr)
-            C, H_tile, W_tile = arr.shape
-            logger.info(f"  {C}ch × {H_tile}×{W_tile} px  crs={tile_crs}")
-            if H_tile < 1 or W_tile < 1:
-                self.n_skip += 1
-                continue
-
-            invalid = None
-            if self.nodata_predicate is not None:
-                # Without dequantising or normalising, the first read already is the
-                # raw array: re-reading a streamed tile would double its download.
-                raw = ((arr,) if self.dequantize_fn is None and self.normalize is None
-                       else _open_and_clip(
-                           tile_path, self.bbox, margin_m=margin_m,
-                           valid_bbox_4326=self.path_to_valid_bbox.get(tile_path),
-                           halo_px=halo,
-                       ))
-                invalid = self.nodata_predicate(raw[0])
-                if invalid.shape != arr.shape[1:] or not invalid.any():
-                    invalid = None
-                else:
-                    # Windows reaching into the fill would still see it, and the
-                    # pixels beside the edge would inherit their vote. Extend the
-                    # real data into the fill instead (nearest valid pixel, the
-                    # same idea as the reflect padding at a tile edge); the fill
-                    # pixels' own predictions are zeroed below.
-                    from scipy.ndimage import distance_transform_edt
-                    iy, ix = distance_transform_edt(invalid, return_distances=False,
-                                                    return_indices=True)
-                    arr = arr[:, iy, ix]
-                    del iy, ix
-
-            core = align = box = None
-            if halo:
-                core = cell_core_mask(tile_path, tile_crs, tile_transform, arr.shape[1:])
-                rows, cols = np.flatnonzero(core.any(axis=1)), np.flatnonzero(core.any(axis=0))
-                if not len(rows):
+            cell = is_cell_path(tile_path)
+            halo = self.cell_halo_px if cell else 0
+            nb = (boundary_neighbour(tile_path, self.zone_blend_deg)
+                  if cell and halo and self.zone_blend else None)
+            if nb is not None:
+                try:
+                    # the neighbour zone's weight on this core is 0 where it has no data
+                    nb = nb if cell_has_data(with_zone(tile_path, nb)) else None
+                except ValueError:
+                    nb = None
+            if nb is None:
+                r = self._predict(tile_path, halo)
+                if r is None:
                     self.n_skip += 1
                     continue
-                box = (int(rows[0]), int(rows[-1]) + 1, int(cols[0]), int(cols[-1]) + 1)
-                # lattice indices of pixel (0, 0): consistent across every cell of a zone
-                align = (int(round(tile_transform.f / tile_transform.e)),
-                         int(round(tile_transform.c / tile_transform.a)))
-            if self.is_seg:
-                probs = _sliding_window_seg(
-                    self.model, arr, self.patch_size, self.stride, self.device,
-                    self.num_classes, self.batch_size, align=align, core_box=box,
-                )
-            else:
-                probs = _sliding_window_cls(
-                    self.model, arr, self.patch_size, self.cls_stride, self.device,
-                    self.num_classes, self.batch_size,
-                    extract_size=self.extract_px, model_input_size=self.patch_size,
-                )
-            if invalid is not None:
-                probs[:, invalid] = 0.0     # all-zero = "no prediction here"
-                logger.info(f"  masked {invalid.mean():.1%} nodata px")
-            if nan_px is not None:
-                probs[:, nan_px] = 0.0
-                logger.info(f"  masked {nan_px.mean():.1%} non-finite px")
+                self.n_done += 1
+                yield r["probs"], r["crs"], r["transform"], r["core"]
+                continue
+            halo_b = halo + self.zone_ramp_px
+            own = self._predict(tile_path, halo_b)
+            try:
+                other = self._predict(with_zone(tile_path, nb), halo_b)
+            except ValueError as e:                  # the cell lies outside the other zone's grid
+                logger.info(f"  utm{nb:02d}: {e}")
+                other = None
+            if own is None and other is None:
+                self.n_skip += 1
+                continue
             self.n_done += 1
-            yield probs, tile_crs, tile_transform, core
+            for r in self._blend_pair(own, other, zone_boundary_lon(tile_path, nb)):
+                yield r["probs"], r["crs"], r["transform"], r["core"]
 
-        logger.info(f"Tiles processed: {self.n_done} done, {self.n_skip} skipped")
+        logger.info(f"Tiles processed: {self.n_done} done, {self.n_skip} skipped, "
+                    f"{self.n_blend} blended across a UTM-zone boundary")
+
+    def _feather(self, r: dict) -> np.ndarray:
+        """Per-pixel trust in one zone's prediction: 0 within ``cell_halo_px`` (one
+        window: the context a window needs) of the zone's data edge, rising linearly to
+        1 over the next ``zone_ramp_px``. Distances are to non-finite embedding pixels
+        inside the read; ground beyond the read counts as data, which is exact while the
+        read reaches ``cell_halo_px + zone_ramp_px`` past the core."""
+        from scipy.ndimage import distance_transform_edt
+
+        data = r["data"]
+        if data.all():
+            return np.ones(data.shape, np.float32)
+        d = distance_transform_edt(data)
+        return np.clip((d - self.cell_halo_px) / max(self.zone_ramp_px, 1), 0.0, 1.0).astype(np.float32)
+
+    def _taper(self, r: dict, boundary_lon: float) -> np.ndarray:
+        """1 near the boundary, falling to 0 over the last 0.1° before ``zone_blend_deg``,
+        so the neighbouring zone's weight is already 0 where blending stops."""
+        from pyproj import Transformer
+
+        t, (h, w) = r["transform"], r["core"].shape
+        xs = t.c + (np.arange(w) + 0.5) * t.a
+        ys = t.f + (np.arange(h) + 0.5) * t.e
+        lon, _ = Transformer.from_crs(r["crs"], "EPSG:4326", always_xy=True).transform(*np.meshgrid(xs, ys))
+        dist = np.abs(((lon - boundary_lon + 180.0) % 360.0) - 180.0)
+        return np.clip((self.zone_blend_deg - dist) / 0.1, 0.0, 1.0).astype(np.float32)
+
+    def _blend_pair(self, own: dict | None, other: dict | None, boundary_lon: float):
+        """Cross-zone blend of one cell predicted from its own zone and its neighbour's.
+
+        The two zones are separate inference runs on separate lattices, so their
+        predictions disagree along the boundary; cutting at the boundary meridian left a
+        straight seam in every map that crosses one (12°E in Munich, ratio 2.03, S2.4).
+        Both zones hold real data in a strip several km wide on either side of the
+        boundary (>= 7 km at the boundaries measured, S3.1.1), so each pixel there is
+        weighted by how deep it sits inside each zone's data (``_feather``), the weights
+        normalised to sum to 1. Where neither zone has a full window of context, the
+        cell's own zone keeps it. A missing side leaves the other with the plain core.
+        """
+        from rasterio.warp import Resampling, reproject
+
+        if other is None or own is None:
+            # One zone has nothing here: the other predicts the whole core (bool).
+            return [own if own is not None else other]
+        feather = {"own": self._feather(own), "other": self._feather(other) * self._taper(other, boundary_lon)}
+        out = []
+        for k, r, src_k, src in (("own", own, "other", other), ("other", other, "own", own)):
+            # the other zone's trust, carried onto this zone's lattice
+            theirs = np.zeros(r["core"].shape, np.float32)
+            reproject(source=feather[src_k], destination=theirs,
+                      src_transform=src["transform"], src_crs=src["crs"],
+                      dst_transform=r["transform"], dst_crs=r["crs"],
+                      resampling=Resampling.bilinear, dst_nodata=0.0)
+            mine = feather[k]
+            tot = mine + theirs
+            w = np.where(tot > 0, mine / np.maximum(tot, 1e-12), 1.0 if k == "own" else 0.0)
+            r["core"] = (w * r["core"]).astype(np.float32)
+            if r["core"].any():
+                out.append(r)
+        self.n_blend += 1
+        return out
+
+    def _predict(self, tile_path: Path, halo: int) -> dict | None:
+        """One tile's ``probs`` / CRS / affine / bool ``core``, plus ``data`` (finite
+        embedding pixels), or None when it has nothing to predict."""
+        # The margin must not cut the halo off again at the ROI edge.
+        margin_m = max(self.margin_m, halo * self.embedding_res_m)
+        masked = self.read_geom_4326 is not None and is_cell_path(tile_path)
+        window_px = self.patch_size if self.is_seg else self.extract_px
+        result = _open_and_clip(
+            tile_path, self.bbox, margin_m=margin_m,
+            dequantize_fn=self.dequantize_fn, normalize=self.normalize,
+            valid_bbox_4326=self.path_to_valid_bbox.get(tile_path), halo_px=halo,
+            **({"read_geom_4326": self.read_geom_4326,
+                "read_dilate_px": window_px + (self.zone_ramp_px if halo > self.cell_halo_px else 0),
+                "read_block_px": 64} if masked else {}),
+        )
+        if result is None:
+            logger.warning("  Skipped — no valid data after clip")
+            return None
+
+        unread = need = None
+        if masked:
+            arr, tile_crs, tile_transform, unread = result
+            if unread.all():
+                return None
+            need = _rasterize_4326(self.read_geom_4326, tile_crs, tile_transform, arr.shape[1:])
+            logger.info(f"  read {1 - unread.mean():.0%} of the window (domain-masked)")
+        else:
+            arr, tile_crs, tile_transform = result
+        # NaN = not embedded (the streamed dClimate product's gaps). A model
+        # that declares ``accepts_nan`` (SeedEnsemble: it normalises inside)
+        # gets them as they are; any other model gets 0 after normalisation,
+        # the segmentation training convention. Either way they get no
+        # prediction below, instead of NaN logits bleeding through the convs.
+        nan_px = ~np.isfinite(arr).all(axis=0)
+        if not nan_px.any():
+            nan_px = None
+        elif not getattr(self.model, "accepts_nan", False):
+            arr = np.where(nan_px[None], np.float32(0.0), arr)
+        C, H_tile, W_tile = arr.shape
+        logger.info(f"  {C}ch × {H_tile}×{W_tile} px  crs={tile_crs}")
+        if H_tile < 1 or W_tile < 1:
+            return None
+
+        invalid = None
+        if self.nodata_predicate is not None:
+            # Without dequantising or normalising, the first read already is the
+            # raw array: re-reading a streamed tile would double its download.
+            raw = ((arr,) if self.dequantize_fn is None and self.normalize is None
+                   else _open_and_clip(
+                       tile_path, self.bbox, margin_m=margin_m,
+                       valid_bbox_4326=self.path_to_valid_bbox.get(tile_path),
+                       halo_px=halo,
+                   ))
+            invalid = self.nodata_predicate(raw[0])
+            if invalid.shape != arr.shape[1:] or not invalid.any():
+                invalid = None
+            else:
+                # Windows reaching into the fill would still see it, and the
+                # pixels beside the edge would inherit their vote. Extend the
+                # real data into the fill instead (nearest valid pixel, the
+                # same idea as the reflect padding at a tile edge); the fill
+                # pixels' own predictions are zeroed below.
+                from scipy.ndimage import distance_transform_edt
+                iy, ix = distance_transform_edt(invalid, return_distances=False,
+                                                return_indices=True)
+                arr = arr[:, iy, ix]
+                del iy, ix
+
+        core = align = box = None
+        if halo:
+            core = cell_core_mask(tile_path, tile_crs, tile_transform, arr.shape[1:])
+            rows, cols = np.flatnonzero(core.any(axis=1)), np.flatnonzero(core.any(axis=0))
+            if not len(rows):
+                return None
+            box = (int(rows[0]), int(rows[-1]) + 1, int(cols[0]), int(cols[-1]) + 1)
+            # lattice indices of pixel (0, 0): consistent across every cell of a zone
+            align = (int(round(tile_transform.f / tile_transform.e)),
+                     int(round(tile_transform.c / tile_transform.a)))
+        if nan_px is not None:
+            # windows that see no embedded pixel predict nothing that is kept: skip them
+            need = ~nan_px if need is None else need & ~nan_px
+        if self.is_seg:
+            probs = _sliding_window_seg(
+                self.model, arr, self.patch_size, self.stride, self.device,
+                self.num_classes, self.batch_size, align=align, core_box=box, need=need,
+            )
+        else:
+            probs = _sliding_window_cls(
+                self.model, arr, self.patch_size, self.cls_stride, self.device,
+                self.num_classes, self.batch_size,
+                extract_size=self.extract_px, model_input_size=self.patch_size,
+            )
+        if invalid is not None:
+            probs[:, invalid] = 0.0     # all-zero = "no prediction here"
+            logger.info(f"  masked {invalid.mean():.1%} nodata px")
+        if nan_px is not None:
+            probs[:, nan_px] = 0.0
+            logger.info(f"  masked {nan_px.mean():.1%} non-finite px")
+        return {"probs": probs, "crs": tile_crs, "transform": tile_transform, "core": core,
+                # unread pixels are unknown, not missing: they must not look like a data edge
+                "data": (~nan_px | (unread if unread is not None else False)) if nan_px is not None
+                        else np.ones(arr.shape[1:], bool)}
+
+
+def _rasterize_4326(geom_4326, crs, transform, shape) -> np.ndarray:
+    """``(H, W)`` bool: pixels of a grid that a lon/lat geometry touches."""
+    import rasterio.features
+    from pyproj import Transformer
+    from shapely.ops import transform as shapely_transform
+
+    g = shapely_transform(Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform, geom_4326)
+    return rasterio.features.rasterize([(g, 1)], out_shape=shape, transform=transform, fill=0,
+                                       all_touched=True, dtype="uint8").astype(bool)
 
 
 def build_aggregate_volume(
@@ -629,7 +773,8 @@ def core_volume(probs: np.ndarray, core: np.ndarray | None, aggregate: str, nati
     valid = probs.sum(axis=0) > 0
     if core is not None:
         vol = vol * core
-        valid &= core
+        # a float core (cross-zone blend) is a weight: valid becomes that weight
+        valid = valid & core if core.dtype == bool else valid * core
     return vol, valid
 
 
@@ -670,6 +815,10 @@ def infer_roi(
     roi_geom_4326=None,
     save_probs: bool = False,
     cell_halo_px: int | None = None,
+    zone_blend: bool = True,
+    out_grid: tuple | None = None,
+    read_geom_4326=None,
+    write_png: bool = True,
 ) -> Path:
     """Run model inference over a bbox directly from raw source embedding tiles.
 
@@ -750,6 +899,12 @@ def infer_roi(
             ``coarsen_to_m`` is given.
         gaussian_sigma: Optional single sigma (metres) overriding the
             per-class default table for the ``"gaussian"`` method.
+        read_geom_4326: Optional shapely geometry (EPSG:4326): stream only the store
+            blocks near it and run only the windows touching it (see
+            ``TileProbSource``); pixels away from it come out as nodata.
+        out_grid: Optional ``(transform, H, W)`` in ``out_crs``: write exactly this
+            grid (the per-zone 100 m tiles of ``global_maps.py``) instead of the bbox
+            envelope; its cell size overrides ``target_res_m``/``out_res``.
         roi_geom_4326: Optional shapely geometry (EPSG:4326). Only tiles that
             intersect it are run; the bbox still sets the output grid.
         save_probs: Also write ``<output>_probs.tif``: the pooled ``(classes, H, W)``
@@ -773,6 +928,7 @@ def infer_roi(
         patch_physical_stride_m=patch_physical_stride_m,
         target_res_m=target_res_m, roi_geom_4326=roi_geom_4326,
         cell_halo_px=cell_halo_px,
+        zone_blend=zone_blend, read_geom_4326=read_geom_4326,
     )
     first_crs = source.first_crs
     resolved_crs = out_crs or first_crs
@@ -821,7 +977,13 @@ def infer_roi(
     )
 
     # ── Output grid + probability accumulators ────────────────────────────────
-    out_transform, out_H, out_W = _setup_output(bbox, resolved_crs, resolved_res)
+    if out_grid is not None:
+        # An exact grid (global_maps.py tiles): its cell size wins over --target-res.
+        out_transform, out_H, out_W = out_grid
+        resolved_res = abs(out_transform.a)
+        target_m = embedding_res_m * resolved_res / native_res
+    else:
+        out_transform, out_H, out_W = _setup_output(bbox, resolved_crs, resolved_res)
     logger.info(f"Output raster: {out_H}×{out_W} px")
 
     # Accumulated at the OUTPUT resolution, so this is ~18 MB for a
@@ -842,7 +1004,13 @@ def infer_roi(
     write_native_now = write_native and resolved_res > native_res * 1.01
     nat_raster = nat_conf = None
     if write_native_now:
-        nat_transform, nat_H, nat_W = _setup_output(bbox, resolved_crs, native_res)
+        if out_grid is not None:
+            from rasterio.transform import from_origin
+            f = int(round(resolved_res / native_res))
+            nat_transform = from_origin(out_transform.c, out_transform.f, native_res, native_res)
+            nat_H, nat_W = out_H * f, out_W * f
+        else:
+            nat_transform, nat_H, nat_W = _setup_output(bbox, resolved_crs, native_res)
         nat_raster = np.zeros((nat_H, nat_W), dtype=np.uint8)
         nat_conf = np.zeros((nat_H, nat_W), dtype=np.float32) if save_confidence else None
         logger.info(f"Native sidecar: {nat_H}×{nat_W} px @ {native_res:.8g} units/px")
@@ -876,7 +1044,7 @@ def infer_roi(
         weight_accum += mask_buf[0]
 
         if nat_raster is not None:
-            pred_1idx = np.where(valid, probs.argmax(axis=0) + 1, 0).astype(np.uint8)
+            pred_1idx = np.where(valid >= 0.5, probs.argmax(axis=0) + 1, 0).astype(np.uint8)
             tmp = np.zeros((1, nat_H, nat_W), dtype=np.uint8)
             reproject(
                 source=pred_1idx[None],
@@ -943,9 +1111,10 @@ def infer_roi(
         ) as dst_ds:
             dst_ds.write(arr_out, 1)
         logger.info(f"Saved GeoTIFF: {path}")
-        png = path.with_suffix(".png")
-        save_lcz_map(arr_out, subtitle, png, extent=bbox)
-        logger.info(f"Saved PNG: {png}")
+        if write_png:
+            png = path.with_suffix(".png")
+            save_lcz_map(arr_out, subtitle, png, extent=bbox)
+            logger.info(f"Saved PNG: {png}")
 
     def _write_conf(arr_out, transform, path):
         with rasterio.open(
@@ -1143,6 +1312,10 @@ def _parse_args() -> argparse.Namespace:
                         "read around each 0.1 deg cell for edge context (default: one "
                         "window, with lattice-aligned windows; 0 = each cell alone, the "
                         "pre-2026-10-29 behaviour).")
+    p.add_argument("--no-zone-blend", action="store_true",
+                   help="Streamed products: cut at UTM-zone boundaries instead of blending "
+                        "the two zones' predictions across them (the pre-2026-11-10 "
+                        "behaviour; see TileProbSource._blend_pair).")
     p.add_argument("--normalize", choices=["auto", "none", "channel"], default="auto",
                    help="Input normalisation. 'auto' (default) takes the mode and "
                         "statistics from the checkpoint and errors if it has none; "
@@ -1490,6 +1663,7 @@ def main() -> None:
         gaussian_sigma=args.gaussian_sigma,
         save_probs=args.save_probs,
         cell_halo_px=args.cell_halo_px,
+        zone_blend=not args.no_zone_blend,
     )
 
 

@@ -275,7 +275,7 @@ def main() -> None:
     }
 
     for probs, tile_crs, tile_transform, core in source:
-        valid = ((probs.sum(axis=0) > 0) & (core if core is not None else True)).astype(np.float32)
+        valid = ((probs.sum(axis=0) > 0) * (core if core is not None else 1.0)).astype(np.float32)
         for res_m, (transform, H, W, _) in grids.items():
             warp = dict(src_transform=tile_transform, src_crs=tile_crs,
                         dst_transform=transform, dst_crs=crs,

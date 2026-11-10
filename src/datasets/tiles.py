@@ -810,6 +810,9 @@ def open_and_clip(
     normalize: tuple | None = None,
     valid_bbox_4326: tuple[float, float, float, float] | None = None,
     halo_px: int = 0,
+    read_geom_4326=None,
+    read_dilate_px: int = 0,
+    read_block_px: int = 256,
 ) -> tuple[np.ndarray, str, Any] | None:
     """Open a source tile, clip to roi_4326 + margin, return (arr, crs, transform).
 
@@ -824,6 +827,12 @@ def open_and_clip(
         UTM31 tile predictions never overwrite UTM30 clean predictions west
         of lon=0° (and vice-versa).
     halo_px: passed to ``open_tile``; the margin still bounds what is kept.
+    read_geom_4326: if given (a shapely geometry), read only the ``read_block_px``
+        blocks (aligned to the 10 m lattice, i.e. to the streamed stores' inner
+        chunks) within ``read_dilate_px`` of it; the rest is NaN, and the return is
+        ``(arr, crs, transform, unread)`` with ``unread`` the bool mask of pixels
+        never read (``global_maps.py``: a city's domain fills a fraction of the
+        0.1° cells it touches, and the streaming is the cost).
     """
     from pyproj import Transformer
     from shapely.geometry import box
@@ -870,7 +879,11 @@ def open_and_clip(
     if clipped.sizes.get("y", 0) > 1 and float(clipped.y.values[0]) < float(clipped.y.values[-1]):
         clipped = clipped.isel(y=slice(None, None, -1))
 
-    arr = clipped.values.astype(np.float32)
+    unread = None
+    if read_geom_4326 is not None and not da.rio.crs.is_geographic:
+        arr, unread = _read_masked(clipped, t, read_geom_4326, read_dilate_px, read_block_px)
+    else:
+        arr = clipped.values.astype(np.float32)
     if dequantize_fn is not None:
         arr = dequantize_fn(arr)
     if normalize is not None:
@@ -890,7 +903,42 @@ def open_and_clip(
         res_x, 0.0, float(x_vals[0]) - res_x / 2,
         0.0, res_y, float(y_vals[0]) - res_y / 2,
     )
+    if read_geom_4326 is not None:
+        if unread is None:
+            unread = np.zeros(arr.shape[1:], bool)
+        return arr, tile_crs_str, transform, unread
     return arr, tile_crs_str, transform
+
+
+def _read_masked(clipped, to_tile, geom_4326, dilate_px: int, block_px: int):
+    """Read only the lattice-aligned blocks of *clipped* within *dilate_px* of the geometry."""
+    import rasterio.features
+    from rasterio.transform import Affine
+    from scipy.ndimage import distance_transform_edt
+    from shapely.ops import transform as shapely_transform
+
+    x, y = clipped.x.values, clipped.y.values
+    H, W = len(y), len(x)
+    px = float(x[1] - x[0]) if W > 1 else 10.0
+    py = float(y[1] - y[0]) if H > 1 else -px
+    tr = Affine(px, 0.0, float(x[0]) - px / 2, 0.0, py, float(y[0]) - py / 2)
+    geom = shapely_transform(to_tile.transform, geom_4326)
+    need = rasterio.features.rasterize([(geom, 1)], out_shape=(H, W), transform=tr, fill=0,
+                                       all_touched=True, dtype="uint8").astype(bool)
+    if dilate_px and need.any() and not need.all():
+        need = distance_transform_edt(~need) <= dilate_px
+    arr = np.full((clipped.sizes["band"], H, W), np.nan, np.float32)
+    unread = np.ones((H, W), bool)
+    # block edges on the absolute lattice, so a block is one store chunk (or part of one)
+    r_lat, c_lat = int(round((float(y[0]) - py / 2) / py)), int(round((float(x[0]) - px / 2) / px))
+    rows = sorted({0, H} | set(range((-r_lat) % block_px, H, block_px)))
+    cols = sorted({0, W} | set(range((-c_lat) % block_px, W, block_px)))
+    for a, b in zip(rows[:-1], rows[1:]):
+        for c, d in zip(cols[:-1], cols[1:]):
+            if need[a:b, c:d].any():
+                arr[:, a:b, c:d] = clipped.isel(y=slice(a, b), x=slice(c, d)).values
+                unread[a:b, c:d] = False
+    return arr, unread
 
 
 def setup_output(

@@ -307,6 +307,153 @@ def test_tile_prob_source_is_seamless_across_cells(store, env):
     assert alone_edge > 0.5                                 # a cell read alone is far off at its edge
 
 
+def test_domain_masked_read_is_exact_inside_the_domain(store, env, monkeypatch):
+    """Streaming only the blocks near a geometry (global_maps.py, S3.1.5) predicts every
+    pixel inside it exactly as the full read does, and reads less."""
+    import torch
+    from pyproj import Transformer
+    from shapely.geometry import Point
+
+    import infer_roi as ir
+    from datasets import tiles
+
+    torch.manual_seed(0)
+    model = torch.nn.Conv2d(N_BANDS, 17, 7, padding=3, bias=False)
+    roi = (36.81, -1.29, 36.99, -1.21)
+    blob = Point(36.86, -1.25).buffer(0.012)          # ~1.3 km radius, inside cell grid_36.85
+    read = []
+    orig = tiles._read_masked
+
+    def spy(*a, **k):
+        arr, unread = orig(*a, **k)
+        read.append(1 - unread.mean())
+        return arr, unread
+
+    monkeypatch.setattr(tiles, "_read_masked", spy)
+
+    def run(geom):
+        src = ir.TileProbSource(model, "unet", "tesserav1.1_dclimate", env, roi, year="2017",
+                                patch_size=64, overlap=32, batch_size=64, device=torch.device("cpu"),
+                                margin_m=0.0, read_geom_4326=geom)
+        return list(src)
+
+    full, masked = run(None), run(blob)
+    assert read and max(read) < 0.6                   # far less than the whole window is streamed
+    to_utm = Transformer.from_crs("EPSG:4326", CRS, always_xy=True)
+    checked = 0
+    for (pf, _, tf, cf), (pm, _, tm, cm) in zip(full, masked):
+        assert tf == tm
+        inside = ir._rasterize_4326(blob, CRS, tf, pf.shape[1:]) & cf
+        if inside.any():
+            assert np.abs(pf[:, inside] - pm[:, inside]).max() < 1e-5
+            checked += int(inside.sum())
+    assert checked > 10_000
+
+
+# ── Cross-zone blend (PLAN S3.1.1) ───────────────────────────────────────────
+
+# Two zones meeting at 36°E, as in the real store: each zone's array reaches past its
+# nominal edge, with real data for 0.1° beyond it and NaN further out. The zones are
+# separate inference runs, so they disagree everywhere by a fixed offset in band 0.
+TZ_REGION = (35.55, -1.30, 36.45, -1.20)
+TZ_DATA = {36: (None, 36.10), 37: (35.90, None)}      # lon limits of finite data
+
+
+@pytest.fixture(scope="module")
+def two_zone_store(tmp_path_factory):
+    import zarr
+    from pyproj import Transformer
+
+    path = tmp_path_factory.mktemp("two_zone") / "store.zarr"
+    root = zarr.open_group(str(path), mode="w", zarr_format=3)
+    for z, band0 in ((36, 0), (37, 100)):
+        crs = f"EPSG:{32600 + z}"
+        t = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
+        minx, miny, maxx, maxy = t.transform_bounds(*TZ_REGION, densify_pts=21)
+        x0, y0 = math.floor(minx / PX) * PX, math.ceil(maxy / PX) * PX
+        w, h = math.ceil((maxx - x0) / PX), math.ceil((y0 - miny) / PX)
+        # bands 1-3 vary (the model ignores them): equal bands read as nodata for this product
+        emb = np.random.default_rng(z).integers(-127, 128, (len(YEARS), N_BANDS, h, w)).astype(np.int8)
+        emb[:, 0] = band0
+        xs, ys = x0 + (np.arange(w) + 0.5) * PX, y0 - (np.arange(h) + 0.5) * PX
+        lon, _ = Transformer.from_crs(crs, "EPSG:4326", always_xy=True).transform(*np.meshgrid(xs, ys))
+        lo, hi = TZ_DATA[z]
+        ok = np.ones((h, w), bool)
+        if lo is not None:
+            ok &= lon >= lo
+        if hi is not None:
+            ok &= lon <= hi
+        scales = np.where(ok, 0.01, np.nan).astype(np.float32)[None].repeat(len(YEARS), 0)
+        g = root.create_group(f"utm{z:02d}")
+        g.attrs.update({"proj:code": crs, "spatial:transform": [PX, 0, x0, 0, -PX, y0]})
+        g.create_array("embeddings", data=emb, chunks=(1, N_BANDS, 512, 512))
+        g.create_array("scales", data=scales, chunks=(1, 512, 512))
+        g.create_array("time", data=np.array(YEARS, dtype=np.int32))
+    return path
+
+
+def test_zone_paths_and_neighbours():
+    p = Path("/e/dclimate_cells/2018/grid_35.95_-1.25")
+    assert zone_zarr.cell_zone(p) == 36
+    q = zone_zarr.with_zone(p, 37)
+    assert q.name == "grid_35.95_-1.25@utm37" and zone_zarr.cell_zone(q) == 37
+    assert zone_zarr.boundary_neighbour(p, 0.3) == 37
+    assert zone_zarr.boundary_neighbour(p.with_name("grid_30.05_-1.25"), 0.3) == 35
+    assert zone_zarr.boundary_neighbour(p.with_name("grid_33.55_-1.25"), 0.3) is None
+    assert zone_zarr.boundary_neighbour(q, 0.3) is None             # an override is never re-paired
+    assert zone_zarr.boundary_neighbour(p.with_name("grid_179.95_0.05"), 0.3) == 1   # wraps
+    assert zone_zarr.zone_boundary_lon(p, 37) == 36.0
+    assert zone_zarr.zone_boundary_lon(p.with_name("grid_36.05_-1.25"), 36) == 36.0
+
+
+def test_zone_blend_removes_the_boundary_step(two_zone_store, monkeypatch, tmp_path):
+    import rasterio
+    import torch
+    from pyproj import Transformer
+
+    from infer_roi import infer_roi
+
+    monkeypatch.setenv("TESSERA_DCLIMATE_STORE", str(two_zone_store))
+    src = zone_zarr.SOURCES["tesserav1.1_dclimate"]
+    monkeypatch.setitem(zone_zarr.SOURCES, src.key, dataclasses.replace(src, n_bands=N_BANDS))
+    monkeypatch.setitem(zone_zarr._BY_DIRNAME, src.cell_dirname, zone_zarr.SOURCES[src.key])
+    _clear_caches()
+    model = torch.nn.Conv2d(N_BANDS, 17, 1, bias=False)
+    with torch.no_grad():
+        model.weight.zero_()
+        model.weight[0, 0] = 3.0                      # p(class 1) = 0.059 in zone 36, 0.556 in zone 37
+    p36, p37 = 1 / 17, math.exp(3) / (math.exp(3) + 16)
+
+    def profile(blend):
+        out = tmp_path / f"blend{int(blend)}.tif"
+        infer_roi(model, "unet", "tesserav1.1_dclimate", tmp_path / "cache", (35.6, -1.27, 36.4, -1.23), out,
+                  year="2017", patch_size=64, overlap=32, batch_size=64, device=torch.device("cpu"),
+                  out_crs="EPSG:32737", target_res_m=100, aggregate="soft", write_native=False,
+                  save_probs=True, zone_blend=blend)
+        with rasterio.open(out.with_name(out.stem + "_probs.tif")) as d:
+            p1, t = d.read(1).astype(float) / 255, d.transform
+        row = p1[p1.shape[0] // 2]
+        xs = t.c + (np.arange(len(row)) + 0.5) * t.a
+        lon, _ = Transformer.from_crs("EPSG:32737", "EPSG:4326", always_xy=True).transform(
+            xs, np.full(len(xs), t.f + (p1.shape[0] // 2 + 0.5) * t.e))
+        keep = (lon > 35.62) & (lon < 36.38)
+        return lon[keep], row[keep]
+
+    try:
+        lon, cut = profile(False)
+        lon_b, blend = profile(True)
+    finally:
+        _clear_caches()
+    step = p37 - p36
+    two = lambda v: np.abs(v[2:] - v[:-2]).max()                    # noqa: E731 — change over 200 m
+    assert two(cut) > 0.9 * step                                    # a cut steps at 36°E (one mixed cell)
+    assert np.abs(cut[lon < 35.99] - p36).max() < 0.01 and np.abs(cut[lon > 36.01] - p37).max() < 0.01
+    assert two(blend) < 0.3 * step                                  # the blend spreads it out
+    assert (blend > p36 - 0.01).all() and (blend < p37 + 0.01).all()  # a convex mix, nothing else
+    far = (lon_b < 35.85) | (lon_b > 36.15)                          # outside the overlap: one zone only
+    assert np.abs(blend[far] - np.where(lon_b[far] < 36, p36, p37)).max() < 0.01
+
+
 # ── OlmoEarth ────────────────────────────────────────────────────────────────
 
 OLMO_BANDS = 128

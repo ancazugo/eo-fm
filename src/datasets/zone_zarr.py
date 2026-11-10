@@ -86,7 +86,9 @@ READ_CONFIG = {
     "array.sharding_coalesce_max_gap_bytes": 0,
 }
 
-_CELL_RE = re.compile(r"grid_(?P<lon>-?[\d.]+)_(?P<lat>-?[\d.]+)$")
+# ``@utmNN`` (optional) reads the cell from another zone's group: the cross-zone blend
+# (``infer_roi.TileProbSource``) predicts a cell near a zone boundary from both zones.
+_CELL_RE = re.compile(r"grid_(?P<lon>-?[\d.]+)_(?P<lat>-?[\d.]+)(?:@utm(?P<zone>\d{2}))?$")
 
 SOURCE_COOP_S3 = "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop"
 OLMOEARTH_ROOT = f"{SOURCE_COOP_S3}/olmoearth/olmoearth-v1-3-embeddings"
@@ -398,6 +400,46 @@ def parse_cell_path(path: Path) -> tuple[ZoneZarrSource, Path, int, float, float
     )
 
 
+def cell_zone(path: Path) -> int:
+    """UTM zone a cell is read from: its ``@utmNN`` override, else the zone of its longitude."""
+    m = _CELL_RE.match(path.name)
+    if m is None:
+        raise ValueError(f"Not a zone-zarr cell path: {path}")
+    return int(m["zone"]) if m["zone"] else _utm_zone(float(m["lon"]))
+
+
+def with_zone(path: Path, zone: int) -> Path:
+    """The same cell, read from *zone*'s group."""
+    m = _CELL_RE.match(path.name)
+    if m is None:
+        raise ValueError(f"Not a zone-zarr cell path: {path}")
+    return path.with_name(f"grid_{m['lon']}_{m['lat']}@utm{zone:02d}")
+
+
+def boundary_neighbour(path: Path, max_deg: float) -> int | None:
+    """The adjacent UTM zone if the cell lies within *max_deg* of its own zone's edge."""
+    m = _CELL_RE.match(path.name)
+    if m is None or m["zone"]:
+        return None
+    lon = float(m["lon"])
+    z = _utm_zone(lon)
+    west = -180.0 + 6.0 * (z - 1)
+    half = 0.5 / PER_DEGREE                      # centre to cell edge
+    if lon - half - west < max_deg - 1e-9:
+        return 60 if z == 1 else z - 1
+    if west + 6.0 - (lon + half) < max_deg - 1e-9:
+        return 1 if z == 60 else z + 1
+    return None
+
+
+def zone_boundary_lon(path: Path, neighbour: int) -> float:
+    """Longitude of the edge between the cell's own zone and *neighbour*."""
+    m = _CELL_RE.match(path.name)
+    z = _utm_zone(float(m["lon"]))
+    west = -180.0 + 6.0 * (z - 1)
+    return west + 6.0 if neighbour == (1 if z == 60 else z + 1) else west
+
+
 def _cell_box(index: int):
     row, col = divmod(int(index), N_COLS)
     w, e = (col - N_COLS // 2) / PER_DEGREE, (col - N_COLS // 2 + 1) / PER_DEGREE
@@ -664,6 +706,31 @@ def cell_window(zone: dict, lon: float, lat: float) -> tuple[tuple[int, int], tu
     return (r0, r1), (c0, c1)
 
 
+def cell_has_data(path: Path) -> bool:
+    """Whether the cell's own box holds any embedded pixel in the zone it is read from.
+
+    Reads only the ``scales`` array where the source has one (one band instead of 128),
+    so the cross-zone blend can skip a neighbour zone that has nothing there; sources
+    without it answer True (unknown).
+    """
+    source, cache_dir, year, lon, lat = parse_cell_path(path)
+    zone_no = cell_zone(path)
+    zone = (source.zone or _zone)(source.store_location(), str(cache_dir), os.getpid(), zone_no)
+    if year not in zone["years"]:
+        return False
+    (r0, r1), (c0, c1) = cell_window(zone, lon, lat)
+    if r1 <= r0 or c1 <= c0:
+        return False
+    group = zone.get("group")
+    if group is None or "scales" not in group:
+        return True
+    import zarr
+
+    with zarr.config.set(READ_CONFIG):
+        s = group["scales"][zone["years"].index(year), r0:r1, c0:c1]
+    return bool(np.isfinite(s).any())
+
+
 def open_cell(path: Path, halo_px: int = 0) -> xr.DataArray:
     """Open a virtual cell as a lazy ``(band, y, x)`` float32 DataArray, CRS set.
 
@@ -679,7 +746,7 @@ def open_cell(path: Path, halo_px: int = 0) -> xr.DataArray:
     from xarray.core import indexing
 
     source, cache_dir, year, lon, lat = parse_cell_path(path)
-    zone_no = _utm_zone(lon)
+    zone_no = cell_zone(path)
     zone = (source.zone or _zone)(source.store_location(), str(cache_dir), os.getpid(), zone_no)
     if year not in zone["years"]:
         raise ValueError(
