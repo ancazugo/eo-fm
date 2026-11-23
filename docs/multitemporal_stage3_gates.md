@@ -221,3 +221,21 @@ America-South 3.0 (6%), Asia-West 2.9 (6%), America-Central 0.7, Oceania 0.3.
 5. **Go for the S3.3 pilot (~4 GPU-days):** it needs no S2.5 labels, because the smoothing is
    re-decoded from the saved probabilities afterwards.
 
+## S3.3 — pilot (started 2026-11-23, after GATE S2.5; the user: "keep going with the plan")
+
+- **Setting:** smoothing at bar 3 (GATE S2.5); freeze record `v1.0-pilot/release.json` on commit
+  07389dd. Store ETag unchanged since 2026-09-30.
+- **Domain:** test-A/B units + 300 m, the 7 zone-boundary cities, Rhine–Ruhr: 614 tiles ×
+  8 years = 4,912 tile-years.
+- **The shared T4 is busy** (other users hold it at 100%), so the measured idle rate halved:
+  15 s per cell on the first tile, Kinshasa (24 cells, 363 s per tile-year).
+- **A CPU worker matches it.** 32 threads did the same tile-year in 402 s, with an identical map
+  (≤ 1/255, same class on every cell) and 9 GB RAM.
+- **So the pilot runs as three shards:** `global_maps.py run --shard I/3`, GPU + 2 × CPU, tmux
+  `s33_w0..2`. Each shard has its own `manifest.shardIof3.jsonl`, merged on read.
+  `s33_smooth` waits for all three, then smooths and scores.
+- **Expected:** about 3 days, at ~10 cells per tile.
+- **Scorer:** `src/diagnostics/s33_pilot.py` → `diagnostics/multitemporal_s33/report.md`. It
+  covers the product against the crop-scored model on the same units (by polygon size), the
+  paired per-year check, run health and the per-tile drift check.
+

@@ -362,12 +362,17 @@ def run_order(tiles) -> list[str]:
 
 def read_manifest(out: Path) -> pd.DataFrame:
     """Latest record per (tile, year) from the append-only ``manifest.jsonl``."""
-    f = out / "manifest.jsonl"
     empty = pd.DataFrame(columns=["tile", "year", "status"])
-    if not f.exists() or f.stat().st_size == 0:
+    files = [f for f in [out / "manifest.jsonl", *sorted(out.glob("manifest.shard*.jsonl"))]
+             if f.exists() and f.stat().st_size > 0]
+    if not files:
         return empty
-    m = pd.read_json(f, lines=True)
-    return m.groupby(["tile", "year"], as_index=False).last() if len(m) else empty
+    m = pd.concat([pd.read_json(f, lines=True) for f in files], ignore_index=True)
+    if not len(m):
+        return empty
+    # a tile-year done anywhere is done; otherwise the latest record wins
+    m["_done"] = m.status == "done"
+    return m.sort_values("_done", kind="stable").groupby(["tile", "year"], as_index=False).last().drop(columns="_done")
 
 
 def tile_grid(zone: int, ix: int, iy: int):
@@ -440,6 +445,8 @@ def cmd_run(args) -> None:
     order = args.tiles or run_order(tiles[tiles["eval"]] if args.eval_only else tiles)
     if args.limit:
         order = order[: args.limit]
+    shard_i, shard_n = (int(x) for x in args.shard.split("/")) if args.shard else (0, 1)
+    order = order[shard_i::shard_n]
     years = args.years or YEARS
     man = read_manifest(args.out)
     done = set(map(tuple, man[man.status == "done"][["tile", "year"]].values)) if len(man) else set()
@@ -447,13 +454,16 @@ def cmd_run(args) -> None:
     logger.info(f"{len(todo)} tile-years to run ({len(done)} done) over {len(order)} tiles")
     if not todo:
         return
-    device = resolve_device("auto")
+    device = resolve_device(args.device)
+    if device.type == "cpu":
+        torch.set_num_threads(args.threads)
     T = json.loads(CALIB.read_text())["temperature"]
     model, _ = load_seed_runs(SEEDS, "tesserav1.1_dclimate", device, T)
-    log = open(args.out / "manifest.jsonl", "a")
+    log = open(args.out / ("manifest.jsonl" if shard_n == 1 else f"manifest.shard{shard_i}of{shard_n}.jsonl"), "a")
     for k, (tl, year) in enumerate(todo):
         t = tiles.loc[tl]
         rec = {"tile": tl, "year": year, "zone": int(t.zone), "region": t.region, "masked": not args.no_mask,
+               "device": device.type,
                "read_km2": float(t.masked_read_km2 if not args.no_mask else t.read_km2),
                "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         t0 = time.time()
@@ -621,6 +631,10 @@ def main() -> None:
     r.add_argument("--eval-only", action="store_true", help="only tiles holding val/test units (the S3.3 pilot)")
     r.add_argument("--limit", type=int, default=None, help="first N tiles of the run order")
     r.add_argument("--fine", action="store_true", help="also write the 10 m sidecar")
+    r.add_argument("--device", default="auto", help="auto | cuda | cpu (a CPU worker can share the run)")
+    r.add_argument("--threads", type=int, default=32, help="torch threads for a CPU worker")
+    r.add_argument("--shard", default=None, help="I/N: run every N-th tile of the run order from I "
+                   "(several workers, each with its own manifest.shardIofN.jsonl)")
     r.add_argument("--no-mask", action="store_true",
                    help="read whole 0.1° cells, not domain-masked blocks (throughput comparison, S3.1.5)")
     s = sub.add_parser("smooth")
