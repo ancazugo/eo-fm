@@ -1963,3 +1963,8 @@ Full report: `docs/multitemporal_stage3_gates.md`. Code: `src/global_maps.py`, `
 - **S3.1.5 throughput:** inference cost follows the 0.1° cells touched, not the domain area. The plan's ~33 GPU-days for v1 was ~3× too low. Masked reads, overlapped block reads, read-ahead and cropping before reprojection give 2.0× over whole-cell reads with identical maps (≤ 2/255): 7.2 s per cell on one T4.
 - **S3.2 domain:** GUPPD urban centres ≥ 100,000 + 5 km, plus the evaluation units and mapped areas. 2.18 M km², 7,345 tiles of 51.2 km in 52 zones, **~49 GPU-days for 8 years on one T4**; pilot (test A/B + 300 m, 7 seam cities, Rhine–Ruhr) ~4 GPU-days. At GATE S3.2.
 
+- **GATE S2.5, 2026-11-23** (the user's 300-site sheet, per-year LCZ 2017–2026; `diagnostics/multitemporal_s25/report_candidates.md`).
+  - **Ground truth, 15 representative areas:** net LCZ change 2018–2025 on ~11% of the area. Expansion ~2,190 km² (4.7%); natural ↔ natural ~2,990 km², which the layer does not claim.
+  - **Decision by the pre-registered rule: bar 3 nats.** User's accuracy of change **0.90 [0.75, 0.98]**, against current 0.78, bar 2 0.68, bar 1 0.55. Producer's accuracy **~0.05**: precise but very conservative. Change year ±1 0.71; to-class Bechtel-similar 0.82.
+  - Held back: real change on 12% of representative sites (< 30%) and 33% of enriched ones (recorded omission). Accuracies are optimistic (the setting was chosen on this sample); S3.5 gives the independent ones.
+

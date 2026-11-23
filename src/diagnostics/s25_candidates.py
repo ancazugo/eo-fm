@@ -67,46 +67,85 @@ def parse_lcz(v) -> int | None:
 
 
 def year_columns(cols) -> dict[int, str]:
+    """Columns naming a single year 2017-2026 (the sheet's LCZ-per-year columns)."""
     out = {}
     for c in cols:
         if c.lower() in ("imagery_years", "change_year", "map_change_year"):
             continue
-        m = re.search(r"(?<!\d)(20(?:1[89]|2[0-5]))(?!\d)", c)
+        m = re.fullmatch(r"\D*(20(?:1[7-9]|2[0-6]))\D*", c)
         if m:
             out.setdefault(int(m.group(1)), c)
     return dict(sorted(out.items()))
 
 
+IN_SCOPE = ("expansion", "clearing", "water")           # what the change layer claims (D10)
+
+
+def change_kind(a: int, b: int) -> str:
+    """Kind of a net LCZ change, 1-based classes (17 = water, 15/16 = bare)."""
+    if a == b:
+        return "none"
+    if a == 17 or b == 17:
+        return "water"
+    if a >= 11 and b <= 10:
+        return "expansion"
+    if a <= 10 and b in (15, 16):
+        return "clearing"
+    if a <= 10 and b <= 10:
+        return "built-built"
+    if a >= 11 and b >= 11:
+        return "natural-natural"
+    return "built-vegetated"
+
+
+def lcz_series(seen: dict[int, int]) -> list[tuple[int, int]]:
+    """The observed LCZs that the 2018-2025 maps can be compared with: the start is 2018, or
+    the latest year before it when 2018 has no imagery (the labelling instruction: the
+    earliest 2018 image, or the latest before it); then every observed year to 2025. Years
+    after 2025 are outside the maps."""
+    start = [y for y in sorted(seen) if y <= 2018]
+    out = [(start[-1], seen[start[-1]])] if start else []
+    out += [(y, seen[y]) for y in sorted(seen) if 2019 <= y <= 2025]
+    return out
+
+
 def read_reference(sheet: Path) -> tuple[pd.DataFrame, str]:
-    """Per site: ref (1 changed / 0 same / NaN can't tell), ref_from, ref_to, change interval."""
+    """Per site: ``ref`` (1 LCZ changed / 0 same / NaN can't tell), ``ref_from``/``ref_to``,
+    the change-year interval [``year_lo``, ``year_hi``], and ``visible`` (the sheet's
+    ``verdict``: 1 changed / 0 same / NaN, any visible change, LCZ or not)."""
     s = pd.read_csv(sheet, dtype=str)
     yc = year_columns(s.columns)
     rows = []
     if len(yc) >= 2:
-        mode = f"per-year columns {', '.join(f'{y}={c}' for y, c in yc.items())}"
-        for r in s.itertuples(index=False):
-            d = r._asdict()
-            seen = [(y, parse_lcz(d[c])) for y, c in yc.items()]
-            seen = [(y, k) for y, k in seen if k is not None]
-            rec = {"site_id": d["site_id"], "n_seen": len(seen)}
-            if len(seen) < 2:
-                rec |= {"ref": np.nan}
+        mode = f"per-year columns {min(yc)}-{max(yc)} (maps compared over 2018-2025)"
+        for r in s.to_dict("records"):
+            seen = {y: parse_lcz(r.get(c)) for y, c in yc.items()}
+            seq = lcz_series({y: k for y, k in seen.items() if k is not None})
+            rec = {"site_id": r["site_id"], "n_seen": len(seq)}
+            if len(seq) < 2:
+                rec["ref"] = np.nan
             else:
-                first = seen[0][1]
-                diff = [y for y, k in seen if k != first]
-                rec |= {"ref": float(bool(diff)), "ref_from": sc.CODE[first], "ref_to": sc.CODE[seen[-1][1]]}
-                if diff:
-                    before = max(y for y, k in seen if k == first and y < diff[0])
+                first, last = seq[0][1], seq[-1][1]
+                diff = [y for y, k in seq if k != first]
+                # net change, start vs end (the labelling instruction; Olofsson et al. 2014);
+                # a class seen in between and gone again is an excursion, kept apart
+                rec |= {"ref": float(first != last), "excursion": float(first == last and bool(diff)),
+                        "ref_from": sc.CODE[first], "ref_to": sc.CODE[last],
+                        "kind": change_kind(first, last)}
+                if first != last:
+                    before = max(y for y, k in seq if k == first and y < diff[0])
                     rec |= {"year_lo": before + 1, "year_hi": diff[0]}
+            v = str(r.get("verdict") or "").strip().lower()
+            rec["visible"] = {"same": 0.0, "unchanged": 0.0, "changed": 1.0}.get(v, np.nan)
             rows.append(rec)
     else:
         mode = "verdict column"
-        v = s.verdict.fillna("").str.strip().str.lower().replace({"unchanged": "same", "can't tell": "cant_tell"})
-        for r, vv in zip(s.itertuples(index=False), v):
-            d = r._asdict()
-            rec = {"site_id": d["site_id"], "ref": {"same": 0.0, "changed": 1.0}.get(vv, np.nan),
-                   "ref_from": d.get("from_lcz"), "ref_to": d.get("to_lcz")}
-            cy = pd.to_numeric(d.get("change_year"), errors="coerce")
+        for r in s.to_dict("records"):
+            v = str(r.get("verdict") or "").strip().lower()
+            ref = {"same": 0.0, "unchanged": 0.0, "changed": 1.0}.get(v, np.nan)
+            rec = {"site_id": r["site_id"], "ref": ref, "visible": ref,
+                   "ref_from": r.get("from_lcz"), "ref_to": r.get("to_lcz")}
+            cy = pd.to_numeric(str(r.get("change_year") or "")[:4], errors="coerce")
             if np.isfinite(cy):
                 rec |= {"year_lo": int(cy), "year_hi": int(cy)}
             rows.append(rec)
@@ -183,19 +222,11 @@ def choose(table: pd.DataFrame) -> tuple[str, str]:
     return pick, why
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("sheet", type=Path)
-    args = ap.parse_args()
-    ref, mode = read_reference(args.sheet)
-    key = pd.read_csv(sc.OUT / "change_sample_key.csv", dtype={"map_from": str, "map_to": str})
-    design = pd.read_csv(sc.OUT / "sample_design.csv")
-    maps = decode_sites(key)
-    cur = maps[maps.candidate == "current"].merge(key[["site_id", "stratum"]], on="site_id")
-    agree = float(((cur.map_changed == 1) == cur.stratum.isin(sc.CHANGE)).mean())
-    lab = key[["site_id", "aoi", "population", "stratum"]].merge(ref, on="site_id")
+def score(lab: pd.DataFrame, maps: pd.DataFrame, design: pd.DataFrame, refcol: str, rng) -> pd.DataFrame:
+    """Per candidate x population, against the reference column ``refcol``."""
+    lab = lab.assign(ref=lab[refcol])
     n_ah = lab[lab.ref.notna()].groupby(["aoi", "stratum"]).size().rename("n_lab")
-    rows, rng = [], np.random.default_rng(0)
+    rows = []
     for name in CANDIDATES:
         m = lab.merge(maps[maps.candidate == name], on="site_id")
         m = m[m.ref.notna()].merge(n_ah, on=["aoi", "stratum"]).merge(design[["aoi", "stratum", "cells"]],
@@ -208,22 +239,17 @@ def main() -> None:
             real = g[(g.ref == 1) & (g.map_changed == 1) & g.year_lo.notna()]
             yr_ok = ((real.map_year >= real.year_lo - 1) & (real.map_year <= real.year_hi + 1)).mean() \
                 if len(real) else np.nan
-            rows.append({"candidate": name, "population": pop, "sites": len(g), **e,
+            rows.append({"reference": refcol, "candidate": name, "population": pop, "sites": len(g), **e,
                          "users_lo": ci.users_acc.iloc[0] if ci is not None else np.nan,
                          "users_hi": ci.users_acc.iloc[1] if ci is not None else np.nan,
                          "producers_lo": ci.producers_acc.iloc[0] if ci is not None else np.nan,
                          "producers_hi": ci.producers_acc.iloc[1] if ci is not None else np.nan,
                          "change_year_ok": yr_ok, "stable_false": STABLE_FALSE[name]})
-    table = pd.DataFrame(rows)
-    table.to_csv(sc.OUT / "estimate_candidates.csv", index=False)
-    maps.to_csv(sc.OUT / "estimate_candidates_sites.csv", index=False)
-    pick, why = choose(table)
-    cant = int(ref.ref.isna().sum())
-    L = ["# GATE S2.5 — smoothing candidates on the change sample", "",
-         f"Sheet `{args.sheet}` read as **{mode}**: {len(ref)} sites, {int((ref.ref == 1).sum())} changed, "
-         f"{int((ref.ref == 0).sum())} same, {cant} can't tell (fewer than two observed years). "
-         f"Re-decoding the current setting reproduces the drawn strata on {agree:.0%} of sites.", "",
-         "| candidate | population | sites | user's acc [95% CI] | producer's acc [95% CI] | mapped change ha | "
+    return pd.DataFrame(rows)
+
+
+def table_lines(table: pd.DataFrame) -> list[str]:
+    L = ["| candidate | population | sites | user's acc [95% CI] | producer's acc [95% CI] | mapped change ha | "
          "real change ha | change year ±1 | false change, stable ground |", "|---|---|---|---|---|---|---|---|---|"]
     for r in table.itertuples():
         ci_u = f" [{r.users_lo:.2f}, {r.users_hi:.2f}]" if np.isfinite(r.users_lo) else ""
@@ -231,10 +257,104 @@ def main() -> None:
         L.append(f"| {r.candidate} | {r.population} | {r.sites} | {r.users_acc:.2f}{ci_u} | "
                  f"{r.producers_acc:.2f}{ci_p} | {r.map_change_ha:,.0f} | {r.real_change_ha:,.0f} | "
                  f"{r.change_year_ok:.2f} | {r.stable_false:.2%} |")
-    L += ["", f"**Rule (PLAN GATE S2.5): {pick or 'none'}** — {why}.", "",
-          "Accuracies for a candidate chosen on this sample are optimistic; the independent numbers "
-          "come from the S3.5 sample (D12). The release thresholds (0.70 / 0.50) apply to the chosen "
-          "candidate's representative user's accuracy.", ""]
+    return L
+
+
+def strata_lines(lab: pd.DataFrame, maps: pd.DataFrame, cand: str) -> list[str]:
+    """Per drawn stratum and population: real LCZ change (Wilson CI), visible change, can't tell,
+    and the candidate's user's accuracy on the sites it maps as changed there."""
+    m = lab.merge(maps[maps.candidate == cand], on="site_id")
+    L = ["| population | stratum | sites | LCZ changed [Wilson 95%] | visible change | can't tell | "
+         f"{cand}: mapped changed / of which real |", "|---|---|---|---|---|---|---|"]
+    for (pop, st), g in m.groupby(["population", "stratum"], sort=False):
+        k = g.ref.dropna()
+        lo, hi = sc.wilson(int(k.sum()), len(k)) if len(k) else (np.nan, np.nan)
+        mc = g[(g.map_changed == 1) & g.ref.notna()]
+        L.append(f"| {pop} | {st} | {len(g)} | {k.mean():.2f} [{lo:.2f}, {hi:.2f}] | {g.visible.mean():.2f} | "
+                 f"{g.ref.isna().mean():.0%} | {len(mc)} / {int(mc.ref.sum())} |")
+    return L
+
+
+def main() -> None:
+    from training.lcz_metrics import load_similarity_matrix
+
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("sheet", type=Path)
+    args = ap.parse_args()
+    ref, mode = read_reference(args.sheet)
+    key = pd.read_csv(sc.OUT / "change_sample_key.csv", dtype={"map_from": str, "map_to": str})
+    design = pd.read_csv(sc.OUT / "sample_design.csv")
+    maps = decode_sites(key)
+    cur = maps[maps.candidate == "current"].merge(key[["site_id", "stratum"]], on="site_id")
+    agree = float(((cur.map_changed == 1) == cur.stratum.isin(sc.CHANGE)).mean())
+    lab = key[["site_id", "aoi", "population", "stratum"]].merge(ref, on="site_id")
+    rng = np.random.default_rng(0)
+    lab["ref_scope"] = np.where(lab.ref.isna(), np.nan, lab.kind.isin(IN_SCOPE).astype(float))
+    table = score(lab, maps, design, "ref", rng)
+    scope = score(lab, maps, design, "ref_scope", rng)
+    vis = score(lab, maps, design, "visible", rng)
+    pd.concat([table, scope, vis]).to_csv(sc.OUT / "estimate_candidates.csv", index=False)
+    # design-weighted net change area by kind, representative population
+    # (the same weights as ``estimate``: cells / labelled sites of each area x stratum)
+    rep = lab[(lab.population == "representative") & lab.ref.notna()]
+    rep = rep.merge(rep.groupby(["aoi", "stratum"]).size().rename("n_lab"), on=["aoi", "stratum"]) \
+        .merge(design[["aoi", "stratum", "cells"]], on=["aoi", "stratum"])
+    rep["w"] = rep.cells / rep.n_lab
+    cells = design[design.population == "representative"].groupby("stratum").cells.sum()
+    by_kind = {k: estimate(rep.assign(ref=(rep.kind == k).astype(float), map_changed=0.0), cells)["real_change_ha"]
+               for k in rep.kind.dropna().unique() if k != "none"}
+    maps.to_csv(sc.OUT / "estimate_candidates_sites.csv", index=False)
+    ref.to_csv(sc.OUT / "estimate_reference.csv", index=False)
+    pick, why = choose(table)
+
+    both = ref.dropna(subset=["ref", "visible"])
+    conc = pd.crosstab(both.visible.map({0: "verdict same", 1: "verdict changed"}),
+                       both.ref.map({0: "LCZ same", 1: "LCZ changed"}))
+    rep = table[(table.population == "representative") & (table.candidate == pick)]
+    held = lab[lab.stratum == "held back"].groupby("population").ref.mean()
+    # to-class on real changes the chosen candidate maps
+    sim = load_similarity_matrix()
+    mm = lab.merge(maps[maps.candidate == (pick or "current")], on="site_id")
+    rc = mm[(mm.ref == 1) & (mm.map_changed == 1)].dropna(subset=["ref_to", "map_to"])
+    a = np.array([LCZ[x] for x in rc.ref_to]) - 1
+    b = np.array([LCZ[x] for x in rc.map_to]) - 1
+    L = ["# GATE S2.5 — smoothing candidates on the change sample", "",
+         f"Sheet `{args.sheet}` read as **{mode}**. {len(ref)} sites: {int((ref.ref == 1).sum())} with an "
+         f"LCZ change in 2018–2025, {int((ref.ref == 0).sum())} without, {int(ref.ref.isna().sum())} can't tell "
+         f"(fewer than two observed years). Re-decoding the current setting reproduces the drawn strata "
+         f"on {agree:.0%} of sites.", "",
+         "**Two references.** *LCZ change* (primary) compares the per-year LCZ codes, 2018 (or the latest "
+         "earlier image) to 2025; the maps claim LCZ changes only. *Visible change* is the sheet's "
+         "`verdict` (any change seen, within a class or not).", "",
+         "Concordance (sites with both):", "", sc.md(conc, ".0f"), "",
+         f"Excursions (a class seen in between, gone by the end; not counted as change): "
+         f"{int(ref.excursion.sum())} sites.", "",
+         "Net LCZ change by kind (sites; design-weighted area in the representative areas, ha): "
+         + ", ".join(f"{k} {int((ref.kind == k).sum())} ({by_kind.get(k, 0):,.0f})"
+                     for k in ("expansion", "clearing", "water", "built-built", "natural-natural", "built-vegetated")),
+         "",
+         "## Against net LCZ change (primary)", ""] + table_lines(table) + [
+         "", f"**Rule (PLAN GATE S2.5): {pick or 'none'}** — {why}.", ""]
+    if len(rep):
+        u = float(rep.users_acc.iloc[0])
+        verdict = ("≥ 0.70: the change layer is released as it is" if u >= 0.70 else
+                   "0.50–0.70: only change strata that reach 0.70 on their own are released" if u >= 0.50 else
+                   "< 0.50: no change layer in v1")
+        L += [f"Representative user's accuracy of the chosen candidate: **{u:.2f}** → {verdict} (pre-registered "
+              "thresholds).", ""]
+    L += [f"Held back (smoothing removed a durable raw change): real LCZ change on "
+          + ", ".join(f"{k} {v:.0%}" for k, v in held.items()) + " of sites (pre-registered: ≥ 30% = recorded "
+          "as a known omission, by move type).", "",
+          f"To-class on real changes that {pick or 'current'} maps ({len(rc)} sites): exact {np.mean(a == b):.2f}, "
+          f"Bechtel-similar (≥ 0.67) {np.mean(sim[a, b] >= 0.67):.2f}." if len(rc) else "", "",
+          f"## Per stratum ({pick or 'current'})", ""] + strata_lines(lab, maps, pick or "current") + [
+          "", "## Against in-scope change only (expansion, clearing, water: what the layer claims, D10)", "",
+          "User's accuracy here counts a mapped change as right only if the ground changed in one of "
+          "these kinds; producer's accuracy is the share of in-scope change the map shows.", ""]
+    L += table_lines(scope) + [
+          "", "## Against visible change (secondary)", ""] + table_lines(vis) + [
+          "", "Accuracies for a candidate chosen on this sample are optimistic; the independent numbers "
+          "come from the S3.5 sample (D12).", ""]
     (sc.OUT / "report_candidates.md").write_text("\n".join(L))
     print("\n".join(L))
 

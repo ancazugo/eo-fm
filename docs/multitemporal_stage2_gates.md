@@ -806,3 +806,65 @@ report: `diagnostics/multitemporal_s25/report_calibration.md`
   a bootstrap CI on the representative population, change-year agreement within ±1 year,
   and the plan's choice rule.
 
+## GATE S2.5 — readout (2026-11-23, the user's labelled sheet)
+
+Sheet `diagnostics/multitemporal_s25/change_sample_labelled.csv` (committed as delivered, 89070ab).
+It holds one LCZ per year 2017–2026, a `verdict` and a change month. Report:
+`report_candidates.md` (`src/diagnostics/s25_candidates.py`).
+
+**Reference.** *Net* LCZ change, from the start class (2018, or 2017 when 2018 has no image)
+to the end class (latest image up to 2025); 2026 is after the maps.
+- 300 sites: 133 changed, 162 not, 5 can't tell; 3 excursions (a class seen in between and
+  gone again) are not counted as change.
+- The verdict agrees on 278 of 295 sites. 15 sites are `changed` without an LCZ change (change
+  within a class), and 2 the other way round.
+
+**What changed on the ground** (net, by kind; design-weighted area in the 15 representative
+areas, 46,111 km²):
+
+| kind | sites | area |
+|---|---|---|
+| expansion (natural → built) | 55 | 2,187 km² |
+| water involved | 20 | 36 km² |
+| clearing (built → bare) | 13 | 1 km² |
+| natural ↔ natural | 35 | 2,993 km² |
+| built ↔ built | 6 | 0 |
+| built → vegetated | 4 | 9 km² |
+
+**The four candidates** (representative population, user's accuracy [95% CI]):
+
+| | net LCZ change | in-scope change only | producer's (net) | mapped change | false change, stable ground |
+|---|---|---|---|---|---|
+| current (stay 0.6) | 0.78 [0.61, 0.90] | 0.58 | 0.05 | 334 km² | 0.37% |
+| bar 1 | 0.55 [0.30, 0.83] | 0.46 | 0.08 | 750 km² | 0.74% |
+| bar 2 | 0.68 [0.36, 0.93] | 0.51 | 0.05 | 375 km² | 0.25% |
+| **bar 3** | **0.90 [0.75, 0.98]** | 0.69 | 0.05 | 265 km² | 0.00% |
+
+**Decision by the pre-registered rule: bar 3.**
+- It has the highest user's accuracy among candidates with ≤ 1% false change on stable ground.
+  Bar 2 ties within the CI, and ties go to the higher bar.
+- At 0.90 (≥ 0.70) **the change layer is released.** Against in-scope change only, its user's
+  accuracy is 0.69, a hair under 0.70.
+- Change year within ±1 year: 0.71 (representative), 0.76 (enriched).
+- To-class: exact on 0.47 of real mapped changes, Bechtel-similar (≥ 0.67) on 0.82.
+
+**What the layer misses (D10 wording).** Producer's accuracy is about 0.05, with wide CIs
+(0.02–0.19). The layer is precise and very conservative.
+- It shows where change is near-certain and misses most of it: ~265 km² mapped against
+  ~2,200 km² of estimated expansion in the 15 areas.
+- About 58% of the estimated net change is natural ↔ natural, which D10 excludes.
+- Change area must be quoted from the sample estimates, never from pixel counts (D10). The
+  independent figures are S3.5's.
+
+**Held back** (raw maps changed durably, the smoother did not):
+- Representative 12% of sites, under the 30% threshold.
+- Enriched 33%, recorded as a known omission:
+  - expansion 4 (e.g. Cairo F → 8, Santiago F → 6, Lagos C → 9);
+  - clearing 2 (Jeddah 8 → F);
+  - built ↔ built 2 (9 → 6, 5 → 4);
+  - natural ↔ natural 3.
+- No further loosening on this sample (pre-registered).
+
+Accuracies for a candidate chosen on this sample are optimistic; the S3.5 sample (D12) gives the
+independent ones.
+

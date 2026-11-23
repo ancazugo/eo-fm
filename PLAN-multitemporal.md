@@ -63,7 +63,10 @@ the detail.
 - **Smoothing calibrated from data (2026-11-09, user request):** bar decoding against ground
   that did not change; bar 2 nats proposed (≤ 0.25% false change on verified-stable ground). Not
   adopted yet: GATE S2.5 chooses between it and the current setting.
-- **Open:** the S2.5 change sample, 300 sites, being labelled by the user (per-year LCZ with `NA`).
+- **GATE S2.5 decided by its pre-registered rule (2026-11-23):** bar decoding at 3 nats.
+  User's accuracy of change 0.90 [0.75, 0.98] (net LCZ change, 15 representative areas): the
+  change layer is released. Producer's accuracy ~0.05: the layer is precise and very
+  conservative, so change areas come from the sample estimates (D10).
 - **Stage 3 (2026-11-10): S3.0–S3.2 done, at GATE S3.2.** Zone-seam blend, tile grid,
   resumable runner, QA layer, masked reads (2× faster) are built; v1 costs ~49 GPU-days on one
   T4, the pilot ~4 (`docs/multitemporal_stage3_gates.md`).
@@ -85,7 +88,7 @@ released. Those are the gaps between the current state and a global map series:
 
 | Step | Who | Needs | Blocks |
 |---|---|---|---|
-| Label the S2.5 sheet | user | – | GATE S2.5 |
+| Label the S2.5 sheet | user, **done 2026-11-23** | – | GATE S2.5 |
 | Confirm the GATE S2.5 thresholds and D9–D12 | user | – | `estimate`, stage 3 |
 | `estimate` for the per-year sheet and the four candidates | **built 2026-11-10**: `src/diagnostics/s25_candidates.py` | the labelled sheet | GATE S2.5 |
 | S3.0 regional audit, S3.1 blockers, S3.2 domain table | code, CPU and a few GPU-hours | nothing: can start now | GATE S3.2 |

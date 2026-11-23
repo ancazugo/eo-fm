@@ -122,8 +122,9 @@ def cmd_freeze(args) -> None:
     rec["inference"] = {"embedding": "tesserav1.1_dclimate", "years": list(range(2018, 2026)),
                         "target_res_m": CELL_M, "aggregate": "gaussian", "window_px": 128,
                         "cell_halo_px": "one window", "zone_blend": True, "zone_blend_deg": BLEND_DEG}
-    rec["smoothing"] = {"moves": "growth", "stay": 0.6, "min_change_ha": 9.0,
-                        "status": "provisional: GATE S2.5 chooses between this and bar decoding at 1/2/3 nats"}
+    rec["smoothing"] = {"moves": "growth", "bar": 3.0, "stay": None, "min_change_ha": 9.0,
+                        "status": "GATE S2.5 (2026-11-23): bar 3 by the pre-registered rule, user's accuracy "
+                                  "of change 0.90 [0.75, 0.98] on the 15 representative areas"}
     rec["grid"] = {"crs": "EPSG:326zz per UTM zone (the store's zone CRS)", "cell_m": CELL_M,
                    "tile_cells": TILE_CELLS, "origin": "cell edges at multiples of 100 m"}
     url = zarr_store_url("v1.1", "dclimate")

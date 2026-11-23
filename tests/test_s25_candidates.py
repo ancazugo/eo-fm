@@ -23,8 +23,9 @@ def test_parse_lcz_codes():
 
 
 def test_year_columns_skip_imagery_and_change_year():
-    cols = ["site_id", "lcz_2018", "2019", "LCZ2020", "changed_2021", "imagery_years", "change_year", "notes"]
-    assert c.year_columns(cols) == {2018: "lcz_2018", 2019: "2019", 2020: "LCZ2020", 2021: "changed_2021"}
+    cols = ["site_id", "lcz_2018", "2019", "LCZ2020", "2017", "2026", "imagery_years", "change_year", "notes",
+            "2018-03/2025-06"]
+    assert c.year_columns(cols) == {2017: "2017", 2018: "lcz_2018", 2019: "2019", 2020: "LCZ2020", 2026: "2026"}
 
 
 def test_read_reference_per_year(tmp_path):
@@ -45,6 +46,36 @@ def test_read_reference_per_year(tmp_path):
     assert ref.loc["b", "ref"] == 0
     assert np.isnan(ref.loc["c", "ref"])                         # one observed year: can't tell
     assert ref.loc["d", "ref"] == 1 and (ref.loc["d", "year_lo"], ref.loc["d", "year_hi"]) == (2021, 2025)
+
+
+def test_read_reference_window_2018_2025(tmp_path):
+    """2017 stands in for a missing 2018; 2026 is after the maps; the verdict is kept apart."""
+    f = tmp_path / "sheet.csv"
+    pd.DataFrame({
+        "site_id": ["e", "f", "g"], "verdict": ["changed", "changed", "same"],
+        "2017": ["D", "9", "A"], "2018": ["N/A", "6", "A"], "2019": ["D", "6", "N/A"],
+        "2025": ["9", "6", "A"], "2026": ["9", "F", "B"], "change_year": ["2024-03", "2026-01", ""],
+    }).to_csv(f, index=False)
+    ref, _ = c.read_reference(f)
+    ref = ref.set_index("site_id")
+    assert ref.loc["e", "ref"] == 1 and ref.loc["e", "ref_from"] == "D"           # 2017 D as the start
+    assert (ref.loc["e", "year_lo"], ref.loc["e", "year_hi"]) == (2020, 2025)
+    assert ref.loc["f", "ref"] == 0 and ref.loc["f", "visible"] == 1               # 9 -> 6 before 2018; F only in 2026
+    assert ref.loc["e", "kind"] == "expansion"
+    assert ref.loc["g", "ref"] == 0 and ref.loc["g", "visible"] == 0
+
+
+def test_excursion_is_not_net_change(tmp_path):
+    f = tmp_path / "sheet.csv"
+    pd.DataFrame({"site_id": ["x"], "2018": ["F"], "2020": ["G"], "2025": ["F"]}).to_csv(f, index=False)
+    ref, _ = c.read_reference(f)
+    assert ref.ref.iloc[0] == 0 and ref.excursion.iloc[0] == 1
+
+
+def test_change_kinds():
+    assert c.change_kind(14, 9) == "expansion" and c.change_kind(6, 15) == "clearing"
+    assert c.change_kind(17, 14) == "water" and c.change_kind(14, 16) == "natural-natural"
+    assert c.change_kind(6, 3) == "built-built" and c.change_kind(6, 11) == "built-vegetated"
 
 
 def test_read_reference_verdict_fallback(tmp_path):
