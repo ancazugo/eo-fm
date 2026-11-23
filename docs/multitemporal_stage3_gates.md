@@ -239,3 +239,28 @@ America-South 3.0 (6%), Asia-West 2.9 (6%), America-Central 0.7, Oceania 0.3.
   covers the product against the crop-scored model on the same units (by polygon size), the
   paired per-year check, run health and the per-tile drift check.
 
+## GATE S3.2 — decided (author, 2026-11-23)
+
+- **D9 (freeze R2 for v1) and D12 (S3.5 is evaluation only): yes.**
+- **D11 v1 domain: GUPPD urban centres ≥ 1,000,000 people (492) + 5 km**, plus every val/test
+  unit (+1 km) and the 27 mapped areas (`…/global/v1.0/domain_report.md`).
+  - 785,711 km² (79 M cells per year), 2,126 tiles in 46 zones, 21,805 store cells (+3,503
+    read twice near zone boundaries).
+  - ~17 GPU-days on an idle T4; ~35 worker-days at the busy-GPU / CPU-worker rate, about 12
+    days with three workers.
+  - All urban centres ≥ 100,000 people wait for better GPU capacity (v1.1). Their domain is kept
+    in `v1.0/previous_100k_domain/`.
+- **No 10 m maps** in the global run.
+- **Embedding sidecar: yes.**
+  - **Basis** (`global_maps.py basis` → `v1.0/embed_basis.npz`): PCA on 141,488 100 m cell means
+    sampled from the label and extra-year windows, 2018–2025 balanced. **32 components keep
+    88.2% of the variance** (16: 73%), so 32 were kept: ~20 GB for v1, 8 years.
+  - **Output:** `<tile>_<year>_emb32.tif`, int8 × a per-component scale (q99.9 / 127), nodata
+    −128, masked to the domain.
+  - **Own zone only:** each cell's own-zone embedding, so the cross-zone blend never mixes two
+    separate inference runs.
+  - **Cost:** the first version (project at 10 m, reproject 32 bands) added 33% to the run time.
+    The final one sums each 100 m cell's 10 × 10 own pixels on the shared lattice and projects
+    the sums (the projection is linear): **86.7 s against 85.3 s without**, identical output.
+    Grids that do not nest fall back to reprojection; tested to agree.
+

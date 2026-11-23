@@ -112,16 +112,16 @@ after inference from the saved probabilities, on CPU.
 | D6 | **OSM is used in three ways only.** (1) As low-weight **partial label sets** for a few classes. (2) As 2D **auxiliary training targets**, never inputs. (3) In stage 2, through its **history**, as evidence that something *existed* by a date. It is never a label for LCZ 1–7 or 9, and absence in OSM is never read as evidence. | OSM is reliable for water and large land uses. It cannot tell compact from open, or low-rise from high-rise, without height tags. Before 2017 it is incomplete in most of the Global South. |
 | D7 | **The split design is frozen before any training run.** This means `docs/global_split_design.md` and `src/design_global_splits.py`. | Any city used for model choice cannot later serve as a test city. |
 
-Added in the 2026-11-09 revision. D8 and D10 record decisions already taken. **D9, D11 and D12
+Added in the 2026-11-09 revision. D8 and D10 record decisions already taken. **D9, D11 and D12 were confirmed by the author on 2026-11-23** (D11 with a smaller v1 domain). Originally: **D9, D11 and D12
 are proposed and need the author's confirmation.**
 
 | # | Decision | Why |
 |---|---|---|
 | D8 | **The series is 2018–2025.** Wherever D3 and the sections below say 2017, read 2018: So2Sat trains and is tested at 2018, and WUDAPT labels from ≤ 2017 are clipped to 2018 (user, 2026-10-26). 2017 joins the series only if the store is topped up to ≥ 95% valid pixels. | In this product 2017 is about 0.70 valid over the labels, with unflagged gaps (Jakarta 0.20, Guangzhou 0.45). D0 forbids filling it from another product. |
-| D9 | **The model is frozen for release v1** *(proposed)*: the R2 3-seed ensemble, T 0.912, 100 m gaussian. Nothing is retrained before v1 is out. Model improvements go to v2 ("After v1"). | A new model voids the 216 area-year maps, the HMM setting chosen on them, and the strata of the S2.5 sample. The rungs tried since R2 (R4, R4b, R5, U-Net medium) gained nothing that survived the gates. The remaining gap to a global series is in production and validation, not in the model. |
+| D9 | **The model is frozen for release v1** *(confirmed 2026-11-23)*: the R2 3-seed ensemble, T 0.912, 100 m gaussian. Nothing is retrained before v1 is out. Model improvements go to v2 ("After v1"). | A new model voids the 216 area-year maps, the HMM setting chosen on them, and the strata of the S2.5 sample. The rungs tried since R2 (R4, R4b, R5, U-Net medium) gained nothing that survived the gates. The remaining gap to a global series is in production and validation, not in the model. |
 | D10 | **What the product claims.** The yearly maps are a temporally consistent series. The change layer covers urban expansion (natural → built), clearing (built → bare) and water change, in patches of ≥ 9 ha. It does not map densification between similar built classes (6 → 5, 3 → 2, 7 → 3) or vegetation-only change. Change **areas** are quoted from the sample-based estimates (S2.5, S3.5), never from pixel counts. | The HMM is a consistency smoother, not a change detector (S2.4): it keeps 3 of 21 verified changes and cuts spurious change about 20× (stable label units ever changing 25.2% → 1.2%). Embedding drift moves predictions between similar classes, so those moves cannot be told from densification with the present evidence. |
-| D11 | **The map domain is defined before the run and is the same in every year** *(proposed)*: urban polygons plus a buffer (S3.2). GUPPD, which derives from GHSL, may define *where* we map. It never touches labels, training, or the predictions inside the domain. | A fixed footprint gives every cell a complete series. This use is the one S1.1 already makes of GUPPD (the target set of the split design), and it stays inside D5: the product is an extent, not a filter on labels or outputs. |
-| D12 | **The S3.5 sample is for evaluation only** *(proposed)*. The S2.5 sample may inform one last change to the HMM setting. The S3.5 sample is never used to choose anything. | S2.5 is expected to argue for or against the current setting, and a sample that picked a setting gives optimistic accuracy for it. The released numbers need a sample that picked nothing. |
+| D11 | **The map domain is defined before the run and is the same in every year** *(confirmed 2026-11-23)*: urban polygons plus a buffer (S3.2). **v1 = GUPPD urban centres ≥ 1,000,000 people (492) + 5 km**, plus every val/test unit and the 27 mapped areas; all urban centres wait for better GPU capacity (v1.1). GUPPD, which derives from GHSL, may define *where* we map. It never touches labels, training, or the predictions inside the domain. | A fixed footprint gives every cell a complete series. This use is the one S1.1 already makes of GUPPD (the target set of the split design), and it stays inside D5: the product is an extent, not a filter on labels or outputs. |
+| D12 | **The S3.5 sample is for evaluation only** *(confirmed 2026-11-23)*. The S2.5 sample may inform one last change to the HMM setting. The S3.5 sample is never used to choose anything. | S2.5 is expected to argue for or against the current setting, and a sample that picked a setting gives optimistic accuracy for it. The released numbers need a sample that picked nothing. |
 
 ---
 
@@ -1163,28 +1163,25 @@ the model: fix it there. Stage 3 does not reopen the model.
 
 ## Open decisions (for the author)
 
-**Open now (2026-11-09).** The first two block the next steps.
+**Decided 2026-11-23** (author):
 
-1. **GATE S2.5 thresholds**, before `estimate` is run: the four candidates (current, bar 1, 2, 3);
-   choice by user's accuracy under ≤ 1% false change on stable ground; release thresholds 0.70
-   and 0.50.
-2. **D9: freeze R2 for v1.** The alternative is another training round first, which voids the
-   216 maps, the HMM setting and the S2.5 strata.
-3. **What "global" means for v1 (D11, S3.2):** urban centres ≥ 100,000 people with a 5 km buffer
-   is proposed (2.2 M km²; ~49 GPU-days on one T4, measured, against ~97 reading whole
-   cells). Wall to wall is several GPU-years.
-4. **A third labelling session** of about 300 sites for the released product (S3.5, D12). Without
-   it, the only change accuracy is from the 15 representative areas, on a sample that may also
-   have chosen the setting.
-5. **10 m maps in the global run?** They add ~340 GB and the 10 m smoothing step. The 100 m
-   series is the product either way.
-6. **The pooled-embedding sidecar** (about 27 GB for 8 years) written during S3.4, to keep the
-   densification question open for v2 without a second streaming pass.
-7. **Release:** format (COG tiles with a STAC index, or Zarr), host, DOI and licence; whether the
+- GATE S2.5: bar 3 by the pre-registered rule (`docs/multitemporal_stage2_gates.md`).
+- **D9 yes, D12 yes** (a third labelling session of ~300 sites follows the release, S3.5).
+- **D11: v1 domain = urban centres ≥ 1,000,000 people + 5 km** (786,000 km², 2,126 tiles; ~17
+  GPU-days on an idle T4, ~35 worker-days at the busy-GPU / CPU-worker rate). All urban
+  centres ≥ 100,000 (2.2 M km²) are deferred until there is a better GPU (v1.1).
+- **No 10 m maps** in the global run; 10 m on request for named cities.
+- **Embedding sidecar: yes.** 32 PCA components per 100 m cell and year (88% of the variance of
+  cell means; ~20 GB for v1), basis fitted once on the label and extra-year windows
+  (`global_maps.py basis`, `embed_basis.npz`).
+
+**Still open:**
+
+1. **Release:** format (COG tiles with a STAC index, or Zarr), host, DOI and licence; whether the
    raw probabilities are published; the QA rule for cells with few valid years (< 4 proposed).
-8. **The S3.0.2 threshold** for flagging a region's change layer (built-versus-natural accuracy
-   < 0.90 proposed).
-9. Registry naming, carried over: `tesserav1.1_global` points at the cambridge archive, not the
+2. **The S3.0.2 threshold** for flagging a region's change layer (built-versus-natural accuracy
+   < 0.90 proposed); moot so far, every region passes.
+3. Registry naming, carried over: `tesserav1.1_global` points at the cambridge archive, not the
    global product. Rename it (e.g. `tesserav1.1_cambridge`) with a compatibility alias?
 
 **Resolved** (original numbering):
@@ -1222,6 +1219,6 @@ the model: fix it there. Stage 3 does not reopen the model.
 | 3 | S3.1 | code; a few GPU-hours of test maps; throughput work capped at 2 days |
 | 3 | S3.2 | CPU |
 | 3 | S3.3 | ~4 GPU-days (test-A/B units + 300 m × 8 years, the 7 seam cities, Rhine–Ruhr) |
-| 3 | S3.4 | ~49 GPU-days on one T4 for the proposed domain (measured rate, S3.1.5); other domains in the S3.2 table |
+| 3 | S3.4 | v1 domain (≥ 1 M people + 5 km): ~17 GPU-days on an idle T4, ~35 worker-days at today's busy-GPU / CPU-worker rate (about 12 days with three workers); all urban centres ≥ 100k later (~49 idle GPU-days) |
 | 3 | S3.5 | CPU scoring; one labelling session of about 300 sites |
 | 3 | S3.6 | CPU; storage of a few tens of GB without the 10 m maps |

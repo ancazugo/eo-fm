@@ -391,6 +391,7 @@ class TileProbSource:
         zone_blend_deg: float = 0.5,
         zone_ramp_px: int | None = None,
         read_geom_4326=None,
+        embed_basis: dict | None = None,
     ):
         from shapely.geometry import box
 
@@ -490,6 +491,12 @@ class TileProbSource:
         # Domain-masked reads (S3.1.5): only the store blocks within one window (plus the
         # blend ramp) of read_geom_4326 are streamed, and only windows touching it run.
         self.read_geom_4326 = read_geom_4326
+        # Embedding sidecar (global_maps.py): each tile's own-zone embedding projected on a
+        # fixed PCA basis at native resolution, exposed as ``current_embed`` with each item.
+        if embed_basis is not None and (normalize is not None or dequantize_fn is not None):
+            raise ValueError("the embedding sidecar needs the raw dequantised embedding (normalize=None)")
+        self.embed_basis = embed_basis
+        self.current_embed = None
         self.n_done = self.n_skip = self.n_blend = 0
 
     def __len__(self) -> int:
@@ -527,6 +534,7 @@ class TileProbSource:
                         self.n_skip += 1
                         continue
                     self.n_done += 1
+                    self.current_embed = (r.get("embed"), r.get("core0"))
                     yield r["probs"], r["crs"], r["transform"], r["core"]
                     continue
                 own = self._predict(tile_path, plan["halo"], plan["read"])
@@ -537,6 +545,9 @@ class TileProbSource:
                     continue
                 self.n_done += 1
                 for r in self._blend_pair(own, other, zone_boundary_lon(tile_path, plan["nb"])):
+                    # the sidecar takes the cell's own zone only: two zones are two inference runs
+                    mine = r is own or own is None
+                    self.current_embed = (r.get("embed"), r.get("core0")) if mine else None
                     yield r["probs"], r["crs"], r["transform"], r["core"]
 
         logger.info(f"Tiles processed: {self.n_done} done, {self.n_skip} skipped, "
@@ -669,7 +680,12 @@ class TileProbSource:
         nan_px = ~np.isfinite(arr).all(axis=0)
         if not nan_px.any():
             nan_px = None
-        elif not getattr(self.model, "accepts_nan", False):
+        embed = None
+        if self.embed_basis is not None:
+            # the raw embedding (projected after pooling: the projection is linear)
+            good = ~nan_px if nan_px is not None else np.ones(arr.shape[1:], bool)
+            embed = (arr, good)
+        if nan_px is not None and not getattr(self.model, "accepts_nan", False):
             arr = np.where(nan_px[None], np.float32(0.0), arr)
         C, H_tile, W_tile = arr.shape
         logger.info(f"  {C}ch × {H_tile}×{W_tile} px  crs={tile_crs}")
@@ -732,9 +748,48 @@ class TileProbSource:
             probs[:, nan_px] = 0.0
             logger.info(f"  masked {nan_px.mean():.1%} non-finite px")
         return {"probs": probs, "crs": tile_crs, "transform": tile_transform, "core": core,
+                "core0": core, "embed": embed,
                 # unread pixels are unknown, not missing: they must not look like a data edge
                 "data": (~nan_px | (unread if unread is not None else False)) if nan_px is not None
                         else np.ones(arr.shape[1:], bool)}
+
+
+def _embed_blocks(raw, own, src_tr, src_crs, dst_tr, dst_crs, basis, accum, count) -> bool:
+    """Embedding sidecar, exact fast path: when the source lattice nests in the output grid
+    (same CRS, output cells a whole number of source pixels, offsets whole), sum each output
+    cell's own pixels directly and project the sums (the projection is linear). Adds to
+    ``accum`` (K, H, W) / ``count`` (H, W) and returns True; False = not nested (reproject)."""
+    from rasterio.crs import CRS
+
+    if CRS.from_user_input(src_crs) != CRS.from_user_input(dst_crs):
+        return False
+    px, res = src_tr.a, dst_tr.a
+    if src_tr.b or src_tr.d or dst_tr.b or dst_tr.d or src_tr.e != -px or dst_tr.e != -res:
+        return False
+    f, c_off, r_off = res / px, (src_tr.c - dst_tr.c) / px, (dst_tr.f - src_tr.f) / px
+    if max(abs(v - round(v)) for v in (f, c_off, r_off)) > 1e-6:
+        return False
+    f, c_off, r_off = int(round(f)), int(round(c_off)), int(round(r_off))
+    H, W = own.shape
+    out_h, out_w = count.shape
+    rows, cols = (r_off + np.arange(H)) // f, (c_off + np.arange(W)) // f
+    keep = own & ((rows >= 0) & (rows < out_h))[:, None] & ((cols >= 0) & (cols < out_w))[None, :]
+    if not keep.any():
+        return True
+    rr, cc = np.flatnonzero(keep.any(axis=1)), np.flatnonzero(keep.any(axis=0))
+    r0, r1, c0, c1 = int(rr[0]), int(rr[-1]) + 1, int(cc[0]), int(cc[-1]) + 1
+    o = keep[r0:r1, c0:c1]
+    x = np.nan_to_num(np.where(o[None], raw[:, r0:r1, c0:c1], np.float32(0.0)), copy=False)
+    rs, cs = rows[r0:r1], cols[c0:c1]
+    rst = np.flatnonzero(np.r_[True, rs[1:] != rs[:-1]])
+    cst = np.flatnonzero(np.r_[True, cs[1:] != cs[:-1]])
+    S = np.add.reduceat(np.add.reduceat(x, rst, axis=1), cst, axis=2)          # (C, nr, nc) sums
+    n = np.add.reduceat(np.add.reduceat(o.astype(np.float32), rst, axis=0), cst, axis=1)
+    P = np.tensordot(basis["comps"], S, axes=(1, 0)) - (basis["comps"] @ basis["mean"])[:, None, None] * n[None]
+    ra, ca = int(rs[rst[0]]), int(cs[cst[0]])
+    accum[:, ra:ra + len(rst), ca:ca + len(cst)] += P.astype(np.float32)
+    count[ra:ra + len(rst), ca:ca + len(cst)] += n
+    return True
 
 
 def _rasterize_4326(geom_4326, crs, transform, shape) -> np.ndarray:
@@ -845,6 +900,8 @@ def infer_roi(
     out_grid: tuple | None = None,
     read_geom_4326=None,
     write_png: bool = True,
+    embed_basis: dict | None = None,
+    embed_out: Path | None = None,
 ) -> Path:
     """Run model inference over a bbox directly from raw source embedding tiles.
 
@@ -925,6 +982,9 @@ def infer_roi(
             ``coarsen_to_m`` is given.
         gaussian_sigma: Optional single sigma (metres) overriding the
             per-class default table for the ``"gaussian"`` method.
+        embed_basis, embed_out: write an embedding sidecar: each pixel's own-zone embedding
+            projected on ``embed_basis`` (``comps`` (K, C), ``mean`` (C,), ``scale`` (K,)),
+            averaged per output cell, int8 = round(mean / scale), nodata -128.
         read_geom_4326: Optional shapely geometry (EPSG:4326): stream only the store
             blocks near it and run only the windows touching it (see
             ``TileProbSource``); pixels away from it come out as nodata.
@@ -955,6 +1015,7 @@ def infer_roi(
         target_res_m=target_res_m, roi_geom_4326=roi_geom_4326,
         cell_halo_px=cell_halo_px,
         zone_blend=zone_blend, read_geom_4326=read_geom_4326,
+        embed_basis=embed_basis if embed_out is not None else None,
     )
     first_crs = source.first_crs
     resolved_crs = out_crs or first_crs
@@ -1019,6 +1080,10 @@ def infer_roi(
     chunk = max(1, min(num_classes, REPROJECT_BAND_CHUNK))
     warp_buf = np.zeros((chunk, out_H, out_W), dtype=np.float32)
     mask_buf = np.zeros((1, out_H, out_W), dtype=np.float32)
+    emb_accum = emb_count = None
+    if embed_out is not None:
+        emb_accum = np.zeros((len(embed_basis["comps"]), out_H, out_W), dtype=np.float32)
+        emb_count = np.zeros((out_H, out_W), dtype=np.float32)
 
     # ── Native-resolution sidecar ─────────────────────────────────────────────
     # The pre-existing nearest-neighbour + last-write-wins + repair_seams path,
@@ -1043,6 +1108,31 @@ def infer_roi(
 
     # ── Process each tile ─────────────────────────────────────────────────────
     for probs, tile_crs, tile_transform, core in source:
+        if emb_accum is not None and source.current_embed is not None and source.current_embed[0] is not None:
+            (emb_raw, good), core0 = source.current_embed
+            own = good & core0 if core0 is not None else good
+            if own.any() and _embed_blocks(emb_raw, own, tile_transform, tile_crs, out_transform, resolved_crs,
+                                           embed_basis, emb_accum, emb_count):
+                pass                             # lattice-aligned: exact block sums, no reprojection
+            elif own.any():
+                b = embed_basis
+                pcs = (b["comps"] @ np.nan_to_num(emb_raw.reshape(emb_raw.shape[0], -1))
+                       - (b["comps"] @ b["mean"])[:, None]).astype(np.float32).reshape(-1, *emb_raw.shape[1:])
+                rr, cc = np.flatnonzero(own.any(axis=1)), np.flatnonzero(own.any(axis=0))
+                r0, r1, c0, c1 = int(rr[0]), int(rr[-1]) + 1, int(cc[0]), int(cc[-1]) + 1
+                from rasterio.transform import Affine as _Affine
+                ew = dict(src_transform=tile_transform * _Affine.translation(c0, r0), src_crs=tile_crs,
+                          dst_transform=out_transform, dst_crs=resolved_crs, resampling=Resampling.sum)
+                o = own[r0:r1, c0:c1].astype(np.float32)
+                for k0 in range(0, len(pcs), chunk):
+                    k1 = min(k0 + chunk, len(pcs))
+                    view = warp_buf[: k1 - k0]
+                    view[:] = 0.0
+                    reproject(source=pcs[k0:k1, r0:r1, c0:c1] * o[None], destination=view, **ew)
+                    emb_accum[k0:k1] += view
+                mask_buf[:] = 0.0
+                reproject(source=o[None], destination=mask_buf, **ew)
+                emb_count += mask_buf[0]
         vol, valid = core_volume(probs, core, aggregate, embedding_res_m, gaussian_sigma)
         if core is not None:
             probs = probs * core              # the sidecar and confidence below read it
@@ -1130,6 +1220,19 @@ def infer_roi(
             prob_u8[:, covered] = np.clip(np.rint(mean_probs * 255.0), 0, 255).astype(np.uint8)
     else:
         logger.warning("No output cell reached min_coverage — the map is empty")
+
+    if emb_accum is not None:
+        ok = emb_count >= min_coverage * full_count
+        q = np.full(emb_accum.shape, -128, np.int8)
+        if ok.any():
+            mean = emb_accum[:, ok] / emb_count[None, ok]
+            q[:, ok] = np.clip(np.rint(mean / embed_basis["scale"][:, None]), -127, 127).astype(np.int8)
+        Path(embed_out).parent.mkdir(parents=True, exist_ok=True)
+        with rasterio.open(str(embed_out), "w", driver="GTiff", height=out_H, width=out_W, count=len(q),
+                           dtype="int8", crs=resolved_crs, transform=out_transform, nodata=-128,
+                           compress="deflate", tiled=True, blockxsize=256, blockysize=256) as dst_ds:
+            dst_ds.write(q)
+        logger.info(f"Saved embedding sidecar ({len(q)} components): {embed_out}")
 
     raster, conf_raster = _repair_and_log(raster, conf_raster, f"{target_m:g} m map")
 

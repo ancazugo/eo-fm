@@ -350,6 +350,77 @@ def test_domain_masked_read_is_exact_inside_the_domain(store, env, monkeypatch):
     assert checked > 10_000
 
 
+def test_embedding_sidecar_fallback_matches_the_fast_path(store, env, tmp_path, monkeypatch):
+    """The reprojection path (grids that do not nest) gives the block-sum path's answer on a
+    nested grid, to within one quantisation step."""
+    import rasterio
+    import torch
+    from pyproj import Transformer
+    from rasterio.transform import from_origin
+
+    import infer_roi as ir
+
+    roi = (36.81, -1.29, 36.99, -1.21)
+    minx, _, _, maxy = Transformer.from_crs("EPSG:4326", CRS, always_xy=True).transform_bounds(*roi)
+    left, top = math.ceil(minx / 100) * 100 + 2000, math.floor(maxy / 100) * 100 - 2000
+    basis = {"comps": np.eye(N_BANDS, dtype=np.float32)[:2], "mean": np.zeros(N_BANDS, np.float32),
+             "scale": np.array([0.02, 0.05], np.float32)}
+
+    def run(name):
+        ir.infer_roi(torch.nn.Conv2d(N_BANDS, 17, 1), "unet", "tesserav1.1_dclimate", env, roi, tmp_path / f"{name}.tif",
+                     year="2017", patch_size=64, overlap=32, batch_size=64, device=torch.device("cpu"), out_crs=CRS,
+                     target_res_m=100, aggregate="soft", write_native=False, write_png=False,
+                     out_grid=(from_origin(left, top, 100, 100), 30, 30), embed_basis=basis,
+                     embed_out=tmp_path / f"{name}_e.tif")
+        with rasterio.open(tmp_path / f"{name}_e.tif") as d:
+            return d.read().astype(int)
+
+    fast = run("fast")
+    monkeypatch.setattr(ir, "_embed_blocks", lambda *a, **k: False)
+    slow = run("slow")
+    both = (fast != -128) & (slow != -128)
+    assert both.mean() > 0.9 and np.abs(fast - slow)[both].max() <= 1
+
+
+def test_embedding_sidecar_is_the_cell_mean_of_the_projection(store, env, tmp_path):
+    """global_maps.py sidecar: each 100 m cell holds the PCA projection of the mean embedding of
+    its 10 x 10 pixels (projection is linear, so mean of projections = projection of mean)."""
+    import rasterio
+    import torch
+    from pyproj import Transformer
+    from rasterio.transform import from_origin
+
+    from infer_roi import infer_roi
+
+    roi = (36.81, -1.29, 36.99, -1.21)
+    minx, miny, maxx, maxy = Transformer.from_crs("EPSG:4326", CRS, always_xy=True).transform_bounds(*roi)
+    left, top = math.ceil(minx / 100) * 100 + 2000, math.floor(maxy / 100) * 100 - 2000
+    n = 40
+    basis = {"comps": np.eye(N_BANDS, dtype=np.float32)[:2], "mean": np.full(N_BANDS, 0.5, np.float32),
+             "scale": np.array([0.02, 0.05], np.float32)}
+    out = tmp_path / "m.tif"
+    infer_roi(torch.nn.Conv2d(N_BANDS, 17, 1), "unet", "tesserav1.1_dclimate", env, roi, out, year="2017",
+              patch_size=64, overlap=32, batch_size=64, device=torch.device("cpu"), out_crs=CRS,
+              target_res_m=100, aggregate="soft", write_native=False, write_png=False,
+              out_grid=(from_origin(left, top, 100, 100), n, n), embed_basis=basis, embed_out=tmp_path / "e.tif")
+    with rasterio.open(tmp_path / "e.tif") as d:
+        q = d.read()
+    full = _dequantised(store, 0)
+    r0, c0 = round((store["y0"] - top) / PX), round((left - store["x0"]) / PX)
+    checked = 0
+    for i in range(n):
+        for j in range(n):
+            blk = full[:, r0 + 10 * i:r0 + 10 * i + 10, c0 + 10 * j:c0 + 10 * j + 10].reshape(N_BANDS, -1)
+            fin = np.isfinite(blk).all(0)
+            if fin.sum() < 50:
+                assert (q[:, i, j] == -128).all()                       # too little data: nodata
+                continue
+            want = np.clip(np.rint((blk[:2, fin].mean(1) - 0.5) / basis["scale"]), -127, 127)
+            assert np.abs(q[:, i, j] - want).max() <= 1
+            checked += 1
+    assert checked > 1000
+
+
 # ── Cross-zone blend (PLAN S3.1.1) ───────────────────────────────────────────
 
 # Two zones meeting at 36°E, as in the real store: each zone's array reaches past its

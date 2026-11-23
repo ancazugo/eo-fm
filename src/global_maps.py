@@ -52,7 +52,8 @@ TILE_CELLS = 512
 TILE_M = CELL_M * TILE_CELLS
 EQUAL_AREA = "EPSG:6933"
 BLEND_DEG = 0.5            # infer_roi.TileProbSource.zone_blend_deg
-GPU_KM2_YEARS_PER_HOUR = 21_000.0   # measured on one T4 on the 12 S2.5 areas (PLAN S3.1.5)
+GPU_KM2_YEARS_PER_HOUR = 21_000.0   # whole-cell bbox runs on one T4 (12 S2.5 areas); superseded by:
+SECONDS_PER_CELL = 7.2              # measured, masked reads, idle T4 (S3.1.5); ~15 on the busy T4 or a CPU worker
 READ_BLOCK_PX = 64                  # masked-read block (10 m px), a multiple of the store's 32 px chunks
 WINDOW_M = 1_280.0                  # one 128 px window of context around the domain
 
@@ -97,6 +98,66 @@ def zone_slab(zone: int):
     return box(w, -84.0, w + 6.0, 84.0)
 
 
+# ── embedding sidecar basis (user, 2026-11-23: "sidecar yes") ─────────────────
+
+EMBED_K = 32                         # principal components per 100 m cell: 88% of the variance of
+                                     # cell means (16: 73%); ~20 GB for the v1 domain, 8 years
+WINDOWS = Path(DATA_DIR) / "input/GeoTessera/v1.1-dclimate_windows"
+
+
+def load_basis(out: Path) -> dict | None:
+    f = out / "embed_basis.npz"
+    if not f.exists():
+        return None
+    z = np.load(f)
+    return {k: z[k] for k in z.files}
+
+
+def cmd_basis(args) -> None:
+    """Fit the sidecar's PCA basis once, on 100 m cell means of real embeddings.
+
+    Cells are 10 x 10 blocks of the stored label windows (all splits, unsupervised: no label
+    is read), ``--per-year`` windows for each year 2018-2025, ``--cells`` blocks each. The
+    basis is fixed for a release; its SHA-256 goes into ``release.json``."""
+    from datasets.label_windows import Window, dequantise, load_manifest, open_window
+
+    rng = np.random.default_rng(args.seed)
+    # the label windows plus the extra-year windows of S2.1 (balanced over 2018-2025)
+    man = pd.concat([load_manifest(WINDOWS), pd.read_parquet(WINDOWS / "windows_extend.parquet")], ignore_index=True)
+    man = man[(man.height >= 20) & (man.width >= 20)]
+    vecs = []
+    for y in YEARS:
+        cand = man[man.year == y]
+        pick = cand.iloc[rng.permutation(len(cand))[: args.per_year]]
+        for r in pick.itertuples():
+            w = Window.from_row(r)
+            if not w.is_complete(WINDOWS):
+                continue
+            emb, scales = open_window(w, WINDOWS)
+            for _ in range(args.cells):
+                i, j = rng.integers(0, w.height - 10), rng.integers(0, w.width - 10)
+                blk = dequantise(emb[i:i + 10, j:j + 10], scales[i:i + 10, j:j + 10])     # (128, 10, 10)
+                if np.isfinite(blk).all():
+                    vecs.append(blk.reshape(blk.shape[0], -1).mean(1))
+        print(f"basis: {y} -> {len(vecs):,} cells", flush=True)
+    X = np.stack(vecs).astype(np.float64)
+    mean = X.mean(0)
+    _, sv, vt = np.linalg.svd(X - mean, full_matrices=False)
+    k = args.components
+    comps = vt[:k]
+    var = sv ** 2 / (len(X) - 1)
+    cum = np.cumsum(var) / var.sum()
+    print("cumulative variance: " + ", ".join(f"{n}: {cum[n - 1]:.1%}" for n in (8, 16, 24, 32, 48, 64)))
+    pcs = (X - mean) @ comps.T
+    scale = np.quantile(np.abs(pcs), 0.999, axis=0) / 127.0          # int8, clipped beyond q99.9
+    args.out.mkdir(parents=True, exist_ok=True)
+    np.savez(args.out / "embed_basis.npz", mean=mean.astype(np.float32), comps=comps.astype(np.float32),
+             scale=scale.astype(np.float32), explained=(var[:k] / var.sum()).astype(np.float32),
+             n_cells=np.array(len(X)))
+    print(f"{len(X):,} cells; {k} components explain {var[:k].sum() / var.sum():.1%} of the variance "
+          f"of 100 m cell means; first five {np.round(var[:5] / var.sum(), 3).tolist()}")
+
+
 # ── freeze (S3.0.1) ──────────────────────────────────────────────────────────
 
 def _sha256(path: Path) -> str:
@@ -125,6 +186,12 @@ def cmd_freeze(args) -> None:
     rec["smoothing"] = {"moves": "growth", "bar": 3.0, "stay": None, "min_change_ha": 9.0,
                         "status": "GATE S2.5 (2026-11-23): bar 3 by the pre-registered rule, user's accuracy "
                                   "of change 0.90 [0.75, 0.98] on the 15 representative areas"}
+    basis = args.out / "embed_basis.npz"
+    rec["embed_sidecar"] = ({"file": basis.name, "sha256": _sha256(basis),
+                             "components": int(len(load_basis(args.out)["comps"])),
+                             "explained": float(load_basis(args.out)["explained"].sum()),
+                             "output": "<tile>_<year>_emb16.tif, int8 x scale, nodata -128"}
+                            if basis.exists() else None)
     rec["grid"] = {"crs": "EPSG:326zz per UTM zone (the store's zone CRS)", "cell_m": CELL_M,
                    "tile_cells": TILE_CELLS, "origin": "cell edges at multiples of 100 m"}
     url = zarr_store_url("v1.1", "dclimate")
@@ -300,7 +367,7 @@ def cmd_domain(args) -> None:
     tiles["gpu_h_8y"] = tiles.read_km2 * 8 / GPU_KM2_YEARS_PER_HOUR
     blend_frac = (tiles.blend_km2 / tiles.cell_km2).fillna(0.0)
     tiles["masked_read_km2"] = tiles.masked_km2 * (1 + blend_frac)
-    tiles["gpu_h_8y_masked"] = tiles.masked_read_km2 * 8 / GPU_KM2_YEARS_PER_HOUR
+    tiles["gpu_h_8y_masked"] = (tiles.cells + tiles.blend_cells) * SECONDS_PER_CELL * 8 / 3600
     tiles.to_parquet(args.out / "tiles.parquet")
     by = tiles.groupby("region").agg(tiles=("tile", "size"), domain_km2=("domain_km2", "sum"),
                                      read_km2=("read_km2", "sum"), gpu_h=("gpu_h_8y", "sum"),
@@ -327,7 +394,8 @@ def cmd_domain(args) -> None:
          f"**{tot.gpu_h_8y:,.0f} h = {tot.gpu_h_8y / 24:,.1f} days** |",
          f"| read with domain-masked blocks ({READ_BLOCK_PX} px blocks within one window, ×boundary share) | "
          f"{tot.masked_read_km2:,.0f} km² |",
-         f"| **GPU time, 8 years, one T4, masked reads** (same rate per km² read; to be measured, S3.3) | "
+         f"| **GPU time, 8 years, one idle T4, masked reads** ({SECONDS_PER_CELL:g} s per cell read, measured S3.1.5; "
+         f"about 2x on a busy GPU or per CPU worker) | "
          f"**{tot.gpu_h_8y_masked:,.0f} h = {tot.gpu_h_8y_masked / 24:,.1f} days** |",
          f"| probability volumes, 17 × uint8, 8 years (uncompressed) | {cells_100m * 17 * 8 / 1e9:,.0f} GB |",
          "", "## By region", "",
@@ -403,7 +471,8 @@ def _rewrite(path: Path, arr: np.ndarray, profile: dict) -> str:
     return _sha256(path)
 
 
-def run_tile_year(model, device, t, year: int, out: Path, fine: bool, mask: bool = True) -> dict:
+def run_tile_year(model, device, t, year: int, out: Path, fine: bool, mask: bool = True,
+                  basis: dict | None = None) -> dict:
     """One tile-year: inference on the tile's exact grid, then masked to its domain part."""
     import rasterio
 
@@ -418,8 +487,15 @@ def run_tile_year(model, device, t, year: int, out: Path, fine: bool, mask: bool
               year=str(year), city_name=t.tile, target_res_m=CELL_M, aggregate="gaussian",
               write_native=fine, save_probs=True, roi_geom_4326=t.geometry,
               read_geom_4326=t.geometry if mask else None,
-              out_grid=(transform, H, W), write_png=False)
+              out_grid=(transform, H, W), write_png=False,
+              embed_basis=basis, embed_out=(d / f"{t.tile}_{year}_emb{len(basis['comps'])}.tif") if basis else None)
     m = domain_mask(t.geometry, t.zone, transform, (H, W))
+    if basis:
+        fe = d / f"{t.tile}_{year}_emb{len(basis['comps'])}.tif"
+        with rasterio.open(fe) as src:
+            emb, eprof = src.read(), src.profile
+        emb[:, ~m] = -128
+        _rewrite(fe, emb, eprof)
     fp = f.with_name(f.stem + "_probs.tif")
     with rasterio.open(f) as src:
         cls, prof = src.read(), src.profile
@@ -459,6 +535,8 @@ def cmd_run(args) -> None:
         torch.set_num_threads(args.threads)
     T = json.loads(CALIB.read_text())["temperature"]
     model, _ = load_seed_runs(SEEDS, "tesserav1.1_dclimate", device, T)
+    basis = load_basis(args.out)                 # the embedding sidecar is written when a basis is there
+    logger.info(f"embedding sidecar: {len(basis['comps'])} components" if basis else "no embedding sidecar")
     log = open(args.out / ("manifest.jsonl" if shard_n == 1 else f"manifest.shard{shard_i}of{shard_n}.jsonl"), "a")
     for k, (tl, year) in enumerate(todo):
         t = tiles.loc[tl]
@@ -469,7 +547,7 @@ def cmd_run(args) -> None:
         t0 = time.time()
         for attempt in range(1, 4):            # the store sometimes times out (S2.4)
             try:
-                rec |= run_tile_year(model, device, t, year, args.out, args.fine, not args.no_mask)
+                rec |= run_tile_year(model, device, t, year, args.out, args.fine, not args.no_mask, basis)
                 rec |= {"status": "done", "tries": attempt}
                 break
             except Exception as e:  # noqa: BLE001 — recorded in the manifest, then retried
@@ -620,6 +698,11 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("freeze")
+    bs = sub.add_parser("basis")
+    bs.add_argument("--per-year", type=int, default=60)
+    bs.add_argument("--components", type=int, default=EMBED_K)
+    bs.add_argument("--cells", type=int, default=300)
+    bs.add_argument("--seed", type=int, default=0)
     d = sub.add_parser("domain")
     d.add_argument("--min-pop", type=float, default=1e5)
     d.add_argument("--buffer-km", type=float, default=5.0)
@@ -641,7 +724,7 @@ def main() -> None:
     s.add_argument("--tiles", nargs="+", default=None)
     sub.add_parser("status")
     args = ap.parse_args()
-    {"freeze": cmd_freeze, "domain": cmd_domain, "run": cmd_run, "smooth": cmd_smooth,
+    {"freeze": cmd_freeze, "basis": cmd_basis, "domain": cmd_domain, "run": cmd_run, "smooth": cmd_smooth,
      "status": cmd_status}[args.cmd](args)
 
 
