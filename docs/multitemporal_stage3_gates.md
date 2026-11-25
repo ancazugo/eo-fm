@@ -264,3 +264,56 @@ America-South 3.0 (6%), Asia-West 2.9 (6%), America-Central 0.7, Oceania 0.3.
     the sums (the projection is linear): **86.7 s against 85.3 s without**, identical output.
     Grids that do not nest fall back to reprojection; tested to agree.
 
+
+## GATE S3.3 — readout (2026-11-25)
+
+The pilot finished on 2026-11-25: 4,912 / 4,912 tile-years (614 tiles × 8 years), smoothed at
+bar 3 and scored (`src/diagnostics/s33_pilot.py` → `diagnostics/multitemporal_s33/report.md`).
+Wall clock 46.8 h on three workers (GPU + 2 CPU).
+
+Two scorer faults, found and fixed before this readout (the first report is kept at
+`/maps/acz25/logs/multitemporal/s33_report_v0.md`):
+
+- **Test A was compared on the wrong statistic.** The 0.675 target is the S1.4 *pooled* κ;
+  the first scorer held the product's *mean-city* κ (0.649) against it and printed a fail.
+  Like for like: pooled 0.675 → 0.662 (gap −0.013); mean city 0.663 → 0.649 (−0.014).
+- **The seam check was not in the scorer** ("not repeated here"), although the
+  pre-registration asks for it on the real maps. Added (check 3 below).
+
+| # | criterion | result | verdict |
+|---|---|---|---|
+| 1 | product scores like the model | test B mean city κ 0.549 → 0.545 (−0.004, target ±0.03); test A pooled 0.675 → 0.662 (−0.013, target ±0.02). By polygon size (test B pooled): 4–10 ha −0.039, 10–25 ha −0.009, 25–100 ha +0.007, > 100 ha +0.018: the loss is all in the smallest polygons, the resolution effect the pre-registration names | **pass** |
+| 2 | no bad year | smoothed series: worst Δκ 0.000. Bar 3 pins a stable unit to one class, so this is close to vacuous; the raw yearly maps are now also reported: worst −0.020 (test B 2025), also inside −0.03 | **pass** |
+| 3 | seams on the real maps | both zones' 2024 tiles mosaicked on the western zone's grid, S3.1.1 test: **3 of 7 cities** (target ≥ 5); boundary jumps ~0.015 above the S3.1.1 blend maps | **fail by the letter; see below** |
+| 4 | clean run | 0 failed, 0 done without outputs | **pass** |
+| 5 | drift | 0.56% of mapped cells change; first-change years 2019–2025 = 4/14/23/30/18/10/1%, mid-series as the bar-3 decoder implies (a change needs years either side to be confirmed). 28 of 611 tiles flagged, holding 3,908 of 24,316 changed cells; the 12 largest (`drift_tiles.png`) all change in a few compact patches, mostly at the urban edge; none shows a city-wide one-year wash | **looked at: no drift found** |
+| 6 | throughput | 127.4 worker-h for 4,912 tile-years (median 65 s CPU, 55 s GPU), 1.57× the cell-count prediction. **v1 at this rate: ~635 worker-h = 26.5 worker-days, ~10 days wall clock on the same three workers** (earlier estimate 35 / ~12) | measured |
+
+**Check 3 in detail.**
+
+- **The blend is in the product.** Near the boundary, the pilot cells match the S3.1.1
+  *blend* maps more closely than the *cut* maps wherever the blend changes the map. Mean
+  probability difference, pilot vs blend / pilot vs cut, 0.15 km either side:
+  - Calgary: 0.060/0.104 W, 0.048/0.108 E;
+  - Accra: 0.009/0.023, 0.023/0.039;
+  - London: 0.038/0.057, 0.033/0.056;
+  - Brasilia: 0.065/0.087, 0.049/0.068.
+
+  At ±10 km the two maps agree and so do both comparisons. Stockholm and Shenzhen: blend =
+  cut; these are the two cities that already failed S3.1.1 (no seam from the cut, a high
+  boundary in both).
+- **What the mosaic adds.** The pilot stores each zone on its own 100 m grid. Mosaicking moves
+  the eastern cells to the nearest western cell, which jitters only the boundary pair by up
+  to ±50 m. In S3.1.1 the eastern 10 m probabilities were summed straight onto the western
+  grid, so there was no second aggregation.
+- **The size of that effect.** Reading a boundary pair from two grids on the seamless,
+  single-grid S3.1.1 blend maps raises the jump 1.2–1.5× (London 0.077 → 0.096, Calgary
+  0.088 → 0.132). The first form of this check read the pair straight from the two tiles and
+  scored 2 of 7 for that reason.
+- **Reading.** The product path does what S3.1.1 validated. The excess is a property of
+  distributing per-zone grids, and a user who mosaics zones will see it at the meridian. Not
+  a reason to rerun; a release question (S3.6): ship per-zone tiles only, or also a mosaic
+  made from the probabilities.
+
+**Decision needed (author):** accept GATE S3.3 with check 3 read as above, and launch S3.4 (v1:
+2,126 tiles × 8 years, ~10 days)?

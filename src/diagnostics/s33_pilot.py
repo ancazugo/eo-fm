@@ -8,11 +8,21 @@ checks the pre-registered GATE S3.3 criteria:
    (``<tile>_lcz_2018-2025.tif``) and, separately, in the raw yearly map. The same units'
    crop-scored predictions of the R2 ensemble (``seg_runs/s14-r2-ens3``) are the reference:
    mean city kappa (cities with >= 10 units) on the units both score. Targets: test B within
-   0.03 of the crop-scored value, test A within 0.02 of 0.675; the gap is also given by
-   polygon size, since a 4 ha polygon is four 100 m cells.
+   0.03 of the crop-scored value, test A **pooled** kappa within 0.02 of 0.675 (the S1.4 test-A
+   number is pooled, not a mean over cities); the gap is also given by polygon size, since a
+   4 ha polygon is four 100 m cells.
 2. **No bad year:** units S2.1 marks stable in both their label year and year y, kappa on the
-   year-y map minus kappa on the label-year map, pooled per test set (>= -0.03).
-3. Seams: S3.1.1 (`s31_zone_seams.py`), not repeated here.
+   year-y map minus kappa on the label-year map, pooled per test set (>= -0.03). Scored on the
+   smoothed series (the product) and on the raw yearly maps (the smoothing pins a stable unit
+   to one class, so the smoothed check alone is close to vacuous).
+3. **Seams on the real maps:** the S3.1.1 test on the pilot tiles, mosaicked as a user would:
+   per seam city, the 2024 raw tiles of both zones are put on the western zone's 100 m grid
+   (nearest cell; the western side is its own grid, unchanged) and ``s31_zone_seams.crossings``
+   compares the boundary meridian with the 20 control meridians. Pass: the boundary is at or
+   below the controls' p90 for both the probability jump and the class change on >= 5 cities.
+   (Reading the two cells of a boundary pair straight from two different grids, with the
+   controls from one, is NOT a fair test: on the seamless single-grid S3.1.1 blend maps that
+   alone raises the jump 1.2-1.5x.)
 4. **A clean run:** failed tile-years after three tries (< 1%), and done records whose
    outputs are missing (0).
 5. **Drift check** per tile: the share of cells ever changing, and the share of changed cells
@@ -26,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import math
+from functools import lru_cache
 import sys
 from pathlib import Path
 
@@ -34,6 +45,7 @@ import numpy as np
 import pandas as pd
 import rasterio
 import rasterio.features
+from pyproj import Transformer
 from sklearn.metrics import cohen_kappa_score
 
 REPO = Path(__file__).resolve().parents[2]
@@ -50,6 +62,9 @@ STABILITY = MT / "labels/stability_v2.parquet"
 OUT = REPO / "diagnostics/multitemporal_s33"
 YEARS = gm.YEARS
 MIN_CITY = 10
+SEAM_CITIES = REPO / "diagnostics/multitemporal_s31/seam_cities.tsv"
+SEAM_YEAR = 2024
+SEAM_OFFSETS = [round(k * 0.02, 2) for k in range(-10, 11) if k != 0]
 
 
 def units() -> gpd.GeoDataFrame:
@@ -117,6 +132,126 @@ def tile_histograms(out: Path, u: gpd.GeoDataFrame, tiles: pd.DataFrame) -> tupl
     return hs, hr
 
 
+@lru_cache(maxsize=64)
+def _tile_year(out: Path, tile: str, year: int):
+    """(class, probs, transform) of one tile-year's raw map, or None if absent."""
+    f = out / "tiles" / tile / f"{tile}_{year}_raw.tif"
+    if not f.exists():
+        return None
+    with rasterio.open(f) as d:
+        cls, tr = d.read(1), d.transform
+    with rasterio.open(out / "tiles" / tile / f"{tile}_{year}_raw_probs.tif") as d:
+        probs = d.read()
+    return cls, probs, tr
+
+
+def sample_cells(out: Path, lon: np.ndarray, lat: np.ndarray, year: int) -> tuple[np.ndarray, np.ndarray]:
+    """Class ``(n,)`` and probabilities ``(n, 17)`` at each point, read from the tile of the
+    point's own UTM zone (class 0 where nothing is mapped)."""
+    n = len(lon)
+    cls = np.zeros(n, np.uint8)
+    probs = np.zeros((n, 17), np.float32)
+    zone = np.clip(((lon + 180) // 6).astype(int) + 1, 1, 60)
+    for z in np.unique(zone):
+        sel = np.flatnonzero(zone == z)
+        x, y = Transformer.from_crs("EPSG:4326", gm.zone_crs(int(z)), always_xy=True).transform(lon[sel], lat[sel])
+        ix = np.floor(x / gm.TILE_M).astype(int)
+        iy = np.floor(y / gm.TILE_M).astype(int) + 1
+        for a, b in set(zip(ix.tolist(), iy.tolist())):
+            got = _tile_year(out, gm.tile_id(int(z), a, b), year)
+            if got is None:
+                continue
+            c, p, tr = got
+            m = (ix == a) & (iy == b)
+            col, row = ~tr * (x[m], y[m])
+            row, col = np.floor(row).astype(int), np.floor(col).astype(int)
+            ok = (row >= 0) & (row < c.shape[0]) & (col >= 0) & (col < c.shape[1])
+            idx = sel[m][ok]
+            cls[idx] = c[row[ok], col[ok]]
+            probs[idx] = p[:, row[ok], col[ok]].T.astype(np.float32) / 255.0
+    return cls, probs
+
+
+def mosaic_west(out: Path, bbox: tuple[float, float, float, float], boundary: float, year: int):
+    """Both zones' tiles over ``bbox`` on the western zone's 100 m grid (nearest cell).
+    Returns ``(probs (17, H, W) float, class (H, W), transform, crs)``."""
+    from rasterio.transform import from_origin
+
+    zone = int((boundary - 1e-6 + 180) // 6) + 1
+    crs = gm.zone_crs(zone)
+    x0, y0, x1, y1 = bbox
+    xs, ys = Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform([x0, x1, x0, x1], [y0, y0, y1, y1])
+    c0, c1 = math.floor(min(xs) / gm.CELL_M), math.ceil(max(xs) / gm.CELL_M)
+    r1, r0 = math.floor(min(ys) / gm.CELL_M), math.ceil(max(ys) / gm.CELL_M)
+    tr = from_origin(c0 * gm.CELL_M, r0 * gm.CELL_M, gm.CELL_M, gm.CELL_M)
+    h, w = r0 - r1, c1 - c0
+    cc, rr = np.meshgrid(np.arange(w) + 0.5, np.arange(h) + 0.5)
+    x, y = tr * (cc.ravel(), rr.ravel())
+    lon, lat = Transformer.from_crs(crs, "EPSG:4326", always_xy=True).transform(x, y)
+    cls, probs = sample_cells(out, np.asarray(lon), np.asarray(lat), year)
+    return probs.T.reshape(17, h, w), cls.reshape(h, w), tr, crs
+
+
+def seam_check(out: Path) -> pd.DataFrame:
+    """S3.1.1 on the pilot tiles: per city, boundary vs control lines (see the module doc)."""
+    from s31_zone_seams import crossings
+
+    cities = pd.read_csv(SEAM_CITIES, sep="\t", header=None, names=["name", "bbox", "boundary"])
+    summ = []
+    for c in cities.itertuples():
+        bbox = tuple(map(float, c.bbox.split(",")))
+        probs, cls, tr, crs = mosaic_west(out, bbox, float(c.boundary), SEAM_YEAR)
+        lines = []
+        for off in [0.0] + SEAM_OFFSETS:
+            tv, ch = crossings(probs, cls, tr, crs, float(c.boundary) + off)
+            if len(tv) >= 30:
+                lines.append({"offset": off, "rows": len(tv), "tv": float(tv.mean()), "change": float(ch.mean())})
+        df = pd.DataFrame(lines)
+        if df.empty or (df.offset == 0).sum() == 0 or (df.offset != 0).sum() < 5:
+            summ.append({"city": c.name, "rows": 0})
+            continue
+        b, ctl = df[df.offset == 0].iloc[0], df[df.offset != 0]
+        rec = {"city": c.name, "rows": int(b.rows)}
+        for m in ("tv", "change"):
+            med, hi = np.percentile(ctl[m], [50, 90])
+            rec |= {f"{m}_boundary": b[m], f"{m}_ctl_med": med, f"{m}_ctl_p90": hi,
+                    f"{m}_ratio": b[m] / med if med > 0 else np.nan, f"{m}_inside": bool(b[m] <= hi)}
+        summ.append(rec)
+    return pd.DataFrame(summ)
+
+
+def drift_figure(out: Path, flag: pd.DataFrame, tiles: pd.DataFrame) -> None:
+    """First year of change per cell for the flagged tiles, cropped to their mapped cells."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import BoundaryNorm, ListedColormap
+
+    yrs = list(range(YEARS[1], YEARS[-1] + 1))
+    cmap = ListedColormap(plt.get_cmap("viridis", len(yrs))(np.arange(len(yrs))))
+    norm = BoundaryNorm(np.arange(yrs[0] - 0.5, yrs[-1] + 1), len(yrs))
+    n = len(flag)
+    cols = min(4, n)
+    rows = math.ceil(n / cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(3.2 * cols, 3.2 * rows), squeeze=False)
+    for ax, r in zip(axes.flat, flag.itertuples()):
+        with rasterio.open(out / "tiles" / r.tile / f"{r.tile}_change.tif") as d:
+            n_ch, first, y0 = d.read(1), d.read(2), d.read(3)
+        mapped = y0 > 0
+        rr, cc = np.nonzero(mapped)
+        sl = np.s_[rr.min():rr.max() + 1, cc.min():cc.max() + 1]
+        ax.imshow(np.where(mapped[sl], 0.85, 1.0), cmap="gray", vmin=0, vmax=1, interpolation="nearest")
+        yr = np.where((n_ch[sl] > 0) & mapped[sl], 2000 + first[sl].astype(int), np.nan)
+        im = ax.imshow(yr, cmap=cmap, norm=norm, interpolation="nearest")
+        ax.set_title(f"{r.tile} ({r.region})\n{r.changed} changed, {r.one_year_share:.0%} in {r.top_year}", fontsize=7)
+        ax.set_xticks([]); ax.set_yticks([])
+    for ax in axes.flat[n:]:
+        ax.axis("off")
+    fig.colorbar(im, ax=axes, shrink=0.6, ticks=yrs, label="first year of change")
+    fig.savefig(OUT / "drift_tiles.png", dpi=130, bbox_inches="tight")
+    plt.close(fig)
+
+
 def mode(h: np.ndarray) -> np.ndarray:
     """Most frequent non-zero class per row of ``(..., 18)`` counts; 0 if none."""
     h = h.copy()
@@ -137,7 +272,13 @@ def main() -> None:
     tiles = gm.load_tiles(args.out)
     man = gm.read_manifest(args.out)
     u = units()
-    hs, hr = tile_histograms(args.out, u, tiles)
+    cache = OUT / "histograms.npz"
+    if cache.exists() and np.load(cache)["n"] == len(u):
+        z = np.load(cache)
+        hs, hr = z["hs"], z["hr"]
+    else:
+        hs, hr = tile_histograms(args.out, u, tiles)
+        np.savez_compressed(cache, hs=hs, hr=hr, n=len(u))
     ys = mode(hs)                                               # (n, T) smoothed class per year
     yr = mode(hr)
     ey = u.eval_year.to_numpy() - YEARS[0]
@@ -157,16 +298,21 @@ def main() -> None:
                "model": city_kappa(g, "pred"), "series": city_kappa(g, "series"), "raw": city_kappa(g, "raw"),
                "pooled_model": cohen_kappa_score(g.y, g.pred), "pooled_series": cohen_kappa_score(g.y, g.series)}
         rec["gap"] = rec["series"] - rec["model"]
-        rec["target"] = "within 0.03 of the model" if test == "B" else "within 0.02 of 0.675"
-        rec["pass"] = abs(rec["gap"]) <= 0.03 if test == "B" else abs(rec["series"] - 0.675) <= 0.02
+        rec["target"] = "mean city κ within 0.03 of the model" if test == "B" else "pooled κ within 0.02 of 0.675"
+        rec["pass"] = (abs(rec["gap"]) <= 0.03 if test == "B"
+                       else abs(rec["pooled_series"] - target) <= 0.02)
         rows.append(rec)
     t1 = pd.DataFrame(rows)
     t1.to_csv(OUT / "product_vs_model.csv", index=False)
     L += ["## 1. The product scores like the model (mean city κ, same units)", "",
-          "| test | units scored | model (crop) | product, smoothed | product, raw | gap (smoothed − model) | target | pass |",
-          "|---|---|---|---|---|---|---|---|"]
+          "| test | units scored | model (crop) | product, smoothed | product, raw | gap (smoothed − model) | "
+          "pooled κ: model → product | target | pass |",
+          "|---|---|---|---|---|---|---|---|---|"]
     L += [f"| {r.test} | {r.units:,} / {r.of:,} | {r.model:.3f} | {r.series:.3f} | {r.raw:.3f} | {r.gap:+.3f} | "
-          f"{r.target} | {'yes' if r['pass'] else '**no**'} |" for _, r in t1.iterrows()]
+          f"{r.pooled_model:.3f} → {r.pooled_series:.3f} | {r.target} | {'yes' if r['pass'] else '**no**'} |"
+          for _, r in t1.iterrows()]
+    L += ["", "The test-A target (0.675) is the S1.4 pooled κ of the ensemble; on these units the crop-scored "
+          f"model pools to {t1.pooled_model.iloc[1]:.3f}."]
     bins = [0, 4, 10, 25, 100, np.inf]
     labels = ["< 4 ha", "4–10 ha", "10–25 ha", "25–100 ha", "> 100 ha"]
     gb = u[(u.test == "B") & (u.series > 0)].assign(size=lambda d: pd.cut(d.area_ha, bins, labels=labels))
@@ -180,21 +326,48 @@ def main() -> None:
     st = pd.read_parquet(STABILITY, columns=["fp_row", "valid_years"]).drop_duplicates("fp_row").set_index("fp_row")
     vy = st.valid_years.reindex(u.fp_row).fillna(0).astype(int).to_numpy()
     rows = []
-    for test in ("A", "B"):
-        for yi, y in enumerate(YEARS):
-            ok = (u.test.to_numpy() == test) & (((vy >> (y - 2017)) & 1) == 1) & \
-                 (((vy >> (u.eval_year.to_numpy() - 2017)) & 1) == 1) & (ys[:, yi] > 0) & (u.series.to_numpy() > 0)
-            if ok.sum() < 30:
-                continue
-            k_y = cohen_kappa_score(u.y.to_numpy()[ok], ys[ok, yi])
-            k_l = cohen_kappa_score(u.y.to_numpy()[ok], u.series.to_numpy()[ok])
-            rows.append({"test": test, "year": y, "n": int(ok.sum()), "delta": k_y - k_l})
+    for maps, yy, lab in (("smoothed", ys, u.series.to_numpy()), ("raw", yr, u.raw.to_numpy())):
+        for test in ("A", "B"):
+            for yi, y in enumerate(YEARS):
+                ok = (u.test.to_numpy() == test) & (((vy >> (y - 2017)) & 1) == 1) & \
+                     (((vy >> (u.eval_year.to_numpy() - 2017)) & 1) == 1) & (yy[:, yi] > 0) & (lab > 0)
+                if ok.sum() < 30:
+                    continue
+                k_y = cohen_kappa_score(u.y.to_numpy()[ok], yy[ok, yi])
+                k_l = cohen_kappa_score(u.y.to_numpy()[ok], lab[ok])
+                rows.append({"maps": maps, "test": test, "year": y, "n": int(ok.sum()), "delta": k_y - k_l,
+                             "differ": float((yy[ok, yi] != lab[ok]).mean())})
     t2 = pd.DataFrame(rows)
     t2.to_csv(OUT / "paired.csv", index=False)
-    worst = t2.delta.min() if len(t2) else np.nan
     L += ["", "## 2. No bad year (paired, S2.1-stable units)", "",
-          f"Worst Δκ = {worst:+.3f} (target ≥ −0.03: {'pass' if worst >= -0.03 else '**fail**'}).", "",
-          t2.pivot_table(index="test", columns="year", values="delta").round(3).to_markdown() if len(t2) else "", ""]
+          "κ on the year-y map minus κ on the label-year map, on units stable in both years. The smoothed "
+          "series is the product and carries the criterion; the raw maps show what the smoothing absorbed.", ""]
+    for maps in ("smoothed", "raw"):
+        g = t2[t2["maps"] == maps]
+        if not len(g):
+            continue
+        worst = g.delta.min()
+        crit = f" (target ≥ −0.03: {'pass' if worst >= -0.03 else '**fail**'})" if maps == "smoothed" else ""
+        L += [f"**{maps}** — worst Δκ = {worst:+.3f}{crit}; units whose class differs from the label year: "
+              f"median {g.differ.median():.1%}, max {g.differ.max():.1%}.", "",
+              g.pivot_table(index="test", columns="year", values="delta").round(3).to_markdown(), ""]
+
+    # 3. seams on the real maps
+    t3 = seam_check(args.out)
+    t3.to_csv(OUT / "seams_pilot.csv", index=False)
+    sc = t3[t3.rows > 0]
+    n_ok = int((sc.tv_inside & sc.change_inside).sum()) if len(sc) else 0
+    L += ["## 3. Seams on the pilot tiles (S3.1.1, 2024 raw maps mosaicked on the western zone's grid)", "",
+          f"Boundary at or below the controls' p90 on both measures: **{n_ok} of {len(sc)} cities "
+          f"({'pass' if n_ok >= 5 else '**fail**'}; target ≥ 5)**. Ratio = boundary / control median.", "",
+          "| city | rows | probability jump (ratio) | inside | class change (ratio) | inside |", "|---|---|---|---|---|---|"]
+    for r in sc.itertuples():
+        L.append(f"| {r.city} | {r.rows} | {r.tv_boundary:.3f} ({r.tv_ratio:.2f}) | {'yes' if r.tv_inside else '**no**'} | "
+                 f"{r.change_boundary:.3f} ({r.change_ratio:.2f}) | {'yes' if r.change_inside else '**no**'} |")
+    missing = t3[t3.rows == 0].city.tolist()
+    if missing:
+        L += ["", f"Not in the pilot tiles: {', '.join(missing)}."]
+    L += [""]
 
     # 4. run health
     total = len(tiles) * len(YEARS)
@@ -235,6 +408,9 @@ def main() -> None:
               f"Flagged (> 60% of change in one year with >= 50 changed cells, or > 10% ever changing): {len(flag)}.", ""]
         if len(flag):
             L += [flag.sort_values("changed", ascending=False).head(30).to_markdown(index=False, floatfmt=".3f"), ""]
+            drift_figure(args.out, flag.sort_values("changed", ascending=False).head(12), tiles)
+            L += ["Quick look at the 12 largest: `drift_tiles.png` (first year of change per 100 m cell, "
+                  "mapped cells grey).", ""]
     (OUT / "report.md").write_text("\n".join(L))
     print("\n".join(L))
 
