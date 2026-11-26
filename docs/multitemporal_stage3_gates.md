@@ -317,3 +317,10 @@ Two scorer faults, found and fixed before this readout (the first report is kept
 
 **Decision needed (author):** accept GATE S3.3 with check 3 read as above, and launch S3.4 (v1:
 2,126 tiles × 8 years, ~10 days)?
+
+## GATE S3.3 — decided (author, 2026-11-26): "go ahead"
+
+- GATE S3.3 accepted, with check 3 read as above (blend present; the residual is the per-zone grid mosaic, a release question for S3.6).
+- **S3.4 launched on 2026-11-26:** `…/global/v1.0`, 2,126 tiles × 8 years, with the 32-component sidecar.
+  - **Workers:** three, the same as the pilot (tmux `s34_w0` cuda, `s34_w1` and `s34_w2` cpu, 32 threads each); `s34_smooth` smooths and reports once all three finish. Expected ~10 days.
+  - **Code:** the pilot ran the 07389dd/5e88979 code; v1 adds only the domain builder and the sidecar (962955e, both proven not to change the maps) and the scorer. The first v1 tile-years overlap pilot tiles and are compared with them cell by cell where both domains are interior.
