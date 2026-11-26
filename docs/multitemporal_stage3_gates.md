@@ -324,3 +324,7 @@ Two scorer faults, found and fixed before this readout (the first report is kept
 - **S3.4 launched on 2026-11-26:** `…/global/v1.0`, 2,126 tiles × 8 years, with the 32-component sidecar.
   - **Workers:** three, the same as the pilot (tmux `s34_w0` cuda, `s34_w1` and `s34_w2` cpu, 32 threads each); `s34_smooth` smooths and reports once all three finish. Expected ~10 days.
   - **Code:** the pilot ran the 07389dd/5e88979 code; v1 adds only the domain builder and the sidecar (962955e, both proven not to change the maps) and the scorer. The first v1 tile-years overlap pilot tiles and are compared with them cell by cell where both domains are interior.
+- **2026-11-26 12:00, re-sharded to four workers** (`s34_w0` cuda, `s34_w1`–`s34_w3` cpu; the waiter now expects 4). After 12 h: 294 tile-years done (3.7% of the predicted cost), 0 failed, but 2.33× the cell-count prediction (pilot 1.57×), which is ~13 days on three workers.
+  - **Cause:** the run order puts the dense evaluation areas and the largest cities first, and their cells are read whole (~17 s per cell against 2–6 s for the pilot's masked cells).
+  - **Ruled out:** per-pixel read speed (82–96 kpx/s, same as the pilot), prediction time (7 s per cell, same), and the sidecar (every zone lattice nests in the 100 m grid, so the fast path is always taken).
+  - **Why a fourth worker helps:** reading is latency-bound, the host has spare cores and memory, and the store can take another worker. No product setting changed.
