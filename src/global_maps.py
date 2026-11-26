@@ -190,7 +190,7 @@ def cmd_freeze(args) -> None:
     rec["embed_sidecar"] = ({"file": basis.name, "sha256": _sha256(basis),
                              "components": int(len(load_basis(args.out)["comps"])),
                              "explained": float(load_basis(args.out)["explained"].sum()),
-                             "output": "<tile>_<year>_emb16.tif, int8 x scale, nodata -128"}
+                             "output": f"<tile>_<year>_emb{len(load_basis(args.out)['comps'])}.tif, int8 x scale, nodata -128"}
                             if basis.exists() else None)
     rec["grid"] = {"crs": "EPSG:326zz per UTM zone (the store's zone CRS)", "cell_m": CELL_M,
                    "tile_cells": TILE_CELLS, "origin": "cell edges at multiples of 100 m"}
