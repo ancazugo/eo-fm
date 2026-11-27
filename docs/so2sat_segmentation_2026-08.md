@@ -1,3 +1,14 @@
+> **Record, not a live plan** (moved from `data/segmentation_plan.md` on 2026-11-27).
+> §1–7 are the plan as written on 2026-08-20, §8 the execution log, §9 the results for ladder
+> rows 4–5, and §10 their re-score after the TTA fix of 2026-10-06. **Quote §10, not §9.**
+> What is still open (rows 1–3, 6 and 7) is listed in [`benchmark_backlog.md`](benchmark_backlog.md),
+> and nothing here is being run. This work led to decision D1 of `PLAN-multitemporal.md`
+> (segmentation as the main pipeline); the map plan trains with `src/train_multisource_seg.py`,
+> not with the `semantic_segmentation.py` ladder described below. The `tesserav1.1_global`
+> grid extractions these runs used were deleted on 2026-10-26. That product is no longer used,
+> and its registry key is now `tesserav1.1_cambridge` (the old name below is an alias).
+> The launchers named below (`run_seg_*.sh`) are now in `scripts/segmentation/`.
+
 # So2Sat Segmentation — Experimental Plan (2017 embeddings)
 
 **Task**: 17-class LCZ *semantic segmentation* at 10 m from AlphaEarth and Tessera v1.1 2017

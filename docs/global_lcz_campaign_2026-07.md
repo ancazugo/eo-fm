@@ -403,7 +403,7 @@ A code + science audit of the whole repo. Items that bear on numbers in this rep
    adaptation removed) and sees 2x-upsampled patches. The classification maps from that
    launcher should be regenerated; `infer_roi` now reads the trained size from the
    checkpoint (or uses 32) and refuses a conflicting one.
-4. The segmentation ladder in `data/segmentation_plan.md` §9 was evaluated with a misaligned
+4. The segmentation ladder in `docs/so2sat_segmentation_2026-08.md` §9 was evaluated with a misaligned
    dihedral TTA; see that file's §10 for the re-scored values. §8d here is unaffected: its
    segmentation numbers come from `infer_roi`'s sliding window, which never used that path.
 
@@ -416,7 +416,7 @@ A code + science audit of the whole repo. Items that bear on numbers in this rep
 | Ensemble probs + all combiner results | `dl/ensemble_coopv1/ensemble_3models_{val,test}/` (+ `stacking_results*.json`) |
 | TTA outputs | `dl/tta_{adabn,tent}_val/` |
 | Pseudo-label pools | `data/pseudo_labels{,_v2,_v3,_coop,_seamless}/`, unlabeled gpkg `data/patches_reference_unlabeled.gpkg` |
-| Run scripts | `run_phase0_experiments.sh`, `run_phase1_*.sh`, `run_phase2_tta.sh`, `run_phase3_aux_fusion.sh`, `run_paper_*.sh` |
+| Run scripts | `scripts/campaign_2026-07/` (`run_phase0_experiments.sh`, `run_phase1_*.sh`, `run_phase2_tta.sh`, `run_phase3_aux_fusion.sh`) and `scripts/paper/` (`run_paper_*.sh`) |
 | Logs | `dl/_experiment_logs/` |
 | WandB | project `lcz-classification-dl`, entity `phd-thesis-team` (e.g. v1 = `k4ka3wjs`) |
 

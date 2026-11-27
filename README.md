@@ -124,9 +124,9 @@ in `infer_roi.py --model-type`.
 | `aef_mosaic` | AlphaEarth Foundations v1 annual, `tge-labs/aef-mosaic` | global EPSG:4326 Zarr on source.coop, streamed and resampled to 10 m UTM | 64 | 10 m | 2017–2025; replaces `alpha_earth_coop`. `--embedding-dir` is a local cache dir |
 | `alpha_earth_coop` | AlphaEarth COOP (**deprecated 2026-10-26**: tiles deleted) | `.tif` + `aef_index.gpkg` | 64 | 10 m | Same dequantize as `alpha_earth`; the existing `AlphaEarthCoop` extractions remain |
 | `tesserav1.1` | GeoTessera v1.1 | `.tiff` (geoinfo) + `.npy` pairs | 128 | 10 m | Auto-dequantized at extraction time |
-| `tesserav1.1_global` | GeoTessera v1.1 global | `grid_*/` npy dirs + `tiff_all` | 128 | 10 m | Covers 97.5% of So2Sat 2017 patches |
+| `tesserav1.1_cambridge` | GeoTessera v1.1 "cambridge" archive (`/tessera/v1.1`) | `grid_*/` npy dirs + `tiff_all` | 128 | 10 m | Covers 97.5% of So2Sat 2017 patches. Called `tesserav1.1_cambridge` until 2026-11-27; the old name still works as an alias. Not the complete global run: that is `tesserav1.1_dclimate`, which new work uses |
 | `tesserav2` | GeoTessera v2 (`large_student`) | `grid_*/` npy dirs (no geoinfo) | 128 | 10 m | Georeferenced from the tile name; covers 99.2% of So2Sat 2017 patches |
-| `tesserav1.1_dclimate` | GeoTessera v1.1 dClimate run | Zarr store on source.coop, streamed (geotessera 0.11) | 128 | 10 m | Complete global v1.1 run, 2017–2025; `--embedding-dir` is a local cache dir. A different run from `tesserav1.1_global` |
+| `tesserav1.1_dclimate` | GeoTessera v1.1 dClimate run | Zarr store on source.coop, streamed (geotessera 0.11) | 128 | 10 m | Complete global v1.1 run, 2017–2025; `--embedding-dir` is a local cache dir. A different run from `tesserav1.1_cambridge` |
 | `olmoearth_v1.3` | OlmoEarth v1.3 (Ai2) | Zarr store on source.coop, streamed | 128 | 10 m | 2023–2025 global; 2017–2022 partial at release (2017: 18 of 52 So2Sat cities). `--embedding-dir` is a local cache dir |
 | `olmoearth_v1.3_d64` | OlmoEarth v1.3, Matryoshka bands 0:64 | same store, first chunk half only | 64 | 10 m | Half the bytes of `olmoearth_v1.3`; never pool 64- and 128-d vectors |
 | `tessera` | GeoTessera v1.0 | `.zarr` | 128 | 10 m | Already float32 |
@@ -573,7 +573,7 @@ python src/eval_seg_on_patches.py \
     --checkpoint <run_dir>/unet_large_...-best.pt --family unet --preset large \
     --so2sat-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4 \
     --output-name GeoTessera_v1.1_global --year 2017 \
-    --embedding-name tesserav1.1_global --global-split \
+    --embedding-name tesserav1.1_cambridge --global-split \
     --output-dir data/seg_patch_eval
 ```
 
@@ -585,7 +585,7 @@ Semi-supervised pipeline that imports unlabeled patches weakly labeled by the De
 2022 global 100 m LCZ map, filters them through a trained teacher, and trains a student with
 down-weighted pseudo-labels. Delivered +3.1 kappa pts on the global split (0.619 → 0.6497 over
 two iterations); full results and lessons in `docs/global_lcz_campaign_2026-07.md`.
-End-to-end runners: `run_phase1_noisy_student.sh` (and `_iter2/_iter3/_coop_student` variants).
+End-to-end runners: `scripts/campaign_2026-07/run_phase1_noisy_student.sh` (and `_iter2/_iter3/_coop_student` variants).
 
 ### `sample_unlabeled_patches.py`
 
@@ -625,7 +625,7 @@ python src/generate_pseudo_labels.py \
     --unlabeled-gpkg data/patches_reference_unlabeled.gpkg \
     --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 \
     --output-name GeoTessera_v1.1_global --year 2017 \
-    --embedding-name tesserav1.1_global --tta --min-conf 0.7 \
+    --embedding-name tesserav1.1_cambridge --tta --min-conf 0.7 \
     --output-dir data/pseudo_labels
 ```
 
@@ -709,7 +709,7 @@ Answers "which `--aggregate` and which `--target-res`" with numbers instead of a
 python src/coarsen_bakeoff.py \
     --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_global_global-best.pt \
     --family resnet --preset small \
-    --embedding-name tesserav1.1_global --embedding-dir /tessera/v1.1 \
+    --embedding-name tesserav1.1_cambridge --embedding-dir /tessera/v1.1 \
     --year 2017 --city Nairobi \
     --cities-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4/cities \
     --target-res 320 100 --output-dir data/coarsen_bakeoff
@@ -731,7 +731,7 @@ and separability / train-test-shift / entanglement diagnostics.
 python src/embedding_projection.py \
     --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 \
     --output-name GeoTessera_v1.1_global --year 2017 \
-    --embedding-name tesserav1.1_global --global-split \
+    --embedding-name tesserav1.1_cambridge --global-split \
     --pooling gap --methods umap tsne \
     --output-dir ${DATA_DIR}/output/lcz-classification/embedding_viz
 ```
@@ -770,7 +770,7 @@ feed `ensemble_stacking.py`.
 ```bash
 python src/ensemble_eval.py \
     --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 --year 2017 --split test \
-    --model GeoTessera_v1.1_global,tesserav1.1_global,<ckpt>.pt \
+    --model GeoTessera_v1.1_global,tesserav1.1_cambridge,<ckpt>.pt \
     --model AlphaEarthCoop,alpha_earth_coop,<ckpt>.pt \
     --model EmbeddedSeamless,seamless,<ckpt>.pt \
     --tta --output-dir ${DATA_DIR}/output/lcz-classification/dl/my_ensemble
@@ -803,7 +803,7 @@ city's unlabeled patches) or `tent` (entropy minimization on BN affine params);
 `--adapt-split val` (default) adapts on val inputs and evaluates on test — fully honest.
 Emits `ensemble_eval`-format npz pairs, so `ensemble_stacking.py` runs on the output
 unchanged. `--method none` is a plain aligned-inference mode (regression checks).
-Runner: `run_phase2_tta.sh`.
+Runner: `scripts/campaign_2026-07/run_phase2_tta.sh`.
 
 **Result on this benchmark: negative** — the city shift is label-shift-shaped, and per-city BN
 statistics absorb the class mix (pooled kappa −5 pts; helps Tehran/Munich, craters
@@ -954,7 +954,7 @@ Tessera tiles) that open lazily (`src/datasets/zone_zarr.py`). A patch clip fetc
   metadata on disk; chunk reads are cached in memory per process (512 MB budget each).
 - Water is embedded (the store has no landmask), so NaN only marks real gaps, and those read
   as nodata.
-- It is a **different inference run** from `tesserav1.1_global` (`/tessera/v1.1` is the
+- It is a **different inference run** from `tesserav1.1_cambridge` (`/tessera/v1.1` is the
   "cambridge" run). Their provenance differs (`source: dclimate_zarr`), so a checkpoint
   trained on one is refused on the other.
 - `TESSERA_DCLIMATE_STORE=<url-or-path>` points the reader at another copy of the store,

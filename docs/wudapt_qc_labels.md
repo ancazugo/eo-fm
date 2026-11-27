@@ -373,7 +373,7 @@ Tessera. Check free space before extracting a large pool.
 `momepy → libpysal → numba` requires NumPy ≤ 2.4 and the environment has 2.5, so
 `lcz_labels/tests/test_blocks.py` and `lcz_wudapt/tests/test_export.py` fail at
 **collection** — which breaks the bare `pytest` command documented in
-`CLAUDE.md`. This predates and is unrelated to this work. The `lcz_wudapt` CLI
+`AGENTS.md`. This predates and is unrelated to this work. The `lcz_wudapt` CLI
 imports the superseded consensus modules lazily so a dead dependency in a
 retired code path cannot take the whole CLI down; the fix proper is to pin
 `numpy<2.5` or upgrade `numba`.

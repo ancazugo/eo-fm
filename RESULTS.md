@@ -1,13 +1,26 @@
 # RESULTS
 
-Running log of every result produced by `PLAN.md` (Phases 0–1), `PLAN-V2.md`
-(Phase 1.5), `PLAN-V3.md` (Phase 1.75 onward) and `PLAN-v3-phase2-revA.md`,
-which replaces `PLAN-V3.md`'s Phase 2 section in full. Diagnostics get a section
-per task; training runs get one table row each (phase, run name, W&B id,
-embedding, split, model, seed, OA, macro-F1, kappa, and the one factor that
-changed).
+Running log of every result. Two tracks write here:
 
-From `PLAN-V3.md` onward the scope is three families only —
+- **The benchmark track** (Phases 0–2 below): produced by `PLAN.md` (Phases 0–1),
+  `PLAN-V2.md` (Phase 1.5), `PLAN-V3.md` (Phase 1.75 onward) and
+  `PLAN-v3-phase2-revA.md`, which replaced `PLAN-V3.md`'s Phase 2 section in full.
+  Those six plan files were consolidated on 2026-11-27 into
+  `docs/benchmark_backlog.md`, which keeps their phase and task numbers; their
+  original text is in git (`git show c3213de:PLAN-V3.md`). The track is paused.
+- **The map track** (the `PLAN-multitemporal` sections at the end): summaries of
+  the gate reports in `docs/multitemporal_stage{1,2,3}_gates.md`.
+
+Diagnostics get a section per task; training runs get one table row each (phase,
+run name, W&B id, embedding, split, model, seed, OA, macro-F1, kappa, and the one
+factor that changed).
+
+**Naming.** `tesserav1.1_global` below is the `/tessera/v1.1` "cambridge" archive. Its
+registry key was renamed to `tesserav1.1_cambridge` on 2026-11-27 (commit `0c1dc3f`); the
+old name still resolves as an alias and is left as written in this log. It is not the
+complete global v1.1 run, which is `tesserav1.1_dclimate`.
+
+From `PLAN-V3.md` onward the benchmark scope is three families only —
 `tesserav1.1_global`, `alpha_earth_coop`, `seamless`. Rows above that point may
 name others; see Task 1.75.0.
 
@@ -1825,7 +1838,7 @@ recorded, so an Arm A and an Arm B checkpoint are distinguishable after the fact
 | checkpoint provenance | `min_native_frac 0.5`, `patch_manifest_sha256 ad7fdae3…` — matches Rev B's recorded hash |
 
 The `pytest` baseline moved from the 323/1 recorded at GATE 2 because the
-segmentation foundation work (`data/segmentation_plan.md` §8) added its suites in
+segmentation foundation work (`docs/so2sat_segmentation_2026-08.md` §8) added its suites in
 the interim; 432/2 of the current count predate this task.
 
 ## PLAN-multitemporal — Stage 1 gates S1.0 / S1.1 / S1.2 (2026-10-23/24)

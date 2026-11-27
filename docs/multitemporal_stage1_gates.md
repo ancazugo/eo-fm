@@ -1,5 +1,8 @@
 # PLAN-multitemporal — stage-1 gate reports (S1.0, S1.1, S1.2)
 
+> **Naming (2026-11-27).** `tesserav1.1_global` in this report is the cambridge archive, whose
+> registry key is now `tesserav1.1_cambridge` (the old name is kept as an alias).
+
 > **Revision 2026-10-26: everything moves to 2018** (user decision). The 2017 findings
 > below are kept as the record that motivated the move.
 >
