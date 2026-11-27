@@ -27,7 +27,7 @@ from datasets.so2sat import (  # noqa: E402
 )
 
 COOP = "alpha_earth_coop"
-TESSERA = "tesserav1.1_global"
+TESSERA = "tesserav1.1_cambridge"
 
 # (split, patch_id, native fraction for Tessera) — a whole tile, a mild edge
 # crop, and the 2-px-per-side truncation Rev A found near tile boundaries.

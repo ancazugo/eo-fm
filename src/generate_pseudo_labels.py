@@ -27,7 +27,7 @@ Example:
         --unlabeled-gpkg data/patches_reference_unlabeled.gpkg \\
         --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 \\
         --output-name GeoTessera_v1.1_global --year 2017 \\
-        --embedding-name tesserav1.1_global --tta \\
+        --embedding-name tesserav1.1_cambridge --tta \\
         --output-dir data/pseudo_labels
 """
 
@@ -46,7 +46,7 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from datasets.registry import EMBEDDING_REGISTRY
+from datasets.registry import EMBEDDING_REGISTRY, resolve_embedding_name
 from datasets.so2sat import PatchDataset, PatchItem, build_patch_index
 from models import build_model
 from training.evaluate import predict_probs
@@ -71,7 +71,7 @@ def main() -> None:
     parser.add_argument("--output-name", required=True,
                         help="Embedding subfolder (e.g. GeoTessera_v1.1_global).")
     parser.add_argument("--year", required=True)
-    parser.add_argument("--embedding-name", required=True, choices=sorted(EMBEDDING_REGISTRY))
+    parser.add_argument("--embedding-name", type=resolve_embedding_name, required=True, choices=sorted(EMBEDDING_REGISTRY))
     add_eval_args(parser, batch_size=512)
     # Selection thresholds
     parser.add_argument("--min-conf", type=float, default=0.70,

@@ -62,9 +62,9 @@ FAMILIES: dict[str, dict] = {
         "prefix": "patch_", "suffix": ".npy", "embedding_name": "alpha_earth_coop",
         "note": "int8 values stored as float32; dequantized at train time",
     },
-    "tesserav1.1_global": {
+    "tesserav1.1_cambridge": {
         "subdir": "GeoTessera_v1.1_global", "year": True, "kind": "npy",
-        "prefix": "patch_", "suffix": ".npy", "embedding_name": "tesserav1.1_global",
+        "prefix": "patch_", "suffix": ".npy", "embedding_name": "tesserav1.1_cambridge",
         "note": "already dequantized at extraction time",
     },
     "tesserav1.1": {
@@ -115,7 +115,7 @@ FAMILIES: dict[str, dict] = {
 }
 
 DEFAULT_FAMILIES = [
-    "alpha_earth_coop", "tesserav1.1_global", "seamless", "sentinel1", "sentinel2",
+    "alpha_earth_coop", "tesserav1.1_cambridge", "seamless", "sentinel1", "sentinel2",
 ]
 
 

@@ -1,4 +1,4 @@
-"""Task 1.5.1 — are `tesserav1.1` and `tesserav1.1_global` the same product?
+"""Task 1.5.1 — are `tesserav1.1` and `tesserav1.1_cambridge` the same product?
 
 `datasets/tiles.py` routes both through `load_and_dequantize_tessera_representation`
 on an int8 + scales pair: same version label, same decode. The 0.80 vs 1.14
@@ -296,8 +296,8 @@ def main() -> None:
                    help="One or more So2Sat splits (ids are keyed split/patch_id).")
     p.add_argument("--year", default="2017", help="Year for pair members without '@year'.")
     p.add_argument("--pairs", nargs="+",
-                   default=["tesserav1.1:tesserav1.1_global",
-                            "tesserav1.1_global:tesserav2",
+                   default=["tesserav1.1:tesserav1.1_cambridge",
+                            "tesserav1.1_cambridge:tesserav2",
                             "tesserav1.1:tesserav2"],
                    help="Colon-separated pairs of family[@year], e.g. "
                         "tesserav1.1_dclimate@2017:tesserav1.1_dclimate@2021.")

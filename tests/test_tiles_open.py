@@ -131,7 +131,7 @@ def test_distortion_grows_with_latitude():
 
 # ── tile_index_name ──────────────────────────────────────────────────────────
 #
-# build_tile_index returns the NPY *directory* for tesserav1.1_global, and
+# build_tile_index returns the NPY *directory* for tesserav1.1_cambridge, and
 # Tessera names a tile after a fractional coordinate. Path therefore reads the
 # trailing ".25" as a suffix, so `stem` truncates the latitude. All 8,108 v1.1
 # global tiles are affected. It usually still yields the right UTM zone (set by

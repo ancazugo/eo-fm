@@ -281,7 +281,7 @@ def stats_cache_path(
     Keyed on the full provenance triple (Task 1.5.3, guard 1), not just
     ``output_name``: two extractions of the same product from different tile
     sources are different feature spaces — `tesserav1.1` and
-    `tesserav1.1_global` have matched-channel correlation ≈ 0 — so sharing a
+    `tesserav1.1_cambridge` have matched-channel correlation ≈ 0 — so sharing a
     normalizer between them would z-score one product by the other's statistics
     and produce a plausible wrong number. ``output_name`` is a free-text CLI
     label and cannot be relied on to differ.

@@ -101,8 +101,10 @@ def build_mosaic(
     import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+    from datasets.registry import resolve_embedding_name  # noqa: E402
     from datasets.tiles import build_tile_index, open_tile  # noqa: E402
 
+    embedding_name = resolve_embedding_name(embedding_name)   # cache dir named by the current key
     out_dir = Path(mosaic_dir) / embedding_name
     out_dir.mkdir(parents=True, exist_ok=True)
     npy_path = out_dir / f"{aoi_name}_{year}.npy"

@@ -16,7 +16,7 @@ Example (global split, comparable to the patch_classification benchmark):
         --family unet --preset large \\
         --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 \\
         --output-name GeoTessera_v1.1_global --year 2017 \\
-        --embedding-name tesserav1.1_global --global-split \\
+        --embedding-name tesserav1.1_cambridge --global-split \\
         --output-dir data/seg_patch_eval
 """
 
@@ -33,7 +33,7 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from datasets.registry import EMBEDDING_REGISTRY
+from datasets.registry import EMBEDDING_REGISTRY, resolve_embedding_name
 from datasets.so2sat import PatchDataset, build_so2sat_items
 from models import build_model, families_for
 from training.evaluate import evaluate_classification
@@ -79,7 +79,7 @@ def main() -> None:
     parser.add_argument("--zero-aux-from", type=int, default=None,
                         help="Zero input channels >= this index before the forward "
                              "(fused-model robustness probe, e.g. 128).")
-    parser.add_argument("--embedding-name", required=True, choices=sorted(EMBEDDING_REGISTRY))
+    parser.add_argument("--embedding-name", type=resolve_embedding_name, required=True, choices=sorted(EMBEDDING_REGISTRY))
     parser.add_argument("--global-split", action="store_true",
                         help="Use the original So2Sat train/val/test split (global GPKG).")
     parser.add_argument("--global-gpkg", type=Path, default=None)

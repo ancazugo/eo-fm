@@ -17,7 +17,7 @@ Example (Tessera v1.1 global, full ~400k):
         --so2sat-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4 \\
         --global-split \\
         --output-name GeoTessera_v1.1_global --year 2017 \\
-        --embedding-name tesserav1.1_global \\
+        --embedding-name tesserav1.1_cambridge \\
         --pooling gap --methods umap tsne \\
         --output-dir /maps/acz25/phd-thesis-data/output/lcz-classification/embedding_viz
 """
@@ -53,7 +53,7 @@ _src = Path(__file__).parent
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
-from datasets.registry import EMBEDDING_REGISTRY, get_nodata_predicate
+from datasets.registry import EMBEDDING_REGISTRY, get_nodata_predicate, resolve_embedding_name
 from datasets.so2sat import build_so2sat_items
 from knn_baseline import extract_and_cache
 from utils.pooling_features import POOLING_RECIPES
@@ -355,7 +355,7 @@ def main() -> None:
                    help="Embedding subfolder name (e.g. GeoTessera_v1.1_global).")
     g.add_argument("--year", required=True)
     g.add_argument("--label-col", default="LCZ_class")
-    g.add_argument("--embedding-name", required=True, choices=sorted(EMBEDDING_REGISTRY),
+    g.add_argument("--embedding-name", type=resolve_embedding_name, required=True, choices=sorted(EMBEDDING_REGISTRY),
                    help="Embedding type — controls auto-dequantization.")
     g.add_argument("--dequantize", action="store_true",
                    help="Force dequantize (auto for alpha_earth_coop and seamless).")

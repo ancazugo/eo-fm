@@ -12,7 +12,7 @@ slightly from their original runs (which used each embedding's full test set).
 Example:
     python src/ensemble_eval.py \\
         --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 --year 2017 \\
-        --model GeoTessera_v1.1_global,tesserav1.1_global,<ckpt>.pt \\
+        --model GeoTessera_v1.1_global,tesserav1.1_cambridge,<ckpt>.pt \\
         --model AlphaEarthCoop,alpha_earth_coop,<ckpt>.pt \\
         --model EmbeddedSeamless,seamless,<ckpt>.pt \\
         --tta --output-dir ${DATA_DIR}/output/lcz-classification/dl

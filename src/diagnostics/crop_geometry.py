@@ -68,7 +68,7 @@ from diagnostics.nodata_population import (                           # noqa: E4
 )
 from utils.constants import DATA_DIR                                  # noqa: E402
 
-GEOMETRY_FAMILIES = ["tesserav1.1_global", "alpha_earth_coop"]
+GEOMETRY_FAMILIES = ["tesserav1.1_cambridge", "alpha_earth_coop"]
 
 # Both 10 m families rasterise at exactly 10 m in their tile's UTM zone, so a
 # crop of H pixels spans H * 10 m on the ground.
@@ -101,7 +101,7 @@ def tile_crs_check() -> dict:
     probes = {
         # v1.1's georeferencing lives in year-independent GeoTIFFs beside the
         # per-year arrays; coop tiles are GeoTIFFs in per-UTM-zone subdirs.
-        "tesserav1.1_global": (Path("/tessera/v1.1/global_0.1_degree_tiff_all"),
+        "tesserav1.1_cambridge": (Path("/tessera/v1.1/global_0.1_degree_tiff_all"),
                                "*.tif*"),
         "alpha_earth_coop": (DATA_DIR / "input" / "Google" / "AlphaEarth" / "coop"
                              / "2017", "*/*.tif*"),

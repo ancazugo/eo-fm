@@ -29,7 +29,7 @@ from datasets.so2sat import (  # noqa: E402
 from diagnostics.patch_manifest import build_manifest, native_frac  # noqa: E402
 
 COOP = "alpha_earth_coop"
-TESSERA = "tesserav1.1_global"
+TESSERA = "tesserav1.1_cambridge"
 SEAMLESS = "seamless"
 
 # (split, patch_id, in_manifest)

@@ -2,7 +2,7 @@
 
 The three PLAN-v3 families do not train or evaluate on the same patches. On the
 training split `alpha_earth_coop` has 352,366 (100%), `seamless` 351,719
-(99.82%) and `tesserav1.1_global` 342,944 (97.33%); Tessera also evaluates on
+(99.82%) and `tesserav1.1_cambridge` 342,944 (97.33%); Tessera also evaluates on
 330 fewer test patches. A cross-family table built on that compares numbers
 computed on different data, and no nodata threshold touches it — the patches are
 simply not there.

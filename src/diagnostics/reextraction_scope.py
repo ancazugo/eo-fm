@@ -1,6 +1,6 @@
 """Task 2.0d — what a corrected Tessera re-extraction would recover. Measure only.
 
-`tesserav1.1_global` is missing 9,422 training and 330 test patches, and 560 of
+`tesserav1.1_cambridge` is missing 9,422 training and 330 test patches, and 560 of
 the training patches it does have came back truncated. Commit a958a3f fixed the
 cause: `_fully_covered` tested a patch against the *bounding box* of each tile's
 WGS84 footprint, and a UTM rectangle's bounding box over-claims 0.15% of its area
@@ -49,7 +49,7 @@ from diagnostics.nodata_population import (                        # noqa: E402
 )
 from utils.constants import DATA_DIR                               # noqa: E402
 
-FAMILY = "tesserav1.1_global"
+FAMILY = "tesserav1.1_cambridge"
 
 # The one tile the reader skips with a warning; patches that depend on it cannot
 # be recovered by a coverage fix, so they are called out rather than counted as

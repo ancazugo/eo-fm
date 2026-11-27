@@ -64,7 +64,7 @@ _src = Path(__file__).parent
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
-from datasets.registry import EMBEDDING_REGISTRY, get_nodata_predicate  # noqa: E402
+from datasets.registry import EMBEDDING_REGISTRY, get_nodata_predicate, resolve_embedding_name  # noqa: E402
 from datasets.so2sat import build_so2sat_items  # noqa: E402
 from datasets.tiles import build_tile_index, meters_to_out_res, open_and_clip, setup_output  # noqa: E402
 from utils.runtime import resolve_dequantize  # noqa: E402
@@ -1020,7 +1020,7 @@ def main() -> None:
     f = sub.add_parser("fit", help="Fit a colour model on a stratified pixel sample.")
     f.add_argument("--so2sat-dir", required=True, type=Path)
     f.add_argument("--output-name", required=True, help="Extraction folder, e.g. GeoTessera_v2.")
-    f.add_argument("--embedding-name", required=True, choices=sorted(EMBEDDING_REGISTRY))
+    f.add_argument("--embedding-name", type=resolve_embedding_name, required=True, choices=sorted(EMBEDDING_REGISTRY))
     f.add_argument("--year", required=True)
     f.add_argument("--global-gpkg", type=Path, default=None)
     f.add_argument("--method", choices=METHODS, default="pca")
@@ -1052,7 +1052,7 @@ def main() -> None:
     a = sub.add_parser("apply", help="Colour an ROI through a fitted model.")
     a.add_argument("--model", type=Path, default=None)
     a.add_argument("--embedding-dir", required=True, type=Path)
-    a.add_argument("--embedding-name", default=None, choices=sorted(EMBEDDING_REGISTRY))
+    a.add_argument("--embedding-name", type=resolve_embedding_name, default=None, choices=sorted(EMBEDDING_REGISTRY))
     a.add_argument("--year", required=True)
     a.add_argument("--city", default=None)
     a.add_argument("--bbox", default=None, help="west,south,east,north in EPSG:4326.")
@@ -1078,7 +1078,7 @@ def main() -> None:
     i.add_argument("--output", required=True, type=Path)
     i.add_argument("--model", type=Path, default=None,
                    help="Fitted colour model; required unless --colour-mode raw.")
-    i.add_argument("--embedding-name", default=None, choices=sorted(EMBEDDING_REGISTRY),
+    i.add_argument("--embedding-name", type=resolve_embedding_name, default=None, choices=sorted(EMBEDDING_REGISTRY),
                    help="Defaults to the model's own embedding_name.")
     i.add_argument("--colour-mode", choices=["model", "raw"], default="model",
                    help="raw stretches three channels per image; not comparable "

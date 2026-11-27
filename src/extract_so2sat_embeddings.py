@@ -43,7 +43,7 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from datasets.registry import EMBEDDING_REGISTRY
+from datasets.registry import EMBEDDING_REGISTRY, resolve_embedding_name
 from datasets.tiles import (
     build_tile_index as _build_tile_index,
     crop_patch as _crop_patch,
@@ -95,7 +95,7 @@ def main() -> None:
         help="Directory containing embedding tile files (.zarr or .tif).",
     )
     parser.add_argument(
-        "--embedding-name",
+        "--embedding-name", type=resolve_embedding_name,
         required=True,
         choices=sorted(EMBEDDING_REGISTRY),
         help="Embedding type key (used to parse tile filenames).",
@@ -203,7 +203,7 @@ def main() -> None:
         # This is only a pre-sort: tasks are re-sorted by tile below, which is
         # what actually makes the per-tile LRU hit.
         if args.embedding_name in (
-            "tesserav1.1", "tesserav1.1_global", "tesserav1.1_dclimate",
+            "tesserav1.1", "tesserav1.1_cambridge", "tesserav1.1_dclimate",
             "tesserav2", "aux_struct", "olmoearth_v1.3", "olmoearth_v1.3_d64",
             "aef_mosaic",
         ):

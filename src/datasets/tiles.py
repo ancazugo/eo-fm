@@ -197,7 +197,9 @@ def build_tile_index(
     Cached: multi-city callers (e.g. generate_seg_pseudo_rasters.py) reuse the
     index instead of re-scanning the tile directory per city.
     """
-    from datasets.registry import EMBEDDING_REGISTRY
+    from datasets.registry import EMBEDDING_REGISTRY, resolve_embedding_name
+
+    embedding_name = resolve_embedding_name(embedding_name)   # old keys branch as their new one
 
     # ── coop: spatial index from aef_index.gpkg ──────────────────────────────
     if embedding_name == "alpha_earth_coop":
@@ -235,12 +237,12 @@ def build_tile_index(
         return paths, STRtree(geoms)
 
     # ── tessera v1.1 global: NPY subdirs + tiff_all for geo metadata ─────────
-    if embedding_name == "tesserav1.1_global":
+    if embedding_name == "tesserav1.1_cambridge":
         import rasterio
         import rasterio.warp
 
         if year is None:
-            raise ValueError("--year is required for tesserav1.1_global.")
+            raise ValueError("--year is required for tesserav1.1_cambridge.")
 
         tiff_dir = embedding_dir / "global_0.1_degree_tiff_all"
         npy_root = embedding_dir / "global_0.1_degree_representation" / str(year)
@@ -266,7 +268,7 @@ def build_tile_index(
                 # Exact footprint, not its bbox — see exact_footprint_4326.
                 geoms.append(exact_footprint_4326(ds.crs, box(*ds.bounds)))
             paths.append(npy_dir)
-        logger.info(f"Tile index (tesserav1.1_global): {len(paths)} tiles from {npy_root}")
+        logger.info(f"Tile index (tesserav1.1_cambridge): {len(paths)} tiles from {npy_root}")
         return paths, STRtree(geoms)
 
     # ── streamed per-UTM-zone zarr (dClimate, OlmoEarth): virtual 0.1° cells ─
@@ -460,7 +462,7 @@ def _open_tile_tessera_npy_dir(npy_dir: Path) -> xr.DataArray:
     and returns a (band, y, x) DataArray with CRS and pixel coordinates.
 
     Geo metadata comes from the sibling global_0.1_degree_tiff_all/ TIFF when
-    one exists (tesserav1.1_global's year-independent source), else from the
+    one exists (tesserav1.1_cambridge's year-independent source), else from the
     tile name via tessera_grid_geometry — which is how tesserav2 tiles, and
     the v1.1 tiles with no tiff, are georeferenced.  The two agree exactly
     (see tessera_grid_geometry).

@@ -34,7 +34,7 @@ Example (ResNet-UNet, Tessera v1.1 global, labels from raster TIF):
         --label-source tif \\
         --family resnet_unet --preset base --batch-size 8 --num-workers 4 \\
         --max-epochs 50 \\
-        --embedding-name tesserav1.1_global \\
+        --embedding-name tesserav1.1_cambridge \\
         --embedding-dir /tessera/v1.1 \\
         --output-dir /maps/acz25/phd-thesis-data/output/lcz-classification/dl
 """
@@ -66,7 +66,7 @@ from datasets.channel_stats import (
     compute_grid_channel_stats,
     grid_stats_cache_path,
 )
-from datasets.registry import get_nodata_predicate
+from datasets.registry import get_nodata_predicate, resolve_embedding_name
 from utils.city_split import SO2SAT_CULTURE_CITIES, assign_city_roles
 from datasets.registry import available_embeddings, provenance
 from models import build_model, resolve_arch
@@ -377,7 +377,7 @@ def main() -> None:
 
     # ── Inference ─────────────────────────────────────────────────────────────
     g = add_inference_args(parser)
-    g.add_argument("--embedding-name", required=True,
+    g.add_argument("--embedding-name", type=resolve_embedding_name, required=True,
                    choices=available_embeddings(),
                    help="Embedding registry key for infer_roi. Deprecated and "
                         "pending entries are excluded (PLAN-v3).")

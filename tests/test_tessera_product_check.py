@@ -12,7 +12,7 @@ from diagnostics import tessera_product_check as tpc  # noqa: E402
 
 def test_parse_key():
     assert tpc.parse_key("tesserav1.1_dclimate@2021") == ("tesserav1.1_dclimate", "2021")
-    assert tpc.parse_key("tesserav1.1_global", "2017") == ("tesserav1.1_global", "2017")
+    assert tpc.parse_key("tesserav1.1_cambridge", "2017") == ("tesserav1.1_cambridge", "2017")
 
 
 def _write(root, split, family_dir, year, pid, arr):

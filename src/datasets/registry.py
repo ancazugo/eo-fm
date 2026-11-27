@@ -11,7 +11,7 @@ differently and none of them uses NaN, so the rule cannot be global — see
 
 **Provenance** (``product``/``version``/``source``/``status``, Task 1.5.2) is
 what makes two entries comparable or not. ``in_channels`` alone does not: Task
-1.5.1 measured ``tesserav1.1`` and ``tesserav1.1_global`` to be *different
+1.5.1 measured ``tesserav1.1`` and ``tesserav1.1_cambridge`` to be *different
 feature bases* — same scene, matched-channel correlation ≈ 0, a linear 128→128
 map recovering 89% of one from the other — while both declare 128 channels, so
 ``build_model`` accepts either and nothing would flag a model or normalizer
@@ -25,8 +25,14 @@ run history but drop out of :func:`available_embeddings`. It is metadata about
 trust and scope, never about the data itself, which is why
 :func:`is_comparable` ignores it.
 
-Keys are never renamed. They appear in extraction paths on disk and in the W&B
-config of every historical run, so a rename orphans both.
+Keys are renamed only through :data:`EMBEDDING_ALIASES`. Old names appear in
+extraction paths on disk, in checkpoints and in the W&B config of every
+historical run, so the old name must keep resolving: :data:`EMBEDDING_REGISTRY`
+looks aliases up as their new key (``in``, ``[]``, ``.get``) but never lists
+them, and :func:`resolve_embedding_name` is the ``type=`` for every
+``--embedding-name`` with a fixed ``choices`` list, so the old spelling still
+parses and the run records the new one. Folder names chosen with
+``--output-name`` (``GeoTessera_v1.1_global``) are not keys and do not change.
 """
 
 import re
@@ -52,7 +58,33 @@ UNAVAILABLE_STATUSES = {"deprecated", "pending"}
 
 PROVENANCE_FIELDS = ("product", "version", "source", "status")
 
-EMBEDDING_REGISTRY: dict[str, dict] = {
+# Old key -> current key. `tesserav1.1_global` was renamed 2026-11-27: it names
+# the "cambridge" npy archive at /tessera/v1.1, not the complete global v1.1
+# run, which is `tesserav1.1_dclimate` (S1.0.4: distinct products, matched r 0.66).
+EMBEDDING_ALIASES: dict[str, str] = {
+    "tesserav1.1_global": "tesserav1.1_cambridge",
+}
+
+
+def resolve_embedding_name(name: str) -> str:
+    """The current registry key for ``name`` (an alias or already a key)."""
+    return EMBEDDING_ALIASES.get(name, name)
+
+
+class _Registry(dict):
+    """A dict that looks old (aliased) keys up as their current key but never lists them."""
+
+    def __getitem__(self, key):
+        return super().__getitem__(resolve_embedding_name(key))
+
+    def __contains__(self, key):
+        return super().__contains__(resolve_embedding_name(key))
+
+    def get(self, key, default=None):
+        return super().get(resolve_embedding_name(key), default)
+
+
+EMBEDDING_REGISTRY: dict[str, dict] = _Registry({
     "tessera": {
         "in_channels": 128,
         "resolution": 10,
@@ -60,7 +92,7 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
         "product": "tessera",
         "version": "v1",
         "source": "gee_zarr",
-        # Out of scope from PLAN-v3 onward: superseded by tesserav1.1_global.
+        # Out of scope from PLAN-v3 onward: superseded by tesserav1.1_cambridge.
         # 42 W&B runs used it (Task 1.5.4), but all of them predate the
         # open_tile ordering bug fixed in Task 1.0 (path.is_dir() tested before
         # path.suffix == ".zarr", misrouting every zarr tile to the Tessera NPY
@@ -141,7 +173,7 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
         "nodata_all_channels_eq": 0.0,
         "product": "tessera",
         "version": "v1.1",
-        # A DIFFERENT ARCHIVE from tesserav1.1_global despite the shared version
+        # A DIFFERENT ARCHIVE from tesserav1.1_cambridge despite the shared version
         # label, and a different feature basis (Task 1.5.1). 51 cities only:
         # 27,229 of the 352,366 cultural-split training patches.
         "source": "percity_geotessera",
@@ -150,10 +182,10 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
         # and it has never produced a cultural-split number (Task 1.5.4).
         "status": "deprecated",
     },
-    "tesserav1.1_global": {
+    "tesserav1.1_cambridge": {
         "in_channels": 128,
         "resolution": 10,
-        "description": "Tessera v1.1 global tiles (global_0.1_degree_representation + tiff_all), 128-band float32",
+        "description": "Tessera v1.1 \"cambridge\" npy archive at /tessera/v1.1 (global_0.1_degree_representation + tiff_all), 128-band float32; formerly tesserav1.1_global",
         "nodata_all_channels_eq": 0.0,
         "product": "tessera",
         "version": "v1.1",
@@ -175,7 +207,7 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
         "product": "tessera",
         "version": "v1.1",
         # The COMPLETE global v1.1 inference run, a different run from the
-        # "cambridge" npy archive behind tesserav1.1_global (/tessera/v1.1).
+        # "cambridge" npy archive behind tesserav1.1_cambridge (/tessera/v1.1).
         # Its own source keeps the two non-comparable, so a checkpoint from one
         # is refused on the other despite the shared version and channel count.
         "source": "dclimate_zarr",
@@ -193,13 +225,13 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
         # "extraction is still in progress (37% So2Sat coverage)" -- is resolved.
         # After the 2026-09-06 tile top-up the 2017 extraction holds 397,415
         # patches (349,114/24,114/24,187), i.e. 99.2% of So2Sat and slightly
-        # AHEAD of tesserav1.1_global's 390,680. Caveat for cross-embedding work:
+        # AHEAD of tesserav1.1_cambridge's 390,680. Caveat for cross-embedding work:
         # v2 is missing 2,679 of patch_manifest_v1's 389,484 patches (0.69%), so
         # a manifest-filtered v2 row is not on a byte-identical population to a
         # coop or v1.1 row -- rebuild the manifest with a v2 column if that
         # matters for a given comparison.
         # "supported", not "canonical": Phase 2 still makes every cross-family
-        # claim against exactly one Tessera entry (tesserav1.1_global), so v2 is
+        # claim against exactly one Tessera entry (tesserav1.1_cambridge), so v2 is
         # offered by the CLIs without becoming a second canonical baseline.
         "status": "supported",
     },
@@ -271,7 +303,7 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
         "zarr_filename_crs": "EPSG:4326",
         "zarr_filename_is_center": False,
     },
-}
+})
 
 
 def get_nodata_predicate(name: str):
@@ -291,7 +323,7 @@ def get_nodata_predicate(name: str):
       per-channel test would be wrong; and these are not NaN, so ``nan_to_num``
       never caught them. Under the (correct) dequantization each becomes a
       vector of L2 norm 8.06 instead of 1.0.
-    * ``tesserav1.1`` / ``tesserav1.1_global`` / ``tesserav2`` — invalid where
+    * ``tesserav1.1`` / ``tesserav1.1_cambridge`` / ``tesserav2`` — invalid where
       all 128 channels are exactly 0 (0.05-0.15% of pixels).
       ``tesserav1.1_dclimate`` and ``olmoearth_v1.3``/``_d64`` share the rule:
       they read NaN for gaps (caught by the NaN test below) except where a
@@ -338,7 +370,7 @@ def provenance(name: str | list[str] | tuple[str, ...]) -> dict:
     with ``version: None`` rendered as the string ``"none"`` — these values are
     written into checkpoints and compared as strings.
     """
-    names = [name] if isinstance(name, str) else list(name)
+    names = [resolve_embedding_name(n) for n in ([name] if isinstance(name, str) else name)]
     for n in names:
         if n not in EMBEDDING_REGISTRY:
             raise ValueError(
@@ -356,7 +388,7 @@ def available_embeddings() -> list[str]:
     """Registry keys the training and inference CLIs offer, sorted.
 
     Excludes ``deprecated`` and ``pending`` entries. PLAN-v3 restricts every
-    remaining experiment to ``tesserav1.1_global``, ``alpha_earth_coop`` (now
+    remaining experiment to ``tesserav1.1_cambridge``, ``alpha_earth_coop`` (now
     ``aef_mosaic``) and
     ``seamless``, and a scope restriction that only lives in a document is one
     stale shell script away from producing an out-of-scope number that looks
@@ -388,7 +420,7 @@ def check_checkpoint_provenance(ckpt: dict, embedding_name) -> None:
     """Refuse a checkpoint built on a different product than the one requested.
 
     This is the failure mode that produces a plausible wrong number instead of
-    an error: ``tesserav1.1`` and ``tesserav1.1_global`` both declare 128
+    an error: ``tesserav1.1`` and ``tesserav1.1_cambridge`` both declare 128
     channels, so a checkpoint from one loads cleanly against the other and
     predicts confident nonsense (Task 1.5.1 — matched-channel correlation ≈ 0).
 

@@ -79,7 +79,7 @@ _src = Path(__file__).parent
 if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
-from datasets.registry import available_embeddings, get_nodata_predicate
+from datasets.registry import available_embeddings, get_nodata_predicate, resolve_embedding_name
 from datasets.so2sat import build_so2sat_items
 from utils.constants import lcz_dict
 from utils.pooling_features import (
@@ -519,7 +519,7 @@ def main() -> None:
                    help="Embedding subfolder name (e.g. AlphaEarth, GeoTessera).")
     g.add_argument("--year", required=True, help="Year subfolder (e.g. 2017).")
     g.add_argument("--label-col", default="LCZ_class")
-    g.add_argument("--embedding-name", required=True,
+    g.add_argument("--embedding-name", type=resolve_embedding_name, required=True,
                    choices=available_embeddings(),
                    help="Embedding type — controls auto-dequantization. "
                         "Deprecated and pending entries are excluded (PLAN-v3).")

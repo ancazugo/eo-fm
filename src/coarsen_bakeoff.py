@@ -26,7 +26,7 @@ Two things the numbers do NOT say:
     python src/coarsen_bakeoff.py \\
         --checkpoint <run_dir>/resnet_small_..._global-best.pt \\
         --family resnet --preset small \\
-        --embedding-name tesserav1.1_global --embedding-dir /tessera/v1.1 \\
+        --embedding-name tesserav1.1_cambridge --embedding-dir /tessera/v1.1 \\
         --year 2017 --city Nairobi \\
         --cities-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4/cities \\
         --target-res 320 100 --output-dir data/coarsen_bakeoff
@@ -56,7 +56,7 @@ from utils.lcz_smoothing import repair_seams
 
 
 def _parse_args() -> argparse.Namespace:
-    from datasets.registry import available_embeddings
+    from datasets.registry import available_embeddings, resolve_embedding_name
     from models import MODEL_REGISTRY
 
     p = argparse.ArgumentParser(
@@ -71,7 +71,7 @@ def _parse_args() -> argparse.Namespace:
                    choices=["nano", "small", "base", "medium", "large"])
     p.add_argument("--arch", default=None)
     p.add_argument("--num-classes", type=int, default=17)
-    p.add_argument("--embedding-name", required=True, choices=available_embeddings())
+    p.add_argument("--embedding-name", type=resolve_embedding_name, required=True, choices=available_embeddings())
     p.add_argument("--embedding-dir", required=True, type=Path)
     p.add_argument("--year", default=None)
     p.add_argument("--city", required=True, help="City directory name under --cities-dir.")

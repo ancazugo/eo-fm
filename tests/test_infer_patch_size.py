@@ -48,12 +48,12 @@ def test_default_patch_size_reads_the_checkpoint(tmp_path):
 
 def test_a_conflicting_patch_size_is_refused(tmp_path):
     with pytest.raises(SystemExit, match="trained at patch size 32"):
-        load_model_and_normalize(_ckpt(tmp_path, 32), "mobilenet", "tesserav1.1_global",
+        load_model_and_normalize(_ckpt(tmp_path, 32), "mobilenet", "tesserav1.1_cambridge",
                                  torch.device("cpu"), preset="nano", patch_size=64)
 
 
 def test_the_matching_patch_size_loads(tmp_path):
     model, norm = load_model_and_normalize(
-        _ckpt(tmp_path, 32), "mobilenet", "tesserav1.1_global",
+        _ckpt(tmp_path, 32), "mobilenet", "tesserav1.1_cambridge",
         torch.device("cpu"), preset="nano", patch_size=32)
     assert norm is None and model(torch.zeros(1, 128, 32, 32)).shape == (1, 17)

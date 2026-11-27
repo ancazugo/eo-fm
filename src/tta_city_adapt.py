@@ -19,7 +19,7 @@ the standard transductive variant — flag it when reporting.
 Example:
     python src/tta_city_adapt.py \\
         --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 --year 2017 \\
-        --model GeoTessera_v1.1_global,tesserav1.1_global,<ckpt>.pt \\
+        --model GeoTessera_v1.1_global,tesserav1.1_cambridge,<ckpt>.pt \\
         --method adabn --tta --output-dir ${DL}/tta_adabn_val
 """
 

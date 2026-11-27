@@ -22,7 +22,7 @@ Example:
     python src/generate_seg_pseudo_rasters.py \\
         --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_global_global-best.pt \\
         --cities-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4/cities --cities Nairobi \\
-        --embedding-name tesserav1.1_global \\
+        --embedding-name tesserav1.1_cambridge \\
         --embedding-dir /tessera/v1.1 --year 2017 \\
         --output-dir data/pseudo_seg_rasters
 """
@@ -40,7 +40,7 @@ from loguru import logger
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from datasets.registry import EMBEDDING_REGISTRY
+from datasets.registry import EMBEDDING_REGISTRY, resolve_embedding_name
 from infer_roi import infer_roi, load_model_and_normalize
 from utils.runtime import resolve_dequantize, resolve_device
 
@@ -61,7 +61,7 @@ def _parse_args() -> argparse.Namespace:
                         help="Root directory with one subfolder per city "
                              "({city}_grid.gpkg + patches_reference_{city}_split.gpkg).")
     parser.add_argument("--cities", nargs="+", required=True)
-    parser.add_argument("--embedding-name", required=True, choices=sorted(EMBEDDING_REGISTRY))
+    parser.add_argument("--embedding-name", type=resolve_embedding_name, required=True, choices=sorted(EMBEDDING_REGISTRY))
     parser.add_argument("--embedding-dir", required=True, type=Path)
     parser.add_argument("--year", required=True)
     parser.add_argument("--label-col", default="LCZ_class")

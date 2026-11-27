@@ -36,7 +36,7 @@ Example (single city, Tessera v1.1 global):
         --output-name GeoTessera_v1.1_global --year 2017 \\
         --preset small --patch-size 32 \\
         --batch-size 64 --num-workers 4 --max-epochs 50 \\
-        --embedding-name tesserav1.1_global \\
+        --embedding-name tesserav1.1_cambridge \\
         --embedding-dir /tessera/v1.1 \\
         --output-dir /maps/acz25/phd-thesis-data/output/lcz-classification/dl
 
@@ -70,7 +70,7 @@ if str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
 
 from datasets.channel_stats import compute_channel_stats, stats_cache_path
-from datasets.registry import available_embeddings, get_nodata_predicate, provenance
+from datasets.registry import available_embeddings, get_nodata_predicate, provenance, resolve_embedding_name
 from datasets.so2sat import PatchDataModule, build_so2sat_items, manifest_sha256
 from models import build_model, resolve_arch
 from training import (
@@ -269,7 +269,7 @@ def main() -> None:
                         "generation. In per-city mode --cities selects the "
                         "TRAINING cities, so without this flag it is impossible "
                         "to train on all 51 cities and not also rasterise all 51.")
-    g.add_argument("--embedding-name", required=True, nargs="+",
+    g.add_argument("--embedding-name", type=resolve_embedding_name, required=True, nargs="+",
                    choices=available_embeddings(),
                    help="Embedding registry key(s), one per --output-name. "
                         "Also used for infer_roi (single-embedding runs only). "

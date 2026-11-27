@@ -85,7 +85,7 @@ from utils.runtime import resolve_dequantize                      # noqa: E402
 # PLAN-v3 scope. Deliberately spelled out rather than taken from
 # available_embeddings(): osm_evidence and aux_struct are available but are not
 # per-patch npy families and have no place in this audit.
-SCAN_FAMILIES = ["alpha_earth_coop", "tesserav1.1_global", "seamless"]
+SCAN_FAMILIES = ["alpha_earth_coop", "tesserav1.1_cambridge", "seamless"]
 
 SPLITS = ["training", "validation", "testing"]
 
@@ -497,7 +497,7 @@ def markdown_report(payload: dict) -> str:
 
 FAMILY_PREFIX = {
     "alpha_earth_coop": "coop",
-    "tesserav1.1_global": "tessera",
+    "tesserav1.1_cambridge": "tessera",
     "seamless": "seamless",
 }
 

@@ -25,7 +25,7 @@ from datasets.so2sat import (  # noqa: E402
 )
 
 COOP = "alpha_earth_coop"
-TESSERA = "tesserav1.1_global"
+TESSERA = "tesserav1.1_cambridge"
 
 # (split, patch_id, invalid fraction) — one clean, one marginal, one mostly gone.
 FIXTURE = [

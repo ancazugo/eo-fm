@@ -26,7 +26,7 @@ def _ckpt(**meta):
 
 
 def test_a_pre_2026_08_checkpoint_gets_the_raw_pipeline():
-    assert eval_dataset_kwargs(_ckpt(), "tesserav1.1_global") == {}
+    assert eval_dataset_kwargs(_ckpt(), "tesserav1.1_cambridge") == {}
     assert eval_dataset_kwargs({"fc.weight": torch.zeros(1)}, "seamless") == {}  # bare state dict
 
 
@@ -49,10 +49,10 @@ def test_a_segmentation_checkpoint_masks_only_when_it_says_so():
 
 
 def test_fused_sources_get_one_predicate_each():
-    kw = eval_dataset_kwargs(_ckpt(nodata_mode="mask"), ["tesserav1.1_global", "aux_struct"])
+    kw = eval_dataset_kwargs(_ckpt(nodata_mode="mask"), ["tesserav1.1_cambridge", "aux_struct"])
     assert isinstance(kw["nodata_predicate"], list) and len(kw["nodata_predicate"]) == 2
 
 
 def test_a_checkpoint_from_another_product_is_refused():
     with pytest.raises(ValueError, match="provenance"):
-        eval_dataset_kwargs(_ckpt(**provenance("tesserav1.1")), "tesserav1.1_global")
+        eval_dataset_kwargs(_ckpt(**provenance("tesserav1.1")), "tesserav1.1_cambridge")

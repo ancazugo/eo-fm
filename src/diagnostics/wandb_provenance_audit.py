@@ -1,6 +1,6 @@
 """Task 1.5.4 — label every historical W&B run with the product it actually used.
 
-Task 1.5.1 established that `tesserav1.1` and `tesserav1.1_global` are different
+Task 1.5.1 established that `tesserav1.1` and `tesserav1.1_cambridge` are different
 feature bases, not two samples of one product. Every Tessera number recorded so
 far therefore names a family it cannot distinguish, and `RESULTS.md` has no
 column that resolves it. This script goes back through the W&B project and
@@ -57,7 +57,7 @@ LEGACY_OUTPUT_NAMES: dict[str, str] = {
     # label: these are per-city grid-split runs, and the global 0.1-degree
     # extraction did not exist yet.
     "GeoTesserav1.1": "tesserav1.1",
-    "GeoTessera_v1.1_global": "tesserav1.1_global",
+    "GeoTessera_v1.1_global": "tesserav1.1_cambridge",
     "GeoTessera_v1.1_dClimate": "tesserav1.1_dclimate",
     "GeoTessera_v2": "tesserav2",
     "OlmoEarth_v1.3": "olmoearth_v1.3",

@@ -59,7 +59,7 @@ from diagnostics.patch_manifest import (                           # noqa: E402
 )
 from utils.constants import DATA_DIR                               # noqa: E402
 
-FAMILY = "tesserav1.1_global"
+FAMILY = "tesserav1.1_cambridge"
 
 
 def tile_zone_codes(tile_paths: list[Path]) -> np.ndarray:

@@ -106,7 +106,7 @@ def test_registry_entry():
 
 def test_not_comparable_to_global_archive():
     # Same product/version/channels, different inference run.
-    assert not is_comparable("tesserav1.1_dclimate", "tesserav1.1_global")
+    assert not is_comparable("tesserav1.1_dclimate", "tesserav1.1_cambridge")
     assert is_comparable("tesserav1.1_dclimate", "tesserav1.1_dclimate")
 
 

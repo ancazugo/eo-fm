@@ -35,7 +35,7 @@ from shapely.geometry import box
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from datasets.registry import EMBEDDING_REGISTRY
+from datasets.registry import EMBEDDING_REGISTRY, resolve_embedding_name
 from datasets.tiles import build_tile_index
 
 CITY_BOUNDS = Path(__file__).resolve().parent.parent / "data" / "so2sat_guppd_bounds.csv"
@@ -91,7 +91,7 @@ def main() -> None:
     parser.add_argument("--patches-file", type=Path, default=None,
                         help="Patch GeoPackage (default: patches_reference_rxr.gpkg).")
     parser.add_argument("--embedding-dir", required=True, type=Path)
-    parser.add_argument("--embedding-name", required=True, choices=sorted(EMBEDDING_REGISTRY))
+    parser.add_argument("--embedding-name", type=resolve_embedding_name, required=True, choices=sorted(EMBEDDING_REGISTRY))
     parser.add_argument("--year", default=None, help="Tile year (required by some embeddings).")
     parser.add_argument("--out", type=Path, default=None,
                         help="Write the per-city table to this CSV.")

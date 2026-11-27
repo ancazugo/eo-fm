@@ -137,7 +137,7 @@ def parse_model_spec(spec: str) -> dict:
             "OUTPUT_NAME,EMBEDDING_NAME,CHECKPOINT[,FAMILY,PRESET]"
         )
     # A fused model joins several sources with '+', e.g.
-    # "GeoTessera_v1.1_global+AuxStruct,tesserav1.1_global+aux_struct,<ckpt>".
+    # "GeoTessera_v1.1_global+AuxStruct,tesserav1.1_cambridge+aux_struct,<ckpt>".
     output_names = parts[0].split("+")
     embedding_names = parts[1].split("+")
     if len(output_names) != len(embedding_names):

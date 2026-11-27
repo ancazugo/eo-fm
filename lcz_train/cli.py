@@ -109,7 +109,7 @@ def mosaic(
     aoi: list[str] = typer.Option(..., "--aoi", help="AOI name (repeatable)"),
     year: int = typer.Option(..., "--year"),
     config: str = typer.Option(..., "--config", help="lcz_labels YAML config"),
-    embedding: str = typer.Option("tesserav1.1_global", "--embedding"),
+    embedding: str = typer.Option("tesserav1.1_cambridge", "--embedding"),
     embedding_dir: str = typer.Option(..., "--embedding-dir"),
     mosaic_dir: str = typer.Option(..., "--mosaic-dir"),
     force: bool = typer.Option(False, "--force"),

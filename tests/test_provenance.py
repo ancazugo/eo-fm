@@ -4,7 +4,7 @@ Offline: the registry is a literal and the guards are pure functions, so none of
 this needs the data mounts.
 
 What these are defending against, concretely: `tesserav1.1` and
-`tesserav1.1_global` are different feature bases of the same scene (Task 1.5.1),
+`tesserav1.1_cambridge` are different feature bases of the same scene (Task 1.5.1),
 yet both declare `in_channels: 128`. A checkpoint from one loads cleanly against
 the other and a normalizer fitted on one applies silently to the other. Nothing
 about the shapes catches it, so the provenance triple has to.
@@ -34,7 +34,7 @@ from datasets.registry import (  # noqa: E402
 )
 
 TESSERA_V11 = "tesserav1.1"
-TESSERA_GLOBAL = "tesserav1.1_global"
+TESSERA_GLOBAL = "tesserav1.1_cambridge"
 
 # PLAN-v3's scope restriction, as data: the only three families any experiment
 # from Phase 2 onward may use. AlphaEarth moved from alpha_earth_coop to
@@ -123,7 +123,7 @@ def test_the_out_of_scope_families_are_marked_unavailable():
 def test_tesserav2_is_supported_but_not_canonical():
     """Was "pending" while extraction ran. The 2017 So2Sat extraction completed
     2026-09-07 (397,415 patches, 99.2%), so the CLIs offer v2 — but the single
-    canonical Tessera entry stays tesserav1.1_global, which is what every
+    canonical Tessera entry stays tesserav1.1_cambridge, which is what every
     Phase 2 cross-family claim is measured against."""
     assert EMBEDDING_REGISTRY["tesserav2"]["status"] == "supported"
     assert EMBEDDING_REGISTRY["tesserav2"]["status"] not in UNAVAILABLE_STATUSES

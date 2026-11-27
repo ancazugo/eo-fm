@@ -66,11 +66,11 @@ from utils.runtime import resolve_dequantize               # noqa: E402
 # is the variable that actually explains the 28%-vs-<1% gap, so it has to be
 # computed from exactly this set.
 PAIRED_FAMILIES = [
-    "alpha_earth_coop", "tesserav1.1_global", "seamless", "sentinel1", "sentinel2",
+    "alpha_earth_coop", "tesserav1.1_cambridge", "seamless", "sentinel1", "sentinel2",
 ]
 
 AUDIT_FAMILIES = [
-    "alpha_earth_coop", "tesserav1.1_global", "tesserav1.1", "tesserav2",
+    "alpha_earth_coop", "tesserav1.1_cambridge", "tesserav1.1", "tesserav2",
     "seamless", "sentinel1", "sentinel2",
 ]
 

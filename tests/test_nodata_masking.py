@@ -36,7 +36,7 @@ def test_alphaearth_predicate_needs_all_channels():
 
 def test_tessera_predicate_ignores_per_channel_quantization_zeros():
     """Tessera has ~0.9% per-channel zeros; only all-zero pixels are nodata."""
-    pred = get_nodata_predicate("tesserav1.1_global")
+    pred = get_nodata_predicate("tesserav1.1_cambridge")
     arr = np.ones((128, 4, 4), dtype=np.float32)
     arr[:, 0, 0] = 0.0             # all-channel zero — nodata
     arr[3, 3, 3] = 0.0             # quantization zero — data

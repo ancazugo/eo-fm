@@ -43,7 +43,7 @@ import geopandas as gpd
 from loguru import logger
 from tqdm import tqdm
 
-from datasets.registry import EMBEDDING_REGISTRY
+from datasets.registry import EMBEDDING_REGISTRY, resolve_embedding_name
 from datasets.tiles import (
     build_tile_index as _build_tile_index,
     crop_patch as _crop_patch,
@@ -168,7 +168,7 @@ def main() -> None:
         help="Directory containing embedding tile files (.zarr or .tif).",
     )
     parser.add_argument(
-        "--embedding-name",
+        "--embedding-name", type=resolve_embedding_name,
         required=True,
         choices=sorted(EMBEDDING_REGISTRY),
         help="Embedding type key used to parse tile filenames.",

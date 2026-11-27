@@ -75,7 +75,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from loguru import logger
 
-from datasets.registry import EMBEDDING_REGISTRY, get_nodata_predicate
+from datasets.registry import EMBEDDING_REGISTRY, get_nodata_predicate, resolve_embedding_name
 from datasets.tiles import build_coop_valid_bbox_map, build_tile_index, open_tile
 from datasets.zone_zarr import cell_core_mask, is_cell_path
 from utils.lcz_smoothing import (
@@ -1384,7 +1384,7 @@ def _parse_args() -> argparse.Namespace:
                         "patch_classification.py carry their stats in the checkpoint.")
     p.add_argument("--num-classes", type=int, default=17,
                    help="Number of LCZ classes (must match training).")
-    p.add_argument("--embedding-name", required=True,
+    p.add_argument("--embedding-name", type=resolve_embedding_name, required=True,
                    choices=available_embeddings(),
                    help="Embedding type key. Deprecated and pending entries are "
                         "excluded (PLAN-v3).")

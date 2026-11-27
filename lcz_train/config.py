@@ -18,7 +18,7 @@ class TrainConfig(BaseModel):
     """Single-experiment configuration consumed by :mod:`lcz_train.train`."""
 
     exp_id: str = "A1"
-    embedding: str = "tesserav1.1_global"
+    embedding: str = "tesserav1.1_cambridge"
     years: list[int] = Field(default_factory=lambda: [2025])
     pixel_res_m: float = 10.0
 

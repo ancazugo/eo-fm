@@ -749,7 +749,7 @@ def filter_by_manifest(
     """Restrict *items* to the Task 2.0 common manifest.
 
     The three in-scope families do not hold the same patches — on the training
-    split `tesserav1.1_global` is missing 9,422 that the other two have, and it
+    split `tesserav1.1_cambridge` is missing 9,422 that the other two have, and it
     evaluates on 330 fewer test patches — so a cross-family table built on each
     family's own coverage compares numbers computed on different data. The
     manifest is the intersection that removes that confound.
