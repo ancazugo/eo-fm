@@ -12,9 +12,9 @@
 
 - [x] **A1. Archive audit report and remediation plan in `docs/`**
   - Saved `docs/audit_2026-11-27.md` and `docs/audit_remediation_plan_2026-11-27.md`, and recorded them in `CHANGELOG.md` and `STATUS.md`.
-- [ ] **A2. Back up branch `multitemporal/stage1` to `origin`**
-  - Push `multitemporal/stage1` (`git push -u origin multitemporal/stage1`) so all 58+ Stage 1–3 commits are mirrored off the full `/home` partition (`202G / 212G`, `1.9 GB` free).
-  - Do not disturb already-staged user edits in `.gitignore` and `pyproject.toml` or unstaged edits in `AGENTS.md` / `R/`.
+- [x] **A2. Back up branch `multitemporal/stage1` to `origin`**
+  - Pushed `multitemporal/stage1` (`a972b80`) to `origin/multitemporal/stage1` (`git push -u origin multitemporal/stage1`), mirroring all Stage 1–3 commits and the audit docs off the full `/home` partition (`202G / 212G`, `1.9 GB` free).
+  - Left pre-existing staged edits (`.gitignore`, `pyproject.toml`) and unstaged user files (`AGENTS.md`, `R/`, etc.) untouched.
 - [x] **A3. Audit `/home` disk consumption & S3.4 live process health**
   - Verified `/home/acz25` uses only `~12 GB` total (`4.0G repos`, `3.2G .vscode-server`, `2.0G .claude`, `1.1G .local`, `493M .gemini`); the remaining `~190 GB` belongs to other users on the shared `/home` volume. Coordinate with host admin to free `/home`, and keep all large files strictly under `${DATA_DIR}`.
   - Verified all four S3.4 workers (`s34_w0` CUDA, `s34_w1`–`s34_w3` CPU) and `s34_smooth` are alive and progressing cleanly (`1,643 / 17,008` tile-years done, `0` failed at `2026-11-27 16:31 UTC`).
