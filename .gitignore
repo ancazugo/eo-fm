@@ -43,6 +43,7 @@ paper/*.log
 paper/*.out
 paper/*.pdf
 paper/build.log
-# M4 pilot run artifacts (regenerable; run_pilot_m4.py itself is tracked)
-run_pilot_m4.log
-run_pilot_m4.out
+# M4 pilot run artifacts (regenerable) now land in logs/lcz_labels_pilot/, which
+# the logs/ rule above already ignores; scripts/lcz_labels/run_pilot_m4.py is tracked.
+# Launchers live in scripts/<group>/. `*.sh` above still ignores new ones: add the
+# ones worth keeping with `git add -f`.
