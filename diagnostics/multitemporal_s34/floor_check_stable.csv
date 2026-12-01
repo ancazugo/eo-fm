@@ -1,0 +1,37 @@
+variant,candidate,null,units,false_change
+A,current,"map cells, v2 (uint8)",365,0.0
+A,current,"map cells, v1-only (uint8)",484,0.0006026170798898071
+A,current,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.0036991368680641184
+A,bar 1,"map cells, v2 (uint8)",365,0.0006849315068493151
+A,bar 1,"map cells, v1-only (uint8)",484,0.03710399449035813
+A,bar 1,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.007398273736128237
+A,bar 2,"map cells, v2 (uint8)",365,0.0
+A,bar 2,"map cells, v1-only (uint8)",484,0.0012052341597796144
+A,bar 2,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.002466091245376079
+A,bar 3,"map cells, v2 (uint8)",365,0.0
+A,bar 3,"map cells, v1-only (uint8)",484,0.0
+A,bar 3,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.0
+B,current,"map cells, v2 (uint8)",365,0.0
+B,current,"map cells, v1-only (uint8)",484,0.0006026170798898071
+B,current,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.0036991368680641184
+B,bar 1,"map cells, v2 (uint8)",365,0.0006849315068493151
+B,bar 1,"map cells, v1-only (uint8)",484,0.03710399449035813
+B,bar 1,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.007398273736128237
+B,bar 2,"map cells, v2 (uint8)",365,0.0
+B,bar 2,"map cells, v1-only (uint8)",484,0.0012052341597796144
+B,bar 2,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.002466091245376079
+B,bar 3,"map cells, v2 (uint8)",365,0.0
+B,bar 3,"map cells, v1-only (uint8)",484,0.0
+B,bar 3,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.0
+C,current,"map cells, v2 (uint8)",365,0.0
+C,current,"map cells, v1-only (uint8)",484,0.0006026170798898071
+C,current,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.0036991368680641184
+C,bar 1,"map cells, v2 (uint8)",365,0.0006849315068493151
+C,bar 1,"map cells, v1-only (uint8)",484,0.03710399449035813
+C,bar 1,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.007398273736128237
+C,bar 2,"map cells, v2 (uint8)",365,0.0
+C,bar 2,"map cells, v1-only (uint8)",484,0.0012052341597796144
+C,bar 2,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.002466091245376079
+C,bar 3,"map cells, v2 (uint8)",365,0.0
+C,bar 3,"map cells, v1-only (uint8)",484,0.0
+C,bar 3,series v2 + verified unchanged (averaged; GATE S2.5 figure),799,0.0
