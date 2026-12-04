@@ -95,3 +95,35 @@ def test_qa_layer_counts_observed_years(two_tiles):
     assert n_valid[0, 0] == 7 and n_valid[20, 20] == 8
     assert bits[0, 0] == 0xFF & ~(1 << 2) and bits[20, 20] == 0xFF
     assert (lcz[:, 0, 0] == 14).all()                                  # the gap year is filled (LCZ D)
+
+
+# ── shared work queue (--claim-dir) ─────────────────────────────────────────
+
+def _claim_all(args):
+    d, items = args
+    return [(t, y) for t, y in items if gm.claim(Path(d), t, y)]
+
+
+def test_claim_is_exclusive_across_racing_processes(tmp_path):
+    from concurrent.futures import ProcessPoolExecutor
+
+    items = [(f"z30_+{i:04d}_+0100", y) for i in range(60) for y in (2018, 2025)]
+    with ProcessPoolExecutor(6) as ex:
+        got = list(ex.map(_claim_all, [(str(tmp_path), items)] * 6))
+    taken = [x for g in got for x in g]
+    assert sorted(taken) == sorted(items)                  # every tile-year once, none twice
+    assert not gm.claim(tmp_path, *items[0])               # and a claim stays taken
+
+
+def test_read_manifest_merges_worker_files_and_done_wins(tmp_path):
+    import json
+
+    def write(name, recs):
+        (tmp_path / name).write_text("".join(json.dumps(r) + "\n" for r in recs))
+
+    write("manifest.shard1of4.jsonl", [{"tile": "a", "year": 2018, "status": "failed"},
+                                       {"tile": "b", "year": 2018, "status": "done"}])
+    write("manifest.q-gpu.jsonl", [{"tile": "a", "year": 2018, "status": "done"}])
+    write("manifest.jsonl", [{"tile": "c", "year": 2019, "status": "failed"}])
+    m = gm.read_manifest(tmp_path).set_index(["tile", "year"]).status
+    assert m.to_dict() == {("a", 2018): "done", ("b", 2018): "done", ("c", 2019): "failed"}

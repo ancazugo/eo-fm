@@ -27,6 +27,8 @@ import argparse
 import hashlib
 import json
 import math
+import os
+import socket
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -431,7 +433,7 @@ def run_order(tiles) -> list[str]:
 def read_manifest(out: Path) -> pd.DataFrame:
     """Latest record per (tile, year) from the append-only ``manifest.jsonl``."""
     empty = pd.DataFrame(columns=["tile", "year", "status"])
-    files = [f for f in [out / "manifest.jsonl", *sorted(out.glob("manifest.shard*.jsonl"))]
+    files = [f for f in [out / "manifest.jsonl", *sorted(out.glob("manifest.*.jsonl"))]
              if f.exists() and f.stat().st_size > 0]
     if not files:
         return empty
@@ -508,6 +510,22 @@ def run_tile_year(model, device, t, year: int, out: Path, fine: bool, mask: bool
             "probs_sha256": sha}
 
 
+def claim(claim_dir: Path, tile: str, year: int) -> bool:
+    """Take one tile-year for this worker (atomic create); False if another worker has it.
+
+    Workers sharing a claim directory walk the same run order and each runs what it claims
+    first, so they stay balanced to the end. A claim outlives a crash: run once more without
+    ``--claim-dir`` (or with a fresh one) to pick up anything claimed but not done.
+    """
+    try:
+        fd = os.open(claim_dir / f"{tile}_{year}", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        return False
+    os.write(fd, f"{socket.gethostname()} {os.getpid()}\n".encode())
+    os.close(fd)
+    return True
+
+
 def cmd_run(args) -> None:
     import time
 
@@ -537,8 +555,16 @@ def cmd_run(args) -> None:
     model, _ = load_seed_runs(SEEDS, "tesserav1.1_dclimate", device, T)
     basis = load_basis(args.out)                 # the embedding sidecar is written when a basis is there
     logger.info(f"embedding sidecar: {len(basis['comps'])} components" if basis else "no embedding sidecar")
-    log = open(args.out / ("manifest.jsonl" if shard_n == 1 else f"manifest.shard{shard_i}of{shard_n}.jsonl"), "a")
+    if args.worker:
+        name = f"manifest.{args.worker}.jsonl"
+    else:
+        name = "manifest.jsonl" if shard_n == 1 else f"manifest.shard{shard_i}of{shard_n}.jsonl"
+    log = open(args.out / name, "a")
+    if args.claim_dir:
+        args.claim_dir.mkdir(parents=True, exist_ok=True)
     for k, (tl, year) in enumerate(todo):
+        if args.claim_dir and not claim(args.claim_dir, tl, year):
+            continue
         t = tiles.loc[tl]
         rec = {"tile": tl, "year": year, "zone": int(t.zone), "region": t.region, "masked": not args.no_mask,
                "device": device.type,
@@ -718,6 +744,11 @@ def main() -> None:
     r.add_argument("--threads", type=int, default=32, help="torch threads for a CPU worker")
     r.add_argument("--shard", default=None, help="I/N: run every N-th tile of the run order from I "
                    "(several workers, each with its own manifest.shardIofN.jsonl)")
+    r.add_argument("--claim-dir", type=Path, default=None,
+                   help="shared queue: workers given the same directory each run the tile-years they claim "
+                        "first (use instead of --shard; give each worker its own --worker)")
+    r.add_argument("--worker", default=None,
+                   help="worker name: writes manifest.<name>.jsonl, so concurrent workers never share a file")
     r.add_argument("--no-mask", action="store_true",
                    help="read whole 0.1° cells, not domain-masked blocks (throughput comparison, S3.1.5)")
     s = sub.add_parser("smooth")
