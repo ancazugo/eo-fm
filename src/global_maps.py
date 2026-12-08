@@ -685,8 +685,9 @@ def cmd_smooth(args) -> None:
     rel = json.loads((args.out / "release.json").read_text())
     settings = {"moves": rel["smoothing"]["moves"], "stay": rel["smoothing"]["stay"],
                 "min_change_ha": rel["smoothing"]["min_change_ha"], "bar": rel["smoothing"].get("bar")}
+    shard_i, shard_n = (int(x) for x in args.shard.split("/")) if args.shard else (0, 1)
     rows = []
-    for tl in (args.tiles or sorted(complete)):
+    for tl in (args.tiles or sorted(complete))[shard_i::shard_n]:
         t = tiles.loc[tl]
         nbs = [tile_id(t.zone, t.ix + dx, t.iy + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
         if tl not in complete or any(n in tiles.index and n not in complete for n in nbs):
@@ -695,7 +696,8 @@ def cmd_smooth(args) -> None:
         rows.append(smooth_tile(args.out, tiles, t, years, settings))
         logger.info(f"smoothed {tl}: {rows[-1]}")
     if rows:
-        f = args.out / "smooth.csv"
+        # parallel shards each keep their own table (merge them afterwards); one process writes smooth.csv
+        f = args.out / ("smooth.csv" if shard_n == 1 else f"smooth.shard{shard_i}of{shard_n}.csv")
         df = pd.DataFrame(rows)
         if f.exists():
             df = pd.concat([pd.read_csv(f), df]).drop_duplicates("tile", keep="last")
@@ -753,6 +755,8 @@ def main() -> None:
                    help="read whole 0.1° cells, not domain-masked blocks (throughput comparison, S3.1.5)")
     s = sub.add_parser("smooth")
     s.add_argument("--tiles", nargs="+", default=None)
+    s.add_argument("--shard", default=None, help="I/N: smooth every N-th tile from I (parallel processes; "
+                   "each writes smooth.shardIofN.csv)")
     sub.add_parser("status")
     args = ap.parse_args()
     {"freeze": cmd_freeze, "basis": cmd_basis, "domain": cmd_domain, "run": cmd_run, "smooth": cmd_smooth,
