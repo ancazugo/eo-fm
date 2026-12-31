@@ -1,0 +1,553 @@
+population,product,pipeline,arch,seed,city,kappa,n
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Jakarta,0.07455995700343265,317
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Moscow,0.47359634436981735,2382
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Mumbai,0.28946734845522004,2218
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Munich,0.7474167818155913,1787
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Nairobi,0.22729167645593895,2407
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,San Jose,0.741196773899697,2383
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Sydney,0.6877239051527843,1841
+common,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Tehran,0.5025101058978771,2416
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Jakarta,0.08844322608570188,243
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Moscow,0.4693656954748686,2270
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Mumbai,0.29655433411972176,2075
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Munich,0.752065970493666,1507
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Nairobi,0.206246096150132,1841
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,San Jose,0.7324378549777573,1787
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Sydney,0.6877512345712877,1759
+common_seg,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Tehran,0.5033873671844762,2157
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Jakarta,0.07455995700343265,317
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Moscow,0.47359634436981735,2382
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Mumbai,0.28946734845522004,2218
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Munich,0.7474167818155913,1787
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Nairobi,0.22729167645593895,2407
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,San Jose,0.741196773899697,2383
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Sydney,0.6877239051527843,1841
+own_L,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Tehran,0.5025101058978771,2416
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Guangzhou,0.4519088980682866,2420
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Jakarta,0.1963040219439075,2420
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Moscow,0.46597417473210456,2420
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Mumbai,0.29058053034716624,2420
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Munich,0.7807839952679769,2420
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Nairobi,0.2261953479357911,2417
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,San Jose,0.7439019004190468,2417
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Sydney,0.6958272096858087,2084
+full,"AlphaEarth, current mosaic",classification,linear_probe-nano,,Tehran,0.5025101058978771,2416
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,Jakarta,0.07720345409623519,317
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,Moscow,0.4740167146348492,2382
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,Mumbai,0.28896551236224133,2218
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,Munich,0.7488875987843548,1787
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,Nairobi,0.22773943701415944,2407
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,San Jose,0.7412280601197168,2383
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,Sydney,0.6870639749701279,1841
+common,"AlphaEarth, old copy",classification,linear_probe-nano,,Tehran,0.5030760074517526,2416
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,Jakarta,0.09191700216785392,243
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,Moscow,0.46980607127712326,2270
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,Mumbai,0.2960214016168009,2075
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,Munich,0.7529541069551449,1507
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,Nairobi,0.2068447636520765,1841
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,San Jose,0.7331097504396429,1787
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,Sydney,0.6870597363512391,1759
+common_seg,"AlphaEarth, old copy",classification,linear_probe-nano,,Tehran,0.5034663157244819,2157
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Jakarta,0.07720345409623519,317
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Moscow,0.4740167146348492,2382
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Mumbai,0.28896551236224133,2218
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Munich,0.7488875987843548,1787
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Nairobi,0.22773943701415944,2407
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,San Jose,0.7412280601197168,2383
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Santiago,0.25265210239988145,2390
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Sydney,0.6870639749701279,1841
+own_L,"AlphaEarth, old copy",classification,linear_probe-nano,,Tehran,0.5030760074517526,2416
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Guangzhou,0.4505995835388047,2420
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Jakarta,0.1962692570571405,2420
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Moscow,0.4663870858652255,2420
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Mumbai,0.29012307408152493,2420
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Munich,0.7822646238596385,2420
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Nairobi,0.2266397052054553,2417
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,San Jose,0.7439306928627237,2417
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Santiago,0.2495782024837957,2418
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Sydney,0.6952567647755807,2084
+full,"AlphaEarth, old copy",classification,linear_probe-nano,,Tehran,0.5030760074517526,2416
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Jakarta,0.010905358159200018,317
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Moscow,0.7186109768759784,2382
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Mumbai,0.25396443741187813,2218
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Munich,0.8474124982087183,1787
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Nairobi,0.14925683761424935,2407
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,San Jose,0.7827183607395664,2383
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Sydney,0.6651526325755689,1841
+common,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Tehran,0.47731220580852907,2416
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Jakarta,0.007631210091885943,243
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Moscow,0.7180035077579869,2270
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Mumbai,0.25996816491604,2075
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Munich,0.8512333336133818,1507
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Nairobi,0.14346798611623957,1841
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,San Jose,0.7767228072658438,1787
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Sydney,0.6627329207069987,1759
+common_seg,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Tehran,0.47534531497782173,2157
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Jakarta,0.010905358159200018,317
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Moscow,0.7186109768759784,2382
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Mumbai,0.25396443741187813,2218
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Munich,0.8474124982087183,1787
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Nairobi,0.14925683761424935,2407
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,San Jose,0.7827183607395664,2383
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Santiago,0.26291254752703275,2390
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Sydney,0.6651526325755689,1841
+own_L,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Tehran,0.47731220580852907,2416
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Guangzhou,0.5360461675462933,2420
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Jakarta,0.13788963849661862,2420
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Moscow,0.7191839115651992,2420
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Mumbai,0.2573195034885699,2420
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Munich,0.8644919400860736,2420
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Nairobi,0.14871553067213872,2417
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,San Jose,0.7849054844715408,2417
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Santiago,0.26233670434672895,2418
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Sydney,0.6662218318002999,2084
+full,"AlphaEarth, old copy, saved models",classification,linear_probe-nano,,Tehran,0.47731220580852907,2416
+common,Tessera v1.1,classification,linear_probe-nano,,Jakarta,0.41465029178642965,317
+common,Tessera v1.1,classification,linear_probe-nano,,Moscow,0.4272847177788158,2382
+common,Tessera v1.1,classification,linear_probe-nano,,Mumbai,0.4143982164606559,2218
+common,Tessera v1.1,classification,linear_probe-nano,,Munich,0.7896320379069964,1787
+common,Tessera v1.1,classification,linear_probe-nano,,Nairobi,0.31035444747339447,2407
+common,Tessera v1.1,classification,linear_probe-nano,,San Jose,0.7555537892607286,2383
+common,Tessera v1.1,classification,linear_probe-nano,,Sydney,0.7182684235291426,1841
+common,Tessera v1.1,classification,linear_probe-nano,,Tehran,0.46268171174730444,2416
+common_seg,Tessera v1.1,classification,linear_probe-nano,,Jakarta,0.4174706191896158,243
+common_seg,Tessera v1.1,classification,linear_probe-nano,,Moscow,0.4326989970213736,2270
+common_seg,Tessera v1.1,classification,linear_probe-nano,,Mumbai,0.42553099907851655,2075
+common_seg,Tessera v1.1,classification,linear_probe-nano,,Munich,0.8079726275219256,1507
+common_seg,Tessera v1.1,classification,linear_probe-nano,,Nairobi,0.27579188615995076,1841
+common_seg,Tessera v1.1,classification,linear_probe-nano,,San Jose,0.7552774965237494,1787
+common_seg,Tessera v1.1,classification,linear_probe-nano,,Sydney,0.7154393968059607,1759
+common_seg,Tessera v1.1,classification,linear_probe-nano,,Tehran,0.45167007219068367,2157
+own_L,Tessera v1.1,classification,linear_probe-nano,,Jakarta,0.41465029178642965,317
+own_L,Tessera v1.1,classification,linear_probe-nano,,Moscow,0.4272847177788158,2382
+own_L,Tessera v1.1,classification,linear_probe-nano,,Mumbai,0.4143982164606559,2218
+own_L,Tessera v1.1,classification,linear_probe-nano,,Munich,0.7896320379069964,1787
+own_L,Tessera v1.1,classification,linear_probe-nano,,Nairobi,0.31035444747339447,2407
+own_L,Tessera v1.1,classification,linear_probe-nano,,San Jose,0.7555537892607286,2383
+own_L,Tessera v1.1,classification,linear_probe-nano,,Santiago,0.39534020363406375,2390
+own_L,Tessera v1.1,classification,linear_probe-nano,,Sydney,0.7182684235291426,1841
+own_L,Tessera v1.1,classification,linear_probe-nano,,Tehran,0.46268171174730444,2416
+full,Tessera v1.1,classification,linear_probe-nano,,Guangzhou,0.011590802023057178,2420
+full,Tessera v1.1,classification,linear_probe-nano,,Jakarta,0.2269771294416033,2420
+full,Tessera v1.1,classification,linear_probe-nano,,Moscow,0.42350361214250865,2420
+full,Tessera v1.1,classification,linear_probe-nano,,Mumbai,0.42087405285469204,2420
+full,Tessera v1.1,classification,linear_probe-nano,,Munich,0.6859710077933368,2420
+full,Tessera v1.1,classification,linear_probe-nano,,Nairobi,0.31223161543498856,2417
+full,Tessera v1.1,classification,linear_probe-nano,,San Jose,0.7547918133115232,2417
+full,Tessera v1.1,classification,linear_probe-nano,,Santiago,0.3918229877625884,2418
+full,Tessera v1.1,classification,linear_probe-nano,,Sydney,0.7232852275147688,2084
+full,Tessera v1.1,classification,linear_probe-nano,,Tehran,0.46268171174730444,2416
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Jakarta,0.13608823804622439,317
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Moscow,0.49751989890482906,2382
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Mumbai,0.2336668362109312,2218
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Munich,0.7964444189679982,1787
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Nairobi,0.36497908164753035,2407
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,San Jose,0.6115971119626329,2383
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Sydney,0.6523311341886275,1841
+common,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Tehran,0.6224983189012807,2416
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Jakarta,0.14682101799650904,243
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Moscow,0.49698482090759133,2270
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Mumbai,0.2336198881386532,2075
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Munich,0.7932942042832646,1507
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Nairobi,0.3808629188780681,1841
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,San Jose,0.6225141709797811,1787
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Sydney,0.6504702596430506,1759
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Tehran,0.6233699783709488,2157
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Jakarta,0.13608823804622439,317
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Moscow,0.49751989890482906,2382
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Mumbai,0.2336668362109312,2218
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Munich,0.7964444189679982,1787
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Nairobi,0.36497908164753035,2407
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,San Jose,0.6115971119626329,2383
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Sydney,0.6523311341886275,1841
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Tehran,0.6224983189012807,2416
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Guangzhou,0.5822795083612833,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Jakarta,0.3060600696397805,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Moscow,0.5011707747298988,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Mumbai,0.23640771475299327,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Munich,0.8214532304047939,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Nairobi,0.36338726923923637,2417
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,San Jose,0.6121610658478382,2417
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Sydney,0.6407139157092254,2084
+full,"AlphaEarth, current mosaic",classification,mobilenet-nano,,Tehran,0.6224983189012807,2416
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,Jakarta,0.16026490066225163,317
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,Moscow,0.704252288698596,2382
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,Mumbai,0.27682381915678866,2218
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,Munich,0.8710215306488805,1787
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,Nairobi,0.33322886838959354,2407
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,San Jose,0.6872648310246547,2383
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,Sydney,0.654643059250945,1841
+common,"AlphaEarth, old copy",classification,mobilenet-nano,,Tehran,0.5904445551552835,2416
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,Jakarta,0.17442956403568366,243
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,Moscow,0.7058252775603137,2270
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,Mumbai,0.2751065826036412,2075
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,Munich,0.8658915081721954,1507
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,Nairobi,0.35800986717789096,1841
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,San Jose,0.6989415158750973,1787
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,Sydney,0.6527326749772051,1759
+common_seg,"AlphaEarth, old copy",classification,mobilenet-nano,,Tehran,0.5845535582894665,2157
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Jakarta,0.16026490066225163,317
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Moscow,0.704252288698596,2382
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Mumbai,0.27682381915678866,2218
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Munich,0.8710215306488805,1787
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Nairobi,0.33322886838959354,2407
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,San Jose,0.6872648310246547,2383
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Santiago,0.3411404374403114,2390
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Sydney,0.654643059250945,1841
+own_L,"AlphaEarth, old copy",classification,mobilenet-nano,,Tehran,0.5904445551552835,2416
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Guangzhou,0.6154007288142027,2420
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Jakarta,0.22957175348238634,2420
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Moscow,0.7046466314875406,2420
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Mumbai,0.2712456677458053,2420
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Munich,0.8829022814700118,2420
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Nairobi,0.3318024005360649,2417
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,San Jose,0.6909090408293999,2417
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Santiago,0.3396239937119222,2418
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Sydney,0.6571636660226512,2084
+full,"AlphaEarth, old copy",classification,mobilenet-nano,,Tehran,0.5904445551552835,2416
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Jakarta,0.015407249989783045,317
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Moscow,0.7641288410208876,2382
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Mumbai,0.3262979211608886,2218
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Munich,0.8672708917339143,1787
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Nairobi,0.34096242865004267,2407
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,San Jose,0.76791713354568,2383
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Sydney,0.6592788693486412,1841
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Tehran,0.4883167528625838,2416
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Jakarta,0.015818109127570423,243
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Moscow,0.7647409890491809,2270
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Mumbai,0.33077618302520917,2075
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Munich,0.8722058408611111,1507
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Nairobi,0.3139302668619569,1841
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,San Jose,0.7629933751476582,1787
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Sydney,0.6622692819755387,1759
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Tehran,0.4793715991615677,2157
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Jakarta,0.015407249989783045,317
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Moscow,0.7641288410208876,2382
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Mumbai,0.3262979211608886,2218
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Munich,0.8672708917339143,1787
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Nairobi,0.34096242865004267,2407
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,San Jose,0.76791713354568,2383
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Santiago,0.4507969233527107,2390
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Sydney,0.6592788693486412,1841
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Tehran,0.4883167528625838,2416
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Guangzhou,0.6714654399277442,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Jakarta,0.302341917610941,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Moscow,0.7644628537923663,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Mumbai,0.33166427135491516,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Munich,0.8849781868498461,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Nairobi,0.3427976402257661,2417
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,San Jose,0.7702763556458494,2417
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Santiago,0.4472714171922102,2418
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Sydney,0.6594641013249707,2084
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-nano,,Tehran,0.4883167528625838,2416
+common,Tessera v1.1,classification,mobilenet-nano,,Jakarta,0.7344423168980374,317
+common,Tessera v1.1,classification,mobilenet-nano,,Moscow,0.4807924831449276,2382
+common,Tessera v1.1,classification,mobilenet-nano,,Mumbai,0.48844941298082256,2218
+common,Tessera v1.1,classification,mobilenet-nano,,Munich,0.8284570227662508,1787
+common,Tessera v1.1,classification,mobilenet-nano,,Nairobi,0.31921513169524485,2407
+common,Tessera v1.1,classification,mobilenet-nano,,San Jose,0.8117520567076296,2383
+common,Tessera v1.1,classification,mobilenet-nano,,Sydney,0.6813618185197218,1841
+common,Tessera v1.1,classification,mobilenet-nano,,Tehran,0.584907946467861,2416
+common_seg,Tessera v1.1,classification,mobilenet-nano,,Jakarta,0.7116012263871032,243
+common_seg,Tessera v1.1,classification,mobilenet-nano,,Moscow,0.48368459712048273,2270
+common_seg,Tessera v1.1,classification,mobilenet-nano,,Mumbai,0.4956642581505445,2075
+common_seg,Tessera v1.1,classification,mobilenet-nano,,Munich,0.8380409360843868,1507
+common_seg,Tessera v1.1,classification,mobilenet-nano,,Nairobi,0.30179720945339383,1841
+common_seg,Tessera v1.1,classification,mobilenet-nano,,San Jose,0.8054126341798864,1787
+common_seg,Tessera v1.1,classification,mobilenet-nano,,Sydney,0.6821046036699239,1759
+common_seg,Tessera v1.1,classification,mobilenet-nano,,Tehran,0.5886986778964871,2157
+own_L,Tessera v1.1,classification,mobilenet-nano,,Jakarta,0.7344423168980374,317
+own_L,Tessera v1.1,classification,mobilenet-nano,,Moscow,0.4807924831449276,2382
+own_L,Tessera v1.1,classification,mobilenet-nano,,Mumbai,0.48844941298082256,2218
+own_L,Tessera v1.1,classification,mobilenet-nano,,Munich,0.8284570227662508,1787
+own_L,Tessera v1.1,classification,mobilenet-nano,,Nairobi,0.31921513169524485,2407
+own_L,Tessera v1.1,classification,mobilenet-nano,,San Jose,0.8117520567076296,2383
+own_L,Tessera v1.1,classification,mobilenet-nano,,Santiago,0.40458191594237536,2390
+own_L,Tessera v1.1,classification,mobilenet-nano,,Sydney,0.6813618185197218,1841
+own_L,Tessera v1.1,classification,mobilenet-nano,,Tehran,0.584907946467861,2416
+full,Tessera v1.1,classification,mobilenet-nano,,Guangzhou,-0.0008364703257988104,2420
+full,Tessera v1.1,classification,mobilenet-nano,,Jakarta,0.09458381257516524,2420
+full,Tessera v1.1,classification,mobilenet-nano,,Moscow,0.48050529480903525,2420
+full,Tessera v1.1,classification,mobilenet-nano,,Mumbai,0.5035574226520065,2420
+full,Tessera v1.1,classification,mobilenet-nano,,Munich,0.766339394689374,2420
+full,Tessera v1.1,classification,mobilenet-nano,,Nairobi,0.3211878706433481,2417
+full,Tessera v1.1,classification,mobilenet-nano,,San Jose,0.8097766369313384,2417
+full,Tessera v1.1,classification,mobilenet-nano,,Santiago,0.4043635414930734,2418
+full,Tessera v1.1,classification,mobilenet-nano,,Sydney,0.6776242961227692,2084
+full,Tessera v1.1,classification,mobilenet-nano,,Tehran,0.584907946467861,2416
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,Jakarta,0.026957821744385657,317
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,Moscow,0.656023721067448,2382
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,Mumbai,0.3272547583226112,2218
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,Munich,0.8490953086980696,1787
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,Nairobi,0.13689251975805283,2407
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,San Jose,0.6981488353485119,2383
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,Sydney,0.7139781605113636,1841
+common,"AlphaEarth, current mosaic",classification,mobilenet-small,,Tehran,0.5054106444834237,2416
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,Jakarta,0.040399054324387396,243
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,Moscow,0.6543089898940551,2270
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,Mumbai,0.33051914252701287,2075
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,Munich,0.8432163983271712,1507
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,Nairobi,0.1298557557850365,1841
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,San Jose,0.7041167670880843,1787
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,Sydney,0.7109645277417876,1759
+common_seg,"AlphaEarth, current mosaic",classification,mobilenet-small,,Tehran,0.49513815262989647,2157
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,Jakarta,0.026957821744385657,317
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,Moscow,0.656023721067448,2382
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,Mumbai,0.3272547583226112,2218
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,Munich,0.8490953086980696,1787
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,Nairobi,0.13689251975805283,2407
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,San Jose,0.6981488353485119,2383
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,Sydney,0.7139781605113636,1841
+own_L,"AlphaEarth, current mosaic",classification,mobilenet-small,,Tehran,0.5054106444834237,2416
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Guangzhou,0.6152813498007518,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Jakarta,0.4207847329705924,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Moscow,0.6580854350341394,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Mumbai,0.33269408968795944,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Munich,0.8729678062426725,2420
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Nairobi,0.13622341890480683,2417
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,San Jose,0.6992940158378412,2417
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Sydney,0.7262978942804833,2084
+full,"AlphaEarth, current mosaic",classification,mobilenet-small,,Tehran,0.5054106444834237,2416
+common,"AlphaEarth, old copy",classification,mobilenet-small,,Jakarta,0.432002576956373,317
+common,"AlphaEarth, old copy",classification,mobilenet-small,,Moscow,0.7394270213648433,2382
+common,"AlphaEarth, old copy",classification,mobilenet-small,,Mumbai,0.49938185769343324,2218
+common,"AlphaEarth, old copy",classification,mobilenet-small,,Munich,0.8473788570116578,1787
+common,"AlphaEarth, old copy",classification,mobilenet-small,,Nairobi,0.1923055988307376,2407
+common,"AlphaEarth, old copy",classification,mobilenet-small,,San Jose,0.6704422495422485,2383
+common,"AlphaEarth, old copy",classification,mobilenet-small,,Sydney,0.6071981246159374,1841
+common,"AlphaEarth, old copy",classification,mobilenet-small,,Tehran,0.5083808608282708,2416
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,Jakarta,0.45863774858303574,243
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,Moscow,0.7412181597735806,2270
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,Mumbai,0.5054888569169255,2075
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,Munich,0.857157295756828,1507
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,Nairobi,0.1803627375078356,1841
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,San Jose,0.6814142374570589,1787
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,Sydney,0.6043700643097532,1759
+common_seg,"AlphaEarth, old copy",classification,mobilenet-small,,Tehran,0.4985328204516777,2157
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Jakarta,0.432002576956373,317
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Moscow,0.7394270213648433,2382
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Mumbai,0.49938185769343324,2218
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Munich,0.8473788570116578,1787
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Nairobi,0.1923055988307376,2407
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,San Jose,0.6704422495422485,2383
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Santiago,0.3873140383987037,2390
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Sydney,0.6071981246159374,1841
+own_L,"AlphaEarth, old copy",classification,mobilenet-small,,Tehran,0.5083808608282708,2416
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Guangzhou,0.6785813582697269,2420
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Jakarta,0.4526956921063672,2420
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Moscow,0.7387405394558815,2420
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Mumbai,0.48688570178460755,2420
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Munich,0.8714339860221926,2420
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Nairobi,0.1913685005833472,2417
+full,"AlphaEarth, old copy",classification,mobilenet-small,,San Jose,0.6742121171690076,2417
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Santiago,0.38515326012045226,2418
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Sydney,0.6118609195356556,2084
+full,"AlphaEarth, old copy",classification,mobilenet-small,,Tehran,0.5083808608282708,2416
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Jakarta,0.22650399663441323,317
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Moscow,0.6676749015453214,2382
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Mumbai,0.2090029197818558,2218
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Munich,0.828431403203326,1787
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Nairobi,0.2398642940195328,2407
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,San Jose,0.7145052449671828,2383
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Sydney,0.6509836421743154,1841
+common,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Tehran,0.5601047754927848,2416
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Jakarta,0.23886232066448532,243
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Moscow,0.6684054978908491,2270
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Mumbai,0.21119974766989547,2075
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Munich,0.833547466095646,1507
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Nairobi,0.2232830305881931,1841
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,San Jose,0.7162571799871456,1787
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Sydney,0.6491631820026404,1759
+common_seg,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Tehran,0.5564227355438005,2157
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Jakarta,0.22650399663441323,317
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Moscow,0.6676749015453214,2382
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Mumbai,0.2090029197818558,2218
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Munich,0.828431403203326,1787
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Nairobi,0.2398642940195328,2407
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,San Jose,0.7145052449671828,2383
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Santiago,0.41710624126723816,2390
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Sydney,0.6509836421743154,1841
+own_L,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Tehran,0.5601047754927848,2416
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Guangzhou,0.6875106614756354,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Jakarta,0.2655849298108913,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Moscow,0.6690636326482429,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Mumbai,0.2092835890461746,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Munich,0.8558923360924194,2420
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Nairobi,0.23875443755070636,2417
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,San Jose,0.7175524761888001,2417
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Santiago,0.41674044544245004,2418
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Sydney,0.6553010715244084,2084
+full,"AlphaEarth, old copy, saved models",classification,mobilenet-small,,Tehran,0.5601047754927848,2416
+common,Tessera v1.1,classification,mobilenet-small,,Jakarta,0.5898701423163544,317
+common,Tessera v1.1,classification,mobilenet-small,,Moscow,0.5598646959917772,2382
+common,Tessera v1.1,classification,mobilenet-small,,Mumbai,0.4483631817492246,2218
+common,Tessera v1.1,classification,mobilenet-small,,Munich,0.8330071145148514,1787
+common,Tessera v1.1,classification,mobilenet-small,,Nairobi,0.4525045506380908,2407
+common,Tessera v1.1,classification,mobilenet-small,,San Jose,0.7919863464224723,2383
+common,Tessera v1.1,classification,mobilenet-small,,Sydney,0.6935271464137723,1841
+common,Tessera v1.1,classification,mobilenet-small,,Tehran,0.6451973771784368,2416
+common_seg,Tessera v1.1,classification,mobilenet-small,,Jakarta,0.5834917914245159,243
+common_seg,Tessera v1.1,classification,mobilenet-small,,Moscow,0.5647073812109473,2270
+common_seg,Tessera v1.1,classification,mobilenet-small,,Mumbai,0.45798032558279,2075
+common_seg,Tessera v1.1,classification,mobilenet-small,,Munich,0.8470093553790581,1507
+common_seg,Tessera v1.1,classification,mobilenet-small,,Nairobi,0.44145045115908,1841
+common_seg,Tessera v1.1,classification,mobilenet-small,,San Jose,0.791437360559569,1787
+common_seg,Tessera v1.1,classification,mobilenet-small,,Sydney,0.6927524006714212,1759
+common_seg,Tessera v1.1,classification,mobilenet-small,,Tehran,0.6468653017603262,2157
+own_L,Tessera v1.1,classification,mobilenet-small,,Jakarta,0.5898701423163544,317
+own_L,Tessera v1.1,classification,mobilenet-small,,Moscow,0.5598646959917772,2382
+own_L,Tessera v1.1,classification,mobilenet-small,,Mumbai,0.4483631817492246,2218
+own_L,Tessera v1.1,classification,mobilenet-small,,Munich,0.8330071145148514,1787
+own_L,Tessera v1.1,classification,mobilenet-small,,Nairobi,0.4525045506380908,2407
+own_L,Tessera v1.1,classification,mobilenet-small,,San Jose,0.7919863464224723,2383
+own_L,Tessera v1.1,classification,mobilenet-small,,Santiago,0.44265570381484753,2390
+own_L,Tessera v1.1,classification,mobilenet-small,,Sydney,0.6935271464137723,1841
+own_L,Tessera v1.1,classification,mobilenet-small,,Tehran,0.6451973771784368,2416
+full,Tessera v1.1,classification,mobilenet-small,,Guangzhou,0.007720577813420504,2420
+full,Tessera v1.1,classification,mobilenet-small,,Jakarta,0.08798062245401073,2420
+full,Tessera v1.1,classification,mobilenet-small,,Moscow,0.5584487518698714,2420
+full,Tessera v1.1,classification,mobilenet-small,,Mumbai,0.4466515492166615,2420
+full,Tessera v1.1,classification,mobilenet-small,,Munich,0.767622381755712,2420
+full,Tessera v1.1,classification,mobilenet-small,,Nairobi,0.45440170158466564,2417
+full,Tessera v1.1,classification,mobilenet-small,,San Jose,0.7940486158255261,2417
+full,Tessera v1.1,classification,mobilenet-small,,Santiago,0.4432417820700063,2418
+full,Tessera v1.1,classification,mobilenet-small,,Sydney,0.6893813235846078,2084
+full,Tessera v1.1,classification,mobilenet-small,,Tehran,0.6451973771784368,2416
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,Jakarta,0.11176780810707587,243
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,Moscow,0.42700639964831755,2271
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,Mumbai,0.27497733896964693,2077
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,Munich,0.8496725103762723,1509
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,Nairobi,0.10193347088343363,1841
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,San Jose,0.6525937516070137,1789
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,Sydney,0.25990895828246274,1759
+common_segcover,"AlphaEarth, current mosaic",segmentation,unet-small,,Tehran,0.44506710846630515,2157
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,Jakarta,0.11176780810707587,243
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,Moscow,0.4272132171255313,2270
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,Mumbai,0.27523866186076484,2075
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,Munich,0.8494264025725772,1507
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,Nairobi,0.10193347088343363,1841
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,San Jose,0.6522317633224124,1787
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,Sydney,0.25990895828246274,1759
+common_seg,"AlphaEarth, current mosaic",segmentation,unet-small,,Tehran,0.44506710846630515,2157
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,Jakarta,0.11176780810707587,243
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,Moscow,0.42700639964831755,2271
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,Mumbai,0.27497733896964693,2077
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,Munich,0.8496725103762723,1509
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,Nairobi,0.10193347088343363,1841
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,San Jose,0.6525937516070137,1789
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,Sydney,0.25990895828246274,1759
+own_L,"AlphaEarth, current mosaic",segmentation,unet-small,,Tehran,0.44506710846630515,2157
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Guangzhou,0.4435348107941738,1547
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Jakarta,0.22076975927050912,1934
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Moscow,0.42361885757920226,2306
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Mumbai,0.27523242617603516,2269
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Munich,0.8662650007407773,2031
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Nairobi,0.10148823946460139,1847
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,San Jose,0.6559761456217784,1813
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Sydney,0.297744452688144,1990
+full,"AlphaEarth, current mosaic",segmentation,unet-small,,Tehran,0.44506710846630515,2157
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,Jakarta,0.3501162790697675,243
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,Moscow,0.42689917484299156,2271
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,Mumbai,0.23850031611291422,2077
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,Munich,0.8059610153292398,1509
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,Nairobi,0.39973562673735086,1841
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,San Jose,0.6687835364656667,1789
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,Sydney,0.3009956359642785,1759
+common_segcover,"AlphaEarth, old copy",segmentation,unet-small,,Tehran,0.43410820362494973,2157
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,Jakarta,0.3501162790697675,243
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,Moscow,0.4270988700987225,2270
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,Mumbai,0.2387257441734102,2075
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,Munich,0.8056371363280072,1507
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,Nairobi,0.39973562673735086,1841
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,San Jose,0.6690318995958983,1787
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,Sydney,0.3009956359642785,1759
+common_seg,"AlphaEarth, old copy",segmentation,unet-small,,Tehran,0.43410820362494973,2157
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Jakarta,0.3501162790697675,243
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Moscow,0.42689917484299156,2271
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Mumbai,0.23850031611291422,2077
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Munich,0.8059610153292398,1509
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Nairobi,0.39973562673735086,1841
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,San Jose,0.6687835364656667,1789
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Santiago,0.4756349834763085,2052
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Sydney,0.3009956359642785,1759
+own_L,"AlphaEarth, old copy",segmentation,unet-small,,Tehran,0.43410820362494973,2157
+full,"AlphaEarth, old copy",segmentation,unet-small,,Guangzhou,0.40208971805989047,1547
+full,"AlphaEarth, old copy",segmentation,unet-small,,Jakarta,0.3278444102303888,1934
+full,"AlphaEarth, old copy",segmentation,unet-small,,Moscow,0.42217888642552714,2306
+full,"AlphaEarth, old copy",segmentation,unet-small,,Mumbai,0.23694192125637292,2269
+full,"AlphaEarth, old copy",segmentation,unet-small,,Munich,0.8359059129832305,2031
+full,"AlphaEarth, old copy",segmentation,unet-small,,Nairobi,0.3983454944360163,1847
+full,"AlphaEarth, old copy",segmentation,unet-small,,San Jose,0.6734456303980718,1813
+full,"AlphaEarth, old copy",segmentation,unet-small,,Santiago,0.47083359080516596,2076
+full,"AlphaEarth, old copy",segmentation,unet-small,,Sydney,0.3313529266318286,1990
+full,"AlphaEarth, old copy",segmentation,unet-small,,Tehran,0.43410820362494973,2157
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Jakarta,0.22768764551535536,243
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Moscow,0.45629031225777084,2271
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Mumbai,0.11177852664976429,2077
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Munich,0.7858188719744326,1509
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Nairobi,0.11139511353646603,1841
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,San Jose,0.5490693265543539,1789
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Sydney,0.40710766363669715,1759
+common_segcover,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Tehran,0.35470818358627565,2157
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Jakarta,0.22768764551535536,243
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Moscow,0.4565050928516302,2270
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Mumbai,0.11187752819192509,2075
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Munich,0.7854623760165033,1507
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Nairobi,0.11139511353646603,1841
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,San Jose,0.5485938289392438,1787
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Sydney,0.40710766363669715,1759
+common_seg,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Tehran,0.35470818358627565,2157
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Jakarta,0.22768764551535536,243
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Moscow,0.45629031225777084,2271
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Mumbai,0.11177852664976429,2077
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Munich,0.7858188719744326,1509
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Nairobi,0.11139511353646603,1841
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,San Jose,0.5490693265543539,1789
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Santiago,0.25698995909180156,2052
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Sydney,0.40710766363669715,1759
+own_L,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Tehran,0.35470818358627565,2157
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Guangzhou,0.5261811255878238,1547
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Jakarta,0.4526780955834694,1934
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Moscow,0.45281117750941124,2306
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Mumbai,0.1179472535498336,2269
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Munich,0.8112917264954731,2031
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Nairobi,0.11105624346914011,1847
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,San Jose,0.5527192342421675,1813
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Santiago,0.25464432325650055,2076
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Sydney,0.42331573692783286,1990
+full,"AlphaEarth, old copy, saved models",segmentation,unet-small,,Tehran,0.35470818358627565,2157
+common_segcover,Tessera v1.1,segmentation,unet-small,,Jakarta,0.37137639808262957,243
+common_segcover,Tessera v1.1,segmentation,unet-small,,Moscow,0.4499177735177471,2270
+common_segcover,Tessera v1.1,segmentation,unet-small,,Mumbai,0.38589815922000703,2075
+common_segcover,Tessera v1.1,segmentation,unet-small,,Munich,0.8403780039754392,1507
+common_segcover,Tessera v1.1,segmentation,unet-small,,Nairobi,0.33124661066747396,1841
+common_segcover,Tessera v1.1,segmentation,unet-small,,San Jose,0.7478164179883969,1787
+common_segcover,Tessera v1.1,segmentation,unet-small,,Sydney,0.6628355264839295,1759
+common_segcover,Tessera v1.1,segmentation,unet-small,,Tehran,0.4111955174828942,2157
+common_seg,Tessera v1.1,segmentation,unet-small,,Jakarta,0.37137639808262957,243
+common_seg,Tessera v1.1,segmentation,unet-small,,Moscow,0.4499177735177471,2270
+common_seg,Tessera v1.1,segmentation,unet-small,,Mumbai,0.38589815922000703,2075
+common_seg,Tessera v1.1,segmentation,unet-small,,Munich,0.8403780039754392,1507
+common_seg,Tessera v1.1,segmentation,unet-small,,Nairobi,0.33124661066747396,1841
+common_seg,Tessera v1.1,segmentation,unet-small,,San Jose,0.7478164179883969,1787
+common_seg,Tessera v1.1,segmentation,unet-small,,Sydney,0.6628355264839295,1759
+common_seg,Tessera v1.1,segmentation,unet-small,,Tehran,0.4111955174828942,2157
+own_L,Tessera v1.1,segmentation,unet-small,,Jakarta,0.37137639808262957,243
+own_L,Tessera v1.1,segmentation,unet-small,,Moscow,0.4499177735177471,2270
+own_L,Tessera v1.1,segmentation,unet-small,,Mumbai,0.38589815922000703,2075
+own_L,Tessera v1.1,segmentation,unet-small,,Munich,0.8403780039754392,1507
+own_L,Tessera v1.1,segmentation,unet-small,,Nairobi,0.33124661066747396,1841
+own_L,Tessera v1.1,segmentation,unet-small,,San Jose,0.7478164179883969,1787
+own_L,Tessera v1.1,segmentation,unet-small,,Santiago,0.30599968562044466,2051
+own_L,Tessera v1.1,segmentation,unet-small,,Sydney,0.6628355264839295,1759
+own_L,Tessera v1.1,segmentation,unet-small,,Tehran,0.4111955174828942,2157
+full,Tessera v1.1,segmentation,unet-small,,Guangzhou,0.6076294277929155,24
+full,Tessera v1.1,segmentation,unet-small,,Jakarta,0.4605929403740816,626
+full,Tessera v1.1,segmentation,unet-small,,Moscow,0.44695187331976205,2305
+full,Tessera v1.1,segmentation,unet-small,,Mumbai,0.39293762163269497,2265
+full,Tessera v1.1,segmentation,unet-small,,Munich,0.8230055159326068,1791
+full,Tessera v1.1,segmentation,unet-small,,Nairobi,0.32999351030664925,1847
+full,Tessera v1.1,segmentation,unet-small,,San Jose,0.7492217300756405,1810
+full,Tessera v1.1,segmentation,unet-small,,Santiago,0.31055963953376997,2075
+full,Tessera v1.1,segmentation,unet-small,,Sydney,0.6732676865376015,1978
+full,Tessera v1.1,segmentation,unet-small,,Tehran,0.4111955174828942,2157

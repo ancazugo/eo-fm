@@ -35,12 +35,14 @@ from datasets.registry import (  # noqa: E402
 
 TESSERA_V11 = "tesserav1.1"
 TESSERA_GLOBAL = "tesserav1.1_cambridge"
+TESSERA_DCLIMATE = "tesserav1.1_dclimate"
 
-# PLAN-v3's scope restriction, as data: the only three families any experiment
-# from Phase 2 onward may use. AlphaEarth moved from alpha_earth_coop to
-# aef_mosaic on 2026-10-26, when the coop tiles were deleted.
-IN_SCOPE = {TESSERA_GLOBAL, "aef_mosaic", "seamless"}
-OUT_OF_SCOPE = {"tessera", "alpha_earth", TESSERA_V11, "alpha_earth_coop"}
+# The scope restriction, as data: the families new experiments may use.
+# AlphaEarth moved from alpha_earth_coop to aef_mosaic on 2026-10-26, when the
+# coop tiles were deleted; the Tessera moved from the cambridge archive to the
+# dClimate run on 2026-12-24 (user: only dClimate is valid).
+IN_SCOPE = {TESSERA_DCLIMATE, "aef_mosaic", "seamless"}
+OUT_OF_SCOPE = {"tessera", "alpha_earth", TESSERA_V11, TESSERA_GLOBAL, "alpha_earth_coop"}
 
 
 # ── Schema ───────────────────────────────────────────────────────────────────
@@ -69,7 +71,7 @@ def test_exactly_one_canonical_tessera():
         n for n, m in EMBEDDING_REGISTRY.items()
         if m["product"] == "tessera" and m["status"] == "canonical"
     ]
-    assert canonical == [TESSERA_GLOBAL]
+    assert canonical == [TESSERA_DCLIMATE]
 
 
 def test_provenance_of_a_fused_run_joins_each_field():
@@ -123,8 +125,8 @@ def test_the_out_of_scope_families_are_marked_unavailable():
 def test_tesserav2_is_supported_but_not_canonical():
     """Was "pending" while extraction ran. The 2017 So2Sat extraction completed
     2026-09-07 (397,415 patches, 99.2%), so the CLIs offer v2 — but the single
-    canonical Tessera entry stays tesserav1.1_cambridge, which is what every
-    Phase 2 cross-family claim is measured against."""
+    canonical Tessera entry is tesserav1.1_dclimate, which is what every
+    cross-family claim is measured against."""
     assert EMBEDDING_REGISTRY["tesserav2"]["status"] == "supported"
     assert EMBEDDING_REGISTRY["tesserav2"]["status"] not in UNAVAILABLE_STATUSES
 

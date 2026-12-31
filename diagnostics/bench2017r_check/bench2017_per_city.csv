@@ -1,0 +1,112 @@
+population,product,pipeline,arch,seed,city,kappa,n
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Jakarta,0.7502137576072561,317
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Moscow,0.6490902549623703,2382
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Mumbai,0.3323618412548892,2218
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Munich,0.874632050723557,1787
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Nairobi,0.20182089893219146,2407
+common,"Tessera v2, saved",classification,shallow_cnn-small,,San Jose,0.8188991051090817,2383
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Santiago,0.34233981341741593,2390
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Sydney,0.7547663811613862,1841
+common,"Tessera v2, saved",classification,shallow_cnn-small,,Tehran,0.6560408177556367,2415
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Jakarta,0.7502137576072561,317
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Moscow,0.6490902549623703,2382
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Mumbai,0.3323618412548892,2218
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Munich,0.874632050723557,1787
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Nairobi,0.20182089893219146,2407
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,San Jose,0.8188991051090817,2383
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Santiago,0.34233981341741593,2390
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Sydney,0.7547663811613862,1841
+common_seg,"Tessera v2, saved",classification,shallow_cnn-small,,Tehran,0.6560408177556367,2415
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Jakarta,0.7502137576072561,317
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Moscow,0.6490902549623703,2382
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Mumbai,0.3323618412548892,2218
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Munich,0.874632050723557,1787
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Nairobi,0.20182089893219146,2407
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,San Jose,0.8188991051090817,2383
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Santiago,0.34233981341741593,2390
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Sydney,0.7547663811613862,1841
+own_L,"Tessera v2, saved",classification,shallow_cnn-small,,Tehran,0.6560408177556367,2415
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Guangzhou,0.6532827785604651,2420
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Jakarta,0.7513125734987234,2420
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Moscow,0.6490936746397118,2420
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Mumbai,0.33158087361681243,2420
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Munich,0.8894523951620065,2420
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Nairobi,0.2014516185691163,2417
+full,"Tessera v2, saved",classification,shallow_cnn-small,,San Jose,0.8205388413145529,2417
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Santiago,0.3484202071620056,2418
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Sydney,0.7626360759271072,2084
+full,"Tessera v2, saved",classification,shallow_cnn-small,,Tehran,0.6560408177556367,2415
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Jakarta,0.2322445506316686,317
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Moscow,0.4603925698695477,2382
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Mumbai,0.36614722544421474,2218
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Munich,0.8419067593648923,1787
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Nairobi,0.3610588784627883,2407
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,San Jose,0.7541446218364064,2383
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Santiago,0.3397981396387624,2390
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Sydney,0.6429531385490143,1841
+common,"Tessera v2, replication on L",classification,shallow_cnn-small,,Tehran,0.4717033029869925,2415
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Jakarta,0.2322445506316686,317
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Moscow,0.4603925698695477,2382
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Mumbai,0.36614722544421474,2218
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Munich,0.8419067593648923,1787
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Nairobi,0.3610588784627883,2407
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,San Jose,0.7541446218364064,2383
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Santiago,0.3397981396387624,2390
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Sydney,0.6429531385490143,1841
+common_seg,"Tessera v2, replication on L",classification,shallow_cnn-small,,Tehran,0.4717033029869925,2415
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Jakarta,0.2322445506316686,317
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Moscow,0.4603925698695477,2382
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Mumbai,0.36614722544421474,2218
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Munich,0.8419067593648923,1787
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Nairobi,0.3610588784627883,2407
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,San Jose,0.7541446218364064,2383
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Santiago,0.3397981396387624,2390
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Sydney,0.6429531385490143,1841
+own_L,"Tessera v2, replication on L",classification,shallow_cnn-small,,Tehran,0.4717033029869925,2415
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Guangzhou,0.5273874401873884,2420
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Jakarta,0.5714770852873637,2420
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Moscow,0.4560499059173443,2420
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Mumbai,0.36485259818416604,2420
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Munich,0.8629095881087953,2420
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Nairobi,0.3633778074406965,2417
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,San Jose,0.7565852184739508,2417
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Santiago,0.3376700144685596,2418
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Sydney,0.6734896180666324,2084
+full,"Tessera v2, replication on L",classification,shallow_cnn-small,,Tehran,0.4717033029869925,2415
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Jakarta,0.7596623647942852,317
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Moscow,0.6500311702479984,2382
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Mumbai,0.33382086004936207,2218
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Munich,0.874632050723557,1787
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Nairobi,0.20044623438656384,2407
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,San Jose,0.8184035432398691,2383
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Santiago,0.3419811768577884,2390
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Sydney,0.7541025139989533,1841
+common,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Tehran,0.65606347357694,2415
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Jakarta,0.7596623647942852,317
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Moscow,0.6500311702479984,2382
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Mumbai,0.33382086004936207,2218
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Munich,0.874632050723557,1787
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Nairobi,0.20044623438656384,2407
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,San Jose,0.8184035432398691,2383
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Santiago,0.3419811768577884,2390
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Sydney,0.7541025139989533,1841
+common_seg,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Tehran,0.65606347357694,2415
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Jakarta,0.7596623647942852,317
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Moscow,0.6500311702479984,2382
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Mumbai,0.33382086004936207,2218
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Munich,0.874632050723557,1787
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Nairobi,0.20044623438656384,2407
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,San Jose,0.8184035432398691,2383
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Santiago,0.3419811768577884,2390
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Sydney,0.7541025139989533,1841
+own_L,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Tehran,0.65606347357694,2415
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Guangzhou,0.6542371315578197,2420
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Jakarta,0.7514219352802061,2420
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Moscow,0.6500188006429407,2420
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Mumbai,0.3329405802703912,2420
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Munich,0.8894593601109817,2420
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Nairobi,0.20008254950042426,2417
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,San Jose,0.8200504288352751,2417
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Santiago,0.3480641983892462,2418
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Sydney,0.7620570095872751,2084
+full,"Tessera v2, check on v1 list",classification,shallow_cnn-small,,Tehran,0.65606347357694,2415

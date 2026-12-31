@@ -190,9 +190,11 @@ EMBEDDING_REGISTRY: dict[str, dict] = _Registry({
         "product": "tessera",
         "version": "v1.1",
         "source": "global_0.1deg",
-        # Canonical Tessera: 97.3% coverage of the cultural-split training set,
-        # the only Tessera entry that can carry a global-split claim.
-        "status": "canonical",
+        # Deprecated 2026-12-24 (user): only tesserav1.1_dclimate is a valid Tessera.
+        # Its So2Sat extractions were deleted 2026-10-26. The key and its paths stay
+        # so past checkpoints, W&B configs and records still resolve; re-score one
+        # with EO_FM_ALLOW_DEPRECATED=tesserav1.1_cambridge set for that command.
+        "status": "deprecated",
     },
     "tesserav1.1_dclimate": {
         "in_channels": 128,
@@ -211,7 +213,9 @@ EMBEDDING_REGISTRY: dict[str, dict] = _Registry({
         # Its own source keeps the two non-comparable, so a checkpoint from one
         # is refused on the other despite the shared version and channel count.
         "source": "dclimate_zarr",
-        "status": "supported",
+        # Canonical Tessera since 2026-12-24 (user): the one Tessera product for the
+        # benchmark and the multitemporal maps.
+        "status": "canonical",
     },
     "tesserav2": {
         "in_channels": 128,
@@ -231,8 +235,22 @@ EMBEDDING_REGISTRY: dict[str, dict] = _Registry({
         # coop or v1.1 row -- rebuild the manifest with a v2 column if that
         # matters for a given comparison.
         # "supported", not "canonical": Phase 2 still makes every cross-family
-        # claim against exactly one Tessera entry (tesserav1.1_cambridge), so v2 is
+        # claim against exactly one Tessera entry (tesserav1.1_dclimate), so v2 is
         # offered by the CLIs without becoming a second canonical baseline.
+        "status": "supported",
+    },
+    # Raw Sentinel-1/2 baseline (2026-12-17): the So2Sat LCZ42 GeoTIFF patches (S1 8 bands, S2
+    # 10 bands, 32 x 32 at 10 m) stacked into one (18, 32, 32) array per patch by
+    # src/extract_so2sat_sentinel.py, each band clipped to its training 0.1-99.9th percentiles.
+    # Patch-only: there are no Sentinel tiles behind it, so no ROI inference or city grids.
+    # Fully valid (no nodata in any split), hence no nodata sentinel.
+    "sentinel12": {
+        "in_channels": 18,
+        "resolution": 10,
+        "description": "So2Sat LCZ42 Sentinel-1 (8) + Sentinel-2 (10) patches, percentile-clipped",
+        "product": "sentinel",
+        "version": None,
+        "source": "local_tif",
         "status": "supported",
     },
     # OlmoEarth v1.3 (Ai2), streamed from its per-UTM-zone zarr on source.coop
@@ -387,10 +405,9 @@ def provenance(name: str | list[str] | tuple[str, ...]) -> dict:
 def available_embeddings() -> list[str]:
     """Registry keys the training and inference CLIs offer, sorted.
 
-    Excludes ``deprecated`` and ``pending`` entries. PLAN-v3 restricts every
-    remaining experiment to ``tesserav1.1_cambridge``, ``alpha_earth_coop`` (now
-    ``aef_mosaic``) and
-    ``seamless``, and a scope restriction that only lives in a document is one
+    Excludes ``deprecated`` and ``pending`` entries. New work uses
+    ``tesserav1.1_dclimate`` as its Tessera (the cambridge archive was deprecated
+    2026-12-24), with ``aef_mosaic`` and ``seamless``, and a scope restriction that only lives in a document is one
     stale shell script away from producing an out-of-scope number that looks
     like an in-scope one.
 
@@ -398,10 +415,20 @@ def available_embeddings() -> list[str]:
     scripts: the tesserav2 extraction is still running and the deferred version
     comparison needs to read every archive. Those keep
     ``sorted(EMBEDDING_REGISTRY)``.
+
+    ``EO_FM_ALLOW_DEPRECATED`` (comma-separated keys) re-admits named
+    ``deprecated`` entries, for re-scoring checkpoints trained on them
+    (2026-12-20: the 2017 benchmark re-scores the stored ``alpha_earth_coop``
+    segmentation models from their kept extractions). Set it per command, never
+    globally; ``pending`` entries stay out.
     """
+    import os
+    allow = {resolve_embedding_name(k.strip())
+             for k in os.environ.get("EO_FM_ALLOW_DEPRECATED", "").split(",") if k.strip()}
     return sorted(
         k for k, m in EMBEDDING_REGISTRY.items()
         if m.get("status") not in UNAVAILABLE_STATUSES
+        or (k in allow and m.get("status") == "deprecated")
     )
 
 

@@ -115,6 +115,17 @@ Logs are written beside the outputs they describe, not in the repo.
 - `run_resnets_remaining.sh` — the remaining resnet rows, in order.
 - `run_after_coop_then_v2.sh`, `run_after_v2_then_coop_resnet.sh`, `run_after_v2_then_gap.sh` — one-off supervisors that queue one chain behind another.
 
+The paper's 2017 benchmark (`bench2017*`, 2026-12; pre-registrations and results in `RESULTS.md`,
+classification logs in `_experiment_logs/`, segmentation outputs in `/scratch/acz25/eo_fm/output/seg/`):
+
+- `run_bench2017_dclimate_cls.sh`, `run_bench2017_dclimate_seg.sh` — Tessera v1.1 (dClimate) models at seed 0 (`NODATA_MODE` picks gaps as zeros or masked for segmentation).
+- `run_bench2017_rescore.sh`, `run_bench2017_score.sh` — re-score the saved Tessera v2 and AlphaEarth models, then score everything → `diagnostics/bench2017/`.
+- `run_bench2017_replicate.sh` — the seed replication as a shared queue (`list` / `list for cls|seg` / `list held` / `status` / `worker <i>`). Reduced on 2026-12-24 to the headline models (35 jobs; 50 since 2026-12-29, with the AlphaEarth mosaic runs; 51 since 2026-12-31, with Tessera v2 FCN-8 small); `BENCH2017R_SCOPE=full` lists the 109 registered jobs. Queue state in `/scratch/acz25/eo_fm/output/bench2017r_queue/`.
+- `run_bench2017r_score.sh` — scores the replication (called after every job): by default with the old AlphaEarth copy on nine cities → `diagnostics/bench2017r/`; with `BENCH2017R_ALPHAEARTH=mosaic`, with the current mosaic on the eight cities it covers → `diagnostics/bench2017r_mosaic/` (the paper's AlphaEarth since 2026-12-29).
+- `run_bench2017r_check_fulllist.sh` — one-off: the stop-rule check of 2026-12-23 (training list or code?).
+- `run_bench2017r_aefm_extract.sh` — extracts the current AlphaEarth mosaic for the So2Sat patches and valid grid tiles, 2017, and releases the mosaic jobs to the queue.
+- `run_bench2017r_aefcheck_score.sh` — scores the AlphaEarth check (current mosaic against the old copy) → `diagnostics/bench2017r_aefcheck/`.
+
 ### `roi_maps/`
 
 - `run_roi_maps.sh` — Nairobi, Bogota and London from the best city-held-out model.

@@ -28,7 +28,7 @@ from datasets.registry import (  # noqa: E402
 OLD, NEW = "tesserav1.1_global", "tesserav1.1_cambridge"
 
 
-def test_alias_resolves_and_is_not_listed():
+def test_alias_resolves_and_is_not_listed(monkeypatch):
     assert EMBEDDING_ALIASES[OLD] == NEW
     assert resolve_embedding_name(OLD) == NEW
     assert resolve_embedding_name("seamless") == "seamless"
@@ -36,7 +36,11 @@ def test_alias_resolves_and_is_not_listed():
     assert EMBEDDING_REGISTRY[OLD] is EMBEDDING_REGISTRY[NEW]
     assert EMBEDDING_REGISTRY.get(OLD) is EMBEDDING_REGISTRY[NEW]
     assert OLD not in list(EMBEDDING_REGISTRY) and OLD not in available_embeddings()
-    assert NEW in available_embeddings()
+    # The cambridge archive is deprecated (2026-12-24): the CLIs offer it only when
+    # re-admitted for one command, and the old spelling re-admits it too.
+    assert NEW not in available_embeddings()
+    monkeypatch.setenv("EO_FM_ALLOW_DEPRECATED", OLD)
+    assert NEW in available_embeddings() and OLD not in available_embeddings()
     assert get_in_channels(OLD) == 128
 
 
@@ -68,7 +72,9 @@ def test_nodata_rule_follows_the_alias():
     assert get_nodata_predicate(OLD)(arr).sum() == 3
 
 
-def test_cli_accepts_the_old_spelling_and_records_the_new_one():
+def test_cli_accepts_the_old_spelling_and_records_the_new_one(monkeypatch):
+    # Re-scoring an old checkpoint is the only use left for the deprecated key.
+    monkeypatch.setenv("EO_FM_ALLOW_DEPRECATED", NEW)
     p = argparse.ArgumentParser()
     p.add_argument("--embedding-name", type=resolve_embedding_name, nargs="+", choices=available_embeddings())
     assert p.parse_args(["--embedding-name", OLD, "seamless"]).embedding_name == [NEW, "seamless"]

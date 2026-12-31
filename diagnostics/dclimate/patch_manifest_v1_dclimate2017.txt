@@ -1,0 +1,51 @@
+            patches    base    kept  kept_share_of_base
+dataset                                                
+testing       24188   23852   18141               0.761
+training     352366  341754  204482               0.598
+validation    24119   23878   17752               0.743
+
+testing: 10 cities, 2 with under half of their patches kept
+           size   sum  share
+city                        
+Guangzhou  2402     0  0.000
+Jakarta    2420   317  0.131
+Munich     2420  1787  0.738
+Sydney     2084  1841  0.883
+Mumbai     2420  2218  0.917
+Moscow     2420  2382  0.984
+San Jose   2417  2383  0.986
+Santiago   2409  2381  0.988
+Nairobi    2417  2407  0.996
+Tehran     2416  2416  1.000
+
+validation: 10 cities, 2 with under half of their patches kept
+           size   sum  share
+city                        
+Guangzhou  2407     0  0.000
+Jakarta    2411   338  0.140
+Sydney     2411  1583  0.657
+Mumbai     2172  1924  0.886
+Munich     2412  2147  0.890
+Moscow     2411  2257  0.936
+Santiago   2389  2314  0.969
+San Jose   2395  2335  0.975
+Tehran     2411  2402  0.996
+Nairobi    2411  2410  1.000
+
+training: 42 cities, 19 with under half of their patches kept
+               size   sum  share
+city                            
+Bogota            8     0  0.000
+Caracas          12     0  0.000
+Dhaka            30     0  0.000
+Chicago          48     0  0.000
+Philadelphia      2     0  0.000
+Salvador          1     0  0.000
+São Paulo     19570   593  0.030
+Nanjing        6356   273  0.043
+Milan          2963   276  0.093
+Changsha       4667   511  0.109
+Cologne       15265  1773  0.116
+Vancouver     29539  7747  0.262
+
+wrote diagnostics/patch_manifest_v1_dclimate2017.parquet (400673 rows, 240375 members)

@@ -13,12 +13,25 @@
 GPU_NEED_MIB=${GPU_NEED_MIB:-5000}     # 3,681 measured + ~1.3 GB headroom
 GPU_POLL_SECONDS=${GPU_POLL_SECONDS:-120}
 
+# Free GPU memory in MiB, or nothing if it cannot be read. nvidia-smi first; when it gives
+# no number, ask torch. On 2026-12-17 nvidia-smi failed with "Driver/library version
+# mismatch" (printed on stdout, so the old emptiness test did not catch it) while CUDA
+# itself still worked.
+gpu_free_mib () {
+  local free
+  free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>/dev/null | head -1)
+  if [[ ! $free =~ ^[0-9]+$ ]]; then
+    free=$(python -c "import torch; print(torch.cuda.mem_get_info()[0] // 2**20)" 2>/dev/null | tail -1)
+  fi
+  [[ $free =~ ^[0-9]+$ ]] && echo "$free"
+}
+
 wait_for_gpu () {
   local label=$1 waited=0 free
   while true; do
-    free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
+    free=$(gpu_free_mib)
     if [[ -z "$free" ]]; then
-      echo "$(date -Is) [$label] nvidia-smi gave no reading — proceeding anyway"
+      echo "$(date -Is) [$label] neither nvidia-smi nor torch gave a reading — proceeding anyway"
       return 0
     fi
     if (( free >= GPU_NEED_MIB )); then
@@ -64,8 +77,19 @@ already_complete () {
 DISK_NEED_MIB=${DISK_NEED_MIB:-2048}
 
 have_disk () {
-  local dir=$1 avail
-  avail=$(df -Pm "$dir" 2>/dev/null | awk 'NR==2 {print $4}')
-  [[ -z "$avail" ]] && return 0        # unreadable df: do not block on it
+  local dir=$1 avail="" q="" used="" d
+  # On CephFS the binding limit is a directory quota (e.g. 8 TiB on /maps/acz25), which df does
+  # not show: df reports the whole shared filesystem. Use the nearest ancestor's quota if any.
+  d=$(readlink -f "$dir")
+  while [[ -n "$d" && "$d" != "/" ]]; do
+    q=$(getfattr --only-values -n ceph.quota.max_bytes "$d" 2>/dev/null)
+    if [[ "$q" =~ ^[0-9]+$ ]] && (( q > 0 )); then
+      used=$(getfattr --only-values -n ceph.dir.rbytes "$d" 2>/dev/null)
+      [[ "$used" =~ ^[0-9]+$ ]] && { avail=$(( (q - used) / 1048576 )); break; }
+    fi
+    d=$(dirname "$d")
+  done
+  [[ -z "$avail" ]] && avail=$(df -Pm "$dir" 2>/dev/null | awk 'NR==2 {print $4}')
+  [[ -z "$avail" ]] && return 0        # unreadable: do not block on it
   (( avail >= DISK_NEED_MIB ))
 }

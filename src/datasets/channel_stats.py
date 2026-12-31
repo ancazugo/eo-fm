@@ -36,6 +36,21 @@ from loguru import logger
 from datasets.registry import provenance
 from utils.constants import DATA_DIR
 
+
+def _save_stats_atomic(cache_path: Path, mean: np.ndarray, std: np.ndarray) -> None:
+    """Write the stats cache so that no reader ever sees a half-written file.
+
+    Two training runs of the same input can start together (the benchmark
+    replication runs two workers on one GPU) and both miss the cache; each then
+    writes its own temporary file and renames it into place, which is atomic on
+    one filesystem. The two results are identical, so the last rename wins harmlessly.
+    """
+    cache_path = Path(cache_path)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache_path.with_name(f"{cache_path.stem}.tmp{os.getpid()}.npz")
+    np.savez(tmp, mean=mean, std=std)
+    os.replace(tmp, cache_path)
+
 # Overridable so the cache can live off DATA_DIR. DATA_DIR also holds the
 # read-only input patches, so when that filesystem fills up (as /maps did on
 # 2026-09-09, 126T/126T with 0 bytes free) the inputs stay readable but a cache
@@ -146,8 +161,7 @@ def compute_channel_stats(
     )
 
     if cache_path is not None:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        np.savez(cache_path, mean=mean, std=std)
+        _save_stats_atomic(cache_path, mean, std)
         logger.info(f"Channel stats: cached to {cache_path}")
     return mean, std
 
@@ -264,8 +278,7 @@ def compute_grid_channel_stats(
     )
 
     if cache_path is not None:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        np.savez(cache_path, mean=mean, std=std)
+        _save_stats_atomic(cache_path, mean, std)
         logger.info(f"Channel stats: cached to {cache_path}")
     return mean, std
 

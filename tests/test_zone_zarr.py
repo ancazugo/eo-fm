@@ -98,7 +98,7 @@ def _dequantised(store, ti):
 def test_registry_entry():
     meta = EMBEDDING_REGISTRY["tesserav1.1_dclimate"]
     assert meta["source"] in SOURCES
-    assert meta["status"] == "supported"
+    assert meta["status"] == "canonical"
     assert meta["in_channels"] == 128
     assert meta["nodata_all_channels_eq"] == 0.0
     assert "tesserav1.1_dclimate" in available_embeddings()

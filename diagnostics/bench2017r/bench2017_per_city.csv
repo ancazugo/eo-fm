@@ -1,0 +1,2184 @@
+population,product,pipeline,arch,seed,city,kappa,n
+common,Tessera v1.1,classification,linear_probe-nano,0,Jakarta,0.41465029178642965,317
+common,Tessera v1.1,classification,linear_probe-nano,0,Moscow,0.4272847177788158,2382
+common,Tessera v1.1,classification,linear_probe-nano,0,Mumbai,0.4143982164606559,2218
+common,Tessera v1.1,classification,linear_probe-nano,0,Munich,0.7896320379069964,1787
+common,Tessera v1.1,classification,linear_probe-nano,0,Nairobi,0.31035444747339447,2407
+common,Tessera v1.1,classification,linear_probe-nano,0,San Jose,0.7555537892607286,2383
+common,Tessera v1.1,classification,linear_probe-nano,0,Santiago,0.39534020363406375,2390
+common,Tessera v1.1,classification,linear_probe-nano,0,Sydney,0.7182684235291426,1841
+common,Tessera v1.1,classification,linear_probe-nano,0,Tehran,0.4628855050004109,2415
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Jakarta,0.4174706191896158,243
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Moscow,0.4328841683125616,2269
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Mumbai,0.42553099907851655,2075
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Munich,0.8078352360353435,1506
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Nairobi,0.27539255594330425,1840
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,San Jose,0.7552774965237494,1787
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Santiago,0.4062949343532247,2050
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Sydney,0.7154393968059607,1759
+common_seg,Tessera v1.1,classification,linear_probe-nano,0,Tehran,0.45157659052207577,2149
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Jakarta,0.41465029178642965,317
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Moscow,0.4272847177788158,2382
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Mumbai,0.4143982164606559,2218
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Munich,0.7896320379069964,1787
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Nairobi,0.31035444747339447,2407
+own_L,Tessera v1.1,classification,linear_probe-nano,0,San Jose,0.7555537892607286,2383
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Santiago,0.39534020363406375,2390
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Sydney,0.7182684235291426,1841
+own_L,Tessera v1.1,classification,linear_probe-nano,0,Tehran,0.46268171174730444,2416
+full,Tessera v1.1,classification,linear_probe-nano,0,Guangzhou,0.011590802023057178,2420
+full,Tessera v1.1,classification,linear_probe-nano,0,Jakarta,0.2269771294416033,2420
+full,Tessera v1.1,classification,linear_probe-nano,0,Moscow,0.42350361214250865,2420
+full,Tessera v1.1,classification,linear_probe-nano,0,Mumbai,0.42087405285469204,2420
+full,Tessera v1.1,classification,linear_probe-nano,0,Munich,0.6859710077933368,2420
+full,Tessera v1.1,classification,linear_probe-nano,0,Nairobi,0.31223161543498856,2417
+full,Tessera v1.1,classification,linear_probe-nano,0,San Jose,0.7547918133115232,2417
+full,Tessera v1.1,classification,linear_probe-nano,0,Santiago,0.3918229877625884,2418
+full,Tessera v1.1,classification,linear_probe-nano,0,Sydney,0.7232852275147688,2084
+full,Tessera v1.1,classification,linear_probe-nano,0,Tehran,0.46268171174730444,2416
+common,Tessera v1.1,classification,linear_probe-nano,1,Jakarta,0.44045721728103104,317
+common,Tessera v1.1,classification,linear_probe-nano,1,Moscow,0.41643091394238596,2382
+common,Tessera v1.1,classification,linear_probe-nano,1,Mumbai,0.42648833442865564,2218
+common,Tessera v1.1,classification,linear_probe-nano,1,Munich,0.7642641824754091,1787
+common,Tessera v1.1,classification,linear_probe-nano,1,Nairobi,0.32530538489066496,2407
+common,Tessera v1.1,classification,linear_probe-nano,1,San Jose,0.7627158140952324,2383
+common,Tessera v1.1,classification,linear_probe-nano,1,Santiago,0.4174434265563812,2390
+common,Tessera v1.1,classification,linear_probe-nano,1,Sydney,0.6986964852485354,1841
+common,Tessera v1.1,classification,linear_probe-nano,1,Tehran,0.45254976375365275,2415
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Jakarta,0.4433946057378457,243
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Moscow,0.421027768295248,2269
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Mumbai,0.437847637307586,2075
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Munich,0.7825041507444986,1506
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Nairobi,0.289665808986435,1840
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,San Jose,0.7655073476615313,1787
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Santiago,0.42831793899438,2050
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Sydney,0.694991474884179,1759
+common_seg,Tessera v1.1,classification,linear_probe-nano,1,Tehran,0.44304546232953224,2149
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Jakarta,0.44045721728103104,317
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Moscow,0.41643091394238596,2382
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Mumbai,0.42648833442865564,2218
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Munich,0.7642641824754091,1787
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Nairobi,0.32530538489066496,2407
+own_L,Tessera v1.1,classification,linear_probe-nano,1,San Jose,0.7627158140952324,2383
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Santiago,0.4174434265563812,2390
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Sydney,0.6986964852485354,1841
+own_L,Tessera v1.1,classification,linear_probe-nano,1,Tehran,0.45235643761823907,2416
+full,Tessera v1.1,classification,linear_probe-nano,1,Guangzhou,0.011441856791070126,2420
+full,Tessera v1.1,classification,linear_probe-nano,1,Jakarta,0.23522170713181956,2420
+full,Tessera v1.1,classification,linear_probe-nano,1,Moscow,0.41163225484567,2420
+full,Tessera v1.1,classification,linear_probe-nano,1,Mumbai,0.4328914607353581,2420
+full,Tessera v1.1,classification,linear_probe-nano,1,Munich,0.6713181850083181,2420
+full,Tessera v1.1,classification,linear_probe-nano,1,Nairobi,0.32723015323035465,2417
+full,Tessera v1.1,classification,linear_probe-nano,1,San Jose,0.7618552858614447,2417
+full,Tessera v1.1,classification,linear_probe-nano,1,Santiago,0.41369177643587707,2418
+full,Tessera v1.1,classification,linear_probe-nano,1,Sydney,0.6992898405051626,2084
+full,Tessera v1.1,classification,linear_probe-nano,1,Tehran,0.45235643761823907,2416
+common,Tessera v1.1,classification,linear_probe-nano,2,Jakarta,0.39970621548916896,317
+common,Tessera v1.1,classification,linear_probe-nano,2,Moscow,0.40589329403014585,2382
+common,Tessera v1.1,classification,linear_probe-nano,2,Mumbai,0.41444798421426743,2218
+common,Tessera v1.1,classification,linear_probe-nano,2,Munich,0.7732621907348158,1787
+common,Tessera v1.1,classification,linear_probe-nano,2,Nairobi,0.30652786490884654,2407
+common,Tessera v1.1,classification,linear_probe-nano,2,San Jose,0.7556987293556763,2383
+common,Tessera v1.1,classification,linear_probe-nano,2,Santiago,0.4170190302981782,2390
+common,Tessera v1.1,classification,linear_probe-nano,2,Sydney,0.719540703406532,1841
+common,Tessera v1.1,classification,linear_probe-nano,2,Tehran,0.4712378444236429,2415
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Jakarta,0.3983533693285207,243
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Moscow,0.4110161545204527,2269
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Mumbai,0.42667624916956737,2075
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Munich,0.7939582991298637,1506
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Nairobi,0.27177143103794654,1840
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,San Jose,0.7549453413049706,1787
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Santiago,0.42724182335735783,2050
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Sydney,0.716779362218914,1759
+common_seg,Tessera v1.1,classification,linear_probe-nano,2,Tehran,0.4618726127279643,2149
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Jakarta,0.39970621548916896,317
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Moscow,0.40589329403014585,2382
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Mumbai,0.41444798421426743,2218
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Munich,0.7732621907348158,1787
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Nairobi,0.30652786490884654,2407
+own_L,Tessera v1.1,classification,linear_probe-nano,2,San Jose,0.7556987293556763,2383
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Santiago,0.4170190302981782,2390
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Sydney,0.719540703406532,1841
+own_L,Tessera v1.1,classification,linear_probe-nano,2,Tehran,0.47103321760895933,2416
+full,Tessera v1.1,classification,linear_probe-nano,2,Guangzhou,0.015643008142290582,2420
+full,Tessera v1.1,classification,linear_probe-nano,2,Jakarta,0.22274407354199321,2420
+full,Tessera v1.1,classification,linear_probe-nano,2,Moscow,0.4016751331069246,2420
+full,Tessera v1.1,classification,linear_probe-nano,2,Mumbai,0.422008245189715,2420
+full,Tessera v1.1,classification,linear_probe-nano,2,Munich,0.6898123405937842,2420
+full,Tessera v1.1,classification,linear_probe-nano,2,Nairobi,0.3084095284941324,2417
+full,Tessera v1.1,classification,linear_probe-nano,2,San Jose,0.7549271419894844,2417
+full,Tessera v1.1,classification,linear_probe-nano,2,Santiago,0.41333699964010884,2418
+full,Tessera v1.1,classification,linear_probe-nano,2,Sydney,0.7211463396414138,2084
+full,Tessera v1.1,classification,linear_probe-nano,2,Tehran,0.47103321760895933,2416
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Jakarta,0.16450291186151977,317
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Moscow,0.43704420635635177,2382
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Mumbai,0.44394729972500024,2218
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Munich,0.8071038221373306,1787
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Nairobi,0.28007493152266316,2407
+common,Tessera v1.1,classification,shallow_cnn-nano,0,San Jose,0.6914885712872434,2383
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Santiago,0.44802764266518,2390
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Sydney,0.7644511252828754,1841
+common,Tessera v1.1,classification,shallow_cnn-nano,0,Tehran,0.4894099200358394,2415
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Jakarta,0.16689522764673603,243
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Moscow,0.44245141937922927,2269
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Mumbai,0.4530204922922777,2075
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Munich,0.8259807748761735,1506
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Nairobi,0.27101861403216554,1840
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,San Jose,0.6934502633603727,1787
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Santiago,0.4541367377614881,2050
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Sydney,0.7631211065539276,1759
+common_seg,Tessera v1.1,classification,shallow_cnn-nano,0,Tehran,0.4803121933583431,2149
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Jakarta,0.16450291186151977,317
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Moscow,0.43704420635635177,2382
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Mumbai,0.44394729972500024,2218
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Munich,0.8071038221373306,1787
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Nairobi,0.28007493152266316,2407
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,San Jose,0.6914885712872434,2383
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Santiago,0.44802764266518,2390
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Sydney,0.7644511252828754,1841
+own_L,Tessera v1.1,classification,shallow_cnn-nano,0,Tehran,0.4891821817722314,2416
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Guangzhou,0.0018506692691623305,2420
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Jakarta,0.0731392183101841,2420
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Moscow,0.43265541762377213,2420
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Mumbai,0.4589910343269177,2420
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Munich,0.7564473518681595,2420
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Nairobi,0.28222374635346636,2417
+full,Tessera v1.1,classification,shallow_cnn-nano,0,San Jose,0.6930706836983176,2417
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Santiago,0.4441429906902241,2418
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Sydney,0.7623074009759697,2084
+full,Tessera v1.1,classification,shallow_cnn-nano,0,Tehran,0.4891821817722314,2416
+common,Tessera v1.1,classification,shallow_cnn-small,0,Jakarta,0.26114577263618666,317
+common,Tessera v1.1,classification,shallow_cnn-small,0,Moscow,0.565471178247493,2382
+common,Tessera v1.1,classification,shallow_cnn-small,0,Mumbai,0.4530523297491039,2218
+common,Tessera v1.1,classification,shallow_cnn-small,0,Munich,0.7335140971857876,1787
+common,Tessera v1.1,classification,shallow_cnn-small,0,Nairobi,0.33078998841085894,2407
+common,Tessera v1.1,classification,shallow_cnn-small,0,San Jose,0.8250350319574051,2383
+common,Tessera v1.1,classification,shallow_cnn-small,0,Santiago,0.38975032674508014,2390
+common,Tessera v1.1,classification,shallow_cnn-small,0,Sydney,0.7287522661481718,1841
+common,Tessera v1.1,classification,shallow_cnn-small,0,Tehran,0.548975581183122,2415
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Jakarta,0.27568157033805873,243
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Moscow,0.5683825426150452,2269
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Mumbai,0.46265750358788904,2075
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Munich,0.750139808743706,1506
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Nairobi,0.2956547227657669,1840
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,San Jose,0.8187974874905585,1787
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Santiago,0.3937787480798606,2050
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Sydney,0.7276208556638293,1759
+common_seg,Tessera v1.1,classification,shallow_cnn-small,0,Tehran,0.5415151798552741,2149
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Jakarta,0.26114577263618666,317
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Moscow,0.565471178247493,2382
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Mumbai,0.4530523297491039,2218
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Munich,0.7335140971857876,1787
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Nairobi,0.33078998841085894,2407
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,San Jose,0.8250350319574051,2383
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Santiago,0.38975032674508014,2390
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Sydney,0.7287522661481718,1841
+own_L,Tessera v1.1,classification,shallow_cnn-small,0,Tehran,0.5491585837565556,2416
+full,Tessera v1.1,classification,shallow_cnn-small,0,Guangzhou,0.0027760703286839883,2420
+full,Tessera v1.1,classification,shallow_cnn-small,0,Jakarta,0.10289948845173524,2420
+full,Tessera v1.1,classification,shallow_cnn-small,0,Moscow,0.5661076469431279,2420
+full,Tessera v1.1,classification,shallow_cnn-small,0,Mumbai,0.47001891266369633,2420
+full,Tessera v1.1,classification,shallow_cnn-small,0,Munich,0.6971085281779483,2420
+full,Tessera v1.1,classification,shallow_cnn-small,0,Nairobi,0.33280333267697615,2417
+full,Tessera v1.1,classification,shallow_cnn-small,0,San Jose,0.8261510086375922,2417
+full,Tessera v1.1,classification,shallow_cnn-small,0,Santiago,0.3866066134413014,2418
+full,Tessera v1.1,classification,shallow_cnn-small,0,Sydney,0.7278698150944805,2084
+full,Tessera v1.1,classification,shallow_cnn-small,0,Tehran,0.5491585837565556,2416
+common,Tessera v1.1,classification,mobilenet-nano,0,Jakarta,0.7344423168980374,317
+common,Tessera v1.1,classification,mobilenet-nano,0,Moscow,0.4807924831449276,2382
+common,Tessera v1.1,classification,mobilenet-nano,0,Mumbai,0.48844941298082256,2218
+common,Tessera v1.1,classification,mobilenet-nano,0,Munich,0.8284570227662508,1787
+common,Tessera v1.1,classification,mobilenet-nano,0,Nairobi,0.31921513169524485,2407
+common,Tessera v1.1,classification,mobilenet-nano,0,San Jose,0.8117520567076296,2383
+common,Tessera v1.1,classification,mobilenet-nano,0,Santiago,0.40458191594237536,2390
+common,Tessera v1.1,classification,mobilenet-nano,0,Sydney,0.6813618185197218,1841
+common,Tessera v1.1,classification,mobilenet-nano,0,Tehran,0.5847623577758001,2415
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Jakarta,0.7116012263871032,243
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Moscow,0.48391288829117574,2269
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Mumbai,0.4956642581505445,2075
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Munich,0.8379261975848478,1506
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Nairobi,0.30199024907629446,1840
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,San Jose,0.8054126341798864,1787
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Santiago,0.4121238731631015,2050
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Sydney,0.6821046036699239,1759
+common_seg,Tessera v1.1,classification,mobilenet-nano,0,Tehran,0.5874186427858437,2149
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Jakarta,0.7344423168980374,317
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Moscow,0.4807924831449276,2382
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Mumbai,0.48844941298082256,2218
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Munich,0.8284570227662508,1787
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Nairobi,0.31921513169524485,2407
+own_L,Tessera v1.1,classification,mobilenet-nano,0,San Jose,0.8117520567076296,2383
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Santiago,0.40458191594237536,2390
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Sydney,0.6813618185197218,1841
+own_L,Tessera v1.1,classification,mobilenet-nano,0,Tehran,0.584907946467861,2416
+full,Tessera v1.1,classification,mobilenet-nano,0,Guangzhou,-0.0008364703257988104,2420
+full,Tessera v1.1,classification,mobilenet-nano,0,Jakarta,0.09458381257516524,2420
+full,Tessera v1.1,classification,mobilenet-nano,0,Moscow,0.48050529480903525,2420
+full,Tessera v1.1,classification,mobilenet-nano,0,Mumbai,0.5035574226520065,2420
+full,Tessera v1.1,classification,mobilenet-nano,0,Munich,0.766339394689374,2420
+full,Tessera v1.1,classification,mobilenet-nano,0,Nairobi,0.3211878706433481,2417
+full,Tessera v1.1,classification,mobilenet-nano,0,San Jose,0.8097766369313384,2417
+full,Tessera v1.1,classification,mobilenet-nano,0,Santiago,0.4043635414930734,2418
+full,Tessera v1.1,classification,mobilenet-nano,0,Sydney,0.6776242961227692,2084
+full,Tessera v1.1,classification,mobilenet-nano,0,Tehran,0.584907946467861,2416
+common,Tessera v1.1,classification,mobilenet-nano,1,Jakarta,0.48118875117258453,317
+common,Tessera v1.1,classification,mobilenet-nano,1,Moscow,0.5560963967565439,2382
+common,Tessera v1.1,classification,mobilenet-nano,1,Mumbai,0.4995743626564332,2218
+common,Tessera v1.1,classification,mobilenet-nano,1,Munich,0.7386258768158573,1787
+common,Tessera v1.1,classification,mobilenet-nano,1,Nairobi,0.4357417603796113,2407
+common,Tessera v1.1,classification,mobilenet-nano,1,San Jose,0.7626096855706037,2383
+common,Tessera v1.1,classification,mobilenet-nano,1,Santiago,0.38895013609110607,2390
+common,Tessera v1.1,classification,mobilenet-nano,1,Sydney,0.6754729384036202,1841
+common,Tessera v1.1,classification,mobilenet-nano,1,Tehran,0.5142163555531855,2415
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Jakarta,0.4937670105171197,243
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Moscow,0.5624863701259956,2269
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Mumbai,0.5047829178721372,2075
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Munich,0.7576125242195576,1506
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Nairobi,0.4396658684304615,1840
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,San Jose,0.7559416235915769,1787
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Santiago,0.3991780601436382,2050
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Sydney,0.6704105396848359,1759
+common_seg,Tessera v1.1,classification,mobilenet-nano,1,Tehran,0.5163526468285354,2149
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Jakarta,0.48118875117258453,317
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Moscow,0.5560963967565439,2382
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Mumbai,0.4995743626564332,2218
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Munich,0.7386258768158573,1787
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Nairobi,0.4357417603796113,2407
+own_L,Tessera v1.1,classification,mobilenet-nano,1,San Jose,0.7626096855706037,2383
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Santiago,0.38895013609110607,2390
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Sydney,0.6754729384036202,1841
+own_L,Tessera v1.1,classification,mobilenet-nano,1,Tehran,0.5139505290607291,2416
+full,Tessera v1.1,classification,mobilenet-nano,1,Guangzhou,0.0011736492201733784,2420
+full,Tessera v1.1,classification,mobilenet-nano,1,Jakarta,0.13228208629702154,2420
+full,Tessera v1.1,classification,mobilenet-nano,1,Moscow,0.5530140740142337,2420
+full,Tessera v1.1,classification,mobilenet-nano,1,Mumbai,0.5002491571306076,2420
+full,Tessera v1.1,classification,mobilenet-nano,1,Munich,0.6234692995514748,2420
+full,Tessera v1.1,classification,mobilenet-nano,1,Nairobi,0.43780188388057295,2417
+full,Tessera v1.1,classification,mobilenet-nano,1,San Jose,0.7622533118504478,2417
+full,Tessera v1.1,classification,mobilenet-nano,1,Santiago,0.3855089925926186,2418
+full,Tessera v1.1,classification,mobilenet-nano,1,Sydney,0.6447223736687936,2084
+full,Tessera v1.1,classification,mobilenet-nano,1,Tehran,0.5139505290607291,2416
+common,Tessera v1.1,classification,mobilenet-nano,2,Jakarta,0.11151012185642184,317
+common,Tessera v1.1,classification,mobilenet-nano,2,Moscow,0.471858610210673,2382
+common,Tessera v1.1,classification,mobilenet-nano,2,Mumbai,0.43918487427675634,2218
+common,Tessera v1.1,classification,mobilenet-nano,2,Munich,0.8447814606351192,1787
+common,Tessera v1.1,classification,mobilenet-nano,2,Nairobi,0.41892059382094937,2407
+common,Tessera v1.1,classification,mobilenet-nano,2,San Jose,0.7889598786739402,2383
+common,Tessera v1.1,classification,mobilenet-nano,2,Santiago,0.44795082820957,2390
+common,Tessera v1.1,classification,mobilenet-nano,2,Sydney,0.6952802135013789,1841
+common,Tessera v1.1,classification,mobilenet-nano,2,Tehran,0.49743723717539,2415
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Jakarta,0.10924416657362968,243
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Moscow,0.4716121419800483,2269
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Mumbai,0.4494666840807847,2075
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Munich,0.8561826475968002,1506
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Nairobi,0.38828206175334845,1840
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,San Jose,0.7742552577698864,1787
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Santiago,0.4563673214251889,2050
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Sydney,0.6919746815478676,1759
+common_seg,Tessera v1.1,classification,mobilenet-nano,2,Tehran,0.4948867661099713,2149
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Jakarta,0.11151012185642184,317
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Moscow,0.471858610210673,2382
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Mumbai,0.43918487427675634,2218
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Munich,0.8447814606351192,1787
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Nairobi,0.41892059382094937,2407
+own_L,Tessera v1.1,classification,mobilenet-nano,2,San Jose,0.7889598786739402,2383
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Santiago,0.44795082820957,2390
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Sydney,0.6952802135013789,1841
+own_L,Tessera v1.1,classification,mobilenet-nano,2,Tehran,0.49762807209911086,2416
+full,Tessera v1.1,classification,mobilenet-nano,2,Guangzhou,0.0023133642631802953,2420
+full,Tessera v1.1,classification,mobilenet-nano,2,Jakarta,0.06314665927606622,2420
+full,Tessera v1.1,classification,mobilenet-nano,2,Moscow,0.4722213605602448,2420
+full,Tessera v1.1,classification,mobilenet-nano,2,Mumbai,0.444249158203637,2420
+full,Tessera v1.1,classification,mobilenet-nano,2,Munich,0.7326040320698055,2420
+full,Tessera v1.1,classification,mobilenet-nano,2,Nairobi,0.42089570852390346,2417
+full,Tessera v1.1,classification,mobilenet-nano,2,San Jose,0.7910192413298192,2417
+full,Tessera v1.1,classification,mobilenet-nano,2,Santiago,0.44870392325610386,2418
+full,Tessera v1.1,classification,mobilenet-nano,2,Sydney,0.6776254282717065,2084
+full,Tessera v1.1,classification,mobilenet-nano,2,Tehran,0.49762807209911086,2416
+common,Tessera v1.1,classification,mobilenet-small,0,Jakarta,0.5898701423163544,317
+common,Tessera v1.1,classification,mobilenet-small,0,Moscow,0.5598646959917772,2382
+common,Tessera v1.1,classification,mobilenet-small,0,Mumbai,0.4483631817492246,2218
+common,Tessera v1.1,classification,mobilenet-small,0,Munich,0.8330071145148514,1787
+common,Tessera v1.1,classification,mobilenet-small,0,Nairobi,0.4525045506380908,2407
+common,Tessera v1.1,classification,mobilenet-small,0,San Jose,0.7919863464224723,2383
+common,Tessera v1.1,classification,mobilenet-small,0,Santiago,0.44265570381484753,2390
+common,Tessera v1.1,classification,mobilenet-small,0,Sydney,0.6935271464137723,1841
+common,Tessera v1.1,classification,mobilenet-small,0,Tehran,0.6450706549930052,2415
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Jakarta,0.5834917914245159,243
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Moscow,0.5649776077832196,2269
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Mumbai,0.45798032558279,2075
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Munich,0.8469025589371934,1506
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Nairobi,0.4411201155664287,1840
+common_seg,Tessera v1.1,classification,mobilenet-small,0,San Jose,0.791437360559569,1787
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Santiago,0.4473376424517669,2050
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Sydney,0.6927524006714212,1759
+common_seg,Tessera v1.1,classification,mobilenet-small,0,Tehran,0.6457528491944583,2149
+own_L,Tessera v1.1,classification,mobilenet-small,0,Jakarta,0.5898701423163544,317
+own_L,Tessera v1.1,classification,mobilenet-small,0,Moscow,0.5598646959917772,2382
+own_L,Tessera v1.1,classification,mobilenet-small,0,Mumbai,0.4483631817492246,2218
+own_L,Tessera v1.1,classification,mobilenet-small,0,Munich,0.8330071145148514,1787
+own_L,Tessera v1.1,classification,mobilenet-small,0,Nairobi,0.4525045506380908,2407
+own_L,Tessera v1.1,classification,mobilenet-small,0,San Jose,0.7919863464224723,2383
+own_L,Tessera v1.1,classification,mobilenet-small,0,Santiago,0.44265570381484753,2390
+own_L,Tessera v1.1,classification,mobilenet-small,0,Sydney,0.6935271464137723,1841
+own_L,Tessera v1.1,classification,mobilenet-small,0,Tehran,0.6451973771784368,2416
+full,Tessera v1.1,classification,mobilenet-small,0,Guangzhou,0.007720577813420504,2420
+full,Tessera v1.1,classification,mobilenet-small,0,Jakarta,0.08798062245401073,2420
+full,Tessera v1.1,classification,mobilenet-small,0,Moscow,0.5584487518698714,2420
+full,Tessera v1.1,classification,mobilenet-small,0,Mumbai,0.4466515492166615,2420
+full,Tessera v1.1,classification,mobilenet-small,0,Munich,0.767622381755712,2420
+full,Tessera v1.1,classification,mobilenet-small,0,Nairobi,0.45440170158466564,2417
+full,Tessera v1.1,classification,mobilenet-small,0,San Jose,0.7940486158255261,2417
+full,Tessera v1.1,classification,mobilenet-small,0,Santiago,0.4432417820700063,2418
+full,Tessera v1.1,classification,mobilenet-small,0,Sydney,0.6893813235846078,2084
+full,Tessera v1.1,classification,mobilenet-small,0,Tehran,0.6451973771784368,2416
+common,Tessera v1.1,classification,mobilenet-small,1,Jakarta,0.8641788913145492,317
+common,Tessera v1.1,classification,mobilenet-small,1,Moscow,0.6257045711946592,2382
+common,Tessera v1.1,classification,mobilenet-small,1,Mumbai,0.5122618148442056,2218
+common,Tessera v1.1,classification,mobilenet-small,1,Munich,0.8635110782473168,1787
+common,Tessera v1.1,classification,mobilenet-small,1,Nairobi,0.3096740778980648,2407
+common,Tessera v1.1,classification,mobilenet-small,1,San Jose,0.8080083789880761,2383
+common,Tessera v1.1,classification,mobilenet-small,1,Santiago,0.41093926863096286,2390
+common,Tessera v1.1,classification,mobilenet-small,1,Sydney,0.7116840111014776,1841
+common,Tessera v1.1,classification,mobilenet-small,1,Tehran,0.5967298826270948,2415
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Jakarta,0.8508541616940021,243
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Moscow,0.6304747371418189,2269
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Mumbai,0.518443867978482,2075
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Munich,0.8660849488625695,1506
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Nairobi,0.2824625357468845,1840
+common_seg,Tessera v1.1,classification,mobilenet-small,1,San Jose,0.8010316219058952,1787
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Santiago,0.4186251605131197,2050
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Sydney,0.7097579488254626,1759
+common_seg,Tessera v1.1,classification,mobilenet-small,1,Tehran,0.597584131569453,2149
+own_L,Tessera v1.1,classification,mobilenet-small,1,Jakarta,0.8641788913145492,317
+own_L,Tessera v1.1,classification,mobilenet-small,1,Moscow,0.6257045711946592,2382
+own_L,Tessera v1.1,classification,mobilenet-small,1,Mumbai,0.5122618148442056,2218
+own_L,Tessera v1.1,classification,mobilenet-small,1,Munich,0.8635110782473168,1787
+own_L,Tessera v1.1,classification,mobilenet-small,1,Nairobi,0.3096740778980648,2407
+own_L,Tessera v1.1,classification,mobilenet-small,1,San Jose,0.8080083789880761,2383
+own_L,Tessera v1.1,classification,mobilenet-small,1,Santiago,0.41093926863096286,2390
+own_L,Tessera v1.1,classification,mobilenet-small,1,Sydney,0.7116840111014776,1841
+own_L,Tessera v1.1,classification,mobilenet-small,1,Tehran,0.5968786517969501,2416
+full,Tessera v1.1,classification,mobilenet-small,1,Guangzhou,0.0027760703286839883,2420
+full,Tessera v1.1,classification,mobilenet-small,1,Jakarta,0.17499351409995367,2420
+full,Tessera v1.1,classification,mobilenet-small,1,Moscow,0.6213191181242761,2420
+full,Tessera v1.1,classification,mobilenet-small,1,Mumbai,0.5219329965995195,2420
+full,Tessera v1.1,classification,mobilenet-small,1,Munich,0.7954690214760101,2420
+full,Tessera v1.1,classification,mobilenet-small,1,Nairobi,0.31176522808369944,2417
+full,Tessera v1.1,classification,mobilenet-small,1,San Jose,0.809807245054857,2417
+full,Tessera v1.1,classification,mobilenet-small,1,Santiago,0.4093065000833168,2418
+full,Tessera v1.1,classification,mobilenet-small,1,Sydney,0.6886424299255318,2084
+full,Tessera v1.1,classification,mobilenet-small,1,Tehran,0.5968786517969501,2416
+common,Tessera v1.1,classification,mobilenet-small,2,Jakarta,0.28608379601757083,317
+common,Tessera v1.1,classification,mobilenet-small,2,Moscow,0.6137339876590775,2382
+common,Tessera v1.1,classification,mobilenet-small,2,Mumbai,0.5437931346089782,2218
+common,Tessera v1.1,classification,mobilenet-small,2,Munich,0.8255003252536317,1787
+common,Tessera v1.1,classification,mobilenet-small,2,Nairobi,0.3425100551491871,2407
+common,Tessera v1.1,classification,mobilenet-small,2,San Jose,0.7638579600301476,2383
+common,Tessera v1.1,classification,mobilenet-small,2,Santiago,0.38602745533727134,2390
+common,Tessera v1.1,classification,mobilenet-small,2,Sydney,0.698817502123378,1841
+common,Tessera v1.1,classification,mobilenet-small,2,Tehran,0.6846318399178812,2415
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Jakarta,0.29165109499962616,243
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Moscow,0.615259226761722,2269
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Mumbai,0.5495451363688514,2075
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Munich,0.8359163259486626,1506
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Nairobi,0.3112323309104962,1840
+common_seg,Tessera v1.1,classification,mobilenet-small,2,San Jose,0.7596180584057055,1787
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Santiago,0.395680839422212,2050
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Sydney,0.6977944099228516,1759
+common_seg,Tessera v1.1,classification,mobilenet-small,2,Tehran,0.6858093265395785,2149
+own_L,Tessera v1.1,classification,mobilenet-small,2,Jakarta,0.28608379601757083,317
+own_L,Tessera v1.1,classification,mobilenet-small,2,Moscow,0.6137339876590775,2382
+own_L,Tessera v1.1,classification,mobilenet-small,2,Mumbai,0.5437931346089782,2218
+own_L,Tessera v1.1,classification,mobilenet-small,2,Munich,0.8255003252536317,1787
+own_L,Tessera v1.1,classification,mobilenet-small,2,Nairobi,0.3425100551491871,2407
+own_L,Tessera v1.1,classification,mobilenet-small,2,San Jose,0.7638579600301476,2383
+own_L,Tessera v1.1,classification,mobilenet-small,2,Santiago,0.38602745533727134,2390
+own_L,Tessera v1.1,classification,mobilenet-small,2,Sydney,0.698817502123378,1841
+own_L,Tessera v1.1,classification,mobilenet-small,2,Tehran,0.6847528371361864,2416
+full,Tessera v1.1,classification,mobilenet-small,2,Guangzhou,0.0018506692691623305,2420
+full,Tessera v1.1,classification,mobilenet-small,2,Jakarta,0.13647318256055507,2420
+full,Tessera v1.1,classification,mobilenet-small,2,Moscow,0.6134840771666148,2420
+full,Tessera v1.1,classification,mobilenet-small,2,Mumbai,0.5563870845834029,2420
+full,Tessera v1.1,classification,mobilenet-small,2,Munich,0.7801568012064123,2420
+full,Tessera v1.1,classification,mobilenet-small,2,Nairobi,0.3446124980961982,2417
+full,Tessera v1.1,classification,mobilenet-small,2,San Jose,0.7644118169247383,2417
+full,Tessera v1.1,classification,mobilenet-small,2,Santiago,0.38578394036026176,2418
+full,Tessera v1.1,classification,mobilenet-small,2,Sydney,0.6851322715601446,2084
+full,Tessera v1.1,classification,mobilenet-small,2,Tehran,0.6847528371361864,2416
+common,Tessera v1.1,classification,resnet-nano,0,Jakarta,0.4009746717941918,317
+common,Tessera v1.1,classification,resnet-nano,0,Moscow,0.5428374750080516,2382
+common,Tessera v1.1,classification,resnet-nano,0,Mumbai,0.5474299431543501,2218
+common,Tessera v1.1,classification,resnet-nano,0,Munich,0.8274889487522359,1787
+common,Tessera v1.1,classification,resnet-nano,0,Nairobi,0.27978415294834413,2407
+common,Tessera v1.1,classification,resnet-nano,0,San Jose,0.7077702148463134,2383
+common,Tessera v1.1,classification,resnet-nano,0,Santiago,0.38377378344171253,2390
+common,Tessera v1.1,classification,resnet-nano,0,Sydney,0.6214467641294751,1841
+common,Tessera v1.1,classification,resnet-nano,0,Tehran,0.5267834807889193,2415
+common_seg,Tessera v1.1,classification,resnet-nano,0,Jakarta,0.3959731543624161,243
+common_seg,Tessera v1.1,classification,resnet-nano,0,Moscow,0.5400710989626922,2269
+common_seg,Tessera v1.1,classification,resnet-nano,0,Mumbai,0.553821876256333,2075
+common_seg,Tessera v1.1,classification,resnet-nano,0,Munich,0.837472694190575,1506
+common_seg,Tessera v1.1,classification,resnet-nano,0,Nairobi,0.24881198612124056,1840
+common_seg,Tessera v1.1,classification,resnet-nano,0,San Jose,0.7032592712359536,1787
+common_seg,Tessera v1.1,classification,resnet-nano,0,Santiago,0.39002140885660386,2050
+common_seg,Tessera v1.1,classification,resnet-nano,0,Sydney,0.6213547314784953,1759
+common_seg,Tessera v1.1,classification,resnet-nano,0,Tehran,0.5250462473377597,2149
+own_L,Tessera v1.1,classification,resnet-nano,0,Jakarta,0.4009746717941918,317
+own_L,Tessera v1.1,classification,resnet-nano,0,Moscow,0.5428374750080516,2382
+own_L,Tessera v1.1,classification,resnet-nano,0,Mumbai,0.5474299431543501,2218
+own_L,Tessera v1.1,classification,resnet-nano,0,Munich,0.8274889487522359,1787
+own_L,Tessera v1.1,classification,resnet-nano,0,Nairobi,0.27978415294834413,2407
+own_L,Tessera v1.1,classification,resnet-nano,0,San Jose,0.7077702148463134,2383
+own_L,Tessera v1.1,classification,resnet-nano,0,Santiago,0.38377378344171253,2390
+own_L,Tessera v1.1,classification,resnet-nano,0,Sydney,0.6214467641294751,1841
+own_L,Tessera v1.1,classification,resnet-nano,0,Tehran,0.5269626312791305,2416
+full,Tessera v1.1,classification,resnet-nano,0,Guangzhou,0.0005800004803684367,2420
+full,Tessera v1.1,classification,resnet-nano,0,Jakarta,0.1565965210613951,2420
+full,Tessera v1.1,classification,resnet-nano,0,Moscow,0.541248417705652,2420
+full,Tessera v1.1,classification,resnet-nano,0,Mumbai,0.5446730408010929,2420
+full,Tessera v1.1,classification,resnet-nano,0,Munich,0.6960190472697343,2420
+full,Tessera v1.1,classification,resnet-nano,0,Nairobi,0.28183373179445403,2417
+full,Tessera v1.1,classification,resnet-nano,0,San Jose,0.7103486821876694,2417
+full,Tessera v1.1,classification,resnet-nano,0,Santiago,0.3787214510567426,2418
+full,Tessera v1.1,classification,resnet-nano,0,Sydney,0.625156944195756,2084
+full,Tessera v1.1,classification,resnet-nano,0,Tehran,0.5269626312791305,2416
+common,Tessera v1.1,classification,resnet-small,0,Jakarta,0.32961149972640813,317
+common,Tessera v1.1,classification,resnet-small,0,Moscow,0.4945515173624795,2382
+common,Tessera v1.1,classification,resnet-small,0,Mumbai,0.4198708452982436,2218
+common,Tessera v1.1,classification,resnet-small,0,Munich,0.8394190381317203,1787
+common,Tessera v1.1,classification,resnet-small,0,Nairobi,0.3306965768766341,2407
+common,Tessera v1.1,classification,resnet-small,0,San Jose,0.7303021325810497,2383
+common,Tessera v1.1,classification,resnet-small,0,Santiago,0.41078261398120375,2390
+common,Tessera v1.1,classification,resnet-small,0,Sydney,0.6457470180436613,1841
+common,Tessera v1.1,classification,resnet-small,0,Tehran,0.5531075753270078,2415
+common_seg,Tessera v1.1,classification,resnet-small,0,Jakarta,0.35797576404237486,243
+common_seg,Tessera v1.1,classification,resnet-small,0,Moscow,0.491824311532151,2269
+common_seg,Tessera v1.1,classification,resnet-small,0,Mumbai,0.4271954497568019,2075
+common_seg,Tessera v1.1,classification,resnet-small,0,Munich,0.8470062360314459,1506
+common_seg,Tessera v1.1,classification,resnet-small,0,Nairobi,0.3153256871457605,1840
+common_seg,Tessera v1.1,classification,resnet-small,0,San Jose,0.7399567196952108,1787
+common_seg,Tessera v1.1,classification,resnet-small,0,Santiago,0.4101578576027931,2050
+common_seg,Tessera v1.1,classification,resnet-small,0,Sydney,0.6460077031977227,1759
+common_seg,Tessera v1.1,classification,resnet-small,0,Tehran,0.5590938860923027,2149
+own_L,Tessera v1.1,classification,resnet-small,0,Jakarta,0.32961149972640813,317
+own_L,Tessera v1.1,classification,resnet-small,0,Moscow,0.4945515173624795,2382
+own_L,Tessera v1.1,classification,resnet-small,0,Mumbai,0.4198708452982436,2218
+own_L,Tessera v1.1,classification,resnet-small,0,Munich,0.8394190381317203,1787
+own_L,Tessera v1.1,classification,resnet-small,0,Nairobi,0.3306965768766341,2407
+own_L,Tessera v1.1,classification,resnet-small,0,San Jose,0.7303021325810497,2383
+own_L,Tessera v1.1,classification,resnet-small,0,Santiago,0.41078261398120375,2390
+own_L,Tessera v1.1,classification,resnet-small,0,Sydney,0.6457470180436613,1841
+own_L,Tessera v1.1,classification,resnet-small,0,Tehran,0.5532630592275625,2416
+full,Tessera v1.1,classification,resnet-small,0,Guangzhou,0.0017695405379403173,2420
+full,Tessera v1.1,classification,resnet-small,0,Jakarta,0.11539710938571801,2420
+full,Tessera v1.1,classification,resnet-small,0,Moscow,0.49390554757380545,2420
+full,Tessera v1.1,classification,resnet-small,0,Mumbai,0.4186221805362783,2420
+full,Tessera v1.1,classification,resnet-small,0,Munich,0.730887937439853,2420
+full,Tessera v1.1,classification,resnet-small,0,Nairobi,0.3308273486646611,2417
+full,Tessera v1.1,classification,resnet-small,0,San Jose,0.7330788655274423,2417
+full,Tessera v1.1,classification,resnet-small,0,Santiago,0.4063013110290675,2418
+full,Tessera v1.1,classification,resnet-small,0,Sydney,0.6332479321800399,2084
+full,Tessera v1.1,classification,resnet-small,0,Tehran,0.5532630592275625,2416
+common,Tessera v2,classification,linear_probe-nano,0,Jakarta,0.1719391663631682,317
+common,Tessera v2,classification,linear_probe-nano,0,Moscow,0.5025534020583111,2382
+common,Tessera v2,classification,linear_probe-nano,0,Mumbai,0.44351442647451644,2218
+common,Tessera v2,classification,linear_probe-nano,0,Munich,0.8241217223226165,1787
+common,Tessera v2,classification,linear_probe-nano,0,Nairobi,0.21758846963555534,2407
+common,Tessera v2,classification,linear_probe-nano,0,San Jose,0.7750904587221334,2383
+common,Tessera v2,classification,linear_probe-nano,0,Santiago,0.257947457260722,2390
+common,Tessera v2,classification,linear_probe-nano,0,Sydney,0.7036324073961703,1841
+common,Tessera v2,classification,linear_probe-nano,0,Tehran,0.42157208155242587,2415
+common_seg,Tessera v2,classification,linear_probe-nano,0,Jakarta,0.18646593805347966,243
+common_seg,Tessera v2,classification,linear_probe-nano,0,Moscow,0.5051518315003726,2269
+common_seg,Tessera v2,classification,linear_probe-nano,0,Mumbai,0.44536878326653184,2075
+common_seg,Tessera v2,classification,linear_probe-nano,0,Munich,0.835282004792496,1506
+common_seg,Tessera v2,classification,linear_probe-nano,0,Nairobi,0.2058158822900258,1840
+common_seg,Tessera v2,classification,linear_probe-nano,0,San Jose,0.7717839842556189,1787
+common_seg,Tessera v2,classification,linear_probe-nano,0,Santiago,0.26605970901251297,2050
+common_seg,Tessera v2,classification,linear_probe-nano,0,Sydney,0.7022504194663668,1759
+common_seg,Tessera v2,classification,linear_probe-nano,0,Tehran,0.4159040114072835,2149
+own_L,Tessera v2,classification,linear_probe-nano,0,Jakarta,0.1719391663631682,317
+own_L,Tessera v2,classification,linear_probe-nano,0,Moscow,0.5025534020583111,2382
+own_L,Tessera v2,classification,linear_probe-nano,0,Mumbai,0.44351442647451644,2218
+own_L,Tessera v2,classification,linear_probe-nano,0,Munich,0.8241217223226165,1787
+own_L,Tessera v2,classification,linear_probe-nano,0,Nairobi,0.21758846963555534,2407
+own_L,Tessera v2,classification,linear_probe-nano,0,San Jose,0.7750904587221334,2383
+own_L,Tessera v2,classification,linear_probe-nano,0,Santiago,0.257947457260722,2390
+own_L,Tessera v2,classification,linear_probe-nano,0,Sydney,0.7036324073961703,1841
+own_L,Tessera v2,classification,linear_probe-nano,0,Tehran,0.42157208155242587,2415
+full,Tessera v2,classification,linear_probe-nano,0,Guangzhou,0.5486111043506314,2420
+full,Tessera v2,classification,linear_probe-nano,0,Jakarta,0.519441304579136,2420
+full,Tessera v2,classification,linear_probe-nano,0,Moscow,0.4971374426133136,2420
+full,Tessera v2,classification,linear_probe-nano,0,Mumbai,0.43605242712826875,2420
+full,Tessera v2,classification,linear_probe-nano,0,Munich,0.8303314313837675,2420
+full,Tessera v2,classification,linear_probe-nano,0,Nairobi,0.22009430082727688,2417
+full,Tessera v2,classification,linear_probe-nano,0,San Jose,0.777304176370613,2417
+full,Tessera v2,classification,linear_probe-nano,0,Santiago,0.25468161887392815,2418
+full,Tessera v2,classification,linear_probe-nano,0,Sydney,0.709937593080247,2084
+full,Tessera v2,classification,linear_probe-nano,0,Tehran,0.42157208155242587,2415
+common,Tessera v2,classification,linear_probe-nano,1,Jakarta,0.4621219682603054,317
+common,Tessera v2,classification,linear_probe-nano,1,Moscow,0.49541861677113996,2382
+common,Tessera v2,classification,linear_probe-nano,1,Mumbai,0.4936996669973379,2218
+common,Tessera v2,classification,linear_probe-nano,1,Munich,0.7499274108575398,1787
+common,Tessera v2,classification,linear_probe-nano,1,Nairobi,0.27522477810467927,2407
+common,Tessera v2,classification,linear_probe-nano,1,San Jose,0.7550568524975219,2383
+common,Tessera v2,classification,linear_probe-nano,1,Santiago,0.3113948833198531,2390
+common,Tessera v2,classification,linear_probe-nano,1,Sydney,0.6338899057437775,1841
+common,Tessera v2,classification,linear_probe-nano,1,Tehran,0.45897476027353157,2415
+common_seg,Tessera v2,classification,linear_probe-nano,1,Jakarta,0.46822714681440447,243
+common_seg,Tessera v2,classification,linear_probe-nano,1,Moscow,0.4993083418950246,2269
+common_seg,Tessera v2,classification,linear_probe-nano,1,Mumbai,0.5032684281042344,2075
+common_seg,Tessera v2,classification,linear_probe-nano,1,Munich,0.7668399386655299,1506
+common_seg,Tessera v2,classification,linear_probe-nano,1,Nairobi,0.24814311825174507,1840
+common_seg,Tessera v2,classification,linear_probe-nano,1,San Jose,0.7475763178568899,1787
+common_seg,Tessera v2,classification,linear_probe-nano,1,Santiago,0.3180897342054759,2050
+common_seg,Tessera v2,classification,linear_probe-nano,1,Sydney,0.6344191806642983,1759
+common_seg,Tessera v2,classification,linear_probe-nano,1,Tehran,0.4555513849868382,2149
+own_L,Tessera v2,classification,linear_probe-nano,1,Jakarta,0.4621219682603054,317
+own_L,Tessera v2,classification,linear_probe-nano,1,Moscow,0.49541861677113996,2382
+own_L,Tessera v2,classification,linear_probe-nano,1,Mumbai,0.4936996669973379,2218
+own_L,Tessera v2,classification,linear_probe-nano,1,Munich,0.7499274108575398,1787
+own_L,Tessera v2,classification,linear_probe-nano,1,Nairobi,0.27522477810467927,2407
+own_L,Tessera v2,classification,linear_probe-nano,1,San Jose,0.7550568524975219,2383
+own_L,Tessera v2,classification,linear_probe-nano,1,Santiago,0.3113948833198531,2390
+own_L,Tessera v2,classification,linear_probe-nano,1,Sydney,0.6338899057437775,1841
+own_L,Tessera v2,classification,linear_probe-nano,1,Tehran,0.45897476027353157,2415
+full,Tessera v2,classification,linear_probe-nano,1,Guangzhou,0.4602246200764263,2420
+full,Tessera v2,classification,linear_probe-nano,1,Jakarta,0.5583078026204289,2420
+full,Tessera v2,classification,linear_probe-nano,1,Moscow,0.49294129927682395,2420
+full,Tessera v2,classification,linear_probe-nano,1,Mumbai,0.47674585562874905,2420
+full,Tessera v2,classification,linear_probe-nano,1,Munich,0.7889082552255331,2420
+full,Tessera v2,classification,linear_probe-nano,1,Nairobi,0.2778386480560482,2417
+full,Tessera v2,classification,linear_probe-nano,1,San Jose,0.7575358197906505,2417
+full,Tessera v2,classification,linear_probe-nano,1,Santiago,0.3073171120146918,2418
+full,Tessera v2,classification,linear_probe-nano,1,Sydney,0.638436689033658,2084
+full,Tessera v2,classification,linear_probe-nano,1,Tehran,0.45897476027353157,2415
+common,Tessera v2,classification,linear_probe-nano,2,Jakarta,0.18987295337547827,317
+common,Tessera v2,classification,linear_probe-nano,2,Moscow,0.48376657802268896,2382
+common,Tessera v2,classification,linear_probe-nano,2,Mumbai,0.4749999717945971,2218
+common,Tessera v2,classification,linear_probe-nano,2,Munich,0.8072033874740429,1787
+common,Tessera v2,classification,linear_probe-nano,2,Nairobi,0.21649619072988313,2407
+common,Tessera v2,classification,linear_probe-nano,2,San Jose,0.7723826416858608,2383
+common,Tessera v2,classification,linear_probe-nano,2,Santiago,0.2734400472879698,2390
+common,Tessera v2,classification,linear_probe-nano,2,Sydney,0.709068711415495,1841
+common,Tessera v2,classification,linear_probe-nano,2,Tehran,0.41579447886835486,2415
+common_seg,Tessera v2,classification,linear_probe-nano,2,Jakarta,0.2149041304164203,243
+common_seg,Tessera v2,classification,linear_probe-nano,2,Moscow,0.4879500740653593,2269
+common_seg,Tessera v2,classification,linear_probe-nano,2,Mumbai,0.48165281680636096,2075
+common_seg,Tessera v2,classification,linear_probe-nano,2,Munich,0.8207909385576755,1506
+common_seg,Tessera v2,classification,linear_probe-nano,2,Nairobi,0.19602043560096793,1840
+common_seg,Tessera v2,classification,linear_probe-nano,2,San Jose,0.7652485048739106,1787
+common_seg,Tessera v2,classification,linear_probe-nano,2,Santiago,0.28046824231393963,2050
+common_seg,Tessera v2,classification,linear_probe-nano,2,Sydney,0.7085043677339422,1759
+common_seg,Tessera v2,classification,linear_probe-nano,2,Tehran,0.4131201376395769,2149
+own_L,Tessera v2,classification,linear_probe-nano,2,Jakarta,0.18987295337547827,317
+own_L,Tessera v2,classification,linear_probe-nano,2,Moscow,0.48376657802268896,2382
+own_L,Tessera v2,classification,linear_probe-nano,2,Mumbai,0.4749999717945971,2218
+own_L,Tessera v2,classification,linear_probe-nano,2,Munich,0.8072033874740429,1787
+own_L,Tessera v2,classification,linear_probe-nano,2,Nairobi,0.21649619072988313,2407
+own_L,Tessera v2,classification,linear_probe-nano,2,San Jose,0.7723826416858608,2383
+own_L,Tessera v2,classification,linear_probe-nano,2,Santiago,0.2734400472879698,2390
+own_L,Tessera v2,classification,linear_probe-nano,2,Sydney,0.709068711415495,1841
+own_L,Tessera v2,classification,linear_probe-nano,2,Tehran,0.41579447886835486,2415
+full,Tessera v2,classification,linear_probe-nano,2,Guangzhou,0.47355457294520986,2420
+full,Tessera v2,classification,linear_probe-nano,2,Jakarta,0.5589506931359967,2420
+full,Tessera v2,classification,linear_probe-nano,2,Moscow,0.4800095715743775,2420
+full,Tessera v2,classification,linear_probe-nano,2,Mumbai,0.4697026744539795,2420
+full,Tessera v2,classification,linear_probe-nano,2,Munich,0.8248664629518974,2420
+full,Tessera v2,classification,linear_probe-nano,2,Nairobi,0.21935071272322093,2417
+full,Tessera v2,classification,linear_probe-nano,2,San Jose,0.7746424566766528,2417
+full,Tessera v2,classification,linear_probe-nano,2,Santiago,0.2697209781598737,2418
+full,Tessera v2,classification,linear_probe-nano,2,Sydney,0.7154449565558332,2084
+full,Tessera v2,classification,linear_probe-nano,2,Tehran,0.41579447886835486,2415
+common,Tessera v2,classification,shallow_cnn-nano,0,Jakarta,0.6512238058160398,317
+common,Tessera v2,classification,shallow_cnn-nano,0,Moscow,0.36338200757989414,2382
+common,Tessera v2,classification,shallow_cnn-nano,0,Mumbai,0.39721737992736883,2218
+common,Tessera v2,classification,shallow_cnn-nano,0,Munich,0.8066412590018875,1787
+common,Tessera v2,classification,shallow_cnn-nano,0,Nairobi,0.36952339496146547,2407
+common,Tessera v2,classification,shallow_cnn-nano,0,San Jose,0.7336994539061608,2383
+common,Tessera v2,classification,shallow_cnn-nano,0,Santiago,0.43283242743969585,2390
+common,Tessera v2,classification,shallow_cnn-nano,0,Sydney,0.6080481079478771,1841
+common,Tessera v2,classification,shallow_cnn-nano,0,Tehran,0.5832829075838505,2415
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Jakarta,0.6612421406014395,243
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Moscow,0.3683392995793353,2269
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Mumbai,0.4046968567622232,2075
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Munich,0.8228501546800429,1506
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Nairobi,0.3851825268235529,1840
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,San Jose,0.7344369296425404,1787
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Santiago,0.43581979137050086,2050
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Sydney,0.6081746271586168,1759
+common_seg,Tessera v2,classification,shallow_cnn-nano,0,Tehran,0.5837618347823426,2149
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Jakarta,0.6512238058160398,317
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Moscow,0.36338200757989414,2382
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Mumbai,0.39721737992736883,2218
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Munich,0.8066412590018875,1787
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Nairobi,0.36952339496146547,2407
+own_L,Tessera v2,classification,shallow_cnn-nano,0,San Jose,0.7336994539061608,2383
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Santiago,0.43283242743969585,2390
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Sydney,0.6080481079478771,1841
+own_L,Tessera v2,classification,shallow_cnn-nano,0,Tehran,0.5832829075838505,2415
+full,Tessera v2,classification,shallow_cnn-nano,0,Guangzhou,0.6532161009959683,2420
+full,Tessera v2,classification,shallow_cnn-nano,0,Jakarta,0.6082766539328257,2420
+full,Tessera v2,classification,shallow_cnn-nano,0,Moscow,0.3621609389838557,2420
+full,Tessera v2,classification,shallow_cnn-nano,0,Mumbai,0.39810965556554545,2420
+full,Tessera v2,classification,shallow_cnn-nano,0,Munich,0.8367180740860749,2420
+full,Tessera v2,classification,shallow_cnn-nano,0,Nairobi,0.3678158168721468,2417
+full,Tessera v2,classification,shallow_cnn-nano,0,San Jose,0.73647864255988,2417
+full,Tessera v2,classification,shallow_cnn-nano,0,Santiago,0.42963753340341193,2418
+full,Tessera v2,classification,shallow_cnn-nano,0,Sydney,0.6439609341983257,2084
+full,Tessera v2,classification,shallow_cnn-nano,0,Tehran,0.5832829075838505,2415
+common,Tessera v2,classification,shallow_cnn-small,0,Jakarta,0.2322445506316686,317
+common,Tessera v2,classification,shallow_cnn-small,0,Moscow,0.4603925698695477,2382
+common,Tessera v2,classification,shallow_cnn-small,0,Mumbai,0.36614722544421474,2218
+common,Tessera v2,classification,shallow_cnn-small,0,Munich,0.8419067593648923,1787
+common,Tessera v2,classification,shallow_cnn-small,0,Nairobi,0.3610588784627883,2407
+common,Tessera v2,classification,shallow_cnn-small,0,San Jose,0.7541446218364064,2383
+common,Tessera v2,classification,shallow_cnn-small,0,Santiago,0.3397981396387624,2390
+common,Tessera v2,classification,shallow_cnn-small,0,Sydney,0.6429531385490143,1841
+common,Tessera v2,classification,shallow_cnn-small,0,Tehran,0.4717033029869925,2415
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Jakarta,0.25621662682365554,243
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Moscow,0.4652052647497845,2269
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Mumbai,0.37171281723575855,2075
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Munich,0.8536064024145145,1506
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Nairobi,0.3728281390057805,1840
+common_seg,Tessera v2,classification,shallow_cnn-small,0,San Jose,0.7531831591818996,1787
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Santiago,0.34641279969640115,2050
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Sydney,0.6428030169256778,1759
+common_seg,Tessera v2,classification,shallow_cnn-small,0,Tehran,0.47244013477078306,2149
+own_L,Tessera v2,classification,shallow_cnn-small,0,Jakarta,0.2322445506316686,317
+own_L,Tessera v2,classification,shallow_cnn-small,0,Moscow,0.4603925698695477,2382
+own_L,Tessera v2,classification,shallow_cnn-small,0,Mumbai,0.36614722544421474,2218
+own_L,Tessera v2,classification,shallow_cnn-small,0,Munich,0.8419067593648923,1787
+own_L,Tessera v2,classification,shallow_cnn-small,0,Nairobi,0.3610588784627883,2407
+own_L,Tessera v2,classification,shallow_cnn-small,0,San Jose,0.7541446218364064,2383
+own_L,Tessera v2,classification,shallow_cnn-small,0,Santiago,0.3397981396387624,2390
+own_L,Tessera v2,classification,shallow_cnn-small,0,Sydney,0.6429531385490143,1841
+own_L,Tessera v2,classification,shallow_cnn-small,0,Tehran,0.4717033029869925,2415
+full,Tessera v2,classification,shallow_cnn-small,0,Guangzhou,0.5273874401873884,2420
+full,Tessera v2,classification,shallow_cnn-small,0,Jakarta,0.5714770852873637,2420
+full,Tessera v2,classification,shallow_cnn-small,0,Moscow,0.4560499059173443,2420
+full,Tessera v2,classification,shallow_cnn-small,0,Mumbai,0.36485259818416604,2420
+full,Tessera v2,classification,shallow_cnn-small,0,Munich,0.8629095881087953,2420
+full,Tessera v2,classification,shallow_cnn-small,0,Nairobi,0.3633778074406965,2417
+full,Tessera v2,classification,shallow_cnn-small,0,San Jose,0.7565852184739508,2417
+full,Tessera v2,classification,shallow_cnn-small,0,Santiago,0.3376700144685596,2418
+full,Tessera v2,classification,shallow_cnn-small,0,Sydney,0.6734896180666324,2084
+full,Tessera v2,classification,shallow_cnn-small,0,Tehran,0.4717033029869925,2415
+common,Tessera v2,classification,mobilenet-nano,0,Jakarta,0.8106438184838812,317
+common,Tessera v2,classification,mobilenet-nano,0,Moscow,0.5418336950310025,2382
+common,Tessera v2,classification,mobilenet-nano,0,Mumbai,0.5430084174746685,2218
+common,Tessera v2,classification,mobilenet-nano,0,Munich,0.9075439386178672,1787
+common,Tessera v2,classification,mobilenet-nano,0,Nairobi,0.3581590564385859,2407
+common,Tessera v2,classification,mobilenet-nano,0,San Jose,0.7483712650750298,2383
+common,Tessera v2,classification,mobilenet-nano,0,Santiago,0.39738442838411836,2390
+common,Tessera v2,classification,mobilenet-nano,0,Sydney,0.7072849448684583,1841
+common,Tessera v2,classification,mobilenet-nano,0,Tehran,0.639502215260481,2415
+common_seg,Tessera v2,classification,mobilenet-nano,0,Jakarta,0.7962612178989535,243
+common_seg,Tessera v2,classification,mobilenet-nano,0,Moscow,0.5459538016456188,2269
+common_seg,Tessera v2,classification,mobilenet-nano,0,Mumbai,0.5497887162709634,2075
+common_seg,Tessera v2,classification,mobilenet-nano,0,Munich,0.9139667164387962,1506
+common_seg,Tessera v2,classification,mobilenet-nano,0,Nairobi,0.3676790116694977,1840
+common_seg,Tessera v2,classification,mobilenet-nano,0,San Jose,0.7458450425323816,1787
+common_seg,Tessera v2,classification,mobilenet-nano,0,Santiago,0.40245158552367644,2050
+common_seg,Tessera v2,classification,mobilenet-nano,0,Sydney,0.7039700205296204,1759
+common_seg,Tessera v2,classification,mobilenet-nano,0,Tehran,0.64403901693365,2149
+own_L,Tessera v2,classification,mobilenet-nano,0,Jakarta,0.8106438184838812,317
+own_L,Tessera v2,classification,mobilenet-nano,0,Moscow,0.5418336950310025,2382
+own_L,Tessera v2,classification,mobilenet-nano,0,Mumbai,0.5430084174746685,2218
+own_L,Tessera v2,classification,mobilenet-nano,0,Munich,0.9075439386178672,1787
+own_L,Tessera v2,classification,mobilenet-nano,0,Nairobi,0.3581590564385859,2407
+own_L,Tessera v2,classification,mobilenet-nano,0,San Jose,0.7483712650750298,2383
+own_L,Tessera v2,classification,mobilenet-nano,0,Santiago,0.39738442838411836,2390
+own_L,Tessera v2,classification,mobilenet-nano,0,Sydney,0.7072849448684583,1841
+own_L,Tessera v2,classification,mobilenet-nano,0,Tehran,0.639502215260481,2415
+full,Tessera v2,classification,mobilenet-nano,0,Guangzhou,0.6099702877835982,2420
+full,Tessera v2,classification,mobilenet-nano,0,Jakarta,0.6514917995937864,2420
+full,Tessera v2,classification,mobilenet-nano,0,Moscow,0.5416567080464562,2420
+full,Tessera v2,classification,mobilenet-nano,0,Mumbai,0.5396473240462099,2420
+full,Tessera v2,classification,mobilenet-nano,0,Munich,0.8835954512174495,2420
+full,Tessera v2,classification,mobilenet-nano,0,Nairobi,0.360485194412709,2417
+full,Tessera v2,classification,mobilenet-nano,0,San Jose,0.7510184476474189,2417
+full,Tessera v2,classification,mobilenet-nano,0,Santiago,0.3973133174256045,2418
+full,Tessera v2,classification,mobilenet-nano,0,Sydney,0.7061887272179448,2084
+full,Tessera v2,classification,mobilenet-nano,0,Tehran,0.639502215260481,2415
+common,Tessera v2,classification,mobilenet-nano,1,Jakarta,0.5905797832623656,317
+common,Tessera v2,classification,mobilenet-nano,1,Moscow,0.6292277456467681,2382
+common,Tessera v2,classification,mobilenet-nano,1,Mumbai,0.4281597270661197,2218
+common,Tessera v2,classification,mobilenet-nano,1,Munich,0.8244505879187625,1787
+common,Tessera v2,classification,mobilenet-nano,1,Nairobi,0.4105839019712503,2407
+common,Tessera v2,classification,mobilenet-nano,1,San Jose,0.7303708370675894,2383
+common,Tessera v2,classification,mobilenet-nano,1,Santiago,0.22740795103232414,2390
+common,Tessera v2,classification,mobilenet-nano,1,Sydney,0.670360003767397,1841
+common,Tessera v2,classification,mobilenet-nano,1,Tehran,0.5253237144485617,2415
+common_seg,Tessera v2,classification,mobilenet-nano,1,Jakarta,0.608813763960157,243
+common_seg,Tessera v2,classification,mobilenet-nano,1,Moscow,0.635353883301071,2269
+common_seg,Tessera v2,classification,mobilenet-nano,1,Mumbai,0.42806631578602283,2075
+common_seg,Tessera v2,classification,mobilenet-nano,1,Munich,0.8429861408683305,1506
+common_seg,Tessera v2,classification,mobilenet-nano,1,Nairobi,0.40899226048573956,1840
+common_seg,Tessera v2,classification,mobilenet-nano,1,San Jose,0.7278485614619467,1787
+common_seg,Tessera v2,classification,mobilenet-nano,1,Santiago,0.23609924984306518,2050
+common_seg,Tessera v2,classification,mobilenet-nano,1,Sydney,0.6690713634313321,1759
+common_seg,Tessera v2,classification,mobilenet-nano,1,Tehran,0.5225381122749193,2149
+own_L,Tessera v2,classification,mobilenet-nano,1,Jakarta,0.5905797832623656,317
+own_L,Tessera v2,classification,mobilenet-nano,1,Moscow,0.6292277456467681,2382
+own_L,Tessera v2,classification,mobilenet-nano,1,Mumbai,0.4281597270661197,2218
+own_L,Tessera v2,classification,mobilenet-nano,1,Munich,0.8244505879187625,1787
+own_L,Tessera v2,classification,mobilenet-nano,1,Nairobi,0.4105839019712503,2407
+own_L,Tessera v2,classification,mobilenet-nano,1,San Jose,0.7303708370675894,2383
+own_L,Tessera v2,classification,mobilenet-nano,1,Santiago,0.22740795103232414,2390
+own_L,Tessera v2,classification,mobilenet-nano,1,Sydney,0.670360003767397,1841
+own_L,Tessera v2,classification,mobilenet-nano,1,Tehran,0.5253237144485617,2415
+full,Tessera v2,classification,mobilenet-nano,1,Guangzhou,0.6292593595392226,2420
+full,Tessera v2,classification,mobilenet-nano,1,Jakarta,0.6872676810229469,2420
+full,Tessera v2,classification,mobilenet-nano,1,Moscow,0.6258441293225617,2420
+full,Tessera v2,classification,mobilenet-nano,1,Mumbai,0.430529679290784,2420
+full,Tessera v2,classification,mobilenet-nano,1,Munich,0.8471865481986358,2420
+full,Tessera v2,classification,mobilenet-nano,1,Nairobi,0.40843591669303525,2417
+full,Tessera v2,classification,mobilenet-nano,1,San Jose,0.7322150169858441,2417
+full,Tessera v2,classification,mobilenet-nano,1,Santiago,0.22680245006758404,2418
+full,Tessera v2,classification,mobilenet-nano,1,Sydney,0.6962807832728403,2084
+full,Tessera v2,classification,mobilenet-nano,1,Tehran,0.5253237144485617,2415
+common,Tessera v2,classification,mobilenet-nano,2,Jakarta,0.4991631079199712,317
+common,Tessera v2,classification,mobilenet-nano,2,Moscow,0.6082018149134707,2382
+common,Tessera v2,classification,mobilenet-nano,2,Mumbai,0.5768296523477132,2218
+common,Tessera v2,classification,mobilenet-nano,2,Munich,0.874502105560791,1787
+common,Tessera v2,classification,mobilenet-nano,2,Nairobi,0.4776325317613398,2407
+common,Tessera v2,classification,mobilenet-nano,2,San Jose,0.6876770951901338,2383
+common,Tessera v2,classification,mobilenet-nano,2,Santiago,0.2833670769040948,2390
+common,Tessera v2,classification,mobilenet-nano,2,Sydney,0.7127100606687464,1841
+common,Tessera v2,classification,mobilenet-nano,2,Tehran,0.5713092869404754,2415
+common_seg,Tessera v2,classification,mobilenet-nano,2,Jakarta,0.5166167148502773,243
+common_seg,Tessera v2,classification,mobilenet-nano,2,Moscow,0.616245193940257,2269
+common_seg,Tessera v2,classification,mobilenet-nano,2,Mumbai,0.586889356477249,2075
+common_seg,Tessera v2,classification,mobilenet-nano,2,Munich,0.8798535203453525,1506
+common_seg,Tessera v2,classification,mobilenet-nano,2,Nairobi,0.48391685515273464,1840
+common_seg,Tessera v2,classification,mobilenet-nano,2,San Jose,0.6837363485946868,1787
+common_seg,Tessera v2,classification,mobilenet-nano,2,Santiago,0.2906526001536365,2050
+common_seg,Tessera v2,classification,mobilenet-nano,2,Sydney,0.7074502317576704,1759
+common_seg,Tessera v2,classification,mobilenet-nano,2,Tehran,0.5737788705351436,2149
+own_L,Tessera v2,classification,mobilenet-nano,2,Jakarta,0.4991631079199712,317
+own_L,Tessera v2,classification,mobilenet-nano,2,Moscow,0.6082018149134707,2382
+own_L,Tessera v2,classification,mobilenet-nano,2,Mumbai,0.5768296523477132,2218
+own_L,Tessera v2,classification,mobilenet-nano,2,Munich,0.874502105560791,1787
+own_L,Tessera v2,classification,mobilenet-nano,2,Nairobi,0.4776325317613398,2407
+own_L,Tessera v2,classification,mobilenet-nano,2,San Jose,0.6876770951901338,2383
+own_L,Tessera v2,classification,mobilenet-nano,2,Santiago,0.2833670769040948,2390
+own_L,Tessera v2,classification,mobilenet-nano,2,Sydney,0.7127100606687464,1841
+own_L,Tessera v2,classification,mobilenet-nano,2,Tehran,0.5713092869404754,2415
+full,Tessera v2,classification,mobilenet-nano,2,Guangzhou,0.6562495902530081,2420
+full,Tessera v2,classification,mobilenet-nano,2,Jakarta,0.6242585787008672,2420
+full,Tessera v2,classification,mobilenet-nano,2,Moscow,0.6087975895095864,2420
+full,Tessera v2,classification,mobilenet-nano,2,Mumbai,0.5724540063534508,2420
+full,Tessera v2,classification,mobilenet-nano,2,Munich,0.8519340429529383,2420
+full,Tessera v2,classification,mobilenet-nano,2,Nairobi,0.47921049940970584,2417
+full,Tessera v2,classification,mobilenet-nano,2,San Jose,0.6909912439912897,2417
+full,Tessera v2,classification,mobilenet-nano,2,Santiago,0.28535854219498213,2418
+full,Tessera v2,classification,mobilenet-nano,2,Sydney,0.7280926363858762,2084
+full,Tessera v2,classification,mobilenet-nano,2,Tehran,0.5713092869404754,2415
+common,Tessera v2,classification,mobilenet-small,0,Jakarta,0.4215048206585811,317
+common,Tessera v2,classification,mobilenet-small,0,Moscow,0.6609367909043836,2382
+common,Tessera v2,classification,mobilenet-small,0,Mumbai,0.5202250682603105,2218
+common,Tessera v2,classification,mobilenet-small,0,Munich,0.8892651574530868,1787
+common,Tessera v2,classification,mobilenet-small,0,Nairobi,0.38561448832600786,2407
+common,Tessera v2,classification,mobilenet-small,0,San Jose,0.7919300440387568,2383
+common,Tessera v2,classification,mobilenet-small,0,Santiago,0.349065566347716,2390
+common,Tessera v2,classification,mobilenet-small,0,Sydney,0.7564986996796425,1841
+common,Tessera v2,classification,mobilenet-small,0,Tehran,0.5848471524772638,2415
+common_seg,Tessera v2,classification,mobilenet-small,0,Jakarta,0.42295860542932706,243
+common_seg,Tessera v2,classification,mobilenet-small,0,Moscow,0.665420225800863,2269
+common_seg,Tessera v2,classification,mobilenet-small,0,Mumbai,0.5295558135464113,2075
+common_seg,Tessera v2,classification,mobilenet-small,0,Munich,0.8944799685851446,1506
+common_seg,Tessera v2,classification,mobilenet-small,0,Nairobi,0.3781815409321919,1840
+common_seg,Tessera v2,classification,mobilenet-small,0,San Jose,0.7843761990371283,1787
+common_seg,Tessera v2,classification,mobilenet-small,0,Santiago,0.35578693118850446,2050
+common_seg,Tessera v2,classification,mobilenet-small,0,Sydney,0.7540434412816981,1759
+common_seg,Tessera v2,classification,mobilenet-small,0,Tehran,0.5887091457444662,2149
+own_L,Tessera v2,classification,mobilenet-small,0,Jakarta,0.4215048206585811,317
+own_L,Tessera v2,classification,mobilenet-small,0,Moscow,0.6609367909043836,2382
+own_L,Tessera v2,classification,mobilenet-small,0,Mumbai,0.5202250682603105,2218
+own_L,Tessera v2,classification,mobilenet-small,0,Munich,0.8892651574530868,1787
+own_L,Tessera v2,classification,mobilenet-small,0,Nairobi,0.38561448832600786,2407
+own_L,Tessera v2,classification,mobilenet-small,0,San Jose,0.7919300440387568,2383
+own_L,Tessera v2,classification,mobilenet-small,0,Santiago,0.349065566347716,2390
+own_L,Tessera v2,classification,mobilenet-small,0,Sydney,0.7564986996796425,1841
+own_L,Tessera v2,classification,mobilenet-small,0,Tehran,0.5848471524772638,2415
+full,Tessera v2,classification,mobilenet-small,0,Guangzhou,0.6469295372950874,2420
+full,Tessera v2,classification,mobilenet-small,0,Jakarta,0.5392880741237549,2420
+full,Tessera v2,classification,mobilenet-small,0,Moscow,0.6596678113609877,2420
+full,Tessera v2,classification,mobilenet-small,0,Mumbai,0.5237424587552564,2420
+full,Tessera v2,classification,mobilenet-small,0,Munich,0.8972315527378123,2420
+full,Tessera v2,classification,mobilenet-small,0,Nairobi,0.38709654555978623,2417
+full,Tessera v2,classification,mobilenet-small,0,San Jose,0.7939264195549102,2417
+full,Tessera v2,classification,mobilenet-small,0,Santiago,0.3544813225390936,2418
+full,Tessera v2,classification,mobilenet-small,0,Sydney,0.7654820066537277,2084
+full,Tessera v2,classification,mobilenet-small,0,Tehran,0.5848471524772638,2415
+common,Tessera v2,classification,mobilenet-small,1,Jakarta,0.8680840599996217,317
+common,Tessera v2,classification,mobilenet-small,1,Moscow,0.5844412690217695,2382
+common,Tessera v2,classification,mobilenet-small,1,Mumbai,0.5170497675683767,2218
+common,Tessera v2,classification,mobilenet-small,1,Munich,0.9062293754069488,1787
+common,Tessera v2,classification,mobilenet-small,1,Nairobi,0.4195688680559567,2407
+common,Tessera v2,classification,mobilenet-small,1,San Jose,0.7598952865556963,2383
+common,Tessera v2,classification,mobilenet-small,1,Santiago,0.2877647348211593,2390
+common,Tessera v2,classification,mobilenet-small,1,Sydney,0.7470715128107623,1841
+common,Tessera v2,classification,mobilenet-small,1,Tehran,0.6139569499506254,2415
+common_seg,Tessera v2,classification,mobilenet-small,1,Jakarta,0.8477157360406091,243
+common_seg,Tessera v2,classification,mobilenet-small,1,Moscow,0.5861022079057572,2269
+common_seg,Tessera v2,classification,mobilenet-small,1,Mumbai,0.5251577095137923,2075
+common_seg,Tessera v2,classification,mobilenet-small,1,Munich,0.9132722829398843,1506
+common_seg,Tessera v2,classification,mobilenet-small,1,Nairobi,0.3972862278924686,1840
+common_seg,Tessera v2,classification,mobilenet-small,1,San Jose,0.7529756898173409,1787
+common_seg,Tessera v2,classification,mobilenet-small,1,Santiago,0.2942034482861612,2050
+common_seg,Tessera v2,classification,mobilenet-small,1,Sydney,0.744772437809341,1759
+common_seg,Tessera v2,classification,mobilenet-small,1,Tehran,0.6146587235240114,2149
+own_L,Tessera v2,classification,mobilenet-small,1,Jakarta,0.8680840599996217,317
+own_L,Tessera v2,classification,mobilenet-small,1,Moscow,0.5844412690217695,2382
+own_L,Tessera v2,classification,mobilenet-small,1,Mumbai,0.5170497675683767,2218
+own_L,Tessera v2,classification,mobilenet-small,1,Munich,0.9062293754069488,1787
+own_L,Tessera v2,classification,mobilenet-small,1,Nairobi,0.4195688680559567,2407
+own_L,Tessera v2,classification,mobilenet-small,1,San Jose,0.7598952865556963,2383
+own_L,Tessera v2,classification,mobilenet-small,1,Santiago,0.2877647348211593,2390
+own_L,Tessera v2,classification,mobilenet-small,1,Sydney,0.7470715128107623,1841
+own_L,Tessera v2,classification,mobilenet-small,1,Tehran,0.6139569499506254,2415
+full,Tessera v2,classification,mobilenet-small,1,Guangzhou,0.6289399856279435,2420
+full,Tessera v2,classification,mobilenet-small,1,Jakarta,0.6265871891329512,2420
+full,Tessera v2,classification,mobilenet-small,1,Moscow,0.5833182379642875,2420
+full,Tessera v2,classification,mobilenet-small,1,Mumbai,0.5118134055264706,2420
+full,Tessera v2,classification,mobilenet-small,1,Munich,0.8939886028473741,2420
+full,Tessera v2,classification,mobilenet-small,1,Nairobi,0.4203583592034571,2417
+full,Tessera v2,classification,mobilenet-small,1,San Jose,0.7623516383610582,2417
+full,Tessera v2,classification,mobilenet-small,1,Santiago,0.2927326146184759,2418
+full,Tessera v2,classification,mobilenet-small,1,Sydney,0.7638693428521522,2084
+full,Tessera v2,classification,mobilenet-small,1,Tehran,0.6139569499506254,2415
+common,Tessera v2,classification,mobilenet-small,2,Jakarta,0.4411746021662485,317
+common,Tessera v2,classification,mobilenet-small,2,Moscow,0.6479294566029064,2382
+common,Tessera v2,classification,mobilenet-small,2,Mumbai,0.4196493209044305,2218
+common,Tessera v2,classification,mobilenet-small,2,Munich,0.7501450703256023,1787
+common,Tessera v2,classification,mobilenet-small,2,Nairobi,0.3418432197201472,2407
+common,Tessera v2,classification,mobilenet-small,2,San Jose,0.6819466446401067,2383
+common,Tessera v2,classification,mobilenet-small,2,Santiago,0.421952614920726,2390
+common,Tessera v2,classification,mobilenet-small,2,Sydney,0.5108019097581565,1841
+common,Tessera v2,classification,mobilenet-small,2,Tehran,0.5858584138256269,2415
+common_seg,Tessera v2,classification,mobilenet-small,2,Jakarta,0.4412000641745548,243
+common_seg,Tessera v2,classification,mobilenet-small,2,Moscow,0.6515110299443214,2269
+common_seg,Tessera v2,classification,mobilenet-small,2,Mumbai,0.42797545617592503,2075
+common_seg,Tessera v2,classification,mobilenet-small,2,Munich,0.7617530660620426,1506
+common_seg,Tessera v2,classification,mobilenet-small,2,Nairobi,0.32340112307904945,1840
+common_seg,Tessera v2,classification,mobilenet-small,2,San Jose,0.6795236474893271,1787
+common_seg,Tessera v2,classification,mobilenet-small,2,Santiago,0.43147957600769604,2050
+common_seg,Tessera v2,classification,mobilenet-small,2,Sydney,0.5042103135396141,1759
+common_seg,Tessera v2,classification,mobilenet-small,2,Tehran,0.5971019704170846,2149
+own_L,Tessera v2,classification,mobilenet-small,2,Jakarta,0.4411746021662485,317
+own_L,Tessera v2,classification,mobilenet-small,2,Moscow,0.6479294566029064,2382
+own_L,Tessera v2,classification,mobilenet-small,2,Mumbai,0.4196493209044305,2218
+own_L,Tessera v2,classification,mobilenet-small,2,Munich,0.7501450703256023,1787
+own_L,Tessera v2,classification,mobilenet-small,2,Nairobi,0.3418432197201472,2407
+own_L,Tessera v2,classification,mobilenet-small,2,San Jose,0.6819466446401067,2383
+own_L,Tessera v2,classification,mobilenet-small,2,Santiago,0.421952614920726,2390
+own_L,Tessera v2,classification,mobilenet-small,2,Sydney,0.5108019097581565,1841
+own_L,Tessera v2,classification,mobilenet-small,2,Tehran,0.5858584138256269,2415
+full,Tessera v2,classification,mobilenet-small,2,Guangzhou,0.5633054286363406,2420
+full,Tessera v2,classification,mobilenet-small,2,Jakarta,0.6766166746933574,2420
+full,Tessera v2,classification,mobilenet-small,2,Moscow,0.6488517996852239,2420
+full,Tessera v2,classification,mobilenet-small,2,Mumbai,0.4226939719885271,2420
+full,Tessera v2,classification,mobilenet-small,2,Munich,0.7644601302509134,2420
+full,Tessera v2,classification,mobilenet-small,2,Nairobi,0.34412320747733893,2417
+full,Tessera v2,classification,mobilenet-small,2,San Jose,0.6853631107905751,2417
+full,Tessera v2,classification,mobilenet-small,2,Santiago,0.42142405931559923,2418
+full,Tessera v2,classification,mobilenet-small,2,Sydney,0.5213248383102712,2084
+full,Tessera v2,classification,mobilenet-small,2,Tehran,0.5858584138256269,2415
+common,Tessera v2,classification,resnet-nano,0,Jakarta,0.42155221481903105,317
+common,Tessera v2,classification,resnet-nano,0,Moscow,0.5687104274791228,2382
+common,Tessera v2,classification,resnet-nano,0,Mumbai,0.42641682320472274,2218
+common,Tessera v2,classification,resnet-nano,0,Munich,0.8224951773061603,1787
+common,Tessera v2,classification,resnet-nano,0,Nairobi,0.30664841124486564,2407
+common,Tessera v2,classification,resnet-nano,0,San Jose,0.7688002049868525,2383
+common,Tessera v2,classification,resnet-nano,0,Santiago,0.276102432635154,2390
+common,Tessera v2,classification,resnet-nano,0,Sydney,0.6259021539582663,1841
+common,Tessera v2,classification,resnet-nano,0,Tehran,0.5896893478804032,2415
+common_seg,Tessera v2,classification,resnet-nano,0,Jakarta,0.4162732884556297,243
+common_seg,Tessera v2,classification,resnet-nano,0,Moscow,0.5766123665511054,2269
+common_seg,Tessera v2,classification,resnet-nano,0,Mumbai,0.43662830428577426,2075
+common_seg,Tessera v2,classification,resnet-nano,0,Munich,0.8345015296444788,1506
+common_seg,Tessera v2,classification,resnet-nano,0,Nairobi,0.28443512515691227,1840
+common_seg,Tessera v2,classification,resnet-nano,0,San Jose,0.7580169648941791,1787
+common_seg,Tessera v2,classification,resnet-nano,0,Santiago,0.28630232702313385,2050
+common_seg,Tessera v2,classification,resnet-nano,0,Sydney,0.6277371645987937,1759
+common_seg,Tessera v2,classification,resnet-nano,0,Tehran,0.5943148415387189,2149
+own_L,Tessera v2,classification,resnet-nano,0,Jakarta,0.42155221481903105,317
+own_L,Tessera v2,classification,resnet-nano,0,Moscow,0.5687104274791228,2382
+own_L,Tessera v2,classification,resnet-nano,0,Mumbai,0.42641682320472274,2218
+own_L,Tessera v2,classification,resnet-nano,0,Munich,0.8224951773061603,1787
+own_L,Tessera v2,classification,resnet-nano,0,Nairobi,0.30664841124486564,2407
+own_L,Tessera v2,classification,resnet-nano,0,San Jose,0.7688002049868525,2383
+own_L,Tessera v2,classification,resnet-nano,0,Santiago,0.276102432635154,2390
+own_L,Tessera v2,classification,resnet-nano,0,Sydney,0.6259021539582663,1841
+own_L,Tessera v2,classification,resnet-nano,0,Tehran,0.5896893478804032,2415
+full,Tessera v2,classification,resnet-nano,0,Guangzhou,0.6811045445529647,2420
+full,Tessera v2,classification,resnet-nano,0,Jakarta,0.6027085590243539,2420
+full,Tessera v2,classification,resnet-nano,0,Moscow,0.5706693187537888,2420
+full,Tessera v2,classification,resnet-nano,0,Mumbai,0.4190711904694192,2420
+full,Tessera v2,classification,resnet-nano,0,Munich,0.8504095341655018,2420
+full,Tessera v2,classification,resnet-nano,0,Nairobi,0.3056306680644062,2417
+full,Tessera v2,classification,resnet-nano,0,San Jose,0.7711327798163123,2417
+full,Tessera v2,classification,resnet-nano,0,Santiago,0.27282023454315407,2418
+full,Tessera v2,classification,resnet-nano,0,Sydney,0.6466827642704129,2084
+full,Tessera v2,classification,resnet-nano,0,Tehran,0.5896893478804032,2415
+common,Tessera v2,classification,resnet-small,0,Jakarta,0.31406341119057124,317
+common,Tessera v2,classification,resnet-small,0,Moscow,0.5059334018532782,2382
+common,Tessera v2,classification,resnet-small,0,Mumbai,0.4964894840928037,2218
+common,Tessera v2,classification,resnet-small,0,Munich,0.8546411180348263,1787
+common,Tessera v2,classification,resnet-small,0,Nairobi,0.30081069375503233,2407
+common,Tessera v2,classification,resnet-small,0,San Jose,0.7751403577706204,2383
+common,Tessera v2,classification,resnet-small,0,Santiago,0.3070823848023031,2390
+common,Tessera v2,classification,resnet-small,0,Sydney,0.48862838241608875,1841
+common,Tessera v2,classification,resnet-small,0,Tehran,0.5779114878985163,2415
+common_seg,Tessera v2,classification,resnet-small,0,Jakarta,0.30193715680292865,243
+common_seg,Tessera v2,classification,resnet-small,0,Moscow,0.5106340705922952,2269
+common_seg,Tessera v2,classification,resnet-small,0,Mumbai,0.5039094398457629,2075
+common_seg,Tessera v2,classification,resnet-small,0,Munich,0.8583313430667386,1506
+common_seg,Tessera v2,classification,resnet-small,0,Nairobi,0.28182896242167654,1840
+common_seg,Tessera v2,classification,resnet-small,0,San Jose,0.7726664814042209,1787
+common_seg,Tessera v2,classification,resnet-small,0,Santiago,0.31643162671940006,2050
+common_seg,Tessera v2,classification,resnet-small,0,Sydney,0.48968711740567383,1759
+common_seg,Tessera v2,classification,resnet-small,0,Tehran,0.5827702588299037,2149
+own_L,Tessera v2,classification,resnet-small,0,Jakarta,0.31406341119057124,317
+own_L,Tessera v2,classification,resnet-small,0,Moscow,0.5059334018532782,2382
+own_L,Tessera v2,classification,resnet-small,0,Mumbai,0.4964894840928037,2218
+own_L,Tessera v2,classification,resnet-small,0,Munich,0.8546411180348263,1787
+own_L,Tessera v2,classification,resnet-small,0,Nairobi,0.30081069375503233,2407
+own_L,Tessera v2,classification,resnet-small,0,San Jose,0.7751403577706204,2383
+own_L,Tessera v2,classification,resnet-small,0,Santiago,0.3070823848023031,2390
+own_L,Tessera v2,classification,resnet-small,0,Sydney,0.48862838241608875,1841
+own_L,Tessera v2,classification,resnet-small,0,Tehran,0.5779114878985163,2415
+full,Tessera v2,classification,resnet-small,0,Guangzhou,0.6756768339065128,2420
+full,Tessera v2,classification,resnet-small,0,Jakarta,0.5268228858786272,2420
+full,Tessera v2,classification,resnet-small,0,Moscow,0.5061633477938154,2420
+full,Tessera v2,classification,resnet-small,0,Mumbai,0.4949555772895322,2420
+full,Tessera v2,classification,resnet-small,0,Munich,0.8727004174434363,2420
+full,Tessera v2,classification,resnet-small,0,Nairobi,0.2991072741161379,2417
+full,Tessera v2,classification,resnet-small,0,San Jose,0.7774416653593523,2417
+full,Tessera v2,classification,resnet-small,0,Santiago,0.31192939315782087,2418
+full,Tessera v2,classification,resnet-small,0,Sydney,0.5017531359719435,2084
+full,Tessera v2,classification,resnet-small,0,Tehran,0.5779114878985163,2415
+common,AlphaEarth,classification,linear_probe-nano,0,Jakarta,0.07720345409623519,317
+common,AlphaEarth,classification,linear_probe-nano,0,Moscow,0.4740167146348492,2382
+common,AlphaEarth,classification,linear_probe-nano,0,Mumbai,0.28896551236224133,2218
+common,AlphaEarth,classification,linear_probe-nano,0,Munich,0.7488875987843548,1787
+common,AlphaEarth,classification,linear_probe-nano,0,Nairobi,0.22773943701415944,2407
+common,AlphaEarth,classification,linear_probe-nano,0,San Jose,0.7412280601197168,2383
+common,AlphaEarth,classification,linear_probe-nano,0,Santiago,0.25265210239988145,2390
+common,AlphaEarth,classification,linear_probe-nano,0,Sydney,0.6870639749701279,1841
+common,AlphaEarth,classification,linear_probe-nano,0,Tehran,0.5033267396207178,2415
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Jakarta,0.09191700216785392,243
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Moscow,0.47002740234164675,2269
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Mumbai,0.2960214016168009,2075
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Munich,0.75277288905992,1506
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Nairobi,0.20698522701318856,1840
+common_seg,AlphaEarth,classification,linear_probe-nano,0,San Jose,0.7331097504396429,1787
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Santiago,0.25800328171274667,2050
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Sydney,0.6870597363512391,1759
+common_seg,AlphaEarth,classification,linear_probe-nano,0,Tehran,0.5027293743264716,2149
+own_L,AlphaEarth,classification,linear_probe-nano,0,Jakarta,0.07720345409623519,317
+own_L,AlphaEarth,classification,linear_probe-nano,0,Moscow,0.4740167146348492,2382
+own_L,AlphaEarth,classification,linear_probe-nano,0,Mumbai,0.28896551236224133,2218
+own_L,AlphaEarth,classification,linear_probe-nano,0,Munich,0.7488875987843548,1787
+own_L,AlphaEarth,classification,linear_probe-nano,0,Nairobi,0.22773943701415944,2407
+own_L,AlphaEarth,classification,linear_probe-nano,0,San Jose,0.7412280601197168,2383
+own_L,AlphaEarth,classification,linear_probe-nano,0,Santiago,0.25265210239988145,2390
+own_L,AlphaEarth,classification,linear_probe-nano,0,Sydney,0.6870639749701279,1841
+own_L,AlphaEarth,classification,linear_probe-nano,0,Tehran,0.5030760074517526,2416
+full,AlphaEarth,classification,linear_probe-nano,0,Guangzhou,0.4505995835388047,2420
+full,AlphaEarth,classification,linear_probe-nano,0,Jakarta,0.1962692570571405,2420
+full,AlphaEarth,classification,linear_probe-nano,0,Moscow,0.4663870858652255,2420
+full,AlphaEarth,classification,linear_probe-nano,0,Mumbai,0.29012307408152493,2420
+full,AlphaEarth,classification,linear_probe-nano,0,Munich,0.7822646238596385,2420
+full,AlphaEarth,classification,linear_probe-nano,0,Nairobi,0.2266397052054553,2417
+full,AlphaEarth,classification,linear_probe-nano,0,San Jose,0.7439306928627237,2417
+full,AlphaEarth,classification,linear_probe-nano,0,Santiago,0.2495782024837957,2418
+full,AlphaEarth,classification,linear_probe-nano,0,Sydney,0.6952567647755807,2084
+full,AlphaEarth,classification,linear_probe-nano,0,Tehran,0.5030760074517526,2416
+common,AlphaEarth,classification,mobilenet-nano,0,Jakarta,0.16026490066225163,317
+common,AlphaEarth,classification,mobilenet-nano,0,Moscow,0.704252288698596,2382
+common,AlphaEarth,classification,mobilenet-nano,0,Mumbai,0.27682381915678866,2218
+common,AlphaEarth,classification,mobilenet-nano,0,Munich,0.8710215306488805,1787
+common,AlphaEarth,classification,mobilenet-nano,0,Nairobi,0.33322886838959354,2407
+common,AlphaEarth,classification,mobilenet-nano,0,San Jose,0.6872648310246547,2383
+common,AlphaEarth,classification,mobilenet-nano,0,Santiago,0.3411404374403114,2390
+common,AlphaEarth,classification,mobilenet-nano,0,Sydney,0.654643059250945,1841
+common,AlphaEarth,classification,mobilenet-nano,0,Tehran,0.5902774032669795,2415
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Jakarta,0.17442956403568366,243
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Moscow,0.7061718293525272,2269
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Mumbai,0.2751065826036412,2075
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Munich,0.8657959460961203,1506
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Nairobi,0.3582642702240688,1840
+common_seg,AlphaEarth,classification,mobilenet-nano,0,San Jose,0.6989415158750973,1787
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Santiago,0.35004790974757416,2050
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Sydney,0.6527326749772051,1759
+common_seg,AlphaEarth,classification,mobilenet-nano,0,Tehran,0.5855223433609587,2149
+own_L,AlphaEarth,classification,mobilenet-nano,0,Jakarta,0.16026490066225163,317
+own_L,AlphaEarth,classification,mobilenet-nano,0,Moscow,0.704252288698596,2382
+own_L,AlphaEarth,classification,mobilenet-nano,0,Mumbai,0.27682381915678866,2218
+own_L,AlphaEarth,classification,mobilenet-nano,0,Munich,0.8710215306488805,1787
+own_L,AlphaEarth,classification,mobilenet-nano,0,Nairobi,0.33322886838959354,2407
+own_L,AlphaEarth,classification,mobilenet-nano,0,San Jose,0.6872648310246547,2383
+own_L,AlphaEarth,classification,mobilenet-nano,0,Santiago,0.3411404374403114,2390
+own_L,AlphaEarth,classification,mobilenet-nano,0,Sydney,0.654643059250945,1841
+own_L,AlphaEarth,classification,mobilenet-nano,0,Tehran,0.5904445551552835,2416
+full,AlphaEarth,classification,mobilenet-nano,0,Guangzhou,0.6154007288142027,2420
+full,AlphaEarth,classification,mobilenet-nano,0,Jakarta,0.22957175348238634,2420
+full,AlphaEarth,classification,mobilenet-nano,0,Moscow,0.7046466314875406,2420
+full,AlphaEarth,classification,mobilenet-nano,0,Mumbai,0.2712456677458053,2420
+full,AlphaEarth,classification,mobilenet-nano,0,Munich,0.8829022814700118,2420
+full,AlphaEarth,classification,mobilenet-nano,0,Nairobi,0.3318024005360649,2417
+full,AlphaEarth,classification,mobilenet-nano,0,San Jose,0.6909090408293999,2417
+full,AlphaEarth,classification,mobilenet-nano,0,Santiago,0.3396239937119222,2418
+full,AlphaEarth,classification,mobilenet-nano,0,Sydney,0.6571636660226512,2084
+full,AlphaEarth,classification,mobilenet-nano,0,Tehran,0.5904445551552835,2416
+common,AlphaEarth,classification,mobilenet-small,0,Jakarta,0.432002576956373,317
+common,AlphaEarth,classification,mobilenet-small,0,Moscow,0.7394270213648433,2382
+common,AlphaEarth,classification,mobilenet-small,0,Mumbai,0.49938185769343324,2218
+common,AlphaEarth,classification,mobilenet-small,0,Munich,0.8473788570116578,1787
+common,AlphaEarth,classification,mobilenet-small,0,Nairobi,0.1923055988307376,2407
+common,AlphaEarth,classification,mobilenet-small,0,San Jose,0.6704422495422485,2383
+common,AlphaEarth,classification,mobilenet-small,0,Santiago,0.3873140383987037,2390
+common,AlphaEarth,classification,mobilenet-small,0,Sydney,0.6071981246159374,1841
+common,AlphaEarth,classification,mobilenet-small,0,Tehran,0.5086126406614765,2415
+common_seg,AlphaEarth,classification,mobilenet-small,0,Jakarta,0.45863774858303574,243
+common_seg,AlphaEarth,classification,mobilenet-small,0,Moscow,0.7415843431958375,2269
+common_seg,AlphaEarth,classification,mobilenet-small,0,Mumbai,0.5054888569169255,2075
+common_seg,AlphaEarth,classification,mobilenet-small,0,Munich,0.857055356923732,1506
+common_seg,AlphaEarth,classification,mobilenet-small,0,Nairobi,0.18054444725595675,1840
+common_seg,AlphaEarth,classification,mobilenet-small,0,San Jose,0.6814142374570589,1787
+common_seg,AlphaEarth,classification,mobilenet-small,0,Santiago,0.399283759310448,2050
+common_seg,AlphaEarth,classification,mobilenet-small,0,Sydney,0.6043700643097532,1759
+common_seg,AlphaEarth,classification,mobilenet-small,0,Tehran,0.5001203987220397,2149
+own_L,AlphaEarth,classification,mobilenet-small,0,Jakarta,0.432002576956373,317
+own_L,AlphaEarth,classification,mobilenet-small,0,Moscow,0.7394270213648433,2382
+own_L,AlphaEarth,classification,mobilenet-small,0,Mumbai,0.49938185769343324,2218
+own_L,AlphaEarth,classification,mobilenet-small,0,Munich,0.8473788570116578,1787
+own_L,AlphaEarth,classification,mobilenet-small,0,Nairobi,0.1923055988307376,2407
+own_L,AlphaEarth,classification,mobilenet-small,0,San Jose,0.6704422495422485,2383
+own_L,AlphaEarth,classification,mobilenet-small,0,Santiago,0.3873140383987037,2390
+own_L,AlphaEarth,classification,mobilenet-small,0,Sydney,0.6071981246159374,1841
+own_L,AlphaEarth,classification,mobilenet-small,0,Tehran,0.5083808608282708,2416
+full,AlphaEarth,classification,mobilenet-small,0,Guangzhou,0.6785813582697269,2420
+full,AlphaEarth,classification,mobilenet-small,0,Jakarta,0.4526956921063672,2420
+full,AlphaEarth,classification,mobilenet-small,0,Moscow,0.7387405394558815,2420
+full,AlphaEarth,classification,mobilenet-small,0,Mumbai,0.48688570178460755,2420
+full,AlphaEarth,classification,mobilenet-small,0,Munich,0.8714339860221926,2420
+full,AlphaEarth,classification,mobilenet-small,0,Nairobi,0.1913685005833472,2417
+full,AlphaEarth,classification,mobilenet-small,0,San Jose,0.6742121171690076,2417
+full,AlphaEarth,classification,mobilenet-small,0,Santiago,0.38515326012045226,2418
+full,AlphaEarth,classification,mobilenet-small,0,Sydney,0.6118609195356556,2084
+full,AlphaEarth,classification,mobilenet-small,0,Tehran,0.5083808608282708,2416
+common,Sentinel-1/2,classification,linear_probe-nano,0,Jakarta,0.32274424455404027,317
+common,Sentinel-1/2,classification,linear_probe-nano,0,Moscow,0.4165496780070851,2382
+common,Sentinel-1/2,classification,linear_probe-nano,0,Mumbai,0.42642068655490506,2218
+common,Sentinel-1/2,classification,linear_probe-nano,0,Munich,0.45439777646651647,1787
+common,Sentinel-1/2,classification,linear_probe-nano,0,Nairobi,0.1353199601503905,2407
+common,Sentinel-1/2,classification,linear_probe-nano,0,San Jose,0.5036298757741594,2383
+common,Sentinel-1/2,classification,linear_probe-nano,0,Santiago,0.2844666074608424,2390
+common,Sentinel-1/2,classification,linear_probe-nano,0,Sydney,0.5229302789263354,1841
+common,Sentinel-1/2,classification,linear_probe-nano,0,Tehran,0.19018030249443407,2415
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Jakarta,0.3321965432752798,243
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Moscow,0.4139380612816511,2269
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Mumbai,0.4383443958009696,2075
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Munich,0.4786296539971635,1506
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Nairobi,0.11387083583133262,1840
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,San Jose,0.49568649816451427,1787
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Santiago,0.28495249760297947,2050
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Sydney,0.5240378201739087,1759
+common_seg,Sentinel-1/2,classification,linear_probe-nano,0,Tehran,0.18798181316565632,2149
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Jakarta,0.32274424455404027,317
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Moscow,0.4165496780070851,2382
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Mumbai,0.42642068655490506,2218
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Munich,0.45439777646651647,1787
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Nairobi,0.1353199601503905,2407
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,San Jose,0.5036298757741594,2383
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Santiago,0.2844666074608424,2390
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Sydney,0.5229302789263354,1841
+own_L,Sentinel-1/2,classification,linear_probe-nano,0,Tehran,0.190070878376301,2416
+full,Sentinel-1/2,classification,linear_probe-nano,0,Guangzhou,0.3669593438122385,2420
+full,Sentinel-1/2,classification,linear_probe-nano,0,Jakarta,0.42588248612778257,2420
+full,Sentinel-1/2,classification,linear_probe-nano,0,Moscow,0.4121872110515622,2420
+full,Sentinel-1/2,classification,linear_probe-nano,0,Mumbai,0.41633313695792107,2420
+full,Sentinel-1/2,classification,linear_probe-nano,0,Munich,0.4874696083149528,2420
+full,Sentinel-1/2,classification,linear_probe-nano,0,Nairobi,0.13737776940290236,2417
+full,Sentinel-1/2,classification,linear_probe-nano,0,San Jose,0.5089452304607837,2417
+full,Sentinel-1/2,classification,linear_probe-nano,0,Santiago,0.2903842614013268,2418
+full,Sentinel-1/2,classification,linear_probe-nano,0,Sydney,0.5464995460009328,2084
+full,Sentinel-1/2,classification,linear_probe-nano,0,Tehran,0.190070878376301,2416
+common,Sentinel-1/2,classification,linear_probe-nano,1,Jakarta,0.3378825056273195,317
+common,Sentinel-1/2,classification,linear_probe-nano,1,Moscow,0.41566045563592424,2382
+common,Sentinel-1/2,classification,linear_probe-nano,1,Mumbai,0.4243007812220545,2218
+common,Sentinel-1/2,classification,linear_probe-nano,1,Munich,0.4473222696730792,1787
+common,Sentinel-1/2,classification,linear_probe-nano,1,Nairobi,0.1373817796619644,2407
+common,Sentinel-1/2,classification,linear_probe-nano,1,San Jose,0.4991200163655938,2383
+common,Sentinel-1/2,classification,linear_probe-nano,1,Santiago,0.29293131180085685,2390
+common,Sentinel-1/2,classification,linear_probe-nano,1,Sydney,0.5171087701616026,1841
+common,Sentinel-1/2,classification,linear_probe-nano,1,Tehran,0.1910190418610327,2415
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Jakarta,0.3584319229997994,243
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Moscow,0.41309066559493124,2269
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Mumbai,0.4361411599345265,2075
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Munich,0.4706550963860372,1506
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Nairobi,0.11848696475931808,1840
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,San Jose,0.49217163397562014,1787
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Santiago,0.29222000432244355,2050
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Sydney,0.5179386594219721,1759
+common_seg,Sentinel-1/2,classification,linear_probe-nano,1,Tehran,0.18701917832510062,2149
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Jakarta,0.3378825056273195,317
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Moscow,0.41566045563592424,2382
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Mumbai,0.4243007812220545,2218
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Munich,0.4473222696730792,1787
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Nairobi,0.1373817796619644,2407
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,San Jose,0.4991200163655938,2383
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Santiago,0.29293131180085685,2390
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Sydney,0.5171087701616026,1841
+own_L,Sentinel-1/2,classification,linear_probe-nano,1,Tehran,0.19090779899842014,2416
+full,Sentinel-1/2,classification,linear_probe-nano,1,Guangzhou,0.3649387536316786,2420
+full,Sentinel-1/2,classification,linear_probe-nano,1,Jakarta,0.4199578681971238,2420
+full,Sentinel-1/2,classification,linear_probe-nano,1,Moscow,0.41128139731184277,2420
+full,Sentinel-1/2,classification,linear_probe-nano,1,Mumbai,0.41342996263163856,2420
+full,Sentinel-1/2,classification,linear_probe-nano,1,Munich,0.48644683972192104,2420
+full,Sentinel-1/2,classification,linear_probe-nano,1,Nairobi,0.13864248987576244,2417
+full,Sentinel-1/2,classification,linear_probe-nano,1,San Jose,0.5044729046794617,2417
+full,Sentinel-1/2,classification,linear_probe-nano,1,Santiago,0.29875779399681,2418
+full,Sentinel-1/2,classification,linear_probe-nano,1,Sydney,0.5433657345654854,2084
+full,Sentinel-1/2,classification,linear_probe-nano,1,Tehran,0.19090779899842014,2416
+common,Sentinel-1/2,classification,linear_probe-nano,2,Jakarta,0.32274424455404027,317
+common,Sentinel-1/2,classification,linear_probe-nano,2,Moscow,0.41651273475533745,2382
+common,Sentinel-1/2,classification,linear_probe-nano,2,Mumbai,0.424268025439006,2218
+common,Sentinel-1/2,classification,linear_probe-nano,2,Munich,0.46214283077639484,1787
+common,Sentinel-1/2,classification,linear_probe-nano,2,Nairobi,0.13168632740362307,2407
+common,Sentinel-1/2,classification,linear_probe-nano,2,San Jose,0.502947634523295,2383
+common,Sentinel-1/2,classification,linear_probe-nano,2,Santiago,0.29586724632901273,2390
+common,Sentinel-1/2,classification,linear_probe-nano,2,Sydney,0.5113016807416169,1841
+common,Sentinel-1/2,classification,linear_probe-nano,2,Tehran,0.19902525234445945,2415
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Jakarta,0.3321965432752798,243
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Moscow,0.41395932066681584,2269
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Mumbai,0.43715954805920476,2075
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Munich,0.48610403379265343,1506
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Nairobi,0.10996131540365339,1840
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,San Jose,0.4952499778122388,1787
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Santiago,0.2967259042890613,2050
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Sydney,0.5130057525480232,1759
+common_seg,Sentinel-1/2,classification,linear_probe-nano,2,Tehran,0.19508204264103313,2149
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Jakarta,0.32274424455404027,317
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Moscow,0.41651273475533745,2382
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Mumbai,0.424268025439006,2218
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Munich,0.46214283077639484,1787
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Nairobi,0.13168632740362307,2407
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,San Jose,0.502947634523295,2383
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Santiago,0.29586724632901273,2390
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Sydney,0.5113016807416169,1841
+own_L,Sentinel-1/2,classification,linear_probe-nano,2,Tehran,0.1989093914806781,2416
+full,Sentinel-1/2,classification,linear_probe-nano,2,Guangzhou,0.3667212825101027,2420
+full,Sentinel-1/2,classification,linear_probe-nano,2,Jakarta,0.40737296631415176,2420
+full,Sentinel-1/2,classification,linear_probe-nano,2,Moscow,0.41214320982974406,2420
+full,Sentinel-1/2,classification,linear_probe-nano,2,Mumbai,0.4143523947276977,2420
+full,Sentinel-1/2,classification,linear_probe-nano,2,Munich,0.4950952624046677,2420
+full,Sentinel-1/2,classification,linear_probe-nano,2,Nairobi,0.1329563405172317,2417
+full,Sentinel-1/2,classification,linear_probe-nano,2,San Jose,0.5082594135510392,2417
+full,Sentinel-1/2,classification,linear_probe-nano,2,Santiago,0.30164493276209103,2418
+full,Sentinel-1/2,classification,linear_probe-nano,2,Sydney,0.5369120309777182,2084
+full,Sentinel-1/2,classification,linear_probe-nano,2,Tehran,0.1989093914806781,2416
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Jakarta,0.22037257960906675,317
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Moscow,0.6030728968840454,2382
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Mumbai,0.44523807029210094,2218
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Munich,0.6869603017065973,1787
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Nairobi,0.1862236414823616,2407
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,San Jose,0.6231297742148383,2383
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Santiago,0.36429446936654997,2390
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Sydney,0.7157309079317009,1841
+common,Sentinel-1/2,classification,shallow_cnn-nano,0,Tehran,0.4886556607327561,2415
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Jakarta,0.23819814335717548,243
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Moscow,0.6028531264069961,2269
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Mumbai,0.45646007187313287,2075
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Munich,0.7104401510816776,1506
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Nairobi,0.16662449667098012,1840
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,San Jose,0.6246727821475702,1787
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Santiago,0.3656554179930115,2050
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Sydney,0.7124370452456827,1759
+common_seg,Sentinel-1/2,classification,shallow_cnn-nano,0,Tehran,0.48945160248279174,2149
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Jakarta,0.22037257960906675,317
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Moscow,0.6030728968840454,2382
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Mumbai,0.44523807029210094,2218
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Munich,0.6869603017065973,1787
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Nairobi,0.1862236414823616,2407
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,San Jose,0.6231297742148383,2383
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Santiago,0.36429446936654997,2390
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Sydney,0.7157309079317009,1841
+own_L,Sentinel-1/2,classification,shallow_cnn-nano,0,Tehran,0.4884290294374818,2416
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Guangzhou,0.547964781930278,2420
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Jakarta,0.4025637256564788,2420
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Moscow,0.6025974005854453,2420
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Mumbai,0.4564626707955508,2420
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Munich,0.7262987662223714,2420
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Nairobi,0.1890684891479989,2417
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,San Jose,0.6244095579324094,2417
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Santiago,0.3601327834305811,2418
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Sydney,0.7392077475467869,2084
+full,Sentinel-1/2,classification,shallow_cnn-nano,0,Tehran,0.4884290294374818,2416
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Jakarta,0.35385855138414857,317
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Moscow,0.6313292251247449,2382
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Mumbai,0.4722321119059316,2218
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Munich,0.7874948983037411,1787
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Nairobi,0.18564739240356398,2407
+common,Sentinel-1/2,classification,shallow_cnn-small,0,San Jose,0.6463317486142628,2383
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Santiago,0.4065773277465228,2390
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Sydney,0.7219091140420812,1841
+common,Sentinel-1/2,classification,shallow_cnn-small,0,Tehran,0.5636280141970881,2415
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Jakarta,0.3522052419035554,243
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Moscow,0.6296676965315726,2269
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Mumbai,0.48167008090778884,2075
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Munich,0.8037153836569205,1506
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Nairobi,0.16231499021403362,1840
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,San Jose,0.6397708002525441,1787
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Santiago,0.4113912541354151,2050
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Sydney,0.718097217523746,1759
+common_seg,Sentinel-1/2,classification,shallow_cnn-small,0,Tehran,0.5633314038716006,2149
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Jakarta,0.35385855138414857,317
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Moscow,0.6313292251247449,2382
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Mumbai,0.4722321119059316,2218
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Munich,0.7874948983037411,1787
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Nairobi,0.18564739240356398,2407
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,San Jose,0.6463317486142628,2383
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Santiago,0.4065773277465228,2390
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Sydney,0.7219091140420812,1841
+own_L,Sentinel-1/2,classification,shallow_cnn-small,0,Tehran,0.5637971267480706,2416
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Guangzhou,0.6301059945884537,2420
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Jakarta,0.45950488662664113,2420
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Moscow,0.6309307119037129,2420
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Mumbai,0.4836289388789947,2420
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Munich,0.8209131242070773,2420
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Nairobi,0.18847478422822683,2417
+full,Sentinel-1/2,classification,shallow_cnn-small,0,San Jose,0.6491827092766556,2417
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Santiago,0.411416790300419,2418
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Sydney,0.7505610750058693,2084
+full,Sentinel-1/2,classification,shallow_cnn-small,0,Tehran,0.5637971267480706,2416
+common,Sentinel-1/2,classification,mobilenet-nano,0,Jakarta,0.2819072525691553,317
+common,Sentinel-1/2,classification,mobilenet-nano,0,Moscow,0.6462647279268474,2382
+common,Sentinel-1/2,classification,mobilenet-nano,0,Mumbai,0.49379909980272385,2218
+common,Sentinel-1/2,classification,mobilenet-nano,0,Munich,0.6444551340977834,1787
+common,Sentinel-1/2,classification,mobilenet-nano,0,Nairobi,0.2926666880943306,2407
+common,Sentinel-1/2,classification,mobilenet-nano,0,San Jose,0.7497933722986961,2383
+common,Sentinel-1/2,classification,mobilenet-nano,0,Santiago,0.37184419602135566,2390
+common,Sentinel-1/2,classification,mobilenet-nano,0,Sydney,0.6400428914842704,1841
+common,Sentinel-1/2,classification,mobilenet-nano,0,Tehran,0.5088464743896275,2415
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Jakarta,0.304624757684852,243
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Moscow,0.6457036150224815,2269
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Mumbai,0.5010586322740734,2075
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Munich,0.6748840027941101,1506
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Nairobi,0.2579814688141284,1840
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,San Jose,0.7428360705869655,1787
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Santiago,0.3769772707339005,2050
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Sydney,0.637585683431503,1759
+common_seg,Sentinel-1/2,classification,mobilenet-nano,0,Tehran,0.5073609382117416,2149
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Jakarta,0.2819072525691553,317
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Moscow,0.6462647279268474,2382
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Mumbai,0.49379909980272385,2218
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Munich,0.6444551340977834,1787
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Nairobi,0.2926666880943306,2407
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,San Jose,0.7497933722986961,2383
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Santiago,0.37184419602135566,2390
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Sydney,0.6400428914842704,1841
+own_L,Sentinel-1/2,classification,mobilenet-nano,0,Tehran,0.5090302386129828,2416
+full,Sentinel-1/2,classification,mobilenet-nano,0,Guangzhou,0.6545879413760056,2420
+full,Sentinel-1/2,classification,mobilenet-nano,0,Jakarta,0.5390284518314791,2420
+full,Sentinel-1/2,classification,mobilenet-nano,0,Moscow,0.6449817058242346,2420
+full,Sentinel-1/2,classification,mobilenet-nano,0,Mumbai,0.5038520427894997,2420
+full,Sentinel-1/2,classification,mobilenet-nano,0,Munich,0.7083745323076858,2420
+full,Sentinel-1/2,classification,mobilenet-nano,0,Nairobi,0.29508030874870006,2417
+full,Sentinel-1/2,classification,mobilenet-nano,0,San Jose,0.7514458393354432,2417
+full,Sentinel-1/2,classification,mobilenet-nano,0,Santiago,0.367768148203102,2418
+full,Sentinel-1/2,classification,mobilenet-nano,0,Sydney,0.672218753530948,2084
+full,Sentinel-1/2,classification,mobilenet-nano,0,Tehran,0.5090302386129828,2416
+common,Sentinel-1/2,classification,mobilenet-nano,1,Jakarta,0.24386708500761467,317
+common,Sentinel-1/2,classification,mobilenet-nano,1,Moscow,0.6478899172979324,2382
+common,Sentinel-1/2,classification,mobilenet-nano,1,Mumbai,0.5322731819961521,2218
+common,Sentinel-1/2,classification,mobilenet-nano,1,Munich,0.8136363720116081,1787
+common,Sentinel-1/2,classification,mobilenet-nano,1,Nairobi,0.25608933639009734,2407
+common,Sentinel-1/2,classification,mobilenet-nano,1,San Jose,0.763245920116185,2383
+common,Sentinel-1/2,classification,mobilenet-nano,1,Santiago,0.4032827840701172,2390
+common,Sentinel-1/2,classification,mobilenet-nano,1,Sydney,0.7761565256838613,1841
+common,Sentinel-1/2,classification,mobilenet-nano,1,Tehran,0.5359042304381993,2415
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Jakarta,0.2482133465334282,243
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Moscow,0.647455164994797,2269
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Mumbai,0.5411945448742099,2075
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Munich,0.8281766654629382,1506
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Nairobi,0.22815450985936636,1840
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,San Jose,0.756120376978142,1787
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Santiago,0.40455206319825376,2050
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Sydney,0.7720582226404257,1759
+common_seg,Sentinel-1/2,classification,mobilenet-nano,1,Tehran,0.5381823008687985,2149
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Jakarta,0.24386708500761467,317
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Moscow,0.6478899172979324,2382
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Mumbai,0.5322731819961521,2218
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Munich,0.8136363720116081,1787
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Nairobi,0.25608933639009734,2407
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,San Jose,0.763245920116185,2383
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Santiago,0.4032827840701172,2390
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Sydney,0.7761565256838613,1841
+own_L,Sentinel-1/2,classification,mobilenet-nano,1,Tehran,0.5360669603393822,2416
+full,Sentinel-1/2,classification,mobilenet-nano,1,Guangzhou,0.6726297529901074,2420
+full,Sentinel-1/2,classification,mobilenet-nano,1,Jakarta,0.45725021702809865,2420
+full,Sentinel-1/2,classification,mobilenet-nano,1,Moscow,0.6480433752653059,2420
+full,Sentinel-1/2,classification,mobilenet-nano,1,Mumbai,0.5348864955050263,2420
+full,Sentinel-1/2,classification,mobilenet-nano,1,Munich,0.8381744113657829,2420
+full,Sentinel-1/2,classification,mobilenet-nano,1,Nairobi,0.2578778714969845,2417
+full,Sentinel-1/2,classification,mobilenet-nano,1,San Jose,0.762850017034567,2417
+full,Sentinel-1/2,classification,mobilenet-nano,1,Santiago,0.39848964421869626,2418
+full,Sentinel-1/2,classification,mobilenet-nano,1,Sydney,0.7952586148081642,2084
+full,Sentinel-1/2,classification,mobilenet-nano,1,Tehran,0.5360669603393822,2416
+common,Sentinel-1/2,classification,mobilenet-nano,2,Jakarta,0.4707846410684474,317
+common,Sentinel-1/2,classification,mobilenet-nano,2,Moscow,0.671215199869033,2382
+common,Sentinel-1/2,classification,mobilenet-nano,2,Mumbai,0.5143073963170433,2218
+common,Sentinel-1/2,classification,mobilenet-nano,2,Munich,0.7793937552251933,1787
+common,Sentinel-1/2,classification,mobilenet-nano,2,Nairobi,0.25233663705936626,2407
+common,Sentinel-1/2,classification,mobilenet-nano,2,San Jose,0.7196561850876184,2383
+common,Sentinel-1/2,classification,mobilenet-nano,2,Santiago,0.39340787881696404,2390
+common,Sentinel-1/2,classification,mobilenet-nano,2,Sydney,0.7147235247538267,1841
+common,Sentinel-1/2,classification,mobilenet-nano,2,Tehran,0.5467624730046462,2415
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Jakarta,0.46685109224458643,243
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Moscow,0.6708919982258472,2269
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Mumbai,0.5230477597518466,2075
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Munich,0.7920229680373594,1506
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Nairobi,0.22633314722316744,1840
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,San Jose,0.7191211868108571,1787
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Santiago,0.39304420560685616,2050
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Sydney,0.7083652537818586,1759
+common_seg,Sentinel-1/2,classification,mobilenet-nano,2,Tehran,0.5478192091059759,2149
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Jakarta,0.4707846410684474,317
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Moscow,0.671215199869033,2382
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Mumbai,0.5143073963170433,2218
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Munich,0.7793937552251933,1787
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Nairobi,0.25233663705936626,2407
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,San Jose,0.7196561850876184,2383
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Santiago,0.39340787881696404,2390
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Sydney,0.7147235247538267,1841
+own_L,Sentinel-1/2,classification,mobilenet-nano,2,Tehran,0.5469337624166832,2416
+full,Sentinel-1/2,classification,mobilenet-nano,2,Guangzhou,0.6758595939371,2420
+full,Sentinel-1/2,classification,mobilenet-nano,2,Jakarta,0.5802915697786647,2420
+full,Sentinel-1/2,classification,mobilenet-nano,2,Moscow,0.6713473093331396,2420
+full,Sentinel-1/2,classification,mobilenet-nano,2,Mumbai,0.5261608267216202,2420
+full,Sentinel-1/2,classification,mobilenet-nano,2,Munich,0.8141025993651881,2420
+full,Sentinel-1/2,classification,mobilenet-nano,2,Nairobi,0.25452756968012624,2417
+full,Sentinel-1/2,classification,mobilenet-nano,2,San Jose,0.7212442644706734,2417
+full,Sentinel-1/2,classification,mobilenet-nano,2,Santiago,0.3901776314524712,2418
+full,Sentinel-1/2,classification,mobilenet-nano,2,Sydney,0.7423839694592895,2084
+full,Sentinel-1/2,classification,mobilenet-nano,2,Tehran,0.5469337624166832,2416
+common,Sentinel-1/2,classification,mobilenet-small,0,Jakarta,0.6858218906548456,317
+common,Sentinel-1/2,classification,mobilenet-small,0,Moscow,0.6741279619518201,2382
+common,Sentinel-1/2,classification,mobilenet-small,0,Mumbai,0.5195000694348008,2218
+common,Sentinel-1/2,classification,mobilenet-small,0,Munich,0.7857159047454011,1787
+common,Sentinel-1/2,classification,mobilenet-small,0,Nairobi,0.26911534975363494,2407
+common,Sentinel-1/2,classification,mobilenet-small,0,San Jose,0.6988158371159015,2383
+common,Sentinel-1/2,classification,mobilenet-small,0,Santiago,0.3641833396182017,2390
+common,Sentinel-1/2,classification,mobilenet-small,0,Sydney,0.7213919465109166,1841
+common,Sentinel-1/2,classification,mobilenet-small,0,Tehran,0.4807581363551775,2415
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Jakarta,0.6786969979264957,243
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Moscow,0.6726481319620382,2269
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Mumbai,0.5266704837854346,2075
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Munich,0.7957437653848491,1506
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Nairobi,0.24028094539479194,1840
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,San Jose,0.6998803201490778,1787
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Santiago,0.3670316098238753,2050
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Sydney,0.7186526282116349,1759
+common_seg,Sentinel-1/2,classification,mobilenet-small,0,Tehran,0.4813435944649268,2149
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Jakarta,0.6858218906548456,317
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Moscow,0.6741279619518201,2382
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Mumbai,0.5195000694348008,2218
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Munich,0.7857159047454011,1787
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Nairobi,0.26911534975363494,2407
+own_L,Sentinel-1/2,classification,mobilenet-small,0,San Jose,0.6988158371159015,2383
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Santiago,0.3641833396182017,2390
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Sydney,0.7213919465109166,1841
+own_L,Sentinel-1/2,classification,mobilenet-small,0,Tehran,0.4809556799459884,2416
+full,Sentinel-1/2,classification,mobilenet-small,0,Guangzhou,0.6635889906537312,2420
+full,Sentinel-1/2,classification,mobilenet-small,0,Jakarta,0.5557053953849723,2420
+full,Sentinel-1/2,classification,mobilenet-small,0,Moscow,0.6742199890784542,2420
+full,Sentinel-1/2,classification,mobilenet-small,0,Mumbai,0.5372902463283548,2420
+full,Sentinel-1/2,classification,mobilenet-small,0,Munich,0.8128866958570853,2420
+full,Sentinel-1/2,classification,mobilenet-small,0,Nairobi,0.2717067701828817,2417
+full,Sentinel-1/2,classification,mobilenet-small,0,San Jose,0.7005734667459735,2417
+full,Sentinel-1/2,classification,mobilenet-small,0,Santiago,0.3676326244808894,2418
+full,Sentinel-1/2,classification,mobilenet-small,0,Sydney,0.7428051924624013,2084
+full,Sentinel-1/2,classification,mobilenet-small,0,Tehran,0.4809556799459884,2416
+common,Sentinel-1/2,classification,mobilenet-small,1,Jakarta,0.6479863784424045,317
+common,Sentinel-1/2,classification,mobilenet-small,1,Moscow,0.6938419191066816,2382
+common,Sentinel-1/2,classification,mobilenet-small,1,Mumbai,0.5012533796010474,2218
+common,Sentinel-1/2,classification,mobilenet-small,1,Munich,0.7666697945490466,1787
+common,Sentinel-1/2,classification,mobilenet-small,1,Nairobi,0.2827646221874993,2407
+common,Sentinel-1/2,classification,mobilenet-small,1,San Jose,0.7378807743764091,2383
+common,Sentinel-1/2,classification,mobilenet-small,1,Santiago,0.346779753467341,2390
+common,Sentinel-1/2,classification,mobilenet-small,1,Sydney,0.7402200375564564,1841
+common,Sentinel-1/2,classification,mobilenet-small,1,Tehran,0.5433841454300368,2415
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Jakarta,0.6384152768305537,243
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Moscow,0.6937255138088719,2269
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Mumbai,0.5089668687828925,2075
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Munich,0.7841504833772454,1506
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Nairobi,0.24925940166302984,1840
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,San Jose,0.7314860785020543,1787
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Santiago,0.35068230704946546,2050
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Sydney,0.7344598436443945,1759
+common_seg,Sentinel-1/2,classification,mobilenet-small,1,Tehran,0.5451046771915462,2149
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Jakarta,0.6479863784424045,317
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Moscow,0.6938419191066816,2382
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Mumbai,0.5012533796010474,2218
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Munich,0.7666697945490466,1787
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Nairobi,0.2827646221874993,2407
+own_L,Sentinel-1/2,classification,mobilenet-small,1,San Jose,0.7378807743764091,2383
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Santiago,0.346779753467341,2390
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Sydney,0.7402200375564564,1841
+own_L,Sentinel-1/2,classification,mobilenet-small,1,Tehran,0.5435451605701185,2416
+full,Sentinel-1/2,classification,mobilenet-small,1,Guangzhou,0.6782974048877635,2420
+full,Sentinel-1/2,classification,mobilenet-small,1,Jakarta,0.5430549952076915,2420
+full,Sentinel-1/2,classification,mobilenet-small,1,Moscow,0.6954773762170348,2420
+full,Sentinel-1/2,classification,mobilenet-small,1,Mumbai,0.5127668471171758,2420
+full,Sentinel-1/2,classification,mobilenet-small,1,Munich,0.8100083219495344,2420
+full,Sentinel-1/2,classification,mobilenet-small,1,Nairobi,0.28521819540094173,2417
+full,Sentinel-1/2,classification,mobilenet-small,1,San Jose,0.7342008089045078,2417
+full,Sentinel-1/2,classification,mobilenet-small,1,Santiago,0.3429862570477409,2418
+full,Sentinel-1/2,classification,mobilenet-small,1,Sydney,0.7613027474573906,2084
+full,Sentinel-1/2,classification,mobilenet-small,1,Tehran,0.5435451605701185,2416
+common,Sentinel-1/2,classification,mobilenet-small,2,Jakarta,0.3056249824482574,317
+common,Sentinel-1/2,classification,mobilenet-small,2,Moscow,0.7028864416034865,2382
+common,Sentinel-1/2,classification,mobilenet-small,2,Mumbai,0.549003760356107,2218
+common,Sentinel-1/2,classification,mobilenet-small,2,Munich,0.7058143111507753,1787
+common,Sentinel-1/2,classification,mobilenet-small,2,Nairobi,0.20723402620470432,2407
+common,Sentinel-1/2,classification,mobilenet-small,2,San Jose,0.7532478505744366,2383
+common,Sentinel-1/2,classification,mobilenet-small,2,Santiago,0.31370804896873616,2390
+common,Sentinel-1/2,classification,mobilenet-small,2,Sydney,0.731067453044341,1841
+common,Sentinel-1/2,classification,mobilenet-small,2,Tehran,0.5226637672145301,2415
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Jakarta,0.3300007192692225,243
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Moscow,0.7017952958909508,2269
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Mumbai,0.5582079299588889,2075
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Munich,0.7234913687805204,1506
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Nairobi,0.18458446337709267,1840
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,San Jose,0.7498230730394178,1787
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Santiago,0.3165875730684564,2050
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Sydney,0.73141411552751,1759
+common_seg,Sentinel-1/2,classification,mobilenet-small,2,Tehran,0.5228237248870572,2149
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Jakarta,0.3056249824482574,317
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Moscow,0.7028864416034865,2382
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Mumbai,0.549003760356107,2218
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Munich,0.7058143111507753,1787
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Nairobi,0.20723402620470432,2407
+own_L,Sentinel-1/2,classification,mobilenet-small,2,San Jose,0.7532478505744366,2383
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Santiago,0.31370804896873616,2390
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Sydney,0.731067453044341,1841
+own_L,Sentinel-1/2,classification,mobilenet-small,2,Tehran,0.5228236279946337,2416
+full,Sentinel-1/2,classification,mobilenet-small,2,Guangzhou,0.6226974895560575,2420
+full,Sentinel-1/2,classification,mobilenet-small,2,Jakarta,0.44547534195172944,2420
+full,Sentinel-1/2,classification,mobilenet-small,2,Moscow,0.7024634663804461,2420
+full,Sentinel-1/2,classification,mobilenet-small,2,Mumbai,0.5659496141338405,2420
+full,Sentinel-1/2,classification,mobilenet-small,2,Munich,0.7588833207696676,2420
+full,Sentinel-1/2,classification,mobilenet-small,2,Nairobi,0.20921277619452983,2417
+full,Sentinel-1/2,classification,mobilenet-small,2,San Jose,0.7502291456361,2417
+full,Sentinel-1/2,classification,mobilenet-small,2,Santiago,0.31935348097787486,2418
+full,Sentinel-1/2,classification,mobilenet-small,2,Sydney,0.7474827710440448,2084
+full,Sentinel-1/2,classification,mobilenet-small,2,Tehran,0.5228236279946337,2416
+common,Sentinel-1/2,classification,resnet-nano,0,Jakarta,0.2890011142141896,317
+common,Sentinel-1/2,classification,resnet-nano,0,Moscow,0.6505417344220374,2382
+common,Sentinel-1/2,classification,resnet-nano,0,Mumbai,0.4337806067001049,2218
+common,Sentinel-1/2,classification,resnet-nano,0,Munich,0.8029331769787534,1787
+common,Sentinel-1/2,classification,resnet-nano,0,Nairobi,0.3291351232847328,2407
+common,Sentinel-1/2,classification,resnet-nano,0,San Jose,0.622907804876067,2383
+common,Sentinel-1/2,classification,resnet-nano,0,Santiago,0.3046045353028173,2390
+common,Sentinel-1/2,classification,resnet-nano,0,Sydney,0.7410801079215188,1841
+common,Sentinel-1/2,classification,resnet-nano,0,Tehran,0.48093674085043114,2415
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Jakarta,0.2877352777306751,243
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Moscow,0.6498921101802182,2269
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Mumbai,0.435355283505122,2075
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Munich,0.8129768523668953,1506
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Nairobi,0.29281734094008405,1840
+common_seg,Sentinel-1/2,classification,resnet-nano,0,San Jose,0.6238410906872036,1787
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Santiago,0.30783952395214975,2050
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Sydney,0.7387548123307347,1759
+common_seg,Sentinel-1/2,classification,resnet-nano,0,Tehran,0.4762029579577691,2149
+own_L,Sentinel-1/2,classification,resnet-nano,0,Jakarta,0.2890011142141896,317
+own_L,Sentinel-1/2,classification,resnet-nano,0,Moscow,0.6505417344220374,2382
+own_L,Sentinel-1/2,classification,resnet-nano,0,Mumbai,0.4337806067001049,2218
+own_L,Sentinel-1/2,classification,resnet-nano,0,Munich,0.8029331769787534,1787
+own_L,Sentinel-1/2,classification,resnet-nano,0,Nairobi,0.3291351232847328,2407
+own_L,Sentinel-1/2,classification,resnet-nano,0,San Jose,0.622907804876067,2383
+own_L,Sentinel-1/2,classification,resnet-nano,0,Santiago,0.3046045353028173,2390
+own_L,Sentinel-1/2,classification,resnet-nano,0,Sydney,0.7410801079215188,1841
+own_L,Sentinel-1/2,classification,resnet-nano,0,Tehran,0.4811522019826996,2416
+full,Sentinel-1/2,classification,resnet-nano,0,Guangzhou,0.7023079253120594,2420
+full,Sentinel-1/2,classification,resnet-nano,0,Jakarta,0.4454529804397753,2420
+full,Sentinel-1/2,classification,resnet-nano,0,Moscow,0.652595720541459,2420
+full,Sentinel-1/2,classification,resnet-nano,0,Mumbai,0.456772328393535,2420
+full,Sentinel-1/2,classification,resnet-nano,0,Munich,0.8361560067986721,2420
+full,Sentinel-1/2,classification,resnet-nano,0,Nairobi,0.33111696945168934,2417
+full,Sentinel-1/2,classification,resnet-nano,0,San Jose,0.6230661568315471,2417
+full,Sentinel-1/2,classification,resnet-nano,0,Santiago,0.3088833246950441,2418
+full,Sentinel-1/2,classification,resnet-nano,0,Sydney,0.7667940981637286,2084
+full,Sentinel-1/2,classification,resnet-nano,0,Tehran,0.4811522019826996,2416
+common,Sentinel-1/2,classification,resnet-small,0,Jakarta,0.1534511092851274,317
+common,Sentinel-1/2,classification,resnet-small,0,Moscow,0.6915680204851675,2382
+common,Sentinel-1/2,classification,resnet-small,0,Mumbai,0.46559237231170114,2218
+common,Sentinel-1/2,classification,resnet-small,0,Munich,0.784124558358531,1787
+common,Sentinel-1/2,classification,resnet-small,0,Nairobi,0.20067398333431352,2407
+common,Sentinel-1/2,classification,resnet-small,0,San Jose,0.650547276746736,2383
+common,Sentinel-1/2,classification,resnet-small,0,Santiago,0.3662831525278294,2390
+common,Sentinel-1/2,classification,resnet-small,0,Sydney,0.7261221079869498,1841
+common,Sentinel-1/2,classification,resnet-small,0,Tehran,0.5528764283565981,2415
+common_seg,Sentinel-1/2,classification,resnet-small,0,Jakarta,0.16102878423461853,243
+common_seg,Sentinel-1/2,classification,resnet-small,0,Moscow,0.690576913125105,2269
+common_seg,Sentinel-1/2,classification,resnet-small,0,Mumbai,0.474425587929296,2075
+common_seg,Sentinel-1/2,classification,resnet-small,0,Munich,0.7913317537039689,1506
+common_seg,Sentinel-1/2,classification,resnet-small,0,Nairobi,0.16822816998773749,1840
+common_seg,Sentinel-1/2,classification,resnet-small,0,San Jose,0.6493525605969488,1787
+common_seg,Sentinel-1/2,classification,resnet-small,0,Santiago,0.3645624956061023,2050
+common_seg,Sentinel-1/2,classification,resnet-small,0,Sydney,0.7232195342176332,1759
+common_seg,Sentinel-1/2,classification,resnet-small,0,Tehran,0.5522767425580852,2149
+own_L,Sentinel-1/2,classification,resnet-small,0,Jakarta,0.1534511092851274,317
+own_L,Sentinel-1/2,classification,resnet-small,0,Moscow,0.6915680204851675,2382
+own_L,Sentinel-1/2,classification,resnet-small,0,Mumbai,0.46559237231170114,2218
+own_L,Sentinel-1/2,classification,resnet-small,0,Munich,0.784124558358531,1787
+own_L,Sentinel-1/2,classification,resnet-small,0,Nairobi,0.20067398333431352,2407
+own_L,Sentinel-1/2,classification,resnet-small,0,San Jose,0.650547276746736,2383
+own_L,Sentinel-1/2,classification,resnet-small,0,Santiago,0.3662831525278294,2390
+own_L,Sentinel-1/2,classification,resnet-small,0,Sydney,0.7261221079869498,1841
+own_L,Sentinel-1/2,classification,resnet-small,0,Tehran,0.5530345882587439,2416
+full,Sentinel-1/2,classification,resnet-small,0,Guangzhou,0.5764868589119386,2420
+full,Sentinel-1/2,classification,resnet-small,0,Jakarta,0.5660228125472019,2420
+full,Sentinel-1/2,classification,resnet-small,0,Moscow,0.6925952388024933,2420
+full,Sentinel-1/2,classification,resnet-small,0,Mumbai,0.47282056839019626,2420
+full,Sentinel-1/2,classification,resnet-small,0,Munich,0.8144405428058303,2420
+full,Sentinel-1/2,classification,resnet-small,0,Nairobi,0.20361276352896318,2417
+full,Sentinel-1/2,classification,resnet-small,0,San Jose,0.6500193463400061,2417
+full,Sentinel-1/2,classification,resnet-small,0,Santiago,0.3620651297790014,2418
+full,Sentinel-1/2,classification,resnet-small,0,Sydney,0.7520419972890714,2084
+full,Sentinel-1/2,classification,resnet-small,0,Tehran,0.5530345882587439,2416
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Jakarta,0.38739495798319323,243
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Moscow,0.4529747049863876,2270
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Mumbai,0.45262539610585684,2075
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Munich,0.7083594341850696,1507
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Nairobi,0.2757121753474254,1841
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,San Jose,0.6140606647740413,1787
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Santiago,0.3238804456240596,2051
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Sydney,0.4225132110987305,1759
+common_segcover,Tessera v1.1,segmentation,fcn8-nano,0,Tehran,0.5044981177485164,2156
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Jakarta,0.38739495798319323,243
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Moscow,0.4526846023615444,2269
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Mumbai,0.45262539610585684,2075
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Munich,0.7081442093630379,1506
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Nairobi,0.27529124657782866,1840
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,San Jose,0.6140606647740413,1787
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Santiago,0.3240331017419714,2050
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Sydney,0.4225132110987305,1759
+common_seg,Tessera v1.1,segmentation,fcn8-nano,0,Tehran,0.505632562281717,2149
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Jakarta,0.38739495798319323,243
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Moscow,0.4529747049863876,2270
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Mumbai,0.45262539610585684,2075
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Munich,0.7083594341850696,1507
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Nairobi,0.2757121753474254,1841
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,San Jose,0.6140606647740413,1787
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Santiago,0.3238804456240596,2051
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Sydney,0.4225132110987305,1759
+own_L,Tessera v1.1,segmentation,fcn8-nano,0,Tehran,0.5041881736851044,2157
+full,Tessera v1.1,segmentation,fcn8-nano,0,Guangzhou,0.4130434782608696,24
+full,Tessera v1.1,segmentation,fcn8-nano,0,Jakarta,0.4417476333611885,626
+full,Tessera v1.1,segmentation,fcn8-nano,0,Moscow,0.45060843962433894,2305
+full,Tessera v1.1,segmentation,fcn8-nano,0,Mumbai,0.4340055638142982,2265
+full,Tessera v1.1,segmentation,fcn8-nano,0,Munich,0.6614606094951596,1791
+full,Tessera v1.1,segmentation,fcn8-nano,0,Nairobi,0.27744428044799374,1847
+full,Tessera v1.1,segmentation,fcn8-nano,0,San Jose,0.6170288602245513,1810
+full,Tessera v1.1,segmentation,fcn8-nano,0,Santiago,0.3195331662004286,2075
+full,Tessera v1.1,segmentation,fcn8-nano,0,Sydney,0.44706847648233816,1978
+full,Tessera v1.1,segmentation,fcn8-nano,0,Tehran,0.5041881736851044,2157
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Jakarta,0.5354275125738992,243
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Moscow,0.4707210271181048,2271
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Mumbai,0.5389969802071402,2077
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Munich,0.7356104083363241,1509
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Nairobi,0.3482878816531032,1841
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,San Jose,0.5737753724541562,1789
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Santiago,0.3921090747954683,2052
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Sydney,0.5747384075655888,1759
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Tehran,0.5434180901263084,2156
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Jakarta,0.5354275125738992,243
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Moscow,0.4706756984245125,2269
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Mumbai,0.5390618749917475,2075
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Munich,0.7349609368769281,1506
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Nairobi,0.3485040295967783,1840
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,San Jose,0.5733650365798406,1787
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Santiago,0.3925179442850316,2050
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Sydney,0.5747384075655888,1759
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Tehran,0.5437154290363068,2149
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Jakarta,0.5354275125738992,243
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Moscow,0.4707210271181048,2271
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Mumbai,0.5389969802071402,2077
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Munich,0.7356104083363241,1509
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Nairobi,0.3482878816531032,1841
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,San Jose,0.5737753724541562,1789
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Santiago,0.3921090747954683,2052
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Sydney,0.5747384075655888,1759
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Tehran,0.5436009269504911,2157
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Guangzhou,-0.0007603092910586362,1547
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Jakarta,0.1844844002500533,1934
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Moscow,0.4680585494477173,2306
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Mumbai,0.5274108127932722,2269
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Munich,0.62574116388657,2031
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Nairobi,0.3499867619976308,1847
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,San Jose,0.5773866228937969,1813
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Santiago,0.3890778100845701,2076
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Sydney,0.5804964827639918,1990
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-nano,0,Tehran,0.5436009269504911,2157
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Jakarta,0.4126592476962586,243
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Moscow,0.4657245223265768,2272
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Mumbai,0.3305394725432631,2077
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Munich,0.8184271066157973,1510
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Nairobi,0.22769577903632565,1840
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,San Jose,0.6968630354871809,1790
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Santiago,0.226293966788781,2051
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Sydney,0.570008586868416,1759
+common_segcover,Tessera v2,segmentation,fcn8-nano,0,Tehran,0.4518248222519581,2149
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Jakarta,0.4126592476962586,243
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Moscow,0.46592615839852936,2269
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Mumbai,0.3304105557579976,2075
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Munich,0.8178910840521048,1506
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Nairobi,0.22769577903632565,1840
+common_seg,Tessera v2,segmentation,fcn8-nano,0,San Jose,0.6970172835557451,1787
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Santiago,0.22637344949785232,2050
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Sydney,0.570008586868416,1759
+common_seg,Tessera v2,segmentation,fcn8-nano,0,Tehran,0.4518248222519581,2149
+own_L,Tessera v2,segmentation,fcn8-nano,0,Jakarta,0.4126592476962586,243
+own_L,Tessera v2,segmentation,fcn8-nano,0,Moscow,0.4657245223265768,2272
+own_L,Tessera v2,segmentation,fcn8-nano,0,Mumbai,0.3305394725432631,2077
+own_L,Tessera v2,segmentation,fcn8-nano,0,Munich,0.8184271066157973,1510
+own_L,Tessera v2,segmentation,fcn8-nano,0,Nairobi,0.22769577903632565,1840
+own_L,Tessera v2,segmentation,fcn8-nano,0,San Jose,0.6968630354871809,1790
+own_L,Tessera v2,segmentation,fcn8-nano,0,Santiago,0.226293966788781,2051
+own_L,Tessera v2,segmentation,fcn8-nano,0,Sydney,0.570008586868416,1759
+own_L,Tessera v2,segmentation,fcn8-nano,0,Tehran,0.4516051009639772,2150
+full,Tessera v2,segmentation,fcn8-nano,0,Guangzhou,0.4331265091717966,1534
+full,Tessera v2,segmentation,fcn8-nano,0,Jakarta,0.678427186824796,1900
+full,Tessera v2,segmentation,fcn8-nano,0,Moscow,0.46244257676767575,2307
+full,Tessera v2,segmentation,fcn8-nano,0,Mumbai,0.339322901728597,2269
+full,Tessera v2,segmentation,fcn8-nano,0,Munich,0.8377299065163057,2033
+full,Tessera v2,segmentation,fcn8-nano,0,Nairobi,0.22749332884060414,1846
+full,Tessera v2,segmentation,fcn8-nano,0,San Jose,0.6996691977533747,1814
+full,Tessera v2,segmentation,fcn8-nano,0,Santiago,0.23246075989749893,2075
+full,Tessera v2,segmentation,fcn8-nano,0,Sydney,0.5894492140122238,1990
+full,Tessera v2,segmentation,fcn8-nano,0,Tehran,0.4516051009639772,2150
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Jakarta,0.6482459128065394,243
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Moscow,0.46365567345353087,2270
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Mumbai,0.44866462867195656,2075
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Munich,0.7719806888877911,1507
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Nairobi,0.2629946976028551,1841
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,San Jose,0.5987078021520024,1787
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Santiago,0.3180112151853066,2051
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Sydney,0.5913349622913706,1759
+common_segcover,Tessera v1.1,segmentation,unet-nano,0,Tehran,0.42678395764365495,2156
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Jakarta,0.6482459128065394,243
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Moscow,0.4638736434701617,2269
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Mumbai,0.44866462867195656,2075
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Munich,0.7718202015289879,1506
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Nairobi,0.263177946806484,1840
+common_seg,Tessera v1.1,segmentation,unet-nano,0,San Jose,0.5987078021520024,1787
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Santiago,0.31817664854536765,2050
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Sydney,0.5913349622913706,1759
+common_seg,Tessera v1.1,segmentation,unet-nano,0,Tehran,0.4278387628216507,2149
+own_L,Tessera v1.1,segmentation,unet-nano,0,Jakarta,0.6482459128065394,243
+own_L,Tessera v1.1,segmentation,unet-nano,0,Moscow,0.46365567345353087,2270
+own_L,Tessera v1.1,segmentation,unet-nano,0,Mumbai,0.44866462867195656,2075
+own_L,Tessera v1.1,segmentation,unet-nano,0,Munich,0.7719806888877911,1507
+own_L,Tessera v1.1,segmentation,unet-nano,0,Nairobi,0.2629946976028551,1841
+own_L,Tessera v1.1,segmentation,unet-nano,0,San Jose,0.5987078021520024,1787
+own_L,Tessera v1.1,segmentation,unet-nano,0,Santiago,0.3180112151853066,2051
+own_L,Tessera v1.1,segmentation,unet-nano,0,Sydney,0.5913349622913706,1759
+own_L,Tessera v1.1,segmentation,unet-nano,0,Tehran,0.4270159666615193,2157
+full,Tessera v1.1,segmentation,unet-nano,0,Guangzhou,0.48108108108108116,24
+full,Tessera v1.1,segmentation,unet-nano,0,Jakarta,0.5788985001942263,626
+full,Tessera v1.1,segmentation,unet-nano,0,Moscow,0.4635955385691394,2305
+full,Tessera v1.1,segmentation,unet-nano,0,Mumbai,0.43591073234886235,2265
+full,Tessera v1.1,segmentation,unet-nano,0,Munich,0.7343233908542218,1791
+full,Tessera v1.1,segmentation,unet-nano,0,Nairobi,0.26340059073517863,1847
+full,Tessera v1.1,segmentation,unet-nano,0,San Jose,0.5993312783622542,1810
+full,Tessera v1.1,segmentation,unet-nano,0,Santiago,0.32266593887347883,2075
+full,Tessera v1.1,segmentation,unet-nano,0,Sydney,0.5831376866563751,1978
+full,Tessera v1.1,segmentation,unet-nano,0,Tehran,0.4270159666615193,2157
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Jakarta,0.6541276941846279,243
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Moscow,0.45322456557538604,2271
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Mumbai,0.49327145898464897,2077
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Munich,0.7890717124858381,1509
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Nairobi,0.20506056849615717,1841
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,San Jose,0.6564148694652696,1789
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Santiago,0.41987951351501285,2052
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Sydney,0.5681350612456854,1759
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Tehran,0.6197875514028267,2156
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Jakarta,0.6541276941846279,243
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Moscow,0.45319868308129774,2269
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Mumbai,0.49330437929786464,2075
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Munich,0.7885688831089868,1506
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Nairobi,0.20520118539920518,1840
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,San Jose,0.6560758017107953,1787
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Santiago,0.41980105780172994,2050
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Sydney,0.5681350612456854,1759
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Tehran,0.6213107928254367,2149
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Jakarta,0.6541276941846279,243
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Moscow,0.45322456557538604,2271
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Mumbai,0.49327145898464897,2077
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Munich,0.7890717124858381,1509
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Nairobi,0.20506056849615717,1841
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,San Jose,0.6564148694652696,1789
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Santiago,0.41987951351501285,2052
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Sydney,0.5681350612456854,1759
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Tehran,0.6199490267113911,2157
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Guangzhou,0.002447692587558614,1547
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Jakarta,0.2778034571214747,1934
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Moscow,0.4505200828155649,2306
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Mumbai,0.48208049660234664,2269
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Munich,0.7076183014033488,2031
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Nairobi,0.2048257468907858,1847
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,San Jose,0.6596819831281941,1813
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Santiago,0.41879744835561483,2076
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Sydney,0.5860326547474022,1990
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-nano,0,Tehran,0.6199490267113911,2157
+common_segcover,Tessera v2,segmentation,unet-nano,0,Jakarta,0.9154782608695652,243
+common_segcover,Tessera v2,segmentation,unet-nano,0,Moscow,0.5504520813589103,2272
+common_segcover,Tessera v2,segmentation,unet-nano,0,Mumbai,0.3754573432936621,2077
+common_segcover,Tessera v2,segmentation,unet-nano,0,Munich,0.8488375791279901,1510
+common_segcover,Tessera v2,segmentation,unet-nano,0,Nairobi,0.2389387343535756,1840
+common_segcover,Tessera v2,segmentation,unet-nano,0,San Jose,0.7339954185347897,1790
+common_segcover,Tessera v2,segmentation,unet-nano,0,Santiago,0.2799835661778117,2051
+common_segcover,Tessera v2,segmentation,unet-nano,0,Sydney,0.5899732765008034,1759
+common_segcover,Tessera v2,segmentation,unet-nano,0,Tehran,0.5886816559432386,2149
+common_seg,Tessera v2,segmentation,unet-nano,0,Jakarta,0.9154782608695652,243
+common_seg,Tessera v2,segmentation,unet-nano,0,Moscow,0.5507898876912041,2269
+common_seg,Tessera v2,segmentation,unet-nano,0,Mumbai,0.37535772981959636,2075
+common_seg,Tessera v2,segmentation,unet-nano,0,Munich,0.8483918849977953,1506
+common_seg,Tessera v2,segmentation,unet-nano,0,Nairobi,0.2389387343535756,1840
+common_seg,Tessera v2,segmentation,unet-nano,0,San Jose,0.7342039700711258,1787
+common_seg,Tessera v2,segmentation,unet-nano,0,Santiago,0.28009563763134315,2050
+common_seg,Tessera v2,segmentation,unet-nano,0,Sydney,0.5899732765008034,1759
+common_seg,Tessera v2,segmentation,unet-nano,0,Tehran,0.5886816559432386,2149
+own_L,Tessera v2,segmentation,unet-nano,0,Jakarta,0.9154782608695652,243
+own_L,Tessera v2,segmentation,unet-nano,0,Moscow,0.5504520813589103,2272
+own_L,Tessera v2,segmentation,unet-nano,0,Mumbai,0.3754573432936621,2077
+own_L,Tessera v2,segmentation,unet-nano,0,Munich,0.8488375791279901,1510
+own_L,Tessera v2,segmentation,unet-nano,0,Nairobi,0.2389387343535756,1840
+own_L,Tessera v2,segmentation,unet-nano,0,San Jose,0.7339954185347897,1790
+own_L,Tessera v2,segmentation,unet-nano,0,Santiago,0.2799835661778117,2051
+own_L,Tessera v2,segmentation,unet-nano,0,Sydney,0.5899732765008034,1759
+own_L,Tessera v2,segmentation,unet-nano,0,Tehran,0.5888392473899042,2150
+full,Tessera v2,segmentation,unet-nano,0,Guangzhou,0.476899532917181,1534
+full,Tessera v2,segmentation,unet-nano,0,Jakarta,0.8054216944840076,1900
+full,Tessera v2,segmentation,unet-nano,0,Moscow,0.5453526687520773,2307
+full,Tessera v2,segmentation,unet-nano,0,Mumbai,0.3750309311271144,2269
+full,Tessera v2,segmentation,unet-nano,0,Munich,0.8637339983468537,2033
+full,Tessera v2,segmentation,unet-nano,0,Nairobi,0.2385302437839405,1846
+full,Tessera v2,segmentation,unet-nano,0,San Jose,0.736351520830536,1814
+full,Tessera v2,segmentation,unet-nano,0,Santiago,0.28094776282827205,2075
+full,Tessera v2,segmentation,unet-nano,0,Sydney,0.5903740173139712,1990
+full,Tessera v2,segmentation,unet-nano,0,Tehran,0.5888392473899042,2150
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Jakarta,0.5146752344564085,243
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Moscow,0.4631482992503443,2270
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Mumbai,0.4710513251208338,2075
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Munich,0.8259046907664334,1507
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Nairobi,0.3107702849615477,1841
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,San Jose,0.6981565074433456,1787
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Santiago,0.37294058322984547,2051
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Sydney,0.5971105988225702,1759
+common_segcover,Tessera v1.1,segmentation,fcn8-small,0,Tehran,0.5434098816090787,2156
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Jakarta,0.5146752344564085,243
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Moscow,0.46336657753714994,2269
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Mumbai,0.4710513251208338,2075
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Munich,0.8257786933956658,1506
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Nairobi,0.3109687635884555,1840
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,San Jose,0.6981565074433456,1787
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Santiago,0.37264940797261537,2050
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Sydney,0.5971105988225702,1759
+common_seg,Tessera v1.1,segmentation,fcn8-small,0,Tehran,0.5421432614332076,2149
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Jakarta,0.5146752344564085,243
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Moscow,0.4631482992503443,2270
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Mumbai,0.4710513251208338,2075
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Munich,0.8259046907664334,1507
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Nairobi,0.3107702849615477,1841
+own_L,Tessera v1.1,segmentation,fcn8-small,0,San Jose,0.6981565074433456,1787
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Santiago,0.37294058322984547,2051
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Sydney,0.5971105988225702,1759
+own_L,Tessera v1.1,segmentation,fcn8-small,0,Tehran,0.5435858575816557,2157
+full,Tessera v1.1,segmentation,fcn8-small,0,Guangzhou,0.19617224880382778,24
+full,Tessera v1.1,segmentation,fcn8-small,0,Jakarta,0.5136111735190594,626
+full,Tessera v1.1,segmentation,fcn8-small,0,Moscow,0.45908703723297606,2305
+full,Tessera v1.1,segmentation,fcn8-small,0,Mumbai,0.4651770528687782,2265
+full,Tessera v1.1,segmentation,fcn8-small,0,Munich,0.8287849122364046,1791
+full,Tessera v1.1,segmentation,fcn8-small,0,Nairobi,0.31222615569464085,1847
+full,Tessera v1.1,segmentation,fcn8-small,0,San Jose,0.7006803946541191,1810
+full,Tessera v1.1,segmentation,fcn8-small,0,Santiago,0.3728686152822309,2075
+full,Tessera v1.1,segmentation,fcn8-small,0,Sydney,0.6068126313613864,1978
+full,Tessera v1.1,segmentation,fcn8-small,0,Tehran,0.5435858575816557,2157
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Jakarta,0.6634547383309759,243
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Moscow,0.5191731022480363,2271
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Mumbai,0.5010133925061371,2077
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Munich,0.8012515997882166,1509
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Nairobi,0.23778031297894142,1841
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,San Jose,0.7117792624764759,1789
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Santiago,0.29918709459215276,2052
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Sydney,0.5132961450074576,1759
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Tehran,0.4866847638424803,2156
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Jakarta,0.6634547383309759,243
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Moscow,0.5196546015338196,2269
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Mumbai,0.5009938668630369,2075
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Munich,0.8007811573587795,1506
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Nairobi,0.23793554832369668,1840
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,San Jose,0.7114908287030951,1787
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Santiago,0.2994696671858853,2050
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Sydney,0.5132961450074576,1759
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Tehran,0.48731626944928574,2149
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Jakarta,0.6634547383309759,243
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Moscow,0.5191731022480363,2271
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Mumbai,0.5010133925061371,2077
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Munich,0.8012515997882166,1509
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Nairobi,0.23778031297894142,1841
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,San Jose,0.7117792624764759,1789
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Santiago,0.29918709459215276,2052
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Sydney,0.5132961450074576,1759
+own_L,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Tehran,0.4868784758654816,2157
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Guangzhou,0.0015742899178391445,1547
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Jakarta,0.22446652714832838,1934
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Moscow,0.5147494901809591,2306
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Mumbai,0.4995285011658197,2269
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Munich,0.6906352287459585,2031
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Nairobi,0.23927168997287007,1847
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,San Jose,0.7137547217108247,1813
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Santiago,0.30359576912637287,2076
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Sydney,0.5212436917666009,1990
+full,"Tessera v1.1, gaps as zeros",segmentation,fcn8-small,0,Tehran,0.4868784758654816,2157
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Jakarta,0.7543849218146144,243
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Moscow,0.46512592970919664,2272
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Mumbai,0.4128735204718752,2077
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Munich,0.8467196973840891,1510
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Nairobi,0.40154614132102995,1840
+common_segcover,Tessera v2,segmentation,fcn8-small,0,San Jose,0.6744052903582368,1790
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Santiago,0.27958297891730965,2051
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Sydney,0.5598009762316514,1759
+common_segcover,Tessera v2,segmentation,fcn8-small,0,Tehran,0.6151989656945538,2149
+common_seg,Tessera v2,segmentation,fcn8-small,0,Jakarta,0.7543849218146144,243
+common_seg,Tessera v2,segmentation,fcn8-small,0,Moscow,0.46576808860095986,2269
+common_seg,Tessera v2,segmentation,fcn8-small,0,Mumbai,0.4133051626735075,2075
+common_seg,Tessera v2,segmentation,fcn8-small,0,Munich,0.8462684972544356,1506
+common_seg,Tessera v2,segmentation,fcn8-small,0,Nairobi,0.40154614132102995,1840
+common_seg,Tessera v2,segmentation,fcn8-small,0,San Jose,0.6745254914684324,1787
+common_seg,Tessera v2,segmentation,fcn8-small,0,Santiago,0.2791687856936692,2050
+common_seg,Tessera v2,segmentation,fcn8-small,0,Sydney,0.5598009762316514,1759
+common_seg,Tessera v2,segmentation,fcn8-small,0,Tehran,0.6151989656945538,2149
+own_L,Tessera v2,segmentation,fcn8-small,0,Jakarta,0.7543849218146144,243
+own_L,Tessera v2,segmentation,fcn8-small,0,Moscow,0.46512592970919664,2272
+own_L,Tessera v2,segmentation,fcn8-small,0,Mumbai,0.4128735204718752,2077
+own_L,Tessera v2,segmentation,fcn8-small,0,Munich,0.8467196973840891,1510
+own_L,Tessera v2,segmentation,fcn8-small,0,Nairobi,0.40154614132102995,1840
+own_L,Tessera v2,segmentation,fcn8-small,0,San Jose,0.6744052903582368,1790
+own_L,Tessera v2,segmentation,fcn8-small,0,Santiago,0.27958297891730965,2051
+own_L,Tessera v2,segmentation,fcn8-small,0,Sydney,0.5598009762316514,1759
+own_L,Tessera v2,segmentation,fcn8-small,0,Tehran,0.6153570725468175,2150
+full,Tessera v2,segmentation,fcn8-small,0,Guangzhou,0.43740659580035923,1534
+full,Tessera v2,segmentation,fcn8-small,0,Jakarta,0.7758181909403422,1900
+full,Tessera v2,segmentation,fcn8-small,0,Moscow,0.46052173255274154,2307
+full,Tessera v2,segmentation,fcn8-small,0,Mumbai,0.413073330984184,2269
+full,Tessera v2,segmentation,fcn8-small,0,Munich,0.861073832163926,2033
+full,Tessera v2,segmentation,fcn8-small,0,Nairobi,0.40013401849616703,1846
+full,Tessera v2,segmentation,fcn8-small,0,San Jose,0.6773175449220958,1814
+full,Tessera v2,segmentation,fcn8-small,0,Santiago,0.28111255980260175,2075
+full,Tessera v2,segmentation,fcn8-small,0,Sydney,0.5742425262267181,1990
+full,Tessera v2,segmentation,fcn8-small,0,Tehran,0.6153570725468175,2150
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Jakarta,0.37137639808262957,243
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Moscow,0.4499177735177471,2270
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Mumbai,0.38589815922000703,2075
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Munich,0.8403780039754392,1507
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Nairobi,0.33124661066747396,1841
+common_segcover,Tessera v1.1,segmentation,unet-small,0,San Jose,0.7478164179883969,1787
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Santiago,0.30599968562044466,2051
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Sydney,0.6628355264839295,1759
+common_segcover,Tessera v1.1,segmentation,unet-small,0,Tehran,0.4109896640888797,2156
+common_seg,Tessera v1.1,segmentation,unet-small,0,Jakarta,0.37137639808262957,243
+common_seg,Tessera v1.1,segmentation,unet-small,0,Moscow,0.44962626574460185,2269
+common_seg,Tessera v1.1,segmentation,unet-small,0,Mumbai,0.38589815922000703,2075
+common_seg,Tessera v1.1,segmentation,unet-small,0,Munich,0.8402626247808074,1506
+common_seg,Tessera v1.1,segmentation,unet-small,0,Nairobi,0.3314850622576089,1840
+common_seg,Tessera v1.1,segmentation,unet-small,0,San Jose,0.7478164179883969,1787
+common_seg,Tessera v1.1,segmentation,unet-small,0,Santiago,0.30614317143340664,2050
+common_seg,Tessera v1.1,segmentation,unet-small,0,Sydney,0.6628355264839295,1759
+common_seg,Tessera v1.1,segmentation,unet-small,0,Tehran,0.41139896373056994,2149
+own_L,Tessera v1.1,segmentation,unet-small,0,Jakarta,0.37137639808262957,243
+own_L,Tessera v1.1,segmentation,unet-small,0,Moscow,0.4499177735177471,2270
+own_L,Tessera v1.1,segmentation,unet-small,0,Mumbai,0.38589815922000703,2075
+own_L,Tessera v1.1,segmentation,unet-small,0,Munich,0.8403780039754392,1507
+own_L,Tessera v1.1,segmentation,unet-small,0,Nairobi,0.33124661066747396,1841
+own_L,Tessera v1.1,segmentation,unet-small,0,San Jose,0.7478164179883969,1787
+own_L,Tessera v1.1,segmentation,unet-small,0,Santiago,0.30599968562044466,2051
+own_L,Tessera v1.1,segmentation,unet-small,0,Sydney,0.6628355264839295,1759
+own_L,Tessera v1.1,segmentation,unet-small,0,Tehran,0.4111955174828942,2157
+full,Tessera v1.1,segmentation,unet-small,0,Guangzhou,0.6076294277929155,24
+full,Tessera v1.1,segmentation,unet-small,0,Jakarta,0.4605929403740816,626
+full,Tessera v1.1,segmentation,unet-small,0,Moscow,0.44695187331976205,2305
+full,Tessera v1.1,segmentation,unet-small,0,Mumbai,0.39293762163269497,2265
+full,Tessera v1.1,segmentation,unet-small,0,Munich,0.8230055159326068,1791
+full,Tessera v1.1,segmentation,unet-small,0,Nairobi,0.32999351030664925,1847
+full,Tessera v1.1,segmentation,unet-small,0,San Jose,0.7492217300756405,1810
+full,Tessera v1.1,segmentation,unet-small,0,Santiago,0.31055963953376997,2075
+full,Tessera v1.1,segmentation,unet-small,0,Sydney,0.6732676865376015,1978
+full,Tessera v1.1,segmentation,unet-small,0,Tehran,0.4111955174828942,2157
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Jakarta,0.6215374346423406,243
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Moscow,0.6333748562876733,2271
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Mumbai,0.45179484807564485,2077
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Munich,0.8651845125641583,1509
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Nairobi,0.3330208388518938,1841
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,San Jose,0.6454696447751291,1789
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Santiago,0.3276332243287764,2052
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Sydney,0.49858479882347095,1759
+common_segcover,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Tehran,0.5319938343019236,2156
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Jakarta,0.6215374346423406,243
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Moscow,0.6335200275560848,2269
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Mumbai,0.45227147648175225,2075
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Munich,0.8648686656039157,1506
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Nairobi,0.3332538332963285,1840
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,San Jose,0.6451316556031756,1787
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Santiago,0.32794844675926305,2050
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Sydney,0.49858479882347095,1759
+common_seg,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Tehran,0.5320451048108275,2149
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Jakarta,0.6215374346423406,243
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Moscow,0.6333748562876733,2271
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Mumbai,0.45179484807564485,2077
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Munich,0.8651845125641583,1509
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Nairobi,0.3330208388518938,1841
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,San Jose,0.6454696447751291,1789
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Santiago,0.3276332243287764,2052
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Sydney,0.49858479882347095,1759
+own_L,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Tehran,0.5321969250203518,2157
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Guangzhou,0.0030232019690631384,1547
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Jakarta,0.34138904156761996,1934
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Moscow,0.6305530708970304,2306
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Mumbai,0.4707944260276168,2269
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Munich,0.7816893339466933,2031
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Nairobi,0.3348981209139371,1847
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,San Jose,0.6475797272282419,1813
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Santiago,0.3322489898756109,2076
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Sydney,0.525818676519211,1990
+full,"Tessera v1.1, gaps as zeros",segmentation,unet-small,0,Tehran,0.5321969250203518,2157
+common_segcover,Tessera v2,segmentation,unet-small,0,Jakarta,0.42583355211341556,243
+common_segcover,Tessera v2,segmentation,unet-small,0,Moscow,0.5634371175730959,2272
+common_segcover,Tessera v2,segmentation,unet-small,0,Mumbai,0.36107925933025786,2077
+common_segcover,Tessera v2,segmentation,unet-small,0,Munich,0.8738829031988642,1510
+common_segcover,Tessera v2,segmentation,unet-small,0,Nairobi,0.3824031441500263,1840
+common_segcover,Tessera v2,segmentation,unet-small,0,San Jose,0.7257153431328449,1790
+common_segcover,Tessera v2,segmentation,unet-small,0,Santiago,0.16214190362825842,2051
+common_segcover,Tessera v2,segmentation,unet-small,0,Sydney,0.5706505782254704,1759
+common_segcover,Tessera v2,segmentation,unet-small,0,Tehran,0.5627422200236939,2149
+common_seg,Tessera v2,segmentation,unet-small,0,Jakarta,0.42583355211341556,243
+common_seg,Tessera v2,segmentation,unet-small,0,Moscow,0.5637854268677815,2269
+common_seg,Tessera v2,segmentation,unet-small,0,Mumbai,0.3614394188339418,2075
+common_seg,Tessera v2,segmentation,unet-small,0,Munich,0.8735125626946207,1506
+common_seg,Tessera v2,segmentation,unet-small,0,Nairobi,0.3824031441500263,1840
+common_seg,Tessera v2,segmentation,unet-small,0,San Jose,0.7259140101376069,1787
+common_seg,Tessera v2,segmentation,unet-small,0,Santiago,0.1616714914499101,2050
+common_seg,Tessera v2,segmentation,unet-small,0,Sydney,0.5706505782254704,1759
+common_seg,Tessera v2,segmentation,unet-small,0,Tehran,0.5627422200236939,2149
+own_L,Tessera v2,segmentation,unet-small,0,Jakarta,0.42583355211341556,243
+own_L,Tessera v2,segmentation,unet-small,0,Moscow,0.5634371175730959,2272
+own_L,Tessera v2,segmentation,unet-small,0,Mumbai,0.36107925933025786,2077
+own_L,Tessera v2,segmentation,unet-small,0,Munich,0.8738829031988642,1510
+own_L,Tessera v2,segmentation,unet-small,0,Nairobi,0.3824031441500263,1840
+own_L,Tessera v2,segmentation,unet-small,0,San Jose,0.7257153431328449,1790
+own_L,Tessera v2,segmentation,unet-small,0,Santiago,0.16214190362825842,2051
+own_L,Tessera v2,segmentation,unet-small,0,Sydney,0.5706505782254704,1759
+own_L,Tessera v2,segmentation,unet-small,0,Tehran,0.5629046974118026,2150
+full,Tessera v2,segmentation,unet-small,0,Guangzhou,0.4462888079436187,1534
+full,Tessera v2,segmentation,unet-small,0,Jakarta,0.6403297647731596,1900
+full,Tessera v2,segmentation,unet-small,0,Moscow,0.5594532215728625,2307
+full,Tessera v2,segmentation,unet-small,0,Mumbai,0.36944694286761115,2269
+full,Tessera v2,segmentation,unet-small,0,Munich,0.881953449271126,2033
+full,Tessera v2,segmentation,unet-small,0,Nairobi,0.3810473600077522,1846
+full,Tessera v2,segmentation,unet-small,0,San Jose,0.7274816003053028,1814
+full,Tessera v2,segmentation,unet-small,0,Santiago,0.16270255535303924,2075
+full,Tessera v2,segmentation,unet-small,0,Sydney,0.5757320757409963,1990
+full,Tessera v2,segmentation,unet-small,0,Tehran,0.5629046974118026,2150
+common_segcover,AlphaEarth,segmentation,unet-small,0,Jakarta,0.3501162790697675,243
+common_segcover,AlphaEarth,segmentation,unet-small,0,Moscow,0.42689917484299156,2271
+common_segcover,AlphaEarth,segmentation,unet-small,0,Mumbai,0.23850031611291422,2077
+common_segcover,AlphaEarth,segmentation,unet-small,0,Munich,0.8059610153292398,1509
+common_segcover,AlphaEarth,segmentation,unet-small,0,Nairobi,0.39973562673735086,1841
+common_segcover,AlphaEarth,segmentation,unet-small,0,San Jose,0.6687835364656667,1789
+common_segcover,AlphaEarth,segmentation,unet-small,0,Santiago,0.4756349834763085,2052
+common_segcover,AlphaEarth,segmentation,unet-small,0,Sydney,0.3009956359642785,1759
+common_segcover,AlphaEarth,segmentation,unet-small,0,Tehran,0.4343263098409623,2156
+common_seg,AlphaEarth,segmentation,unet-small,0,Jakarta,0.3501162790697675,243
+common_seg,AlphaEarth,segmentation,unet-small,0,Moscow,0.42729826323520415,2269
+common_seg,AlphaEarth,segmentation,unet-small,0,Mumbai,0.2387257441734102,2075
+common_seg,AlphaEarth,segmentation,unet-small,0,Munich,0.8054970271308901,1506
+common_seg,AlphaEarth,segmentation,unet-small,0,Nairobi,0.3995061016676691,1840
+common_seg,AlphaEarth,segmentation,unet-small,0,San Jose,0.6690318995958983,1787
+common_seg,AlphaEarth,segmentation,unet-small,0,Santiago,0.4756025140224075,2050
+common_seg,AlphaEarth,segmentation,unet-small,0,Sydney,0.3009956359642785,1759
+common_seg,AlphaEarth,segmentation,unet-small,0,Tehran,0.43541150290163133,2149
+own_L,AlphaEarth,segmentation,unet-small,0,Jakarta,0.3501162790697675,243
+own_L,AlphaEarth,segmentation,unet-small,0,Moscow,0.42689917484299156,2271
+own_L,AlphaEarth,segmentation,unet-small,0,Mumbai,0.23850031611291422,2077
+own_L,AlphaEarth,segmentation,unet-small,0,Munich,0.8059610153292398,1509
+own_L,AlphaEarth,segmentation,unet-small,0,Nairobi,0.39973562673735086,1841
+own_L,AlphaEarth,segmentation,unet-small,0,San Jose,0.6687835364656667,1789
+own_L,AlphaEarth,segmentation,unet-small,0,Santiago,0.4756349834763085,2052
+own_L,AlphaEarth,segmentation,unet-small,0,Sydney,0.3009956359642785,1759
+own_L,AlphaEarth,segmentation,unet-small,0,Tehran,0.43410820362494973,2157
+full,AlphaEarth,segmentation,unet-small,0,Guangzhou,0.40208971805989047,1547
+full,AlphaEarth,segmentation,unet-small,0,Jakarta,0.3278444102303888,1934
+full,AlphaEarth,segmentation,unet-small,0,Moscow,0.42217888642552714,2306
+full,AlphaEarth,segmentation,unet-small,0,Mumbai,0.23694192125637292,2269
+full,AlphaEarth,segmentation,unet-small,0,Munich,0.8359059129832305,2031
+full,AlphaEarth,segmentation,unet-small,0,Nairobi,0.3983454944360163,1847
+full,AlphaEarth,segmentation,unet-small,0,San Jose,0.6734456303980718,1813
+full,AlphaEarth,segmentation,unet-small,0,Santiago,0.47083359080516596,2076
+full,AlphaEarth,segmentation,unet-small,0,Sydney,0.3313529266318286,1990
+full,AlphaEarth,segmentation,unet-small,0,Tehran,0.43410820362494973,2157
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Jakarta,0.7651748505163979,243
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Moscow,0.5192748330116232,2270
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Mumbai,0.4951082703177132,2075
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Munich,0.8575157974356415,1507
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Nairobi,0.33968862782987186,1841
+common_segcover,Tessera v1.1,segmentation,unet-small,1,San Jose,0.6331171259423939,1787
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Santiago,0.4109411502809265,2051
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Sydney,0.5522176023124489,1759
+common_segcover,Tessera v1.1,segmentation,unet-small,1,Tehran,0.5962186982271638,2156
+common_seg,Tessera v1.1,segmentation,unet-small,1,Jakarta,0.7651748505163979,243
+common_seg,Tessera v1.1,segmentation,unet-small,1,Moscow,0.5195213620267076,2269
+common_seg,Tessera v1.1,segmentation,unet-small,1,Mumbai,0.4951082703177132,2075
+common_seg,Tessera v1.1,segmentation,unet-small,1,Munich,0.8574135186796286,1506
+common_seg,Tessera v1.1,segmentation,unet-small,1,Nairobi,0.33989875186551977,1840
+common_seg,Tessera v1.1,segmentation,unet-small,1,San Jose,0.6331171259423939,1787
+common_seg,Tessera v1.1,segmentation,unet-small,1,Santiago,0.4106537420074181,2050
+common_seg,Tessera v1.1,segmentation,unet-small,1,Sydney,0.5522176023124489,1759
+common_seg,Tessera v1.1,segmentation,unet-small,1,Tehran,0.5950799358724603,2149
+own_L,Tessera v1.1,segmentation,unet-small,1,Jakarta,0.7651748505163979,243
+own_L,Tessera v1.1,segmentation,unet-small,1,Moscow,0.5192748330116232,2270
+own_L,Tessera v1.1,segmentation,unet-small,1,Mumbai,0.4951082703177132,2075
+own_L,Tessera v1.1,segmentation,unet-small,1,Munich,0.8575157974356415,1507
+own_L,Tessera v1.1,segmentation,unet-small,1,Nairobi,0.33968862782987186,1841
+own_L,Tessera v1.1,segmentation,unet-small,1,San Jose,0.6331171259423939,1787
+own_L,Tessera v1.1,segmentation,unet-small,1,Santiago,0.4109411502809265,2051
+own_L,Tessera v1.1,segmentation,unet-small,1,Sydney,0.5522176023124489,1759
+own_L,Tessera v1.1,segmentation,unet-small,1,Tehran,0.5963759642500166,2157
+full,Tessera v1.1,segmentation,unet-small,1,Guangzhou,0.4255319148936171,24
+full,Tessera v1.1,segmentation,unet-small,1,Jakarta,0.59232541829476,626
+full,Tessera v1.1,segmentation,unet-small,1,Moscow,0.5149830865616574,2305
+full,Tessera v1.1,segmentation,unet-small,1,Mumbai,0.4904572370991028,2265
+full,Tessera v1.1,segmentation,unet-small,1,Munich,0.8557748751365054,1791
+full,Tessera v1.1,segmentation,unet-small,1,Nairobi,0.3388401445248219,1847
+full,Tessera v1.1,segmentation,unet-small,1,San Jose,0.6361894924778685,1810
+full,Tessera v1.1,segmentation,unet-small,1,Santiago,0.41826985855071863,2075
+full,Tessera v1.1,segmentation,unet-small,1,Sydney,0.570891543953342,1978
+full,Tessera v1.1,segmentation,unet-small,1,Tehran,0.5963759642500166,2157
+common_segcover,Tessera v2,segmentation,unet-small,1,Jakarta,0.507339732074116,243
+common_segcover,Tessera v2,segmentation,unet-small,1,Moscow,0.5645905506007223,2272
+common_segcover,Tessera v2,segmentation,unet-small,1,Mumbai,0.3825333778685909,2077
+common_segcover,Tessera v2,segmentation,unet-small,1,Munich,0.8925936366855283,1510
+common_segcover,Tessera v2,segmentation,unet-small,1,Nairobi,0.4066018402854321,1840
+common_segcover,Tessera v2,segmentation,unet-small,1,San Jose,0.7111786050654537,1790
+common_segcover,Tessera v2,segmentation,unet-small,1,Santiago,0.44933917592347916,2051
+common_segcover,Tessera v2,segmentation,unet-small,1,Sydney,0.5881099896437472,1759
+common_segcover,Tessera v2,segmentation,unet-small,1,Tehran,0.5965606021777091,2149
+common_seg,Tessera v2,segmentation,unet-small,1,Jakarta,0.507339732074116,243
+common_seg,Tessera v2,segmentation,unet-small,1,Moscow,0.5653962623606356,2269
+common_seg,Tessera v2,segmentation,unet-small,1,Mumbai,0.38290561268195233,2075
+common_seg,Tessera v2,segmentation,unet-small,1,Munich,0.8922772843794278,1506
+common_seg,Tessera v2,segmentation,unet-small,1,Nairobi,0.4066018402854321,1840
+common_seg,Tessera v2,segmentation,unet-small,1,San Jose,0.7113268568108799,1787
+common_seg,Tessera v2,segmentation,unet-small,1,Santiago,0.44899738744127116,2050
+common_seg,Tessera v2,segmentation,unet-small,1,Sydney,0.5881099896437472,1759
+common_seg,Tessera v2,segmentation,unet-small,1,Tehran,0.5965606021777091,2149
+own_L,Tessera v2,segmentation,unet-small,1,Jakarta,0.507339732074116,243
+own_L,Tessera v2,segmentation,unet-small,1,Moscow,0.5645905506007223,2272
+own_L,Tessera v2,segmentation,unet-small,1,Mumbai,0.3825333778685909,2077
+own_L,Tessera v2,segmentation,unet-small,1,Munich,0.8925936366855283,1510
+own_L,Tessera v2,segmentation,unet-small,1,Nairobi,0.4066018402854321,1840
+own_L,Tessera v2,segmentation,unet-small,1,San Jose,0.7111786050654537,1790
+own_L,Tessera v2,segmentation,unet-small,1,Santiago,0.44933917592347916,2051
+own_L,Tessera v2,segmentation,unet-small,1,Sydney,0.5881099896437472,1759
+own_L,Tessera v2,segmentation,unet-small,1,Tehran,0.5967273734134817,2150
+full,Tessera v2,segmentation,unet-small,1,Guangzhou,0.49638390717186187,1534
+full,Tessera v2,segmentation,unet-small,1,Jakarta,0.745586212626752,1900
+full,Tessera v2,segmentation,unet-small,1,Moscow,0.5599213795814497,2307
+full,Tessera v2,segmentation,unet-small,1,Mumbai,0.3747906466804306,2269
+full,Tessera v2,segmentation,unet-small,1,Munich,0.893161919852086,2033
+full,Tessera v2,segmentation,unet-small,1,Nairobi,0.40515514374393913,1846
+full,Tessera v2,segmentation,unet-small,1,San Jose,0.7137955345314784,1814
+full,Tessera v2,segmentation,unet-small,1,Santiago,0.4492023167481817,2075
+full,Tessera v2,segmentation,unet-small,1,Sydney,0.5949617123956874,1990
+full,Tessera v2,segmentation,unet-small,1,Tehran,0.5967273734134817,2150
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Jakarta,0.5730680948737568,243
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Moscow,0.5675151100258979,2270
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Mumbai,0.4164228229654481,2075
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Munich,0.8390544268042528,1507
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Nairobi,0.3643171774507574,1841
+common_segcover,Tessera v1.1,segmentation,unet-small,2,San Jose,0.6659489824793554,1787
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Santiago,0.30096003298940355,2051
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Sydney,0.5875658199963638,1759
+common_segcover,Tessera v1.1,segmentation,unet-small,2,Tehran,0.5090017656818313,2156
+common_seg,Tessera v1.1,segmentation,unet-small,2,Jakarta,0.5730680948737568,243
+common_seg,Tessera v1.1,segmentation,unet-small,2,Moscow,0.5677725982038784,2269
+common_seg,Tessera v1.1,segmentation,unet-small,2,Mumbai,0.4164228229654481,2075
+common_seg,Tessera v1.1,segmentation,unet-small,2,Munich,0.8389386274817637,1506
+common_seg,Tessera v1.1,segmentation,unet-small,2,Nairobi,0.3645475871456151,1840
+common_seg,Tessera v1.1,segmentation,unet-small,2,San Jose,0.6659489824793554,1787
+common_seg,Tessera v1.1,segmentation,unet-small,2,Santiago,0.30110585172039983,2050
+common_seg,Tessera v1.1,segmentation,unet-small,2,Sydney,0.5875658199963638,1759
+common_seg,Tessera v1.1,segmentation,unet-small,2,Tehran,0.5097394006285443,2149
+own_L,Tessera v1.1,segmentation,unet-small,2,Jakarta,0.5730680948737568,243
+own_L,Tessera v1.1,segmentation,unet-small,2,Moscow,0.5675151100258979,2270
+own_L,Tessera v1.1,segmentation,unet-small,2,Mumbai,0.4164228229654481,2075
+own_L,Tessera v1.1,segmentation,unet-small,2,Munich,0.8390544268042528,1507
+own_L,Tessera v1.1,segmentation,unet-small,2,Nairobi,0.3643171774507574,1841
+own_L,Tessera v1.1,segmentation,unet-small,2,San Jose,0.6659489824793554,1787
+own_L,Tessera v1.1,segmentation,unet-small,2,Santiago,0.30096003298940355,2051
+own_L,Tessera v1.1,segmentation,unet-small,2,Sydney,0.5875658199963638,1759
+own_L,Tessera v1.1,segmentation,unet-small,2,Tehran,0.5091862630148349,2157
+full,Tessera v1.1,segmentation,unet-small,2,Guangzhou,0.4696132596685082,24
+full,Tessera v1.1,segmentation,unet-small,2,Jakarta,0.5467621164014531,626
+full,Tessera v1.1,segmentation,unet-small,2,Moscow,0.565542300402298,2305
+full,Tessera v1.1,segmentation,unet-small,2,Mumbai,0.4078179573800197,2265
+full,Tessera v1.1,segmentation,unet-small,2,Munich,0.8366138880567032,1791
+full,Tessera v1.1,segmentation,unet-small,2,Nairobi,0.3628971912274451,1847
+full,Tessera v1.1,segmentation,unet-small,2,San Jose,0.6688049099107019,1810
+full,Tessera v1.1,segmentation,unet-small,2,Santiago,0.3084413377140569,2075
+full,Tessera v1.1,segmentation,unet-small,2,Sydney,0.605164528952459,1978
+full,Tessera v1.1,segmentation,unet-small,2,Tehran,0.5091862630148349,2157
+common_segcover,Tessera v2,segmentation,unet-small,2,Jakarta,0.4817382031458278,243
+common_segcover,Tessera v2,segmentation,unet-small,2,Moscow,0.5534900590137796,2272
+common_segcover,Tessera v2,segmentation,unet-small,2,Mumbai,0.4291478540953718,2077
+common_segcover,Tessera v2,segmentation,unet-small,2,Munich,0.8010354896509244,1510
+common_segcover,Tessera v2,segmentation,unet-small,2,Nairobi,0.33118945699238356,1840
+common_segcover,Tessera v2,segmentation,unet-small,2,San Jose,0.7556745167755294,1790
+common_segcover,Tessera v2,segmentation,unet-small,2,Santiago,0.2273139462459841,2051
+common_segcover,Tessera v2,segmentation,unet-small,2,Sydney,0.6598773168768237,1759
+common_segcover,Tessera v2,segmentation,unet-small,2,Tehran,0.5446496456167851,2149
+common_seg,Tessera v2,segmentation,unet-small,2,Jakarta,0.4817382031458278,243
+common_seg,Tessera v2,segmentation,unet-small,2,Moscow,0.5542889739058827,2269
+common_seg,Tessera v2,segmentation,unet-small,2,Mumbai,0.42957295641695126,2075
+common_seg,Tessera v2,segmentation,unet-small,2,Munich,0.8004497668151699,1506
+common_seg,Tessera v2,segmentation,unet-small,2,Nairobi,0.33118945699238356,1840
+common_seg,Tessera v2,segmentation,unet-small,2,San Jose,0.7558854634741003,1787
+common_seg,Tessera v2,segmentation,unet-small,2,Santiago,0.2268601558111043,2050
+common_seg,Tessera v2,segmentation,unet-small,2,Sydney,0.6598773168768237,1759
+common_seg,Tessera v2,segmentation,unet-small,2,Tehran,0.5446496456167851,2149
+own_L,Tessera v2,segmentation,unet-small,2,Jakarta,0.4817382031458278,243
+own_L,Tessera v2,segmentation,unet-small,2,Moscow,0.5534900590137796,2272
+own_L,Tessera v2,segmentation,unet-small,2,Mumbai,0.4291478540953718,2077
+own_L,Tessera v2,segmentation,unet-small,2,Munich,0.8010354896509244,1510
+own_L,Tessera v2,segmentation,unet-small,2,Nairobi,0.33118945699238356,1840
+own_L,Tessera v2,segmentation,unet-small,2,San Jose,0.7556745167755294,1790
+own_L,Tessera v2,segmentation,unet-small,2,Santiago,0.2273139462459841,2051
+own_L,Tessera v2,segmentation,unet-small,2,Sydney,0.6598773168768237,1759
+own_L,Tessera v2,segmentation,unet-small,2,Tehran,0.5448266566192614,2150
+full,Tessera v2,segmentation,unet-small,2,Guangzhou,0.5501258991251858,1534
+full,Tessera v2,segmentation,unet-small,2,Jakarta,0.6488066068298202,1900
+full,Tessera v2,segmentation,unet-small,2,Moscow,0.549829134703004,2307
+full,Tessera v2,segmentation,unet-small,2,Mumbai,0.4359132887912741,2269
+full,Tessera v2,segmentation,unet-small,2,Munich,0.8262125698420804,2033
+full,Tessera v2,segmentation,unet-small,2,Nairobi,0.33010277458416815,1846
+full,Tessera v2,segmentation,unet-small,2,San Jose,0.7572357145632381,1814
+full,Tessera v2,segmentation,unet-small,2,Santiago,0.23405612194415992,2075
+full,Tessera v2,segmentation,unet-small,2,Sydney,0.6574556198542867,1990
+full,Tessera v2,segmentation,unet-small,2,Tehran,0.5448266566192614,2150

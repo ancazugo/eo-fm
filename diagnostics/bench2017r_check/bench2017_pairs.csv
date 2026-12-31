@@ -1,0 +1,7 @@
+population,pipeline,arch,seed,product_a,product_b,kappa_a,kappa_b,diff,diff_lo,diff_hi,n
+common,classification,shallow_cnn-small,,"Tessera v2, replication on L","Tessera v2, saved",0.5311276827451383,0.5818185660697751,-0.05069088332463678,-0.13408843203727655,0.03227141978349151,18140
+common,classification,shallow_cnn-small,,"Tessera v2, check on v1 list","Tessera v2, saved",0.5818828984685528,0.5818185660697751,6.433239877767782e-05,-0.0005558513561175649,0.0007981787134079787,18140
+common,classification,shallow_cnn-small,,"Tessera v2, check on v1 list","Tessera v2, replication on L",0.5818828984685528,0.5311276827451383,0.05075521572341446,-0.039692147995532515,0.13438572505158772,18140
+common_seg,classification,shallow_cnn-small,,"Tessera v2, replication on L","Tessera v2, saved",0.5311276827451383,0.5818185660697751,-0.05069088332463678,-0.1326262599656334,0.03200466946551355,18140
+common_seg,classification,shallow_cnn-small,,"Tessera v2, check on v1 list","Tessera v2, saved",0.5818828984685528,0.5818185660697751,6.433239877767782e-05,-0.0005499356993290405,0.0007441902186682667,18140
+common_seg,classification,shallow_cnn-small,,"Tessera v2, check on v1 list","Tessera v2, replication on L",0.5818828984685528,0.5311276827451383,0.05075521572341446,-0.03195784651852559,0.13548661229464676,18140

@@ -1,0 +1,8 @@
+# Cells the stop rule no longer stops on (product|pipeline|arch). Each line is a cell the author
+# has looked at; the reason is in RESULTS.md.
+# 2026-12-23: the gap is the smaller training list (list L), not the code: retrained on the saved
+# model's list, today's code gives 0.5819 against the saved 0.5818.
+Tessera v2|classification|shallow_cnn-small
+# 2026-12-28: Tessera v2 U-Net nano (segmentation, +0.067) is NOT listed here: segmentation cells
+# no longer stop the queue (--stop-pipelines classification), they are reported only. Diagnosis in
+# RESULTS.md: same seed and data, validation curves identical for two epochs, then run-to-run drift.

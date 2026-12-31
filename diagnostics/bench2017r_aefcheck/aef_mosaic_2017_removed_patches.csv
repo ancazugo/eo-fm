@@ -1,0 +1,6172 @@
+dataset,patch_id,city
+training,072904,New York
+training,345345,Cape Town
+training,240404,New York
+training,224089,New York
+training,164739,New York
+training,289783,Cape Town
+training,274834,Cape Town
+training,025601,Cape Town
+training,298673,New York
+training,133643,Cape Town
+training,042723,Cape Town
+training,019295,Lisbon
+training,335810,Cape Town
+training,343949,(no city)
+training,179980,New York
+training,139216,Cape Town
+training,206378,Cape Town
+training,238396,Cape Town
+training,266864,Cape Town
+training,003211,Cape Town
+training,334544,Cape Town
+training,078480,Cape Town
+training,279114,Cape Town
+training,039869,Cape Town
+training,282747,New York
+training,345386,New York
+training,206263,Cape Town
+training,032288,Cape Town
+training,125605,Lisbon
+training,187867,Cape Town
+training,257271,Amsterdam
+training,024350,Cape Town
+training,025992,Cape Town
+training,090424,New York
+training,064389,Cape Town
+training,029333,Cape Town
+training,032922,Cape Town
+training,114979,Cape Town
+training,285453,New York
+training,252999,Cape Town
+training,264570,Cape Town
+training,328914,New York
+training,089099,New York
+training,190366,New York
+training,328858,New York
+training,332263,Cape Town
+training,068794,Cape Town
+training,206617,Cape Town
+training,242352,(no city)
+training,165429,Lisbon
+training,061810,New York
+training,341988,Cape Town
+training,268670,Cape Town
+training,043878,New York
+training,042110,Cape Town
+training,237835,Cape Town
+training,149070,New York
+training,085072,Cape Town
+training,151950,Cape Town
+training,030713,Cape Town
+training,082610,Cape Town
+training,314749,Cape Town
+training,085511,Cape Town
+training,243619,Cape Town
+training,062712,Cape Town
+training,285331,Cape Town
+training,263696,Cape Town
+training,094228,Cape Town
+training,200363,Cape Town
+training,194060,Cape Town
+training,281715,Cape Town
+training,137180,Cape Town
+training,277493,Cape Town
+training,222337,Cape Town
+training,068289,Lisbon
+training,073228,Cape Town
+training,349789,Cape Town
+training,094136,Cape Town
+training,186542,Cape Town
+training,204420,Cape Town
+training,027762,Cape Town
+training,009694,Cape Town
+training,077654,Cape Town
+training,221535,New York
+training,073632,Cape Town
+training,001057,Cape Town
+training,011969,New York
+training,321159,Cape Town
+training,108657,Cape Town
+training,291262,Cape Town
+training,137804,Cape Town
+training,057989,New York
+training,087691,Cape Town
+training,039065,New York
+training,120752,Cape Town
+training,067878,Cape Town
+training,162409,Cape Town
+training,060806,Cape Town
+training,065772,New York
+training,299149,Cape Town
+training,350855,Cape Town
+training,326956,New York
+training,165176,New York
+training,151052,Cape Town
+training,270196,Cape Town
+training,140882,Cape Town
+training,206650,Cape Town
+training,141103,Cape Town
+training,173495,New York
+training,126912,New York
+training,088771,Cape Town
+training,214715,Cape Town
+training,094942,Cape Town
+training,159053,Cape Town
+training,126724,New York
+training,158303,Cape Town
+training,290537,Cape Town
+training,007389,Cape Town
+training,300992,(no city)
+training,112119,Cape Town
+training,200137,Lisbon
+training,215118,Cape Town
+training,065234,New York
+training,026737,New York
+training,246621,New York
+training,095800,Cape Town
+training,056948,Cape Town
+training,254827,New York
+training,199313,Cape Town
+training,225561,Cape Town
+training,024132,Cape Town
+training,172376,Cape Town
+training,093984,(no city)
+training,202745,Cape Town
+training,012797,Lisbon
+training,152929,Cape Town
+training,118545,Cape Town
+training,297444,New York
+training,082457,Cape Town
+training,028207,Cape Town
+training,025473,New York
+training,278729,Cape Town
+training,160038,Cape Town
+training,060402,Cape Town
+training,316874,Cape Town
+training,144594,Cape Town
+training,209886,Cape Town
+training,257843,Cape Town
+training,326129,Cape Town
+training,035878,Cape Town
+training,125861,Cape Town
+training,085775,New York
+training,200644,Cape Town
+training,219175,Cape Town
+training,294208,Cape Town
+training,142295,Cape Town
+training,189073,Cape Town
+training,273547,New York
+training,215517,Cape Town
+training,141867,Cape Town
+training,334698,Cape Town
+training,082974,New York
+training,091968,Cape Town
+training,296121,Cape Town
+training,027132,Cape Town
+training,022805,Cape Town
+training,113352,Cape Town
+training,161295,Cape Town
+training,334173,Cape Town
+training,159898,Cape Town
+training,142688,Cape Town
+training,265682,Cape Town
+training,032230,Cape Town
+training,246700,Lisbon
+training,080140,Cape Town
+training,132752,Cape Town
+training,267190,Cape Town
+training,177553,Cape Town
+training,301701,Cape Town
+training,350634,New York
+training,004906,Cape Town
+training,229516,Lisbon
+training,160950,New York
+training,003805,Cape Town
+training,188336,Cape Town
+training,012388,New York
+training,196774,Cape Town
+training,291341,New York
+training,111570,Cape Town
+training,249566,Cape Town
+training,079109,Cape Town
+training,267442,Cape Town
+training,349139,New York
+training,221170,Cape Town
+training,063759,Cape Town
+training,188564,New York
+training,108014,Cape Town
+training,036376,Cape Town
+training,005395,Cape Town
+training,274032,Cape Town
+training,046653,Cape Town
+training,076186,Lisbon
+training,138594,New York
+training,196184,New York
+training,225291,Cape Town
+training,017852,Cape Town
+training,290456,New York
+training,337018,New York
+training,146002,New York
+training,167500,Lisbon
+training,071018,Cape Town
+training,179799,Cape Town
+training,133257,Cape Town
+training,084504,Cape Town
+training,041962,Cape Town
+training,305432,Cape Town
+training,175030,New York
+training,043140,Amsterdam
+training,262855,Cape Town
+training,090294,Cape Town
+training,323783,Cape Town
+training,329142,Cape Town
+training,149709,Cape Town
+training,027839,Cape Town
+training,321563,Cape Town
+training,231280,New York
+training,318656,Cape Town
+training,290909,Cape Town
+training,053055,Cape Town
+training,198042,Lisbon
+training,046226,Lisbon
+training,298063,New York
+training,196514,Cape Town
+training,209238,Cape Town
+training,325513,New York
+training,113087,Cape Town
+training,180549,Cape Town
+training,343728,New York
+training,268923,(no city)
+training,203868,Cape Town
+training,267983,Cape Town
+training,000012,Cape Town
+training,293719,New York
+training,209175,Cape Town
+training,141980,Cape Town
+training,047140,Cape Town
+training,304509,Cape Town
+training,022148,Cape Town
+training,241461,New York
+training,199028,New York
+training,268080,Cape Town
+training,104150,Cape Town
+training,036158,New York
+training,312071,Cape Town
+training,141744,Cape Town
+training,226048,Cape Town
+training,178714,Cape Town
+training,308959,Cape Town
+training,198143,Cape Town
+training,173750,Cape Town
+training,061294,Cape Town
+training,155074,New York
+training,275438,New York
+training,232445,Amsterdam
+training,042476,New York
+training,205161,Cape Town
+training,334607,Cape Town
+training,003865,Amsterdam
+training,350082,Cape Town
+training,149665,Cape Town
+training,200174,Cape Town
+training,151233,Cape Town
+training,134918,New York
+training,017227,New York
+training,055011,Cape Town
+training,031143,New York
+training,283993,New York
+training,155956,New York
+training,142275,Cape Town
+training,028858,Cape Town
+training,345566,Cape Town
+training,098290,Cape Town
+training,025909,Cape Town
+training,282138,Cape Town
+training,111731,Cape Town
+training,025858,Lisbon
+training,263608,Cape Town
+training,332971,Cape Town
+training,106764,Cape Town
+training,226234,Cape Town
+training,285019,Cape Town
+training,301284,New York
+training,038771,Cape Town
+training,191755,New York
+training,051559,Cape Town
+training,181558,Cape Town
+training,344002,New York
+training,051413,Cape Town
+training,255573,Cape Town
+training,000604,Lisbon
+training,079275,Cape Town
+training,220687,New York
+training,202270,Cape Town
+training,311381,Cape Town
+training,157270,Cape Town
+training,157798,Cape Town
+training,043304,Cape Town
+training,276475,Cape Town
+training,157047,Cape Town
+training,138157,Cape Town
+training,134572,Cape Town
+training,349183,Cape Town
+training,048217,New York
+training,210916,Cape Town
+training,049017,New York
+training,313427,Cape Town
+training,229012,Cape Town
+training,266660,Cape Town
+training,179293,New York
+training,191984,Cape Town
+training,296203,Cape Town
+training,138643,Cape Town
+training,148272,Cape Town
+training,126179,Cape Town
+training,114025,Cape Town
+training,259964,New York
+training,040062,Cape Town
+training,035448,New York
+training,000222,Cape Town
+training,236139,Cape Town
+training,228666,Cape Town
+training,075955,Cape Town
+training,334598,Lisbon
+training,021024,Cape Town
+training,256544,Cape Town
+training,309206,New York
+training,055082,New York
+training,026600,New York
+training,176509,Cape Town
+training,266003,Cape Town
+training,281804,Cape Town
+training,233339,Cape Town
+training,175522,New York
+training,133364,Cape Town
+training,212751,New York
+training,008354,Cape Town
+training,077272,Cape Town
+training,199156,Cape Town
+training,231002,Cape Town
+training,036298,Cape Town
+training,298514,Cape Town
+training,033937,Lisbon
+training,115530,Cape Town
+training,311888,Cape Town
+training,173050,Cape Town
+training,213352,Cape Town
+training,050199,(no city)
+training,304394,Cape Town
+training,130561,Cape Town
+training,074237,Cape Town
+training,334962,Cape Town
+training,195711,Cape Town
+training,016579,Cape Town
+training,069675,Cape Town
+training,309347,Cape Town
+training,351831,Cape Town
+training,256442,Cape Town
+training,100400,Cape Town
+training,164114,Cape Town
+training,287591,Cape Town
+training,268654,Cape Town
+training,266805,New York
+training,081245,Cape Town
+training,268734,Cape Town
+training,058089,Cape Town
+training,040801,Cape Town
+training,334188,Cape Town
+training,049745,Cape Town
+training,115780,Cape Town
+training,115955,Cape Town
+training,089540,New York
+training,341911,Cape Town
+training,101878,Cape Town
+training,089255,Cape Town
+training,158707,Cape Town
+training,018986,Cape Town
+training,218993,New York
+training,212138,New York
+training,209766,New York
+training,270186,New York
+training,341519,Cape Town
+training,066724,Lisbon
+training,201810,Cape Town
+training,319243,Cape Town
+training,230374,Cape Town
+training,078892,Cape Town
+training,267336,Cape Town
+training,326322,Cape Town
+training,080516,New York
+training,053922,Cape Town
+training,314526,Cape Town
+training,337108,New York
+training,070728,Cape Town
+training,240890,Cape Town
+training,018954,Cape Town
+training,304995,Cape Town
+training,038609,New York
+training,166650,Cape Town
+training,209600,New York
+training,267218,New York
+training,318807,New York
+training,226236,Cape Town
+training,235713,New York
+training,197819,Cape Town
+training,311219,Cape Town
+training,206025,Cape Town
+training,296364,Cape Town
+training,222310,Cape Town
+training,000579,Cape Town
+training,180578,Cape Town
+training,216982,Cape Town
+training,148733,New York
+training,246587,Cape Town
+training,196305,New York
+training,298203,Cape Town
+training,226973,New York
+training,311717,Cape Town
+training,064043,Cape Town
+training,244980,Cape Town
+training,262992,Cape Town
+training,340482,Cape Town
+training,294821,New York
+training,324285,Cape Town
+training,208982,Cape Town
+training,023681,Cape Town
+training,312305,Cape Town
+training,255985,Cape Town
+training,084262,Cape Town
+training,005484,Cape Town
+training,352335,Cape Town
+training,115674,Cape Town
+training,166702,Cape Town
+training,345929,Cape Town
+training,217237,New York
+training,350583,Cape Town
+training,171033,Cape Town
+training,150445,New York
+training,145071,Cape Town
+training,043366,New York
+training,176692,Cape Town
+training,223650,Cape Town
+training,120997,Cape Town
+training,156919,Cape Town
+training,318637,Cape Town
+training,117405,Cape Town
+training,098032,Cape Town
+training,109859,Cape Town
+training,315453,Lisbon
+training,073342,New York
+training,178323,New York
+training,323195,Cape Town
+training,306309,New York
+training,051615,Cape Town
+training,054109,New York
+training,063163,(no city)
+training,097377,Cape Town
+training,277904,Cape Town
+training,071590,Cape Town
+training,196679,Lisbon
+training,044587,Cape Town
+training,113360,Cape Town
+training,116619,Lisbon
+training,346816,Cape Town
+training,278243,Cape Town
+training,262071,Cape Town
+training,042295,Cape Town
+training,200191,Cape Town
+training,261628,Cape Town
+training,331236,Lisbon
+training,122524,Cape Town
+training,269701,Cape Town
+training,114366,Cape Town
+training,159736,New York
+training,301252,Cape Town
+training,197269,Cape Town
+training,167858,New York
+training,052726,Cape Town
+training,014907,Cape Town
+training,104910,Cape Town
+training,253889,Cape Town
+training,100948,Cape Town
+training,218449,Cape Town
+training,222383,Cape Town
+training,324679,New York
+training,300645,Cape Town
+training,183584,Cape Town
+training,239132,Cape Town
+training,334281,Cape Town
+training,310070,Cape Town
+training,281719,New York
+training,264290,Cape Town
+training,074555,Cape Town
+training,022566,Cape Town
+training,049310,New York
+training,123873,Cape Town
+training,153517,New York
+training,100471,Cape Town
+training,021148,Cape Town
+training,350369,New York
+training,075531,Cape Town
+training,139304,New York
+training,268073,Cape Town
+training,188870,Cape Town
+training,044643,Cape Town
+training,317739,New York
+training,285035,Cape Town
+training,071171,Cape Town
+training,122000,Cape Town
+training,257454,Cape Town
+training,126354,(no city)
+training,153042,Cape Town
+training,069976,Cape Town
+training,048611,Cape Town
+training,050793,Cape Town
+training,023949,Cape Town
+training,277465,Cape Town
+training,257666,(no city)
+training,199070,Cape Town
+training,083565,Cape Town
+training,302732,Cape Town
+training,269530,Cape Town
+training,305365,Cape Town
+training,216722,Cape Town
+training,105062,Cape Town
+training,181441,Cape Town
+training,199465,New York
+training,337617,Cape Town
+training,111372,New York
+training,179125,Cape Town
+training,157922,New York
+training,195380,New York
+training,173595,Cape Town
+training,092114,New York
+training,027809,Cape Town
+training,130401,Cape Town
+training,033414,Cape Town
+training,246669,Cape Town
+training,013751,Cape Town
+training,251108,Cape Town
+training,192744,Cape Town
+training,224448,New York
+training,335418,Cape Town
+training,337431,Cape Town
+training,227046,New York
+training,031790,Cape Town
+training,123273,Cape Town
+training,323573,Cape Town
+training,230446,Lisbon
+training,208429,Cape Town
+training,017338,New York
+training,320262,Cape Town
+training,244567,Cape Town
+training,031220,Cape Town
+training,122862,Cape Town
+training,298092,Cape Town
+training,236505,Cape Town
+training,050637,Cape Town
+training,291601,Cape Town
+training,292172,Cape Town
+training,110171,Cape Town
+training,199310,Cape Town
+training,278612,Cape Town
+training,297210,Cape Town
+training,324363,New York
+training,038875,Cape Town
+training,214388,Cape Town
+training,007151,Cape Town
+training,310557,New York
+training,338910,Cape Town
+training,109823,Cape Town
+training,082066,New York
+training,232806,Cape Town
+training,231084,New York
+training,162305,New York
+training,064044,Cape Town
+training,209736,Cape Town
+training,289756,Cape Town
+training,016965,Cape Town
+training,208925,Cape Town
+training,062680,Cape Town
+training,345301,Cape Town
+training,164770,Cape Town
+training,341241,Cape Town
+training,165720,Cape Town
+training,093440,(no city)
+training,301849,Cape Town
+training,104209,New York
+training,340099,(no city)
+training,323740,New York
+training,029688,Cape Town
+training,247780,New York
+training,316502,Cape Town
+training,203154,Cape Town
+training,042888,New York
+training,264888,New York
+training,103773,Lisbon
+training,126097,Cape Town
+training,292405,(no city)
+training,283578,Cape Town
+training,133922,Cape Town
+training,041911,Cape Town
+training,118090,Cape Town
+training,036609,New York
+training,195512,New York
+training,159614,Cape Town
+training,036758,Cape Town
+training,042753,New York
+training,293313,Cape Town
+training,039675,Cape Town
+training,131987,Cape Town
+training,145118,Cape Town
+training,221829,Cape Town
+training,307435,Cape Town
+training,225409,Cape Town
+training,213245,Cape Town
+training,088980,Cape Town
+training,300010,Cape Town
+training,136451,Cape Town
+training,140249,Cape Town
+training,025599,New York
+training,221286,Cape Town
+training,176120,Cape Town
+training,029722,New York
+training,186018,Cape Town
+training,297063,Cape Town
+training,025104,New York
+training,030899,New York
+training,023525,Cape Town
+training,288214,New York
+training,005491,Cape Town
+training,043687,New York
+training,002131,Cape Town
+training,317970,New York
+training,077367,Cape Town
+training,024487,Cape Town
+training,152465,Cape Town
+training,259804,New York
+training,235260,New York
+training,192173,Cape Town
+training,029562,New York
+training,055534,Cape Town
+training,172465,Cape Town
+training,210015,Cape Town
+training,082946,Cape Town
+training,307013,Cape Town
+training,154703,Cape Town
+training,177007,Cape Town
+training,042096,Cape Town
+training,275709,Cape Town
+training,152114,Lisbon
+training,241767,New York
+training,339387,Cape Town
+training,244864,Cape Town
+training,281388,New York
+training,333700,New York
+training,153539,Cape Town
+training,158495,Cape Town
+training,223004,Cape Town
+training,099781,Cape Town
+training,133515,Cape Town
+training,298154,Cape Town
+training,033186,Cape Town
+training,242124,Cape Town
+training,206566,Cape Town
+training,051432,Cape Town
+training,054449,Cape Town
+training,182737,Cape Town
+training,249315,Cape Town
+training,015389,Cape Town
+training,343820,Cape Town
+training,043114,New York
+training,220094,Cape Town
+training,286069,Cape Town
+training,023646,Cape Town
+training,253311,Cape Town
+training,301861,New York
+training,104409,Cape Town
+training,107759,Cape Town
+training,187865,Cape Town
+training,197169,Cape Town
+training,053030,Cape Town
+training,205122,New York
+training,177020,Cape Town
+training,087242,Cape Town
+training,118585,Cape Town
+training,149367,Cape Town
+training,202940,New York
+training,291940,Cape Town
+training,244271,Cape Town
+training,298028,Cape Town
+training,095050,New York
+training,162241,Cape Town
+training,047289,Cape Town
+training,006944,Cape Town
+training,285386,Cape Town
+training,255863,New York
+training,243308,Cape Town
+training,144704,Cape Town
+training,086883,Cape Town
+training,321784,Cape Town
+training,058777,Cape Town
+training,023152,Cape Town
+training,190061,New York
+training,181095,Cape Town
+training,005002,Cape Town
+training,329079,Cape Town
+training,307393,Cape Town
+training,057739,New York
+training,168985,New York
+training,031193,Cape Town
+training,157645,Lisbon
+training,296307,Cape Town
+training,222587,Cape Town
+training,191157,Cape Town
+training,009088,Cape Town
+training,090575,Cape Town
+training,114279,Cape Town
+training,239709,Cape Town
+training,099535,Cape Town
+training,121633,Cape Town
+training,040876,New York
+training,134743,Cape Town
+training,309661,New York
+training,003533,New York
+training,185083,Cape Town
+training,302770,Cape Town
+training,010294,Cape Town
+training,126116,Cape Town
+training,250538,Lisbon
+training,240831,Cape Town
+training,263131,Cape Town
+training,319293,Cape Town
+training,314703,Cape Town
+training,097083,Cape Town
+training,071570,New York
+training,051668,New York
+training,091906,Cape Town
+training,174708,Lisbon
+training,064132,New York
+training,201395,Cape Town
+training,330681,New York
+training,221145,Cape Town
+training,294411,Cape Town
+training,261090,Cape Town
+training,111397,Cape Town
+training,133637,Cape Town
+training,121979,Cape Town
+training,081101,Cape Town
+training,347698,Cape Town
+training,006059,Cape Town
+training,095687,New York
+training,068424,Cape Town
+training,289818,Cape Town
+training,171479,New York
+training,173069,Cape Town
+training,189691,Cape Town
+training,296943,Cape Town
+training,191410,Cape Town
+training,048201,Cape Town
+training,047819,Cape Town
+training,001138,Cape Town
+training,102948,Cape Town
+training,184092,Cape Town
+training,237961,Cape Town
+training,153032,Amsterdam
+training,305594,New York
+training,288146,Lisbon
+training,082052,Cape Town
+training,295079,New York
+training,049429,New York
+training,123248,Cape Town
+training,207637,Cape Town
+training,314149,Cape Town
+training,042338,Cape Town
+training,316216,New York
+training,122659,Cape Town
+training,084999,(no city)
+training,071853,Cape Town
+training,079231,New York
+training,003072,Cape Town
+training,150755,Cape Town
+training,232718,Cape Town
+training,081863,New York
+training,085080,Cape Town
+training,000002,Cape Town
+training,211126,Cape Town
+training,282789,Cape Town
+training,200799,Cape Town
+training,085612,Cape Town
+training,073489,New York
+training,160704,Cape Town
+training,171534,Cape Town
+training,158132,Cape Town
+training,172420,Cape Town
+training,087902,Cape Town
+training,005333,New York
+training,181877,Cape Town
+training,131869,Cape Town
+training,055110,Cape Town
+training,014538,Cape Town
+training,103659,New York
+training,177371,Cape Town
+training,038634,New York
+training,155341,Cape Town
+training,127931,Cape Town
+training,084430,New York
+training,042369,Cape Town
+training,262210,Cape Town
+training,151428,Cape Town
+training,054571,Cape Town
+training,066349,Cape Town
+training,002602,Cape Town
+training,080743,Cape Town
+training,329506,New York
+training,110541,Cape Town
+training,012808,Cape Town
+training,060061,New York
+training,078607,New York
+training,171209,Cape Town
+training,234751,Cape Town
+training,237788,Cape Town
+training,264964,Cape Town
+training,327968,New York
+training,063754,Cape Town
+training,228492,Cape Town
+training,188744,Lisbon
+training,207736,Cape Town
+training,119867,Cape Town
+training,245860,Cape Town
+training,025267,New York
+training,235438,Cape Town
+training,153545,New York
+training,260409,Cape Town
+training,191620,Cape Town
+training,015855,Cape Town
+training,052692,New York
+training,044055,New York
+training,225033,Cape Town
+training,047878,Cape Town
+training,101541,Cape Town
+training,338576,New York
+training,334137,Cape Town
+training,221646,Cape Town
+training,108006,Cape Town
+training,052304,Cape Town
+training,004350,Cape Town
+training,152539,New York
+training,312639,Cape Town
+training,107242,Cape Town
+training,132464,Lisbon
+training,016992,Cape Town
+training,302763,Cape Town
+training,056174,Cape Town
+training,315841,Cape Town
+training,254778,Cape Town
+training,208094,New York
+training,260414,Cape Town
+training,156934,Cape Town
+training,165533,Cape Town
+training,076845,Cape Town
+training,112756,New York
+training,178541,Cape Town
+training,028709,New York
+training,350702,Cape Town
+training,000324,New York
+training,051544,Cape Town
+training,160500,Cape Town
+training,251858,New York
+training,351765,Cape Town
+training,125527,Cape Town
+training,268016,Cape Town
+training,018312,Cape Town
+training,210034,Cape Town
+training,337462,Cape Town
+training,009491,Cape Town
+training,000763,Cape Town
+training,184962,(no city)
+training,313906,Cape Town
+training,201124,New York
+training,119872,Cape Town
+training,014910,Cape Town
+training,293335,Cape Town
+training,246343,Cape Town
+training,038071,New York
+training,140873,Cape Town
+training,158672,Cape Town
+training,288298,Lisbon
+training,197478,Cape Town
+training,150696,Cape Town
+training,317609,Cape Town
+training,040197,Cape Town
+training,058482,New York
+training,161177,Cape Town
+training,086331,Cape Town
+training,315661,Cape Town
+training,298954,New York
+training,000985,Cape Town
+training,181563,Cape Town
+training,329413,Cape Town
+training,310343,Cape Town
+training,014580,Cape Town
+training,014716,Cape Town
+training,221508,Cape Town
+training,351647,Cape Town
+training,114873,Lisbon
+training,128690,Cape Town
+training,139819,Cape Town
+training,266139,New York
+training,205216,Cape Town
+training,331626,Cape Town
+training,273102,Cape Town
+training,287820,Cape Town
+training,154635,Cape Town
+training,001063,Cape Town
+training,328739,Cape Town
+training,023694,Cape Town
+training,305309,New York
+training,344536,New York
+training,255483,New York
+training,032554,Cape Town
+training,139507,Cape Town
+training,026465,Cape Town
+training,068612,New York
+training,278651,Cape Town
+training,143064,(no city)
+training,104273,Cape Town
+training,301530,Cape Town
+training,296690,New York
+training,198101,Cape Town
+training,311347,Cape Town
+training,346844,Cape Town
+training,251857,Cape Town
+training,276272,Cape Town
+training,219750,Cape Town
+training,317546,Cape Town
+training,302983,New York
+training,201015,Cape Town
+training,147214,Cape Town
+training,073846,Cape Town
+training,247374,Cape Town
+training,208238,New York
+training,259055,New York
+training,322990,Cape Town
+training,319903,Cape Town
+training,291859,Cape Town
+training,065825,Cape Town
+training,310761,New York
+training,182958,New York
+training,277716,Cape Town
+training,102193,Cape Town
+training,165397,Cape Town
+training,155280,New York
+training,008986,Cape Town
+training,198886,Cape Town
+training,240558,Cape Town
+training,007997,Cape Town
+training,293803,Cape Town
+training,242814,Cape Town
+training,107035,Cape Town
+training,138064,Cape Town
+training,282831,Cape Town
+training,317612,Cape Town
+training,080574,Cape Town
+training,120268,New York
+training,011630,Cape Town
+training,005232,Cape Town
+training,351679,Cape Town
+training,189992,Cape Town
+training,266687,Cape Town
+training,235628,Cape Town
+training,027388,Cape Town
+training,168482,Cape Town
+training,128450,Cape Town
+training,276451,(no city)
+training,293464,(no city)
+training,236359,Cape Town
+training,327444,New York
+training,043722,Cape Town
+training,054582,New York
+training,261084,Cape Town
+training,152024,Cape Town
+training,207455,Cape Town
+training,004112,New York
+training,035115,New York
+training,154443,New York
+training,113818,Cape Town
+training,115957,New York
+training,308007,Cape Town
+training,223947,Cape Town
+training,231946,New York
+training,239199,Cape Town
+training,116355,Cape Town
+training,020936,New York
+training,242307,Cape Town
+training,050694,Cape Town
+training,011960,Cape Town
+training,329318,Cape Town
+training,039998,New York
+training,073031,Cape Town
+training,062726,Cape Town
+training,348996,Cape Town
+training,069855,Cape Town
+training,197302,Cape Town
+training,070047,New York
+training,208450,Cape Town
+training,015718,Cape Town
+training,158752,Cape Town
+training,005585,Cape Town
+training,122577,Cape Town
+training,113696,Cape Town
+training,046018,Cape Town
+training,341511,Cape Town
+training,043552,Cape Town
+training,124043,Cape Town
+training,000577,Cape Town
+training,327658,Cape Town
+training,059168,(no city)
+training,105608,Cape Town
+training,083442,Cape Town
+training,257458,Cape Town
+training,104168,Cape Town
+training,297955,Cape Town
+training,291107,Lisbon
+training,159764,New York
+training,180472,Cape Town
+training,214515,Cape Town
+training,128550,Cape Town
+training,261543,Cape Town
+training,182356,New York
+training,220629,Cape Town
+training,148629,Cape Town
+training,064251,Cape Town
+training,108255,New York
+training,184345,Cape Town
+training,120055,Cape Town
+training,200022,Cape Town
+training,290779,Amsterdam
+training,105228,Cape Town
+training,228102,Cape Town
+training,251244,Cape Town
+training,152178,Cape Town
+training,057106,New York
+training,058156,Cape Town
+training,341325,Cape Town
+training,302598,Cape Town
+training,185038,New York
+training,190346,New York
+training,020234,Cape Town
+training,008895,Cape Town
+training,143387,Cape Town
+training,351651,New York
+training,310543,Cape Town
+training,165653,New York
+training,281552,New York
+training,211041,Cape Town
+training,296273,Cape Town
+training,106030,Cape Town
+training,219706,Cape Town
+training,278931,Cape Town
+training,333059,Cape Town
+training,261074,Cape Town
+training,331808,Cape Town
+training,113880,New York
+training,242959,New York
+training,000234,Cape Town
+training,195824,Cape Town
+training,105574,Cape Town
+training,134588,New York
+training,173211,New York
+training,184126,Cape Town
+training,175501,New York
+training,346819,Cape Town
+training,330476,Cape Town
+training,145743,Cape Town
+training,052646,Cape Town
+training,249014,Cape Town
+training,303290,New York
+training,139265,Cape Town
+training,014070,Cape Town
+training,040413,Cape Town
+training,113005,Cape Town
+training,009051,Cape Town
+training,110494,New York
+training,341865,Cape Town
+training,137615,Cape Town
+training,066036,New York
+training,196175,New York
+training,173898,New York
+training,155030,(no city)
+training,173890,Amsterdam
+training,287894,Cape Town
+training,018778,Cape Town
+training,124293,Cape Town
+training,210287,New York
+training,246044,New York
+training,288637,Cape Town
+training,040500,Cape Town
+training,079837,Lisbon
+training,233648,Cape Town
+training,283843,Cape Town
+training,292196,Lisbon
+training,192635,Cape Town
+training,102624,Cape Town
+training,203657,Cape Town
+training,295038,Cape Town
+training,192084,New York
+training,296662,Cape Town
+training,215051,New York
+training,235481,Cape Town
+training,148350,Cape Town
+training,208915,Cape Town
+training,202498,Cape Town
+training,309901,New York
+training,336109,Cape Town
+training,315101,New York
+training,228083,New York
+training,089055,Cape Town
+training,350593,Cape Town
+training,044783,Cape Town
+training,039907,New York
+training,051983,Cape Town
+training,086285,Cape Town
+training,092527,New York
+training,040262,New York
+training,030663,Cape Town
+training,256069,New York
+training,324854,Cape Town
+training,117538,Cape Town
+training,122144,Cape Town
+training,083062,New York
+training,255288,Cape Town
+training,331635,Cape Town
+training,110748,Lisbon
+training,282444,Cape Town
+training,019517,New York
+training,201634,New York
+training,299260,Cape Town
+training,303849,Cape Town
+training,107294,Cape Town
+training,216242,New York
+training,151421,Cape Town
+training,186688,New York
+training,321231,Cape Town
+training,061514,Cape Town
+training,041520,Cape Town
+training,267017,New York
+training,069368,New York
+training,042559,New York
+training,014871,Lisbon
+training,231923,Cape Town
+training,093960,Cape Town
+training,287083,Cape Town
+training,295602,New York
+training,037740,Cape Town
+training,182350,Cape Town
+training,141532,Cape Town
+training,167903,Cape Town
+training,121742,Cape Town
+training,124467,Cape Town
+training,161029,Cape Town
+training,128276,New York
+training,091253,Cape Town
+training,204310,Lisbon
+training,242018,Cape Town
+training,141828,Lisbon
+training,347091,Cape Town
+training,174202,Cape Town
+training,136837,Cape Town
+training,022449,Cape Town
+training,205672,Cape Town
+training,193635,Cape Town
+training,262402,Cape Town
+training,331351,Cape Town
+training,250197,Cape Town
+training,001392,New York
+training,208135,Lisbon
+training,076963,Cape Town
+training,132254,Cape Town
+training,347934,New York
+training,222685,Cape Town
+training,226053,New York
+training,015593,(no city)
+training,014383,Amsterdam
+training,223281,Cape Town
+training,113179,Amsterdam
+training,188629,Lisbon
+training,167331,Cape Town
+training,239042,New York
+training,066649,Cape Town
+training,090520,Cape Town
+training,326230,Cape Town
+training,047523,Lisbon
+training,047550,Cape Town
+training,043456,New York
+training,266592,New York
+training,180063,Cape Town
+training,191787,New York
+training,108842,New York
+training,334658,Cape Town
+training,161653,Cape Town
+training,154328,New York
+training,281858,Lisbon
+training,234360,Cape Town
+training,021495,Cape Town
+training,193002,New York
+training,018195,Cape Town
+training,001056,Cape Town
+training,287124,Cape Town
+training,003583,Cape Town
+training,098340,Lisbon
+training,143449,New York
+training,208010,Cape Town
+training,337682,Cape Town
+training,019888,Cape Town
+training,152340,Cape Town
+training,170231,Cape Town
+training,199767,Cape Town
+training,200668,Cape Town
+training,155401,New York
+training,325351,New York
+training,119343,Cape Town
+training,207818,Cape Town
+training,036468,Cape Town
+training,094696,Cape Town
+training,272819,Cape Town
+training,343235,Cape Town
+training,238356,Cape Town
+training,203014,Cape Town
+training,218925,New York
+training,159504,New York
+training,185710,New York
+validation,007513,Santiago
+validation,015484,Santiago
+validation,008508,Santiago
+validation,003376,Santiago
+validation,000965,Santiago
+validation,016657,Santiago
+validation,009779,Santiago
+validation,017468,Santiago
+validation,012192,Santiago
+validation,015796,Santiago
+validation,012252,Santiago
+validation,007886,Santiago
+validation,018025,Santiago
+validation,020380,Santiago
+validation,002651,Santiago
+validation,019074,Santiago
+validation,003399,Santiago
+validation,012148,Santiago
+validation,009089,Santiago
+validation,023125,Santiago
+validation,017644,Santiago
+validation,004475,Santiago
+validation,002891,Santiago
+validation,015813,Santiago
+validation,002965,Santiago
+validation,008483,Santiago
+validation,007575,Santiago
+validation,017377,Santiago
+validation,022307,Santiago
+validation,003859,Santiago
+validation,011228,Santiago
+validation,001487,Santiago
+validation,012107,Santiago
+validation,002146,Santiago
+validation,011707,Santiago
+validation,000070,Santiago
+validation,000963,Santiago
+validation,023115,Santiago
+validation,009487,Santiago
+validation,005532,Santiago
+validation,007314,Santiago
+validation,004311,Santiago
+validation,017623,Santiago
+validation,015277,Santiago
+validation,001609,Santiago
+validation,014932,Santiago
+validation,022503,Santiago
+validation,006790,Santiago
+validation,010171,Santiago
+validation,008376,Santiago
+validation,018874,Santiago
+validation,012243,Santiago
+validation,020381,Santiago
+validation,005104,Santiago
+validation,000086,Santiago
+validation,012881,Santiago
+validation,006685,Santiago
+validation,012730,Santiago
+validation,021689,Santiago
+validation,014352,Santiago
+validation,007530,Santiago
+validation,009904,Santiago
+validation,005008,Santiago
+validation,009259,Santiago
+validation,014206,Santiago
+validation,009939,Santiago
+validation,020445,Santiago
+validation,019982,Santiago
+validation,002993,Santiago
+validation,005163,Santiago
+validation,019071,Santiago
+validation,015843,Santiago
+validation,004244,Santiago
+validation,007783,Santiago
+validation,021361,Santiago
+validation,000981,Santiago
+validation,014603,Santiago
+validation,022623,Santiago
+validation,002022,Santiago
+validation,006318,Santiago
+validation,023469,Santiago
+validation,018621,Santiago
+validation,003145,Santiago
+validation,010085,Santiago
+validation,006656,Santiago
+validation,013288,Santiago
+validation,010921,Santiago
+validation,003500,Santiago
+validation,023139,Santiago
+validation,022006,Santiago
+validation,002352,Santiago
+validation,016252,Santiago
+validation,015758,Santiago
+validation,006495,Santiago
+validation,011996,Santiago
+validation,002595,Santiago
+validation,004613,Santiago
+validation,011171,Santiago
+validation,005736,Santiago
+validation,002936,Mumbai
+validation,001175,Santiago
+validation,019993,Santiago
+validation,012205,Santiago
+validation,013814,Santiago
+validation,001984,Santiago
+validation,018382,Santiago
+validation,008055,Santiago
+validation,000458,Santiago
+validation,012760,Santiago
+validation,010772,Santiago
+validation,022596,Santiago
+validation,015115,Santiago
+validation,004472,Santiago
+validation,015809,Santiago
+validation,010470,Santiago
+validation,016304,Santiago
+validation,001185,Santiago
+validation,009501,Santiago
+validation,006274,Mumbai
+validation,004049,Mumbai
+validation,010812,Santiago
+validation,010650,Santiago
+validation,006130,Santiago
+validation,003996,Santiago
+validation,006653,Santiago
+validation,001257,Santiago
+validation,002454,Santiago
+validation,001576,Santiago
+validation,004543,Santiago
+validation,003498,Santiago
+validation,021032,Santiago
+validation,012828,Santiago
+validation,015138,Santiago
+validation,021773,Santiago
+validation,016324,Santiago
+validation,005719,Santiago
+validation,015397,Santiago
+validation,017951,Santiago
+validation,021382,Santiago
+validation,017576,Mumbai
+validation,015905,Santiago
+validation,007561,Santiago
+validation,010323,Santiago
+validation,022746,Santiago
+validation,022788,Santiago
+validation,006401,Santiago
+validation,000715,Santiago
+validation,017913,Santiago
+validation,019534,Santiago
+validation,022658,Santiago
+validation,016289,Santiago
+validation,008676,Santiago
+validation,011831,Santiago
+validation,009429,Santiago
+validation,004380,Santiago
+validation,006215,Santiago
+validation,018178,Santiago
+validation,004423,Santiago
+validation,006629,Santiago
+validation,012408,Santiago
+validation,017188,Santiago
+validation,015106,Santiago
+validation,000240,Santiago
+validation,010018,Santiago
+validation,006596,Santiago
+validation,017258,Santiago
+validation,023675,Santiago
+validation,003867,Santiago
+validation,020436,Santiago
+validation,016732,Santiago
+validation,004000,(no city)
+validation,006708,Santiago
+validation,003958,Santiago
+validation,018729,Santiago
+validation,022530,Santiago
+validation,002572,Santiago
+validation,010976,Santiago
+validation,017885,Santiago
+validation,008274,Santiago
+validation,003975,Santiago
+validation,016707,Santiago
+validation,022012,Santiago
+validation,001730,Santiago
+validation,011567,Santiago
+validation,020627,Santiago
+validation,006638,Santiago
+validation,013428,Santiago
+validation,018517,Santiago
+validation,008098,Santiago
+validation,005517,Mumbai
+validation,009844,Santiago
+validation,018442,Santiago
+validation,004581,Mumbai
+validation,022608,Santiago
+validation,007351,Santiago
+validation,001115,Santiago
+validation,020192,Santiago
+validation,007037,Santiago
+validation,002374,Santiago
+validation,015837,Mumbai
+validation,014368,Santiago
+validation,021029,Santiago
+validation,013349,Santiago
+validation,010072,Santiago
+validation,003662,Santiago
+validation,008082,Santiago
+validation,000556,Santiago
+validation,012735,Santiago
+validation,008218,Santiago
+validation,005874,Santiago
+validation,016374,Santiago
+validation,005370,Santiago
+validation,008612,Santiago
+validation,016090,Santiago
+validation,014622,Santiago
+validation,006058,Santiago
+validation,007162,Santiago
+validation,015105,Santiago
+validation,007966,Santiago
+validation,015910,Santiago
+validation,005569,Santiago
+validation,005548,Mumbai
+validation,020087,Santiago
+validation,004794,Santiago
+validation,019285,Santiago
+validation,008647,Santiago
+validation,009071,Santiago
+validation,018181,Santiago
+validation,002552,Santiago
+validation,012260,Santiago
+validation,023078,Santiago
+validation,011119,Santiago
+validation,001160,Santiago
+validation,008767,Santiago
+validation,004024,Santiago
+validation,019514,Santiago
+validation,018157,Santiago
+validation,009492,Santiago
+validation,009880,Santiago
+validation,000765,Santiago
+validation,016693,Santiago
+validation,016611,Santiago
+validation,007638,Santiago
+validation,018532,(no city)
+validation,018180,Santiago
+validation,010870,Santiago
+validation,010950,Santiago
+validation,015336,Santiago
+validation,021344,Santiago
+validation,004589,Santiago
+validation,019464,Santiago
+validation,010512,Santiago
+validation,004372,Santiago
+validation,016052,Santiago
+validation,020182,Santiago
+validation,018683,Santiago
+validation,021634,Santiago
+validation,016153,Santiago
+validation,006722,Santiago
+validation,023838,Santiago
+validation,013921,Santiago
+validation,005853,Santiago
+validation,007965,Santiago
+validation,003040,Santiago
+validation,005011,Santiago
+validation,004098,Santiago
+validation,022454,Santiago
+validation,017522,Santiago
+validation,003325,Santiago
+validation,015528,Santiago
+validation,004068,Santiago
+validation,015028,Santiago
+validation,004616,Santiago
+validation,009324,Santiago
+validation,020374,Santiago
+validation,012599,Santiago
+validation,015465,Santiago
+validation,016820,Santiago
+validation,023871,Santiago
+validation,012077,Santiago
+validation,014318,Santiago
+validation,001605,Santiago
+validation,014061,Santiago
+validation,006960,Santiago
+validation,018575,Santiago
+validation,011002,Santiago
+validation,008345,Santiago
+validation,015363,Santiago
+validation,006333,Santiago
+validation,000406,Santiago
+validation,003616,Santiago
+validation,019529,Santiago
+validation,004199,Santiago
+validation,017315,(no city)
+validation,004959,Santiago
+validation,011161,Santiago
+validation,001225,Santiago
+validation,010233,Santiago
+validation,014621,Santiago
+validation,005140,Santiago
+validation,006313,Santiago
+validation,018889,Santiago
+validation,001146,Santiago
+validation,011452,Santiago
+validation,005025,Santiago
+validation,011090,Santiago
+validation,008796,Santiago
+validation,020411,Santiago
+validation,023624,Santiago
+validation,004583,Santiago
+validation,010387,Santiago
+validation,010998,Santiago
+validation,014087,Santiago
+validation,015034,Santiago
+validation,000294,Santiago
+validation,002195,Santiago
+validation,007331,Santiago
+validation,007226,Santiago
+validation,019870,Santiago
+validation,019360,Santiago
+validation,018353,Santiago
+validation,004303,Santiago
+validation,013855,Santiago
+validation,008327,Santiago
+validation,018086,Santiago
+validation,003928,Santiago
+validation,002753,Santiago
+validation,004875,Santiago
+validation,012650,Santiago
+validation,002266,Santiago
+validation,015882,Santiago
+validation,006515,Santiago
+validation,017178,Santiago
+validation,010500,Santiago
+validation,016700,Santiago
+validation,004923,Mumbai
+validation,023230,Santiago
+validation,001289,Santiago
+validation,011041,Santiago
+validation,002793,Santiago
+validation,019264,Santiago
+validation,002229,Santiago
+validation,010027,Santiago
+validation,019163,Santiago
+validation,007039,Santiago
+validation,010082,Santiago
+validation,011323,Santiago
+validation,023844,Santiago
+validation,009070,Santiago
+validation,000095,Santiago
+validation,021755,Santiago
+validation,019794,Santiago
+validation,012353,Santiago
+validation,018100,Santiago
+validation,009061,Santiago
+validation,010689,Santiago
+validation,010677,Santiago
+validation,000007,Santiago
+validation,017200,Santiago
+validation,014982,Santiago
+validation,000992,Santiago
+validation,019978,Santiago
+validation,020888,Mumbai
+validation,022619,Santiago
+validation,000245,Santiago
+validation,013369,Santiago
+validation,017931,Santiago
+validation,021213,Santiago
+validation,019172,Santiago
+validation,019837,Mumbai
+validation,022805,Santiago
+validation,017291,Santiago
+validation,004012,Santiago
+validation,019398,Santiago
+validation,004305,Santiago
+validation,020298,Santiago
+validation,009300,Santiago
+validation,002857,Santiago
+validation,003864,Santiago
+validation,008603,Santiago
+validation,010762,Santiago
+validation,023676,Santiago
+validation,010038,Santiago
+validation,005592,Santiago
+validation,020347,Santiago
+validation,006947,Santiago
+validation,003118,Santiago
+validation,020183,Santiago
+validation,007917,Santiago
+validation,007335,Santiago
+validation,005381,Santiago
+validation,004957,Santiago
+validation,019276,Santiago
+validation,006611,Santiago
+validation,007730,Santiago
+validation,020006,Santiago
+validation,015180,Santiago
+validation,005660,Santiago
+validation,007959,Santiago
+validation,019210,Santiago
+validation,008844,Santiago
+validation,002313,Santiago
+validation,001673,Santiago
+validation,022385,Santiago
+validation,015184,Santiago
+validation,012316,Santiago
+validation,019081,Santiago
+validation,010414,Santiago
+validation,000777,Santiago
+validation,011469,Santiago
+validation,006496,Santiago
+validation,002480,Santiago
+validation,022298,Santiago
+validation,010005,Santiago
+validation,000723,Santiago
+validation,017696,Santiago
+validation,021952,Santiago
+validation,017189,Santiago
+validation,017309,Santiago
+validation,002192,Santiago
+validation,017034,Santiago
+validation,016819,Santiago
+validation,000500,Santiago
+validation,005472,Santiago
+validation,017673,Santiago
+validation,023650,Santiago
+validation,003898,Santiago
+validation,013805,Santiago
+validation,017963,Santiago
+validation,008088,Santiago
+validation,015350,Santiago
+validation,020566,Santiago
+validation,005739,Santiago
+validation,000401,Santiago
+validation,022630,Santiago
+validation,009824,Santiago
+validation,002920,Santiago
+validation,001281,Santiago
+validation,018809,Santiago
+validation,001187,Santiago
+validation,015794,Santiago
+validation,009780,Santiago
+validation,013821,Santiago
+validation,016953,Santiago
+validation,009201,Santiago
+validation,001242,Santiago
+validation,006814,Santiago
+validation,001258,Santiago
+validation,009064,Santiago
+validation,000976,Santiago
+validation,006882,Santiago
+validation,022179,Santiago
+validation,015897,Santiago
+validation,007161,Santiago
+validation,011735,Santiago
+validation,007661,Santiago
+validation,008337,Santiago
+validation,016239,Santiago
+validation,024097,Santiago
+validation,016626,Santiago
+validation,002988,Santiago
+validation,024049,Santiago
+validation,005123,Santiago
+validation,009800,Santiago
+validation,020022,Mumbai
+validation,010035,Santiago
+validation,019702,Santiago
+validation,018906,Santiago
+validation,014096,Santiago
+validation,021592,Santiago
+validation,004708,Santiago
+validation,021896,Santiago
+validation,016557,Santiago
+validation,005157,Santiago
+validation,000427,Santiago
+validation,015733,Santiago
+validation,011197,Santiago
+validation,008441,Mumbai
+validation,004892,Santiago
+validation,017691,Mumbai
+validation,018187,Santiago
+validation,016746,Santiago
+validation,012667,Santiago
+validation,021305,Santiago
+validation,011699,Santiago
+validation,001079,Santiago
+validation,012403,Santiago
+validation,003642,Santiago
+validation,008997,Santiago
+validation,011304,Santiago
+validation,013278,Santiago
+validation,018520,Santiago
+validation,021608,Santiago
+validation,003502,Mumbai
+validation,012885,Santiago
+validation,010127,Santiago
+validation,013079,Santiago
+validation,021016,Santiago
+validation,003418,Santiago
+validation,023659,Santiago
+validation,013514,Santiago
+validation,009358,Santiago
+validation,008705,Santiago
+validation,017368,Santiago
+validation,019910,Mumbai
+validation,009788,Santiago
+validation,003361,Santiago
+validation,001961,Santiago
+validation,011755,Santiago
+validation,015044,Santiago
+validation,004704,Santiago
+validation,011071,Santiago
+validation,015340,Santiago
+validation,014427,Santiago
+validation,004332,Santiago
+validation,023768,Santiago
+validation,018510,Santiago
+validation,012042,Santiago
+validation,022714,Santiago
+validation,003215,Santiago
+validation,018524,Santiago
+validation,018307,Santiago
+validation,014159,(no city)
+validation,023941,Santiago
+validation,017514,Santiago
+validation,019105,Santiago
+validation,009896,Santiago
+validation,011386,Mumbai
+validation,017839,Santiago
+validation,006654,Santiago
+validation,015454,Santiago
+validation,023185,Santiago
+validation,005099,Santiago
+validation,013534,Santiago
+validation,019749,Santiago
+validation,003678,Santiago
+validation,015954,Santiago
+validation,005779,Santiago
+validation,003232,Santiago
+validation,005480,Santiago
+validation,002378,Santiago
+validation,003358,Santiago
+validation,004944,Santiago
+validation,002962,Santiago
+validation,016597,Santiago
+validation,016428,Santiago
+validation,005727,Santiago
+validation,018558,Santiago
+validation,023172,Santiago
+validation,007470,Santiago
+validation,018619,Santiago
+validation,011638,Santiago
+validation,010008,Santiago
+validation,016987,Mumbai
+validation,019120,Santiago
+validation,021752,Santiago
+validation,020779,Santiago
+validation,006161,Santiago
+validation,011001,Santiago
+validation,021464,Santiago
+validation,005410,Santiago
+validation,003631,Santiago
+validation,019663,Santiago
+validation,004183,Santiago
+validation,000815,Santiago
+validation,001539,Santiago
+validation,023946,Santiago
+validation,016161,Santiago
+validation,018018,Santiago
+validation,005024,Santiago
+validation,011103,Santiago
+validation,009771,Santiago
+validation,008866,Santiago
+validation,004562,Santiago
+validation,021891,Santiago
+validation,012582,Santiago
+validation,011283,Santiago
+validation,005101,Santiago
+validation,005857,Santiago
+validation,016484,Santiago
+validation,011592,Santiago
+validation,021683,Santiago
+validation,006413,Santiago
+validation,002028,Santiago
+validation,007210,Santiago
+validation,004190,Santiago
+validation,012605,Santiago
+validation,001910,Santiago
+validation,014966,Santiago
+validation,016271,Santiago
+validation,018909,Santiago
+validation,019560,Santiago
+validation,001816,Santiago
+validation,018389,Santiago
+validation,016093,Santiago
+validation,016074,Mumbai
+validation,021434,Santiago
+validation,015198,Santiago
+validation,002874,Santiago
+validation,007759,Santiago
+validation,017263,Santiago
+validation,009329,Santiago
+validation,003129,(no city)
+validation,008716,Santiago
+validation,008849,Santiago
+validation,000630,Santiago
+validation,017227,Santiago
+validation,022403,Santiago
+validation,009360,Santiago
+validation,007605,Santiago
+validation,017218,Santiago
+validation,020069,Santiago
+validation,023825,Santiago
+validation,015856,Santiago
+validation,003725,Santiago
+validation,013476,Santiago
+validation,000422,Santiago
+validation,013555,Santiago
+validation,013464,Santiago
+validation,008620,Santiago
+validation,021353,Santiago
+validation,022921,Santiago
+validation,013409,Santiago
+validation,014721,(no city)
+validation,011185,Santiago
+validation,009419,Santiago
+validation,020913,Santiago
+validation,003181,Santiago
+validation,000322,Santiago
+validation,004927,Santiago
+validation,011547,Santiago
+validation,014911,Santiago
+validation,007534,Santiago
+validation,020920,Santiago
+validation,001744,Santiago
+validation,017924,Santiago
+validation,008356,Santiago
+validation,007023,Santiago
+validation,009095,Santiago
+validation,004625,Santiago
+validation,001462,Santiago
+validation,007587,Santiago
+validation,002222,Santiago
+validation,018519,Santiago
+validation,019440,Santiago
+validation,001970,Santiago
+validation,009735,Santiago
+validation,006078,Santiago
+validation,009663,(no city)
+validation,009660,Santiago
+validation,007627,Santiago
+validation,004998,Santiago
+validation,007520,Santiago
+validation,006524,Santiago
+validation,009598,Santiago
+validation,010704,Santiago
+validation,008474,Santiago
+validation,002270,Santiago
+validation,010578,Santiago
+validation,010709,Santiago
+validation,000338,Santiago
+validation,023438,Santiago
+validation,021449,Santiago
+validation,008729,Santiago
+validation,019508,Santiago
+validation,020450,Santiago
+validation,017225,Santiago
+validation,012687,Santiago
+validation,022260,Santiago
+validation,002499,Santiago
+validation,016288,Santiago
+validation,023981,Santiago
+validation,006664,Mumbai
+validation,005129,Santiago
+validation,016203,Santiago
+validation,007064,Mumbai
+validation,017974,Santiago
+validation,000752,Santiago
+validation,009396,Santiago
+validation,009769,Santiago
+validation,017005,Santiago
+validation,012628,Santiago
+validation,017197,Santiago
+validation,018362,Santiago
+validation,018554,Santiago
+validation,015491,Mumbai
+validation,008585,Santiago
+validation,013849,Santiago
+validation,013542,Santiago
+validation,000222,Santiago
+validation,002754,Santiago
+validation,009843,Santiago
+validation,007008,Mumbai
+validation,013570,Santiago
+validation,006745,Santiago
+validation,003916,Santiago
+validation,021024,Santiago
+validation,009200,Santiago
+validation,017610,Santiago
+validation,012363,Mumbai
+validation,010992,Santiago
+validation,016836,Santiago
+validation,001720,Santiago
+validation,019177,Santiago
+validation,000587,Santiago
+validation,014169,Santiago
+validation,018058,Santiago
+validation,007289,Santiago
+validation,023351,Santiago
+validation,000126,Santiago
+validation,018090,Santiago
+validation,014736,Santiago
+validation,004769,Santiago
+validation,006365,Mumbai
+validation,000552,Santiago
+validation,012074,Santiago
+validation,018910,Santiago
+validation,010779,Santiago
+validation,013259,Santiago
+validation,003140,Santiago
+validation,008556,Santiago
+validation,016417,Santiago
+validation,013174,Santiago
+validation,001098,Santiago
+validation,002110,Santiago
+validation,007234,Santiago
+validation,015628,Santiago
+validation,002321,Santiago
+validation,017719,Santiago
+validation,020495,Santiago
+validation,019648,Santiago
+validation,020682,Santiago
+validation,014760,Santiago
+validation,007658,Santiago
+validation,003343,Santiago
+validation,022311,Santiago
+validation,023066,Santiago
+validation,017328,Santiago
+validation,018292,Santiago
+validation,022541,Santiago
+validation,002259,Santiago
+validation,018291,Santiago
+validation,002510,Santiago
+validation,016323,Santiago
+validation,012917,Santiago
+validation,013209,Mumbai
+validation,003046,Santiago
+validation,008816,Santiago
+validation,021585,Santiago
+validation,019533,Santiago
+validation,015998,Santiago
+validation,015518,Santiago
+validation,005312,Santiago
+validation,016155,Santiago
+validation,014355,Santiago
+validation,007688,Santiago
+validation,011309,Santiago
+validation,020908,Santiago
+validation,022647,Santiago
+validation,003492,Santiago
+validation,005248,Santiago
+validation,019428,Santiago
+validation,021182,Santiago
+validation,012871,Santiago
+validation,017369,Santiago
+validation,001360,Santiago
+validation,008312,Santiago
+validation,016687,Santiago
+validation,004309,Santiago
+validation,006192,Santiago
+validation,020378,Santiago
+validation,001752,Santiago
+validation,014866,Santiago
+validation,020576,Santiago
+validation,000572,(no city)
+validation,003392,Santiago
+validation,001941,Santiago
+validation,013945,Santiago
+validation,008807,Santiago
+validation,020082,Santiago
+validation,014916,Santiago
+validation,011945,Santiago
+validation,011016,Santiago
+validation,007583,Santiago
+validation,012865,Santiago
+validation,016296,Santiago
+validation,013124,Santiago
+validation,006193,Santiago
+validation,004609,Mumbai
+validation,003061,Santiago
+validation,008051,Santiago
+validation,011486,Santiago
+validation,009813,Santiago
+validation,006894,Santiago
+validation,006561,Santiago
+validation,020030,Santiago
+validation,015511,Santiago
+validation,018871,Santiago
+validation,007089,Santiago
+validation,006958,Santiago
+validation,021798,Santiago
+validation,010011,Santiago
+validation,015236,(no city)
+validation,012259,Santiago
+validation,016267,Santiago
+validation,020511,Santiago
+validation,022874,Santiago
+validation,011123,Santiago
+validation,004103,Santiago
+validation,016617,Santiago
+validation,023238,Santiago
+validation,024109,Santiago
+validation,009630,Santiago
+validation,012063,Santiago
+validation,019791,Santiago
+validation,011674,Santiago
+validation,015925,Santiago
+validation,014279,Santiago
+validation,023315,Santiago
+validation,004422,Santiago
+validation,010750,Santiago
+validation,008167,Santiago
+validation,022570,Santiago
+validation,013384,Santiago
+validation,008182,Santiago
+validation,005493,Santiago
+validation,012180,Santiago
+validation,013889,Santiago
+validation,020154,Santiago
+validation,009288,Santiago
+validation,015023,Santiago
+validation,000747,Santiago
+validation,017952,Santiago
+validation,004806,Santiago
+validation,008562,Santiago
+validation,014976,Mumbai
+validation,013840,Santiago
+validation,009399,Santiago
+validation,007348,Santiago
+validation,023927,Santiago
+validation,001727,Santiago
+validation,004145,Santiago
+validation,018228,Santiago
+validation,010848,Santiago
+validation,007032,Santiago
+validation,017000,Santiago
+validation,000764,Santiago
+validation,013128,Santiago
+validation,011530,Santiago
+validation,000940,Santiago
+validation,021109,Santiago
+validation,015931,Santiago
+validation,022653,Santiago
+validation,001942,Santiago
+validation,017935,Santiago
+validation,015410,Santiago
+validation,017938,Santiago
+validation,014428,Santiago
+validation,015079,Santiago
+validation,007044,Santiago
+validation,021889,Santiago
+validation,017306,Santiago
+validation,003691,Santiago
+validation,002860,Santiago
+validation,015952,Santiago
+validation,013963,Santiago
+validation,013676,Santiago
+validation,022146,Mumbai
+validation,001442,Mumbai
+validation,006677,Santiago
+validation,014783,Santiago
+validation,018539,Santiago
+validation,010986,(no city)
+validation,000712,Santiago
+validation,000131,Santiago
+validation,004903,Santiago
+validation,007935,Santiago
+validation,009863,Santiago
+validation,022360,Santiago
+validation,001858,Santiago
+validation,001611,Santiago
+validation,017716,Santiago
+validation,008535,Santiago
+validation,011774,Santiago
+validation,005672,Santiago
+validation,018941,Santiago
+validation,010770,Santiago
+validation,020525,Santiago
+validation,016183,Santiago
+validation,013739,(no city)
+validation,013660,Santiago
+validation,005544,Santiago
+validation,020089,Santiago
+validation,001009,Santiago
+validation,023038,Santiago
+validation,019977,Santiago
+validation,009168,Santiago
+validation,011965,Santiago
+validation,017330,Santiago
+validation,017337,Santiago
+validation,018054,Santiago
+validation,024118,Santiago
+validation,002402,Santiago
+validation,013591,Santiago
+validation,017941,Santiago
+validation,002179,Santiago
+validation,005498,Santiago
+validation,000366,Santiago
+validation,007495,Santiago
+validation,011933,Santiago
+validation,017267,Santiago
+validation,015492,Santiago
+validation,013780,Santiago
+validation,023217,Santiago
+validation,007068,Santiago
+validation,002898,Santiago
+validation,016910,Santiago
+validation,009858,Santiago
+validation,022119,Santiago
+validation,007101,Santiago
+validation,017164,Santiago
+validation,023609,Santiago
+validation,013295,Santiago
+validation,020035,Santiago
+validation,003891,Santiago
+validation,016511,Santiago
+validation,015385,Santiago
+validation,015673,Santiago
+validation,008397,Santiago
+validation,016821,Santiago
+validation,001567,Santiago
+validation,005263,Santiago
+validation,016416,Santiago
+validation,023080,Santiago
+validation,002820,Santiago
+validation,021183,Santiago
+validation,005669,Santiago
+validation,001887,Santiago
+validation,012036,(no city)
+validation,023913,Santiago
+validation,002516,Mumbai
+validation,010541,Santiago
+validation,019851,Santiago
+validation,004670,Santiago
+validation,010056,Santiago
+validation,018639,Santiago
+validation,015209,Santiago
+validation,014443,Santiago
+validation,018681,Santiago
+validation,013669,Santiago
+validation,017833,Santiago
+validation,004071,Santiago
+validation,002828,Santiago
+validation,023120,Santiago
+validation,014762,Santiago
+validation,000824,Santiago
+validation,008852,Mumbai
+validation,005819,Santiago
+validation,022567,Santiago
+validation,021517,Santiago
+validation,016007,Santiago
+validation,002945,Santiago
+validation,004457,Santiago
+validation,007879,Santiago
+validation,004899,Santiago
+validation,002290,Santiago
+validation,018923,Santiago
+validation,001156,Santiago
+validation,010865,(no city)
+validation,001548,Santiago
+validation,017113,Santiago
+validation,005029,Santiago
+validation,003837,Santiago
+validation,004672,Santiago
+validation,008965,Santiago
+validation,007968,Santiago
+validation,014900,Santiago
+validation,007784,Santiago
+validation,015808,Santiago
+validation,007484,Santiago
+validation,023695,Santiago
+validation,013338,Mumbai
+validation,000325,Santiago
+validation,024076,Santiago
+validation,013766,Santiago
+validation,004547,Santiago
+validation,007740,Santiago
+validation,017849,Santiago
+validation,005536,Santiago
+validation,006201,Santiago
+validation,012713,Santiago
+validation,002261,Santiago
+validation,005281,Mumbai
+validation,012757,Santiago
+validation,020409,Santiago
+validation,006133,Santiago
+validation,001012,Santiago
+validation,018110,Santiago
+validation,013208,Santiago
+validation,015213,Santiago
+validation,000302,Santiago
+validation,003302,Santiago
+validation,002033,Santiago
+validation,023660,Santiago
+validation,023701,Santiago
+validation,009994,Santiago
+validation,000739,Mumbai
+validation,006744,Santiago
+validation,019001,Santiago
+validation,018084,Santiago
+validation,015249,Santiago
+validation,009947,Santiago
+validation,019292,Santiago
+validation,003241,Santiago
+validation,002527,Santiago
+validation,005018,Santiago
+validation,018256,Santiago
+validation,006667,Santiago
+validation,011092,Santiago
+validation,009295,Santiago
+validation,000544,Santiago
+validation,003056,Santiago
+validation,020268,Santiago
+validation,019213,Santiago
+validation,014738,Santiago
+validation,006871,Santiago
+validation,017890,Santiago
+validation,017581,Santiago
+validation,020171,Santiago
+validation,003977,Santiago
+validation,012581,Santiago
+validation,014023,Santiago
+validation,017451,Santiago
+validation,012399,Santiago
+validation,019077,(no city)
+validation,004999,Santiago
+validation,000048,Santiago
+validation,011733,Santiago
+validation,004824,Santiago
+validation,003575,Santiago
+validation,019867,Santiago
+validation,006550,Santiago
+validation,019561,Santiago
+validation,017774,Santiago
+validation,010660,Santiago
+validation,005037,Santiago
+validation,013615,Santiago
+validation,014699,Santiago
+validation,020849,Santiago
+validation,021054,Santiago
+validation,004431,Santiago
+validation,009436,Santiago
+validation,000996,Santiago
+validation,009613,Santiago
+validation,014712,Santiago
+validation,001756,Santiago
+validation,018736,Santiago
+validation,005588,Santiago
+validation,017808,Santiago
+validation,004771,Santiago
+validation,012532,Santiago
+validation,020007,Santiago
+validation,011153,Santiago
+validation,015232,Mumbai
+validation,007957,Santiago
+validation,001524,Santiago
+validation,002504,Santiago
+validation,019893,Santiago
+validation,017311,Santiago
+validation,007388,Santiago
+validation,003825,Santiago
+validation,003715,Santiago
+validation,001026,Santiago
+validation,000954,Santiago
+validation,011187,Santiago
+validation,012652,Santiago
+validation,010531,Santiago
+validation,019545,Santiago
+validation,020503,Santiago
+validation,018797,Santiago
+validation,002968,Santiago
+validation,020944,Santiago
+validation,007122,Santiago
+validation,012391,Santiago
+validation,013662,Santiago
+validation,020883,Santiago
+validation,000487,Santiago
+validation,009970,Santiago
+validation,016745,Santiago
+validation,009612,Santiago
+validation,013071,Mumbai
+validation,014152,Santiago
+validation,009722,Santiago
+validation,021225,Mumbai
+validation,010494,Santiago
+validation,016458,Santiago
+validation,010706,Santiago
+validation,016961,Santiago
+validation,014090,Santiago
+validation,004805,Santiago
+validation,023949,Mumbai
+validation,000826,Santiago
+validation,015964,Santiago
+validation,013609,Santiago
+validation,018461,Santiago
+validation,006220,Santiago
+validation,007596,Santiago
+validation,000151,Mumbai
+validation,020340,Santiago
+validation,005254,Santiago
+validation,008781,Santiago
+validation,008717,Santiago
+validation,015142,Santiago
+validation,012598,Santiago
+validation,007140,Santiago
+validation,000902,Santiago
+validation,018387,Santiago
+validation,003861,Santiago
+validation,010867,Santiago
+validation,009304,Santiago
+validation,022410,Santiago
+validation,010063,Santiago
+validation,013742,Mumbai
+validation,003858,Santiago
+validation,007212,Santiago
+validation,002502,Santiago
+validation,015997,Santiago
+validation,004692,Santiago
+validation,019999,Santiago
+validation,018992,Mumbai
+validation,023484,Santiago
+validation,002212,Santiago
+validation,010665,Santiago
+validation,019719,Santiago
+validation,019897,Santiago
+validation,015128,Santiago
+validation,020987,Santiago
+validation,021212,Santiago
+validation,023423,Santiago
+validation,017486,Mumbai
+validation,011828,Santiago
+validation,004841,Santiago
+validation,018235,Santiago
+validation,021792,Santiago
+validation,013112,Santiago
+validation,011112,Santiago
+validation,018394,Santiago
+validation,023528,Santiago
+validation,006060,Santiago
+validation,011758,Mumbai
+validation,006156,Santiago
+validation,020644,Mumbai
+validation,006407,Santiago
+validation,017429,Santiago
+validation,005358,Santiago
+validation,002949,Santiago
+validation,003373,Santiago
+validation,010214,Santiago
+validation,012567,Santiago
+validation,016880,Santiago
+validation,004034,Santiago
+validation,021973,Santiago
+validation,020697,Santiago
+validation,020662,Santiago
+validation,001725,Santiago
+validation,010234,Santiago
+validation,002344,Santiago
+validation,006876,Santiago
+validation,023150,Santiago
+validation,023307,Santiago
+validation,017456,Santiago
+validation,004093,Santiago
+validation,001085,Santiago
+validation,004722,Santiago
+validation,023057,Santiago
+validation,006663,Santiago
+validation,017867,Santiago
+validation,011621,Santiago
+validation,021351,Santiago
+validation,022141,Santiago
+validation,002719,Santiago
+validation,015757,Santiago
+validation,001102,Santiago
+validation,017121,Santiago
+validation,022684,Santiago
+validation,021980,Santiago
+validation,010090,Santiago
+validation,023433,Santiago
+validation,017338,Santiago
+validation,020851,Santiago
+validation,008649,Santiago
+validation,011184,Santiago
+validation,021751,Santiago
+validation,017764,Mumbai
+validation,020601,Santiago
+validation,023261,Santiago
+validation,008422,Santiago
+validation,016217,Mumbai
+validation,017427,Santiago
+validation,006069,Santiago
+validation,003690,Santiago
+validation,015916,Santiago
+validation,018622,Santiago
+validation,016114,Santiago
+validation,007923,Santiago
+validation,017078,Santiago
+validation,016538,Santiago
+validation,011158,Santiago
+validation,007098,Santiago
+validation,013372,Santiago
+validation,016503,Santiago
+validation,016471,Santiago
+validation,018278,Santiago
+validation,018895,Santiago
+validation,018616,Santiago
+validation,017281,Santiago
+validation,022160,Santiago
+validation,001021,Santiago
+validation,022159,Santiago
+validation,008630,Santiago
+validation,002258,Santiago
+validation,023987,Santiago
+validation,023903,Santiago
+validation,011367,Santiago
+validation,001351,Santiago
+validation,015869,Santiago
+validation,016495,Santiago
+validation,008201,Santiago
+validation,021770,Santiago
+validation,004896,Santiago
+validation,007182,Santiago
+validation,021581,Santiago
+validation,010933,Santiago
+validation,004857,Santiago
+validation,016384,Santiago
+validation,010205,Santiago
+validation,002388,Santiago
+validation,011800,Santiago
+validation,012274,Mumbai
+validation,003428,Santiago
+validation,006838,Santiago
+validation,017208,Santiago
+validation,020136,Santiago
+validation,006336,Santiago
+validation,014979,Santiago
+validation,021203,Santiago
+validation,013418,Santiago
+validation,007616,Santiago
+validation,001153,Santiago
+validation,004494,Santiago
+validation,006289,Santiago
+validation,019174,Santiago
+validation,016253,Santiago
+validation,020161,Santiago
+validation,015470,Santiago
+validation,019762,Santiago
+validation,019525,Santiago
+validation,005501,Santiago
+validation,017564,Santiago
+validation,000175,Santiago
+validation,003168,Santiago
+validation,023372,Santiago
+validation,014438,Mumbai
+validation,009668,Santiago
+validation,023225,Santiago
+validation,017336,Santiago
+validation,007130,Santiago
+validation,018049,Santiago
+validation,014235,Santiago
+validation,011766,Santiago
+validation,005530,Santiago
+validation,017202,Mumbai
+validation,003316,Santiago
+validation,022979,Santiago
+validation,000786,Santiago
+validation,015244,Santiago
+validation,008501,Santiago
+validation,004468,Santiago
+validation,017470,Santiago
+validation,007702,Santiago
+validation,017563,Santiago
+validation,003700,Santiago
+validation,015000,Santiago
+validation,004410,Mumbai
+validation,016702,Santiago
+validation,006777,Santiago
+validation,004139,Santiago
+validation,010800,Santiago
+validation,019511,Santiago
+validation,013454,Santiago
+validation,014506,Santiago
+validation,010255,Santiago
+validation,021645,Santiago
+validation,019457,Mumbai
+validation,015802,Mumbai
+validation,004850,Santiago
+validation,006451,Santiago
+validation,015697,Santiago
+validation,004171,Santiago
+validation,022149,Santiago
+validation,016570,Santiago
+validation,016322,Santiago
+validation,017350,Santiago
+validation,022887,Santiago
+validation,011901,Santiago
+validation,004304,Santiago
+validation,002980,Santiago
+validation,000746,Santiago
+validation,018336,Santiago
+validation,020386,Santiago
+validation,020687,Santiago
+validation,007625,Santiago
+validation,008129,Santiago
+validation,000412,Santiago
+validation,008445,Santiago
+validation,019319,Santiago
+validation,001093,Santiago
+validation,002379,Santiago
+validation,008278,Santiago
+validation,012055,Santiago
+validation,009339,Santiago
+validation,000948,Santiago
+validation,000663,Santiago
+validation,020037,Santiago
+validation,000820,Santiago
+validation,018652,Santiago
+validation,011840,Santiago
+validation,017609,Santiago
+validation,021036,Santiago
+validation,009929,Santiago
+validation,011524,Santiago
+validation,020617,Santiago
+validation,006279,Santiago
+validation,007622,Santiago
+validation,005984,Santiago
+validation,012539,Santiago
+validation,007049,Santiago
+validation,000451,Santiago
+validation,012282,Santiago
+validation,016164,Santiago
+validation,023895,Santiago
+validation,003162,Santiago
+validation,020786,Santiago
+validation,017861,Santiago
+validation,018284,Santiago
+validation,015935,Santiago
+validation,010607,Santiago
+validation,016740,Santiago
+validation,013041,Mumbai
+validation,009878,Santiago
+validation,015663,Santiago
+validation,012476,Santiago
+validation,021684,Santiago
+validation,016439,Santiago
+validation,002748,Santiago
+validation,020484,Santiago
+validation,006228,Santiago
+validation,021369,Santiago
+validation,008177,Santiago
+validation,001776,Santiago
+validation,011338,Santiago
+validation,001011,Santiago
+validation,011533,Santiago
+validation,015606,Santiago
+validation,016818,(no city)
+validation,004964,Santiago
+validation,005239,Santiago
+validation,003445,Santiago
+validation,003877,Santiago
+validation,020688,Santiago
+validation,006472,Santiago
+validation,009851,Santiago
+validation,013344,Santiago
+validation,011829,Santiago
+validation,021848,Santiago
+validation,008498,Santiago
+validation,001159,Santiago
+validation,014418,Santiago
+validation,013262,Santiago
+validation,015462,Santiago
+validation,003119,Santiago
+validation,003092,Santiago
+validation,012390,Santiago
+validation,005777,Santiago
+validation,011688,Santiago
+validation,001384,Santiago
+validation,018076,Santiago
+validation,002435,Santiago
+validation,017524,Santiago
+validation,023648,Mumbai
+validation,002570,Santiago
+validation,021442,Santiago
+validation,008968,Santiago
+validation,013708,Santiago
+validation,017064,Santiago
+validation,018118,Santiago
+validation,016116,Santiago
+validation,022368,Santiago
+validation,010006,Santiago
+validation,011272,Santiago
+validation,009634,Santiago
+validation,015650,Santiago
+validation,022001,Santiago
+validation,005479,Santiago
+validation,018626,Mumbai
+validation,020452,Santiago
+validation,014679,Santiago
+validation,014007,Santiago
+validation,006450,Santiago
+validation,015183,Santiago
+validation,021622,Mumbai
+validation,023246,Santiago
+validation,012646,Santiago
+validation,007220,Santiago
+validation,016655,Santiago
+validation,019688,Santiago
+validation,016085,Santiago
+validation,006311,Santiago
+validation,022758,Mumbai
+validation,013701,Santiago
+validation,013447,Santiago
+validation,014935,Santiago
+validation,013793,Santiago
+validation,008256,Santiago
+validation,011749,Santiago
+validation,009291,Santiago
+validation,019124,Santiago
+validation,008863,Santiago
+validation,009296,Santiago
+validation,000910,Santiago
+validation,011727,Santiago
+validation,002800,Santiago
+validation,005005,Santiago
+validation,008411,Santiago
+validation,011922,Santiago
+validation,020269,Santiago
+validation,000967,Santiago
+validation,011810,Santiago
+validation,003866,(no city)
+validation,007169,Santiago
+validation,021312,Santiago
+validation,012561,Santiago
+validation,011024,Santiago
+validation,022068,Santiago
+validation,003879,Santiago
+validation,012609,Santiago
+validation,008178,Santiago
+validation,003661,Santiago
+validation,013541,Santiago
+validation,017277,Santiago
+validation,014071,Santiago
+validation,022279,Santiago
+validation,006628,Santiago
+validation,016963,Santiago
+validation,024046,Santiago
+validation,003479,Santiago
+validation,011503,Santiago
+validation,013663,Santiago
+validation,003443,Santiago
+validation,009287,Santiago
+validation,011300,Santiago
+validation,006411,Santiago
+validation,001113,Santiago
+validation,015889,Santiago
+validation,014025,Santiago
+validation,013375,Mumbai
+validation,019548,Santiago
+validation,001457,Santiago
+validation,007168,Santiago
+validation,000567,Santiago
+validation,009196,Santiago
+validation,017032,Santiago
+validation,004204,Santiago
+validation,017549,Santiago
+validation,008525,Santiago
+validation,001032,Santiago
+validation,014819,Santiago
+validation,010112,Santiago
+validation,022177,Santiago
+validation,001847,Santiago
+validation,019242,Santiago
+validation,000371,Santiago
+validation,016894,Santiago
+validation,016504,Santiago
+validation,001900,Santiago
+validation,021343,Santiago
+validation,010019,Santiago
+validation,006376,Santiago
+validation,020623,Santiago
+validation,017286,Santiago
+validation,004481,Santiago
+validation,015616,Santiago
+validation,002485,Santiago
+validation,008702,Santiago
+validation,014429,Santiago
+validation,010157,Santiago
+validation,010675,Santiago
+validation,000157,Santiago
+validation,007316,Santiago
+validation,012423,Santiago
+validation,014166,Santiago
+validation,015266,Santiago
+validation,008911,Santiago
+validation,005527,Santiago
+validation,012839,Santiago
+validation,006941,Santiago
+validation,012237,Santiago
+validation,019802,Santiago
+validation,011432,Santiago
+validation,007529,Santiago
+validation,020341,Santiago
+validation,007746,Santiago
+validation,021264,Santiago
+validation,006233,Santiago
+validation,001646,Santiago
+validation,023699,Santiago
+validation,008448,Santiago
+validation,011895,Santiago
+validation,003707,Santiago
+validation,023067,Santiago
+validation,015883,Santiago
+validation,004097,Santiago
+validation,013947,Santiago
+validation,000124,Santiago
+validation,004202,Santiago
+validation,023006,Santiago
+validation,000255,Mumbai
+validation,013474,Santiago
+validation,008668,Santiago
+validation,012805,Santiago
+validation,021470,Santiago
+validation,022205,Santiago
+validation,004701,Santiago
+validation,007597,Santiago
+validation,017027,Santiago
+validation,023853,Santiago
+validation,021804,Santiago
+validation,020806,Santiago
+validation,018587,Santiago
+validation,005394,Santiago
+validation,010573,Santiago
+validation,005409,Santiago
+validation,004718,Santiago
+validation,008788,Santiago
+validation,014855,Santiago
+validation,018211,Santiago
+validation,014971,Santiago
+validation,010619,Santiago
+validation,005245,Santiago
+validation,004276,Santiago
+validation,000989,Santiago
+validation,002531,Santiago
+validation,009620,Santiago
+validation,018057,Santiago
+validation,019352,Santiago
+validation,015633,Santiago
+validation,008027,Santiago
+validation,010771,Santiago
+validation,010609,Santiago
+validation,016722,Santiago
+validation,023714,Santiago
+validation,006689,Santiago
+validation,022246,Santiago
+validation,017458,Santiago
+validation,014521,Santiago
+validation,009227,Santiago
+validation,018790,Santiago
+validation,003785,Santiago
+validation,011929,Santiago
+validation,010666,Santiago
+validation,023901,Santiago
+validation,004362,Santiago
+validation,020973,Santiago
+validation,005401,Santiago
+validation,016176,Santiago
+validation,020403,Santiago
+validation,019950,Santiago
+validation,001723,Santiago
+validation,017360,Santiago
+validation,014021,Santiago
+validation,014464,Santiago
+validation,008954,Santiago
+validation,013653,Santiago
+validation,013117,Santiago
+validation,011144,Santiago
+validation,017943,Santiago
+validation,018637,Santiago
+validation,010721,Santiago
+validation,001262,Santiago
+validation,022864,Santiago
+validation,011350,Santiago
+validation,023509,Santiago
+validation,000337,Santiago
+validation,006239,Santiago
+validation,011776,Santiago
+validation,018451,Santiago
+validation,000030,Santiago
+validation,017030,Santiago
+validation,020063,Santiago
+validation,009963,Santiago
+validation,005566,Santiago
+validation,009554,Santiago
+validation,004725,Santiago
+validation,010481,Mumbai
+validation,023747,Santiago
+validation,022044,Santiago
+validation,010390,Santiago
+validation,015795,Santiago
+validation,010089,Santiago
+validation,014475,Mumbai
+validation,016941,Santiago
+validation,019240,Santiago
+validation,015422,Santiago
+validation,006539,Santiago
+validation,013244,Santiago
+validation,021521,Santiago
+validation,024054,Santiago
+validation,003878,Santiago
+validation,010111,Santiago
+validation,006990,Santiago
+validation,008481,Santiago
+validation,000203,Santiago
+validation,022167,Santiago
+validation,011954,Santiago
+validation,006169,Santiago
+validation,006231,Santiago
+validation,016235,Santiago
+validation,019850,Santiago
+validation,004542,Santiago
+validation,019039,Santiago
+validation,001583,Santiago
+validation,015501,Santiago
+validation,017412,Santiago
+validation,018567,Santiago
+validation,014744,Mumbai
+validation,018163,Santiago
+validation,002952,Santiago
+validation,015958,Santiago
+validation,001271,Santiago
+validation,012308,Santiago
+validation,019740,Santiago
+validation,021767,Santiago
+validation,004439,Santiago
+validation,013090,Santiago
+validation,021596,Santiago
+validation,023663,Santiago
+validation,000307,Santiago
+validation,002720,Santiago
+validation,004976,Santiago
+validation,016396,Santiago
+validation,011113,Mumbai
+validation,003458,Santiago
+validation,006828,Santiago
+validation,002273,Santiago
+validation,016413,Santiago
+validation,021960,Santiago
+validation,009297,Santiago
+validation,014104,Santiago
+validation,022189,Mumbai
+validation,009826,Santiago
+validation,014175,Santiago
+validation,018728,Santiago
+validation,009837,Santiago
+validation,022741,Santiago
+validation,003670,Santiago
+validation,019793,Santiago
+validation,008136,Santiago
+validation,004902,Santiago
+validation,006921,Santiago
+validation,020633,Santiago
+validation,021121,Santiago
+validation,017866,Santiago
+validation,015300,Santiago
+validation,022500,Santiago
+validation,013783,Santiago
+validation,019986,Santiago
+validation,008505,Santiago
+validation,009737,Santiago
+validation,018845,Santiago
+validation,009642,Santiago
+validation,014348,Santiago
+validation,013646,Mumbai
+validation,001519,Santiago
+validation,011056,Santiago
+validation,003990,Santiago
+validation,006742,Santiago
+validation,021809,Mumbai
+validation,013224,Santiago
+validation,010422,Santiago
+validation,020431,Santiago
+validation,013711,Santiago
+validation,017290,Santiago
+validation,014200,Mumbai
+validation,000519,Santiago
+validation,022702,Santiago
+validation,011980,Santiago
+validation,000200,(no city)
+validation,006733,Santiago
+validation,010282,Santiago
+validation,000223,Santiago
+validation,003908,Santiago
+validation,012771,Santiago
+validation,018974,Santiago
+validation,001369,Santiago
+validation,000264,Santiago
+validation,020423,Mumbai
+validation,013386,Santiago
+validation,018006,Santiago
+validation,015387,Santiago
+validation,023962,Santiago
+validation,013991,Santiago
+validation,004604,Santiago
+validation,000975,Santiago
+validation,015423,Santiago
+validation,020029,Santiago
+validation,013908,Santiago
+validation,007921,Santiago
+validation,020320,Santiago
+validation,006466,Santiago
+validation,003103,Santiago
+validation,016915,Santiago
+validation,002705,Santiago
+validation,019544,Santiago
+validation,012858,Santiago
+validation,021037,Santiago
+validation,000909,Santiago
+validation,001237,Santiago
+validation,017052,Santiago
+validation,024088,Santiago
+validation,008848,Santiago
+validation,013564,Santiago
+validation,021105,Santiago
+validation,013485,Santiago
+validation,021753,Santiago
+validation,013562,Santiago
+validation,005463,Santiago
+validation,003196,Santiago
+validation,012572,Santiago
+validation,015548,Santiago
+validation,023018,Santiago
+validation,002848,Santiago
+validation,021606,Santiago
+validation,014414,Santiago
+validation,022813,Santiago
+validation,021664,Santiago
+validation,016376,Santiago
+validation,001879,Santiago
+validation,019356,Santiago
+validation,012052,Santiago
+validation,009831,Santiago
+validation,002833,Santiago
+validation,016857,Santiago
+validation,009931,Santiago
+validation,006180,Santiago
+validation,002317,Santiago
+validation,004920,Santiago
+validation,019249,Santiago
+validation,007619,Santiago
+validation,015305,Santiago
+validation,017177,Santiago
+validation,013035,Santiago
+validation,010469,Santiago
+validation,014113,Santiago
+validation,000750,Santiago
+validation,002051,Santiago
+validation,001657,Santiago
+validation,021275,Santiago
+validation,013689,Santiago
+validation,005987,Santiago
+validation,014802,Santiago
+validation,000155,Santiago
+validation,018484,Santiago
+validation,000763,Mumbai
+validation,006964,Santiago
+validation,008930,Santiago
+validation,009362,Santiago
+validation,005881,Santiago
+validation,008241,Santiago
+validation,022184,Mumbai
+validation,020701,Santiago
+validation,006732,Santiago
+validation,006510,Santiago
+validation,017239,Santiago
+validation,004289,Santiago
+validation,009533,Santiago
+validation,001450,Santiago
+validation,018404,Santiago
+validation,000803,Santiago
+validation,001675,Santiago
+validation,002549,Santiago
+validation,010107,Santiago
+validation,002392,Santiago
+validation,001414,Santiago
+validation,021828,Santiago
+validation,011310,Santiago
+validation,008693,Mumbai
+validation,020318,Santiago
+validation,007004,Santiago
+validation,023097,Santiago
+validation,000037,Santiago
+validation,005911,Santiago
+validation,018012,Santiago
+validation,007989,Santiago
+validation,001641,Santiago
+validation,002122,Santiago
+validation,014652,Santiago
+validation,003228,Santiago
+validation,021458,Mumbai
+validation,019681,Santiago
+validation,000198,Santiago
+validation,023898,Santiago
+validation,009457,Santiago
+validation,004307,Santiago
+validation,004368,Santiago
+validation,020309,Santiago
+validation,005399,Santiago
+validation,022113,Santiago
+validation,013987,Santiago
+validation,017173,Santiago
+validation,002901,Santiago
+validation,021946,Santiago
+validation,000616,Santiago
+validation,008533,Santiago
+validation,004341,Santiago
+validation,005444,Santiago
+validation,009505,Santiago
+validation,012071,Santiago
+validation,021195,Mumbai
+validation,021055,Santiago
+validation,021492,Santiago
+validation,010630,Santiago
+validation,009007,Santiago
+validation,017747,Santiago
+validation,008703,Santiago
+validation,000698,Santiago
+validation,008184,Santiago
+validation,009139,Santiago
+validation,020248,Santiago
+validation,013824,Santiago
+validation,018880,Santiago
+validation,013561,Santiago
+validation,020675,Santiago
+validation,005271,Santiago
+validation,017372,Santiago
+validation,015432,Santiago
+validation,015884,Santiago
+validation,013199,Santiago
+validation,024075,Santiago
+validation,010612,Santiago
+validation,001533,Santiago
+validation,010749,Santiago
+validation,015822,Santiago
+validation,004582,Santiago
+validation,003708,Santiago
+validation,012541,Santiago
+validation,001428,Santiago
+validation,014277,Santiago
+validation,000606,Santiago
+validation,000498,Santiago
+validation,002812,Santiago
+validation,005209,Santiago
+validation,001022,Santiago
+validation,017889,Santiago
+validation,012197,Santiago
+validation,002036,Santiago
+validation,016070,Santiago
+validation,011622,Santiago
+validation,001235,Santiago
+validation,014566,Santiago
+validation,003300,Santiago
+validation,004456,Santiago
+validation,015701,Santiago
+validation,013180,Santiago
+validation,012173,Santiago
+validation,018927,Santiago
+validation,007072,Santiago
+validation,011404,Santiago
+validation,006031,Santiago
+validation,001552,Santiago
+validation,004516,Santiago
+validation,004588,Santiago
+validation,018868,Santiago
+validation,022293,Santiago
+validation,014388,Santiago
+validation,000161,Santiago
+validation,001972,Santiago
+validation,017205,Santiago
+validation,015149,Santiago
+validation,003796,Santiago
+validation,009751,Santiago
+validation,011910,Santiago
+validation,018074,Santiago
+validation,013374,(no city)
+validation,016893,Santiago
+validation,011294,Santiago
+validation,001620,Santiago
+validation,003456,Santiago
+validation,006420,Santiago
+validation,011607,Santiago
+validation,013307,Santiago
+validation,023060,Santiago
+validation,002242,Santiago
+validation,010371,Santiago
+validation,022131,Santiago
+validation,004278,Santiago
+validation,014623,Santiago
+validation,011081,Santiago
+validation,011418,Santiago
+validation,005704,Santiago
+validation,005429,Santiago
+validation,020127,Santiago
+validation,022894,(no city)
+validation,011042,Santiago
+validation,010104,Santiago
+validation,012472,Santiago
+validation,001626,Santiago
+validation,001391,Santiago
+validation,017459,Santiago
+validation,012768,Mumbai
+validation,020168,Santiago
+validation,016040,Santiago
+validation,019704,Santiago
+validation,001118,Santiago
+validation,012291,Santiago
+validation,015104,Santiago
+validation,004476,Santiago
+validation,008663,Santiago
+validation,004987,Santiago
+validation,000087,Santiago
+validation,020574,Santiago
+validation,021715,Santiago
+validation,010455,Santiago
+validation,014366,Santiago
+validation,006696,Santiago
+validation,019409,Santiago
+validation,001834,Santiago
+validation,003980,Santiago
+validation,007459,Santiago
+validation,022478,Santiago
+validation,008986,Santiago
+validation,017354,Santiago
+validation,003970,Santiago
+validation,020818,Santiago
+validation,016601,Santiago
+validation,000546,Santiago
+validation,004981,Santiago
+validation,016640,Santiago
+validation,013231,Santiago
+validation,005046,Santiago
+validation,004082,Santiago
+validation,010710,Santiago
+validation,011629,Santiago
+validation,016310,Santiago
+validation,012703,Santiago
+validation,009781,Santiago
+validation,009336,Santiago
+validation,014779,Santiago
+validation,007384,Santiago
+validation,010823,Santiago
+validation,003327,Santiago
+validation,005236,Santiago
+validation,010023,Santiago
+validation,003649,Santiago
+validation,021276,Santiago
+validation,012545,Santiago
+validation,009519,Santiago
+validation,020743,Santiago
+validation,024047,Mumbai
+validation,014005,Santiago
+validation,022518,Santiago
+validation,018426,Santiago
+validation,005512,Santiago
+validation,005718,Santiago
+validation,000452,Santiago
+validation,021735,Santiago
+validation,009435,Santiago
+validation,020223,Santiago
+validation,023361,Santiago
+validation,018607,Santiago
+validation,021697,Santiago
+validation,022680,Santiago
+validation,022340,Santiago
+validation,000774,Santiago
+validation,017154,Mumbai
+validation,003205,Santiago
+validation,012455,Santiago
+validation,014876,Santiago
+validation,022215,Santiago
+validation,010293,Santiago
+validation,020084,Santiago
+validation,005004,Santiago
+validation,008872,Santiago
+validation,008817,Santiago
+validation,016232,Santiago
+validation,019609,Santiago
+validation,005314,Santiago
+validation,007669,Santiago
+validation,020385,Santiago
+validation,021930,Santiago
+validation,009512,Santiago
+validation,009950,Santiago
+validation,017682,Santiago
+validation,002669,Santiago
+validation,013970,Santiago
+validation,022008,Santiago
+validation,003237,Santiago
+validation,021774,Santiago
+validation,012411,Santiago
+validation,011971,Santiago
+validation,009002,Santiago
+validation,003624,Santiago
+validation,017887,Santiago
+validation,020178,Santiago
+validation,010940,Santiago
+validation,005571,Santiago
+validation,022977,Santiago
+validation,004911,Santiago
+validation,013095,Santiago
+validation,021367,Santiago
+validation,012639,Santiago
+validation,016486,Santiago
+validation,005289,Santiago
+validation,009980,Mumbai
+validation,001612,Santiago
+validation,006105,Santiago
+validation,004056,Santiago
+validation,008401,Santiago
+validation,009944,Santiago
+validation,002646,Santiago
+validation,016775,Santiago
+validation,000960,Santiago
+validation,011277,Santiago
+validation,010808,Santiago
+validation,003136,Santiago
+validation,006428,Santiago
+validation,019779,Santiago
+validation,021412,Santiago
+validation,008801,Santiago
+validation,005195,Santiago
+validation,000554,Santiago
+validation,015936,Santiago
+validation,014778,Santiago
+validation,010901,Santiago
+validation,004016,Santiago
+validation,020900,Santiago
+validation,012229,Santiago
+validation,012218,Santiago
+validation,010557,Santiago
+validation,007580,Santiago
+validation,002987,Santiago
+validation,020307,Santiago
+validation,023516,Santiago
+validation,000326,Santiago
+validation,008757,Santiago
+validation,021525,Santiago
+validation,017718,Santiago
+validation,011833,Santiago
+validation,004039,Santiago
+validation,010408,Santiago
+validation,014482,Santiago
+validation,021169,Santiago
+validation,004626,Santiago
+validation,001075,Santiago
+validation,003295,Santiago
+validation,011798,Santiago
+validation,008315,Santiago
+validation,008450,Santiago
+validation,004391,Santiago
+validation,017222,Santiago
+validation,016575,Santiago
+validation,015088,Santiago
+validation,004955,Santiago
+validation,010119,Santiago
+validation,019043,Mumbai
+validation,015124,Santiago
+validation,002622,Santiago
+validation,016076,Mumbai
+validation,005466,Santiago
+validation,010342,Santiago
+validation,008906,Santiago
+validation,017418,Santiago
+validation,009575,Santiago
+validation,005771,Santiago
+validation,013643,Santiago
+validation,002670,Santiago
+validation,001882,Santiago
+validation,006020,Santiago
+validation,014722,Santiago
+validation,022944,Santiago
+validation,022743,Santiago
+validation,003411,Santiago
+validation,023666,Mumbai
+validation,018722,Santiago
+validation,006385,Santiago
+validation,021724,Santiago
+validation,007975,Santiago
+validation,012231,Santiago
+validation,008475,Santiago
+validation,000244,Santiago
+validation,008571,Santiago
+validation,017105,Santiago
+validation,011148,Mumbai
+validation,016257,Santiago
+validation,007172,Santiago
+validation,015865,Santiago
+validation,018011,Santiago
+validation,017070,Santiago
+validation,003933,Santiago
+validation,002569,Santiago
+validation,000620,Santiago
+validation,018931,Santiago
+validation,023972,Santiago
+validation,016284,Santiago
+validation,001714,Santiago
+validation,021294,Santiago
+validation,003584,Santiago
+validation,016711,Santiago
+validation,005894,Santiago
+validation,010431,Santiago
+validation,014912,Santiago
+validation,008407,Santiago
+validation,012841,Santiago
+validation,004993,Mumbai
+validation,010567,Santiago
+validation,001924,Santiago
+validation,009673,Santiago
+validation,011637,Santiago
+validation,004612,Santiago
+validation,014952,Santiago
+validation,017017,Santiago
+validation,017908,Santiago
+validation,016320,Santiago
+validation,012056,Santiago
+validation,021486,Santiago
+validation,023876,Santiago
+validation,016977,Santiago
+validation,003383,Mumbai
+validation,023533,Santiago
+validation,007712,Santiago
+validation,013810,Santiago
+validation,000364,Santiago
+validation,021866,Santiago
+validation,003520,Santiago
+validation,018862,Santiago
+validation,006459,Santiago
+validation,023090,Santiago
+validation,007946,Santiago
+validation,021053,Santiago
+validation,006027,Santiago
+validation,008199,Santiago
+validation,020837,Santiago
+validation,023304,Santiago
+validation,014425,Santiago
+validation,014516,Santiago
+validation,000951,Santiago
+validation,015651,Santiago
+validation,010509,Santiago
+validation,014834,Santiago
+validation,013403,Santiago
+validation,009272,Santiago
+validation,022970,Santiago
+validation,017011,Santiago
+validation,016034,Santiago
+validation,017123,Santiago
+validation,007802,Santiago
+validation,013491,Santiago
+validation,004779,(no city)
+validation,023614,Santiago
+validation,015908,Mumbai
+validation,007963,Santiago
+validation,018338,Santiago
+validation,021520,Santiago
+validation,021721,Santiago
+validation,023333,Santiago
+validation,021418,Santiago
+validation,010846,Santiago
+validation,013910,Santiago
+validation,014594,Santiago
+validation,023700,Santiago
+validation,000005,Santiago
+validation,008707,Santiago
+validation,001925,Santiago
+validation,019376,Santiago
+validation,002001,Santiago
+validation,022861,Santiago
+validation,003596,Santiago
+validation,003066,Santiago
+validation,019275,Santiago
+validation,020949,Santiago
+validation,005483,Santiago
+validation,016423,Santiago
+validation,010458,Santiago
+validation,023158,Santiago
+validation,020933,Santiago
+validation,004933,Santiago
+validation,002625,Santiago
+validation,006344,Santiago
+validation,000793,Santiago
+validation,011650,Santiago
+validation,004441,Santiago
+validation,006275,Santiago
+validation,012538,(no city)
+validation,001373,Santiago
+validation,016312,Santiago
+validation,001573,Santiago
+validation,013726,Santiago
+validation,002831,Santiago
+validation,015043,Mumbai
+validation,002762,Santiago
+validation,013211,Santiago
+validation,005022,Santiago
+validation,019605,Santiago
+validation,015060,Santiago
+validation,011491,Santiago
+validation,019329,Mumbai
+validation,020985,Santiago
+validation,017711,Santiago
+validation,014134,Santiago
+validation,023784,Santiago
+validation,019903,Santiago
+validation,013802,Santiago
+validation,017413,Santiago
+validation,011963,Santiago
+validation,012685,Santiago
+validation,007803,Santiago
+validation,003856,Santiago
+validation,015064,Santiago
+validation,007354,Santiago
+validation,021395,Santiago
+validation,015210,Santiago
+validation,015702,Santiago
+validation,018395,Santiago
+validation,011477,Santiago
+validation,013515,Santiago
+validation,007128,Santiago
+validation,010330,Santiago
+validation,009794,Santiago
+validation,009082,Santiago
+validation,009696,Santiago
+validation,002014,Santiago
+validation,011074,Santiago
+validation,023449,Santiago
+validation,020773,Santiago
+validation,015551,Santiago
+validation,005270,Santiago
+validation,023914,Santiago
+validation,004283,Santiago
+validation,014072,Santiago
+validation,022847,Santiago
+validation,014751,Santiago
+validation,002533,Santiago
+validation,014275,Santiago
+validation,009402,Santiago
+validation,003833,Santiago
+validation,002667,Santiago
+validation,020075,Santiago
+validation,018870,Santiago
+validation,009235,Santiago
+validation,001125,Santiago
+validation,000601,Santiago
+validation,013645,Santiago
+validation,018602,Santiago
+validation,013899,Santiago
+validation,000355,Santiago
+validation,018759,Santiago
+validation,003282,Santiago
+validation,001588,Mumbai
+validation,018206,Santiago
+validation,005156,Santiago
+validation,019481,Santiago
+validation,011844,Santiago
+validation,005534,Santiago
+validation,011589,Santiago
+validation,000855,Mumbai
+validation,021445,Santiago
+validation,000279,Santiago
+validation,003668,Santiago
+validation,013102,Santiago
+validation,005235,Santiago
+validation,002074,Santiago
+validation,019517,Santiago
+validation,013901,Santiago
+validation,016126,Santiago
+validation,019054,Santiago
+validation,009478,Santiago
+validation,010540,Santiago
+validation,021531,Santiago
+validation,020300,Santiago
+validation,006613,Santiago
+validation,003875,Santiago
+validation,007200,Santiago
+validation,013790,Santiago
+validation,013861,Santiago
+validation,012990,Santiago
+validation,017410,Santiago
+validation,005361,Santiago
+validation,006552,Santiago
+validation,017526,Santiago
+validation,013414,Santiago
+validation,022729,Santiago
+validation,003189,(no city)
+validation,016449,Santiago
+validation,001413,Santiago
+validation,002241,Mumbai
+validation,008815,Mumbai
+validation,018750,Santiago
+validation,012944,Santiago
+validation,002208,Santiago
+validation,014766,Santiago
+validation,001382,Santiago
+validation,017686,Santiago
+validation,020338,Santiago
+validation,004711,Santiago
+validation,014151,Santiago
+validation,017893,Santiago
+validation,016792,Santiago
+validation,015636,Santiago
+validation,024029,Santiago
+validation,009744,Santiago
+validation,020185,Santiago
+validation,014785,Mumbai
+validation,021217,Santiago
+validation,021963,Santiago
+validation,021114,Santiago
+validation,009563,Santiago
+validation,007949,Santiago
+validation,002088,Santiago
+validation,004489,Santiago
+validation,003062,Santiago
+validation,019383,Santiago
+validation,010416,Santiago
+validation,015783,Mumbai
+validation,022330,Santiago
+validation,007301,Santiago
+validation,016125,Santiago
+validation,015608,Santiago
+validation,012869,Santiago
+validation,010802,Santiago
+validation,018563,Santiago
+validation,003702,Santiago
+validation,014125,Santiago
+validation,007670,Santiago
+validation,004834,Santiago
+validation,005644,Santiago
+validation,022509,Santiago
+validation,007811,Santiago
+validation,008491,Santiago
+validation,000979,Santiago
+validation,021901,Santiago
+validation,014462,Santiago
+validation,024039,Santiago
+validation,001171,Santiago
+validation,000252,Mumbai
+validation,008845,Santiago
+validation,022145,Santiago
+validation,019795,Santiago
+validation,020070,Santiago
+validation,008526,Santiago
+validation,014830,Santiago
+validation,002817,Santiago
+validation,022728,Santiago
+validation,014460,Santiago
+validation,021810,Santiago
+validation,008001,Santiago
+validation,015041,Santiago
+validation,017059,Santiago
+validation,010785,Santiago
+validation,008914,Santiago
+validation,007762,Santiago
+validation,007553,Santiago
+validation,007467,Santiago
+validation,005982,Santiago
+validation,017071,Santiago
+validation,004464,Santiago
+validation,000964,Santiago
+validation,021039,Santiago
+validation,016218,Santiago
+validation,002169,Santiago
+validation,021972,Santiago
+validation,010715,Santiago
+validation,002031,Santiago
+validation,005109,Santiago
+validation,012189,Santiago
+validation,011392,Santiago
+validation,016297,Santiago
+validation,014339,Santiago
+validation,018479,Santiago
+validation,002628,Santiago
+validation,011951,Santiago
+validation,003943,Santiago
+validation,012798,Santiago
+validation,009344,Santiago
+validation,011278,(no city)
+validation,001335,Santiago
+validation,008472,Santiago
+validation,003592,Santiago
+validation,012276,Santiago
+validation,004403,Santiago
+validation,010554,Santiago
+validation,010695,Santiago
+validation,010407,Santiago
+validation,019559,Santiago
+validation,021784,Santiago
+validation,000584,Santiago
+validation,010400,Santiago
+validation,020145,Santiago
+validation,002405,Santiago
+validation,007067,Mumbai
+validation,000118,Santiago
+validation,001702,Mumbai
+validation,022506,Santiago
+validation,004800,Mumbai
+validation,015033,Santiago
+validation,000877,Santiago
+validation,007941,Santiago
+validation,018462,Santiago
+validation,012295,Santiago
+validation,000943,Santiago
+validation,003735,Santiago
+validation,000846,Santiago
+validation,020329,Santiago
+validation,003397,Santiago
+validation,003694,Santiago
+validation,009207,Santiago
+validation,003161,Santiago
+validation,014009,Santiago
+validation,005884,Santiago
+validation,021678,Mumbai
+validation,019219,Santiago
+validation,004691,Santiago
+validation,003907,Santiago
+validation,016498,Santiago
+validation,022659,Santiago
+validation,010798,Santiago
+validation,023014,Santiago
+validation,022641,Santiago
+validation,002728,Santiago
+validation,014054,Santiago
+validation,014510,Santiago
+validation,000869,Santiago
+validation,000061,Santiago
+validation,020439,Santiago
+validation,001077,Santiago
+validation,015932,Santiago
+validation,004080,Santiago
+validation,002842,Santiago
+validation,019689,Santiago
+validation,004934,Santiago
+validation,006075,Santiago
+validation,016890,Santiago
+validation,008223,Santiago
+validation,009261,Santiago
+validation,008545,Santiago
+validation,013429,Santiago
+validation,000678,Santiago
+validation,021304,Santiago
+validation,018419,Santiago
+validation,019888,Santiago
+validation,018357,Santiago
+validation,022062,Santiago
+validation,011880,Santiago
+validation,007100,Santiago
+validation,006163,Santiago
+validation,013907,Santiago
+validation,015873,Santiago
+validation,021441,Santiago
+validation,011559,Santiago
+validation,009661,Santiago
+validation,014928,Santiago
+validation,012340,Santiago
+validation,017075,Santiago
+validation,008901,Santiago
+validation,021168,Santiago
+validation,018403,Santiago
+validation,004668,Santiago
+validation,018975,Santiago
+validation,008854,Santiago
+validation,016044,Santiago
+validation,023002,Santiago
+validation,008403,Santiago
+validation,023024,Santiago
+validation,016361,Santiago
+validation,014117,Santiago
+validation,009117,Santiago
+validation,006863,Santiago
+validation,022727,Santiago
+validation,004935,Santiago
+validation,023045,Santiago
+validation,011270,Santiago
+validation,021459,Santiago
+validation,006308,Santiago
+validation,017119,Santiago
+validation,000582,Santiago
+validation,008889,Santiago
+validation,019911,Santiago
+validation,007866,Santiago
+validation,003288,Santiago
+validation,010716,Santiago
+validation,015788,Santiago
+validation,003314,Santiago
+validation,022285,Santiago
+validation,002382,Mumbai
+validation,018160,Santiago
+validation,005869,Santiago
+validation,015425,Santiago
+validation,011761,Santiago
+validation,018503,Santiago
+validation,006899,Santiago
+validation,020078,Santiago
+validation,014996,Santiago
+validation,015704,Santiago
+validation,023688,(no city)
+testing,005365,Santiago
+testing,017026,Santiago
+testing,001275,Santiago
+testing,013119,Santiago
+testing,015286,Santiago
+testing,007552,Santiago
+testing,006287,Santiago
+testing,001352,Santiago
+testing,018376,Santiago
+testing,020003,Santiago
+testing,000374,Santiago
+testing,023726,Santiago
+testing,007791,Santiago
+testing,023266,Santiago
+testing,012981,Santiago
+testing,017997,Santiago
+testing,020380,Santiago
+testing,015167,Santiago
+testing,000081,Santiago
+testing,003265,Santiago
+testing,009902,Santiago
+testing,018984,Santiago
+testing,020794,Santiago
+testing,003355,Santiago
+testing,010254,Santiago
+testing,004181,Santiago
+testing,023766,Santiago
+testing,006139,Santiago
+testing,007900,Santiago
+testing,012314,Santiago
+testing,010136,Santiago
+testing,022307,Santiago
+testing,002152,Santiago
+testing,002698,Santiago
+testing,017775,Santiago
+testing,010033,Santiago
+testing,021504,Santiago
+testing,011502,Santiago
+testing,010118,Santiago
+testing,000288,Santiago
+testing,021507,Santiago
+testing,018439,Santiago
+testing,005128,Santiago
+testing,003268,Santiago
+testing,014932,Santiago
+testing,015126,Santiago
+testing,015393,Santiago
+testing,010171,Santiago
+testing,008376,Santiago
+testing,010464,Santiago
+testing,003094,Santiago
+testing,018490,Santiago
+testing,021659,Santiago
+testing,017710,Santiago
+testing,003844,Santiago
+testing,005424,Santiago
+testing,004685,Santiago
+testing,000086,Santiago
+testing,000905,Santiago
+testing,012730,Santiago
+testing,003658,Santiago
+testing,021689,Santiago
+testing,008242,Santiago
+testing,011861,Santiago
+testing,008324,Santiago
+testing,017385,Santiago
+testing,007603,Santiago
+testing,001873,Santiago
+testing,004108,Santiago
+testing,005163,Santiago
+testing,023163,Santiago
+testing,000256,Santiago
+testing,013101,Santiago
+testing,007788,Santiago
+testing,011156,Santiago
+testing,018460,Santiago
+testing,007720,Santiago
+testing,011117,Santiago
+testing,020650,Santiago
+testing,015951,Santiago
+testing,021107,Santiago
+testing,017801,Santiago
+testing,011164,Santiago
+testing,013144,Santiago
+testing,023469,Santiago
+testing,014026,Santiago
+testing,004845,Santiago
+testing,010849,Santiago
+testing,021341,Santiago
+testing,014361,Santiago
+testing,023235,Santiago
+testing,008577,Santiago
+testing,002990,Santiago
+testing,023322,Santiago
+testing,003815,Santiago
+testing,021742,Santiago
+testing,001922,Santiago
+testing,004415,Santiago
+testing,002207,Santiago
+testing,000658,Santiago
+testing,019684,Santiago
+testing,008698,Santiago
+testing,014161,Santiago
+testing,018506,Santiago
+testing,016582,Santiago
+testing,019562,Santiago
+testing,024160,Santiago
+testing,015374,Santiago
+testing,013033,Santiago
+testing,022362,Santiago
+testing,012095,Santiago
+testing,004043,Santiago
+testing,007296,Santiago
+testing,004287,Santiago
+testing,015115,Santiago
+testing,019988,Santiago
+testing,009816,Santiago
+testing,001185,Santiago
+testing,019150,Santiago
+testing,008183,Santiago
+testing,014372,Santiago
+testing,004026,Santiago
+testing,012770,Santiago
+testing,004245,Santiago
+testing,001257,Santiago
+testing,008532,Santiago
+testing,001728,Santiago
+testing,003726,Santiago
+testing,021801,Santiago
+testing,022124,Santiago
+testing,024077,Santiago
+testing,017326,Santiago
+testing,012420,Santiago
+testing,021537,Santiago
+testing,009811,Santiago
+testing,007812,Santiago
+testing,013472,Santiago
+testing,004116,Santiago
+testing,010664,Santiago
+testing,010323,Santiago
+testing,012550,Santiago
+testing,007272,Santiago
+testing,004603,Santiago
+testing,001530,Santiago
+testing,007433,Santiago
+testing,010719,Santiago
+testing,005305,Santiago
+testing,003209,Santiago
+testing,001651,Santiago
+testing,004734,Santiago
+testing,002292,Santiago
+testing,010197,Santiago
+testing,014563,Santiago
+testing,016477,Santiago
+testing,004423,Santiago
+testing,013665,Santiago
+testing,006872,Santiago
+testing,011952,Santiago
+testing,022377,Santiago
+testing,008374,Santiago
+testing,005371,Santiago
+testing,012408,Santiago
+testing,006199,Santiago
+testing,018452,Santiago
+testing,021541,Santiago
+testing,000608,Santiago
+testing,020436,Santiago
+testing,014883,Santiago
+testing,012481,Santiago
+testing,010976,Santiago
+testing,015137,Santiago
+testing,016673,Santiago
+testing,012010,Santiago
+testing,010869,Santiago
+testing,001031,Santiago
+testing,007945,Santiago
+testing,014001,Santiago
+testing,015929,Santiago
+testing,004572,Santiago
+testing,010137,Santiago
+testing,006638,Santiago
+testing,019381,Santiago
+testing,010480,Santiago
+testing,002840,Santiago
+testing,019623,Santiago
+testing,012536,Santiago
+testing,008486,Santiago
+testing,008512,Santiago
+testing,018442,Santiago
+testing,021867,Santiago
+testing,007351,Santiago
+testing,010644,Santiago
+testing,022054,Santiago
+testing,014989,Santiago
+testing,016945,Santiago
+testing,015050,Santiago
+testing,006824,Santiago
+testing,023075,Santiago
+testing,023373,Santiago
+testing,022512,Santiago
+testing,007794,Santiago
+testing,011045,Santiago
+testing,016268,Santiago
+testing,023483,Santiago
+testing,003940,Santiago
+testing,010467,Santiago
+testing,018995,Santiago
+testing,012709,Santiago
+testing,015105,Santiago
+testing,018047,Santiago
+testing,015910,Santiago
+testing,006772,Santiago
+testing,009182,Santiago
+testing,006571,Santiago
+testing,015424,Santiago
+testing,005879,Santiago
+testing,022036,Santiago
+testing,002158,Santiago
+testing,010369,Santiago
+testing,013108,Santiago
+testing,015245,Santiago
+testing,012542,Santiago
+testing,004419,Santiago
+testing,014597,Santiago
+testing,019817,Santiago
+testing,000328,Santiago
+testing,011669,Santiago
+testing,007638,Santiago
+testing,005334,Santiago
+testing,017250,Santiago
+testing,018642,Santiago
+testing,022639,Santiago
+testing,004508,Santiago
+testing,020999,Santiago
+testing,021344,Santiago
+testing,000457,Santiago
+testing,019464,Santiago
+testing,011682,Santiago
+testing,009845,Santiago
+testing,015611,Santiago
+testing,015416,Santiago
+testing,008080,Santiago
+testing,010777,Santiago
+testing,001068,Santiago
+testing,019747,Santiago
+testing,022581,Santiago
+testing,004098,Santiago
+testing,022201,Santiago
+testing,003677,Santiago
+testing,021844,Santiago
+testing,004536,Santiago
+testing,012255,Santiago
+testing,020123,Santiago
+testing,008060,Santiago
+testing,004365,Santiago
+testing,011319,Santiago
+testing,005376,Santiago
+testing,012864,Santiago
+testing,009171,Santiago
+testing,001876,Santiago
+testing,022409,Santiago
+testing,022309,Santiago
+testing,024132,Santiago
+testing,012077,Santiago
+testing,021124,Santiago
+testing,007356,Santiago
+testing,002477,Santiago
+testing,003616,Santiago
+testing,018999,Santiago
+testing,016544,Santiago
+testing,010151,Santiago
+testing,014815,Santiago
+testing,003849,Santiago
+testing,020101,Santiago
+testing,012194,Santiago
+testing,004437,Santiago
+testing,008074,Santiago
+testing,002287,Santiago
+testing,023393,Santiago
+testing,023641,Santiago
+testing,022589,Santiago
+testing,004404,Santiago
+testing,013667,Santiago
+testing,013194,Santiago
+testing,014488,Santiago
+testing,003222,Santiago
+testing,020277,Santiago
+testing,000020,Santiago
+testing,002050,Santiago
+testing,003224,Santiago
+testing,004257,Santiago
+testing,015552,Santiago
+testing,004939,Santiago
+testing,010290,Santiago
+testing,012053,Santiago
+testing,009326,Santiago
+testing,006149,Santiago
+testing,017958,Santiago
+testing,006720,Santiago
+testing,017631,Santiago
+testing,022745,Santiago
+testing,012915,Santiago
+testing,013292,Santiago
+testing,019002,Santiago
+testing,008233,Santiago
+testing,003894,Santiago
+testing,008327,Santiago
+testing,004997,Santiago
+testing,008988,Santiago
+testing,019784,Santiago
+testing,015362,Santiago
+testing,015270,Santiago
+testing,013782,Santiago
+testing,011165,Santiago
+testing,023296,Santiago
+testing,002138,Santiago
+testing,016969,Santiago
+testing,000411,Santiago
+testing,019709,Santiago
+testing,000548,Santiago
+testing,020131,Santiago
+testing,003557,Santiago
+testing,022574,Santiago
+testing,007039,Santiago
+testing,002938,Santiago
+testing,000095,Santiago
+testing,001766,Santiago
+testing,006186,Santiago
+testing,007092,Santiago
+testing,012353,Santiago
+testing,000724,Santiago
+testing,006508,Santiago
+testing,023944,Santiago
+testing,015816,Santiago
+testing,007491,Santiago
+testing,002598,Santiago
+testing,022845,Santiago
+testing,012943,Santiago
+testing,019512,Santiago
+testing,022805,Santiago
+testing,004012,Santiago
+testing,007132,Santiago
+testing,004333,Santiago
+testing,020298,Santiago
+testing,011857,Santiago
+testing,009250,Santiago
+testing,005912,Santiago
+testing,022891,Santiago
+testing,006580,Santiago
+testing,019119,Santiago
+testing,003087,Santiago
+testing,004424,Santiago
+testing,010038,Santiago
+testing,021638,Santiago
+testing,006526,Santiago
+testing,013791,Santiago
+testing,013758,Santiago
+testing,016867,Santiago
+testing,003159,Santiago
+testing,020347,Santiago
+testing,020061,Santiago
+testing,005963,Santiago
+testing,017131,Santiago
+testing,006797,Santiago
+testing,020183,Santiago
+testing,003790,Santiago
+testing,001401,Santiago
+testing,021502,Santiago
+testing,007258,Santiago
+testing,022198,Santiago
+testing,005234,Santiago
+testing,012893,Santiago
+testing,017238,Santiago
+testing,004777,Santiago
+testing,007452,Santiago
+testing,008059,Santiago
+testing,019173,Santiago
+testing,019210,Santiago
+testing,009859,Santiago
+testing,017612,Santiago
+testing,012923,Santiago
+testing,003522,Santiago
+testing,012548,Santiago
+testing,002607,Santiago
+testing,018065,Santiago
+testing,012452,Santiago
+testing,002132,Santiago
+testing,016810,Santiago
+testing,017189,Santiago
+testing,005427,Santiago
+testing,021696,Santiago
+testing,022453,Santiago
+testing,012111,Santiago
+testing,021135,Santiago
+testing,022210,Santiago
+testing,000500,Santiago
+testing,001951,Santiago
+testing,015503,Santiago
+testing,015226,Santiago
+testing,012388,Santiago
+testing,021211,Santiago
+testing,020379,Santiago
+testing,012522,Santiago
+testing,005472,Santiago
+testing,005778,Santiago
+testing,004870,Santiago
+testing,003089,Santiago
+testing,023621,Santiago
+testing,006633,Santiago
+testing,011739,Santiago
+testing,018306,Santiago
+testing,016690,Santiago
+testing,015888,Santiago
+testing,003506,Santiago
+testing,007799,Santiago
+testing,021076,Santiago
+testing,010406,Santiago
+testing,008759,Santiago
+testing,007691,Santiago
+testing,004926,Santiago
+testing,012882,Santiago
+testing,006480,Santiago
+testing,001281,Santiago
+testing,021982,Santiago
+testing,000380,Santiago
+testing,000106,Santiago
+testing,008387,Santiago
+testing,013821,Santiago
+testing,015533,Santiago
+testing,019057,Santiago
+testing,007322,Santiago
+testing,009064,Santiago
+testing,011412,Santiago
+testing,006506,Santiago
+testing,014381,Santiago
+testing,014282,Santiago
+testing,013797,Santiago
+testing,014519,Santiago
+testing,021672,Santiago
+testing,009800,Santiago
+testing,016391,Santiago
+testing,005995,Santiago
+testing,010839,Santiago
+testing,011673,Santiago
+testing,014096,Santiago
+testing,021592,Santiago
+testing,016800,Santiago
+testing,001165,Santiago
+testing,012470,Santiago
+testing,003565,Santiago
+testing,014498,Santiago
+testing,019268,Santiago
+testing,004914,Santiago
+testing,007985,Santiago
+testing,008640,Santiago
+testing,010176,Santiago
+testing,017288,Santiago
+testing,021702,Santiago
+testing,016871,Santiago
+testing,007497,Santiago
+testing,018187,Santiago
+testing,001390,Santiago
+testing,023553,Santiago
+testing,022872,Santiago
+testing,010597,Santiago
+testing,004968,Santiago
+testing,002083,Santiago
+testing,015494,Santiago
+testing,013644,Santiago
+testing,012403,Santiago
+testing,017852,Santiago
+testing,010591,Santiago
+testing,000599,Santiago
+testing,021015,Santiago
+testing,008938,Santiago
+testing,007439,Santiago
+testing,007880,Santiago
+testing,009412,Santiago
+testing,013278,Santiago
+testing,012551,Santiago
+testing,010220,Santiago
+testing,022791,Santiago
+testing,021016,Santiago
+testing,022676,Santiago
+testing,021613,Santiago
+testing,000566,Santiago
+testing,020612,Santiago
+testing,018188,Santiago
+testing,007747,Santiago
+testing,023210,Santiago
+testing,020758,Santiago
+testing,015010,Santiago
+testing,024010,Santiago
+testing,019450,Santiago
+testing,013516,Santiago
+testing,008039,Santiago
+testing,001961,Santiago
+testing,006098,Santiago
+testing,010889,Santiago
+testing,011498,Santiago
+testing,003251,Santiago
+testing,009753,Santiago
+testing,015480,Santiago
+testing,006282,Santiago
+testing,014192,Santiago
+testing,006770,Santiago
+testing,021947,Santiago
+testing,004332,Santiago
+testing,016656,Santiago
+testing,019811,Santiago
+testing,002737,Santiago
+testing,008464,Santiago
+testing,012431,Santiago
+testing,011179,Santiago
+testing,022714,Santiago
+testing,018816,Santiago
+testing,022998,Santiago
+testing,005784,Santiago
+testing,015851,Santiago
+testing,018480,Santiago
+testing,010191,Santiago
+testing,022592,Santiago
+testing,002305,Santiago
+testing,004504,Santiago
+testing,014094,Santiago
+testing,015268,Santiago
+testing,002554,Santiago
+testing,004966,Santiago
+testing,017752,Santiago
+testing,003261,Santiago
+testing,009319,Santiago
+testing,023262,Santiago
+testing,013618,Santiago
+testing,022128,Santiago
+testing,002962,Santiago
+testing,009590,Santiago
+testing,004231,Santiago
+testing,003474,Santiago
+testing,016794,Santiago
+testing,012358,Santiago
+testing,019296,Santiago
+testing,023201,Santiago
+testing,003415,Santiago
+testing,000526,Santiago
+testing,013934,Santiago
+testing,011088,Santiago
+testing,022441,Santiago
+testing,016150,Santiago
+testing,011059,Santiago
+testing,012926,Santiago
+testing,001145,Santiago
+testing,016703,Santiago
+testing,018938,Santiago
+testing,008662,Santiago
+testing,020497,Santiago
+testing,009648,Santiago
+testing,019846,Santiago
+testing,017702,Santiago
+testing,020874,Santiago
+testing,006642,Santiago
+testing,020550,Santiago
+testing,003847,Santiago
+testing,001295,Santiago
+testing,023946,Santiago
+testing,002548,Santiago
+testing,018018,Santiago
+testing,005122,Santiago
+testing,003810,Santiago
+testing,015807,Santiago
+testing,011359,Santiago
+testing,021891,Santiago
+testing,013768,Santiago
+testing,006682,Santiago
+testing,003012,Santiago
+testing,019615,Santiago
+testing,000778,Santiago
+testing,001910,Santiago
+testing,002746,Santiago
+testing,013781,Santiago
+testing,014966,Santiago
+testing,020263,Santiago
+testing,011947,Santiago
+testing,008043,Santiago
+testing,016816,Santiago
+testing,008838,Santiago
+testing,019127,Santiago
+testing,007586,Santiago
+testing,016919,Santiago
+testing,004109,Santiago
+testing,018858,Santiago
+testing,000069,Santiago
+testing,007425,Santiago
+testing,012677,Santiago
+testing,007118,Santiago
+testing,000274,Santiago
+testing,006888,Santiago
+testing,018137,Santiago
+testing,021101,Santiago
+testing,002472,Santiago
+testing,009360,Santiago
+testing,015810,Santiago
+testing,017218,Santiago
+testing,018634,Santiago
+testing,020834,Santiago
+testing,002888,Santiago
+testing,004158,Santiago
+testing,008739,Santiago
+testing,010276,Santiago
+testing,010474,Santiago
+testing,013473,Santiago
+testing,019531,Santiago
+testing,005634,Santiago
+testing,005755,Santiago
+testing,020948,Santiago
+testing,015231,Santiago
+testing,006504,Santiago
+testing,022003,Santiago
+testing,004804,Santiago
+testing,020991,Santiago
+testing,008089,Santiago
+testing,010350,Santiago
+testing,015478,Santiago
+testing,016272,Santiago
+testing,010682,Santiago
+testing,007700,Santiago
+testing,012083,Santiago
+testing,018166,Santiago
+testing,006845,Santiago
+testing,005632,Santiago
+testing,003767,Santiago
+testing,017975,Santiago
+testing,018519,Santiago
+testing,006160,Santiago
+testing,014638,Santiago
+testing,000817,Santiago
+testing,001970,Santiago
+testing,015190,Santiago
+testing,014861,Santiago
+testing,019769,Santiago
+testing,018673,Santiago
+testing,013492,Santiago
+testing,000665,Santiago
+testing,010656,Santiago
+testing,009154,Santiago
+testing,017555,Santiago
+testing,007360,Santiago
+testing,000212,Santiago
+testing,000890,Santiago
+testing,021150,Santiago
+testing,012509,Santiago
+testing,021777,Santiago
+testing,010936,Santiago
+testing,012987,Santiago
+testing,021365,Santiago
+testing,001599,Santiago
+testing,023840,Santiago
+testing,005325,Santiago
+testing,000338,Santiago
+testing,016339,Santiago
+testing,004740,Santiago
+testing,010553,Santiago
+testing,012742,Santiago
+testing,012448,Santiago
+testing,020118,Santiago
+testing,007003,Santiago
+testing,008729,Santiago
+testing,000797,Santiago
+testing,007481,Santiago
+testing,020011,Santiago
+testing,004143,Santiago
+testing,012687,Santiago
+testing,008033,Santiago
+testing,022120,Santiago
+testing,002499,Santiago
+testing,018979,Santiago
+testing,023182,Santiago
+testing,005287,Santiago
+testing,007642,Santiago
+testing,022211,Santiago
+testing,012146,Santiago
+testing,019436,Santiago
+testing,017974,Santiago
+testing,023340,Santiago
+testing,023950,Santiago
+testing,018571,Santiago
+testing,017584,Santiago
+testing,011369,Santiago
+testing,000054,Santiago
+testing,013741,Santiago
+testing,018147,Santiago
+testing,019578,Santiago
+testing,003754,Santiago
+testing,023796,Santiago
+testing,008254,Santiago
+testing,009247,Santiago
+testing,008078,Santiago
+testing,013542,Santiago
+testing,017365,Santiago
+testing,004803,Santiago
+testing,012458,Santiago
+testing,014586,Santiago
+testing,010272,Santiago
+testing,008691,Santiago
+testing,005297,Santiago
+testing,009000,Santiago
+testing,016672,Santiago
+testing,017089,Santiago
+testing,004033,Santiago
+testing,009484,Santiago
+testing,015861,Santiago
+testing,006367,Santiago
+testing,017610,Santiago
+testing,005474,Santiago
+testing,015726,Santiago
+testing,010739,Santiago
+testing,022135,Santiago
+testing,002779,Santiago
+testing,001074,Santiago
+testing,010725,Santiago
+testing,000722,Santiago
+testing,004825,Santiago
+testing,001975,Santiago
+testing,001092,Santiago
+testing,016902,Santiago
+testing,001100,Santiago
+testing,017485,Santiago
+testing,003308,Santiago
+testing,015489,Santiago
+testing,003569,Santiago
+testing,020677,Santiago
+testing,013055,Santiago
+testing,010861,Santiago
+testing,014463,Santiago
+testing,023712,Santiago
+testing,017212,Santiago
+testing,004811,Santiago
+testing,004818,Santiago
+testing,009156,Santiago
+testing,021352,Santiago
+testing,010752,Santiago
+testing,009955,Santiago
+testing,003140,Santiago
+testing,006132,Santiago
+testing,017465,Santiago
+testing,015509,Santiago
+testing,006103,Santiago
+testing,019640,Santiago
+testing,016879,Santiago
+testing,011534,Santiago
+testing,017751,Santiago
+testing,009172,Santiago
+testing,011152,Santiago
+testing,015481,Santiago
+testing,017762,Santiago
+testing,005519,Santiago
+testing,004195,Santiago
+testing,020964,Santiago
+testing,009873,Santiago
+testing,017125,Santiago
+testing,005446,Santiago
+testing,003334,Santiago
+testing,002323,Santiago
+testing,017436,Santiago
+testing,011006,Santiago
+testing,015998,Santiago
+testing,020176,Santiago
+testing,007340,Santiago
+testing,022450,Santiago
+testing,003180,Santiago
+testing,015402,Santiago
+testing,010069,Santiago
+testing,011333,Santiago
+testing,007040,Santiago
+testing,017369,Santiago
+testing,009569,Santiago
+testing,000704,Santiago
+testing,004309,Santiago
+testing,018682,Santiago
+testing,011115,Santiago
+testing,005218,Santiago
+testing,020025,Santiago
+testing,016989,Santiago
+testing,001423,Santiago
+testing,001764,Santiago
+testing,011546,Santiago
+testing,015477,Santiago
+testing,012301,Santiago
+testing,000613,Santiago
+testing,010733,Santiago
+testing,023743,Santiago
+testing,013590,Santiago
+testing,011486,Santiago
+testing,005583,Santiago
+testing,002672,Santiago
+testing,014973,Santiago
+testing,022515,Santiago
+testing,001838,Santiago
+testing,000396,Santiago
+testing,006699,Santiago
+testing,006741,Santiago
+testing,022075,Santiago
+testing,013193,Santiago
+testing,018504,Santiago
+testing,019193,Santiago
+testing,011123,Santiago
+testing,006761,Santiago
+testing,017424,Santiago
+testing,014476,Santiago
+testing,016572,Santiago
+testing,017396,Santiago
+testing,019809,Santiago
+testing,010317,Santiago
+testing,022259,Santiago
+testing,007277,Santiago
+testing,015938,Santiago
+testing,017204,Santiago
+testing,003608,Santiago
+testing,010903,Santiago
+testing,016858,Santiago
+testing,022590,Santiago
+testing,019394,Santiago
+testing,017636,Santiago
+testing,014301,Santiago
+testing,007371,Santiago
+testing,017971,Santiago
+testing,010359,Santiago
+testing,007078,Santiago
+testing,009044,Santiago
+testing,013384,Santiago
+testing,002408,Santiago
+testing,002324,Santiago
+testing,007528,Santiago
+testing,011596,Santiago
+testing,008509,Santiago
+testing,022697,Santiago
+testing,019015,Santiago
+testing,018983,Santiago
+testing,010580,Santiago
+testing,014784,Santiago
+testing,005608,Santiago
+testing,011325,Santiago
+testing,012906,Santiago
+testing,020153,Santiago
+testing,013103,Santiago
+testing,018916,Santiago
+testing,005351,Santiago
+testing,017504,Santiago
+testing,021558,Santiago
+testing,009288,Santiago
+testing,005631,Santiago
+testing,013500,Santiago
+testing,016464,Santiago
+testing,019447,Santiago
+testing,014976,Santiago
+testing,018120,Santiago
+testing,012604,Santiago
+testing,013840,Santiago
+testing,010057,Santiago
+testing,004694,Santiago
+testing,020210,Santiago
+testing,023171,Santiago
+testing,020536,Santiago
+testing,007239,Santiago
+testing,021594,Santiago
+testing,005815,Santiago
+testing,018244,Santiago
+testing,004428,Santiago
+testing,016773,Santiago
+testing,014198,Santiago
+testing,005384,Santiago
+testing,002355,Santiago
+testing,009535,Santiago
+testing,004963,Santiago
+testing,002325,Santiago
+testing,004454,Santiago
+testing,009193,Santiago
+testing,022061,Santiago
+testing,003746,Santiago
+testing,003467,Santiago
+testing,015913,Santiago
+testing,013314,Santiago
+testing,003697,Santiago
+testing,022637,Santiago
+testing,000720,Santiago
+testing,020971,Santiago
+testing,022634,Santiago
+testing,006354,Santiago
+testing,017306,Santiago
+testing,006527,Santiago
+testing,022146,Santiago
+testing,020280,Santiago
+testing,010881,Santiago
+testing,000131,Santiago
+testing,007935,Santiago
+testing,000638,Santiago
+testing,002449,Santiago
+testing,009387,Santiago
+testing,005347,Santiago
+testing,007612,Santiago
+testing,010193,Santiago
+testing,017716,Santiago
+testing,000015,Santiago
+testing,006784,Santiago
+testing,017991,Santiago
+testing,010770,Santiago
+testing,011806,Santiago
+testing,009301,Santiago
+testing,011080,Santiago
+testing,008265,Santiago
+testing,017143,Santiago
+testing,010483,Santiago
+testing,007872,Santiago
+testing,000920,Santiago
+testing,009708,Santiago
+testing,014898,Santiago
+testing,013005,Santiago
+testing,009168,Santiago
+testing,019455,Santiago
+testing,012819,Santiago
+testing,004023,Santiago
+testing,021698,Santiago
+testing,002179,Santiago
+testing,007892,Santiago
+testing,009979,Santiago
+testing,001276,Santiago
+testing,021257,Santiago
+testing,004398,Santiago
+testing,023681,Santiago
+testing,020051,Santiago
+testing,019158,Santiago
+testing,011023,Santiago
+testing,005903,Santiago
+testing,019624,Santiago
+testing,018717,Santiago
+testing,021467,Santiago
+testing,019202,Santiago
+testing,023609,Santiago
+testing,019400,Santiago
+testing,007761,Santiago
+testing,008229,Santiago
+testing,014273,Santiago
+testing,005763,Santiago
+testing,003901,Santiago
+testing,016511,Santiago
+testing,015196,Santiago
+testing,015673,Santiago
+testing,017956,Santiago
+testing,005860,Santiago
+testing,001589,Santiago
+testing,004833,Santiago
+testing,005160,Santiago
+testing,005161,Santiago
+testing,005263,Santiago
+testing,023080,Santiago
+testing,021183,Santiago
+testing,001781,Santiago
+testing,000122,Santiago
+testing,016436,Santiago
+testing,004670,Santiago
+testing,022600,Santiago
+testing,007291,Santiago
+testing,011878,Santiago
+testing,018500,Santiago
+testing,006559,Santiago
+testing,008430,Santiago
+testing,002571,Santiago
+testing,009928,Santiago
+testing,019520,Santiago
+testing,011768,Santiago
+testing,016970,Santiago
+testing,005180,Santiago
+testing,005006,Santiago
+testing,012013,Santiago
+testing,017629,Santiago
+testing,019521,Santiago
+testing,013809,Santiago
+testing,001361,Santiago
+testing,014128,Santiago
+testing,019229,Santiago
+testing,008836,Santiago
+testing,001047,Santiago
+testing,002290,Santiago
+testing,012221,Santiago
+testing,000469,Santiago
+testing,022550,Santiago
+testing,007968,Santiago
+testing,007784,Santiago
+testing,020023,Santiago
+testing,005937,Santiago
+testing,021466,Santiago
+testing,015815,Santiago
+testing,024007,Santiago
+testing,008644,Santiago
+testing,020506,Santiago
+testing,002102,Santiago
+testing,010546,Santiago
+testing,001039,Santiago
+testing,011792,Santiago
+testing,016392,Santiago
+testing,000831,Santiago
+testing,007829,Santiago
+testing,006004,Santiago
+testing,000444,Santiago
+testing,009463,Santiago
+testing,019687,Santiago
+testing,013073,Santiago
+testing,001012,Santiago
+testing,000565,Santiago
+testing,018110,Santiago
+testing,014596,Santiago
+testing,002265,Santiago
+testing,000944,Santiago
+testing,000818,Santiago
+testing,004144,Santiago
+testing,002033,Santiago
+testing,001064,Santiago
+testing,023660,Santiago
+testing,015677,Santiago
+testing,007276,Santiago
+testing,020923,Santiago
+testing,018646,Santiago
+testing,005324,Santiago
+testing,023745,Santiago
+testing,018547,Santiago
+testing,003477,Santiago
+testing,018867,Santiago
+testing,004821,Santiago
+testing,014708,Santiago
+testing,019774,Santiago
+testing,015965,Santiago
+testing,015141,Santiago
+testing,017646,Santiago
+testing,011273,Santiago
+testing,006491,Santiago
+testing,024081,Santiago
+testing,018977,Santiago
+testing,023615,Santiago
+testing,018769,Santiago
+testing,020268,Santiago
+testing,010328,Santiago
+testing,021387,Santiago
+testing,008962,Santiago
+testing,016380,Santiago
+testing,002077,Santiago
+testing,001061,Santiago
+testing,005507,Santiago
+testing,018757,Santiago
+testing,021882,Santiago
+testing,011889,Santiago
+testing,004824,Santiago
+testing,001563,Santiago
+testing,003575,Santiago
+testing,008528,Santiago
+testing,003340,Santiago
+testing,005456,Santiago
+testing,022723,Santiago
+testing,002423,Santiago
+testing,016145,Santiago
+testing,009790,Santiago
+testing,007006,Santiago
+testing,001528,Santiago
+testing,001756,Santiago
+testing,001137,Santiago
+testing,013694,Santiago
+testing,020931,Santiago
+testing,019414,Santiago
+testing,004230,Santiago
+testing,019708,Santiago
+testing,012852,Santiago
+testing,014957,Santiago
+testing,013522,Santiago
+testing,006829,Santiago
+testing,021490,Santiago
+testing,024171,Santiago
+testing,014329,Santiago
+testing,018219,Santiago
+testing,023994,Santiago
+testing,021435,Santiago
+testing,014136,Santiago
+testing,003287,Santiago
+testing,014150,Santiago
+testing,010927,Santiago
+testing,011253,Santiago
+testing,006473,Santiago
+testing,000487,Santiago
+testing,010898,Santiago
+testing,003434,Santiago
+testing,023394,Santiago
+testing,014199,Santiago
+testing,020729,Santiago
+testing,016745,Santiago
+testing,011258,Santiago
+testing,006097,Santiago
+testing,011580,Santiago
+testing,007648,Santiago
+testing,008000,Santiago
+testing,014666,Santiago
+testing,010494,Santiago
+testing,000148,Santiago
+testing,007321,Santiago
+testing,009522,Santiago
+testing,000682,Santiago
+testing,001345,Santiago
+testing,001973,Santiago
+testing,006220,Santiago
+testing,007596,Santiago
+testing,000151,Santiago
+testing,010910,Santiago
+testing,016285,Santiago
+testing,000861,Santiago
+testing,008665,Santiago
+testing,015142,Santiago
+testing,018525,Santiago
+testing,015319,Santiago
+testing,004578,Santiago
+testing,000173,Santiago
+testing,000902,Santiago
+testing,004389,Santiago
+testing,002627,Santiago
+testing,017726,Santiago
+testing,019801,Santiago
+testing,003861,Santiago
+testing,008774,Santiago
+testing,003402,Santiago
+testing,022410,Santiago
+testing,010063,Santiago
+testing,007628,Santiago
+testing,003319,Santiago
+testing,011923,Santiago
+testing,002212,Santiago
+testing,013279,Santiago
+testing,020040,Santiago
+testing,014825,Santiago
+testing,013320,Santiago
+testing,015128,Santiago
+testing,018145,Santiago
+testing,000800,Santiago
+testing,001220,Santiago
+testing,004094,Santiago
+testing,016143,Santiago
+testing,002193,Santiago
+testing,016996,Santiago
+testing,015421,Santiago
+testing,002909,Santiago
+testing,022434,Santiago
+testing,015227,Santiago
+testing,005112,Santiago
+testing,022158,Santiago
+testing,004057,Santiago
+testing,016607,Santiago
+testing,007862,Santiago
+testing,014408,Santiago
+testing,005492,Santiago
+testing,014347,Santiago
+testing,005358,Santiago
+testing,010748,Santiago
+testing,006977,Santiago
+testing,004275,Santiago
+testing,023501,Santiago
+testing,008130,Santiago
+testing,023263,Santiago
+testing,007063,Santiago
+testing,004135,Santiago
+testing,010214,Santiago
+testing,021394,Santiago
+testing,003547,Santiago
+testing,018501,Santiago
+testing,008750,Santiago
+testing,008897,Santiago
+testing,010234,Santiago
+testing,012068,Santiago
+testing,014896,Santiago
+testing,011073,Santiago
+testing,004724,Santiago
+testing,000901,Santiago
+testing,016152,Santiago
+testing,002428,Santiago
+testing,009784,Santiago
+testing,012983,Santiago
+testing,002172,Santiago
+testing,023459,Santiago
+testing,015543,Santiago
+testing,022187,Santiago
+testing,006663,Santiago
+testing,003755,Santiago
+testing,007221,Santiago
+testing,015560,Santiago
+testing,022069,Santiago
+testing,012525,Santiago
+testing,003085,Santiago
+testing,020588,Santiago
+testing,013179,Santiago
+testing,010097,Santiago
+testing,017297,Santiago
+testing,012160,Santiago
+testing,010538,Santiago
+testing,006077,Santiago
+testing,018102,Santiago
+testing,011246,Santiago
+testing,022301,Santiago
+testing,006247,Santiago
+testing,013848,Santiago
+testing,014367,Santiago
+testing,016147,Santiago
+testing,022776,Santiago
+testing,004251,Santiago
+testing,016414,Santiago
+testing,017902,Santiago
+testing,019682,Santiago
+testing,018674,Santiago
+testing,005701,Santiago
+testing,006015,Santiago
+testing,000022,Santiago
+testing,022588,Santiago
+testing,010454,Santiago
+testing,010411,Santiago
+testing,003093,Santiago
+testing,000247,Santiago
+testing,017302,Santiago
+testing,016445,Santiago
+testing,022473,Santiago
+testing,013912,Santiago
+testing,000709,Santiago
+testing,021984,Santiago
+testing,006723,Santiago
+testing,018125,Santiago
+testing,022869,Santiago
+testing,001655,Santiago
+testing,012152,Santiago
+testing,023926,Santiago
+testing,019646,Santiago
+testing,010185,Santiago
+testing,002910,Santiago
+testing,005072,Santiago
+testing,016343,Santiago
+testing,018185,Santiago
+testing,008630,Santiago
+testing,005170,Santiago
+testing,012534,Santiago
+testing,011334,Santiago
+testing,015869,Santiago
+testing,022046,Santiago
+testing,007988,Santiago
+testing,019949,Santiago
+testing,019251,Santiago
+testing,022225,Santiago
+testing,006339,Santiago
+testing,006242,Santiago
+testing,013530,Santiago
+testing,010205,Santiago
+testing,020456,Santiago
+testing,019046,Santiago
+testing,008686,Santiago
+testing,011480,Santiago
+testing,005121,Santiago
+testing,002747,Santiago
+testing,011219,Santiago
+testing,016609,Santiago
+testing,023104,Santiago
+testing,004793,Santiago
+testing,017639,Santiago
+testing,003375,Santiago
+testing,006503,Santiago
+testing,004574,Santiago
+testing,006919,Santiago
+testing,005089,Santiago
+testing,004494,Santiago
+testing,012330,Santiago
+testing,002487,Santiago
+testing,013398,Santiago
+testing,022993,Santiago
+testing,007554,Santiago
+testing,020161,Santiago
+testing,001736,Santiago
+testing,004796,Santiago
+testing,009189,Santiago
+testing,016527,Santiago
+testing,002810,Santiago
+testing,021898,Santiago
+testing,002006,Santiago
+testing,011225,Santiago
+testing,005186,Santiago
+testing,009047,Santiago
+testing,023881,Santiago
+testing,012825,Santiago
+testing,022357,Santiago
+testing,015108,Santiago
+testing,010429,Santiago
+testing,006860,Santiago
+testing,023225,Santiago
+testing,002370,Santiago
+testing,012127,Santiago
+testing,015989,Santiago
+testing,019557,Santiago
+testing,001929,Santiago
+testing,000290,Santiago
+testing,006055,Santiago
+testing,013178,Santiago
+testing,007859,Santiago
+testing,023417,Santiago
+testing,012293,Santiago
+testing,008501,Santiago
+testing,009424,Santiago
+testing,003326,Santiago
+testing,021860,Santiago
+testing,022902,Santiago
+testing,005944,Santiago
+testing,010190,Santiago
+testing,003700,Santiago
+testing,014207,Santiago
+testing,005488,Santiago
+testing,006777,Santiago
+testing,000695,Santiago
+testing,016501,Santiago
+testing,008187,Santiago
+testing,017092,Santiago
+testing,011361,Santiago
+testing,010518,Santiago
+testing,017350,Santiago
+testing,021157,Santiago
+testing,011901,Santiago
+testing,016055,Santiago
+testing,005275,Santiago
+testing,004377,Santiago
+testing,021162,Santiago
+testing,021204,Santiago
+testing,013854,Santiago
+testing,019613,Santiago
+testing,005039,Santiago
+testing,006943,Santiago
+testing,010629,Santiago
+testing,013210,Santiago
+testing,009339,Santiago
+testing,002314,Santiago
+testing,004728,Santiago
+testing,022334,Santiago
+testing,023480,Santiago
+testing,009364,Santiago
+testing,006462,Santiago
+testing,010930,Santiago
+testing,023685,Santiago
+testing,005716,Santiago
+testing,004201,Santiago
+testing,020604,Santiago
+testing,011424,Santiago
+testing,022402,Santiago
+testing,023954,(no city)
+testing,021788,Santiago
+testing,019539,Santiago
+testing,012539,Santiago
+testing,003206,Santiago
+testing,002545,Santiago
+testing,018176,Santiago
+testing,004325,Santiago
+testing,016164,(no city)
+testing,021419,Santiago
+testing,009059,Santiago
+testing,008995,Santiago
+testing,014364,Santiago
+testing,014545,Santiago
+testing,013041,Santiago
+testing,015955,Santiago
+testing,008251,Santiago
+testing,007758,Santiago
+testing,005703,Santiago
+testing,016967,Santiago
+testing,023897,Santiago
+testing,023250,Santiago
+testing,001013,Santiago
+testing,022399,Santiago
+testing,000696,Santiago
+testing,011338,Santiago
+testing,021089,Santiago
+testing,005239,Santiago
+testing,018007,Santiago
+testing,023452,Santiago
+testing,006665,Santiago
+testing,022343,Santiago
+testing,019877,Santiago
+testing,006389,Santiago
+testing,008690,Santiago
+testing,002173,Santiago
+testing,023128,Santiago
+testing,015950,Santiago
+testing,002455,Santiago
+testing,017981,Santiago
+testing,011396,Santiago
+testing,018409,Santiago
+testing,007428,Santiago
+testing,006010,Santiago
+testing,018193,Santiago
+testing,015462,Santiago
+testing,001918,Santiago
+testing,005715,Santiago
+testing,016013,Santiago
+testing,005931,Santiago
+testing,019459,Santiago
+testing,017272,Santiago
+testing,000259,Santiago
+testing,012390,Santiago
+testing,005777,Santiago
+testing,011688,(no city)
+testing,016653,Santiago
+testing,006837,Santiago
+testing,008432,Santiago
+testing,003558,Santiago
+testing,011572,Santiago
+testing,018888,Santiago
+testing,016510,Santiago
+testing,005304,Santiago
+testing,022020,Santiago
+testing,010640,Santiago
+testing,023308,Santiago
+testing,019068,Santiago
+testing,010997,Santiago
+testing,005765,Santiago
+testing,001527,Santiago
+testing,022724,Santiago
+testing,006843,Santiago
+testing,006245,Santiago
+testing,014502,Santiago
+testing,020998,Santiago
+testing,021082,Santiago
+testing,013588,Santiago
+testing,009553,Santiago
+testing,002886,Santiago
+testing,022519,Santiago
+testing,002685,Santiago
+testing,010693,Santiago
+testing,004302,Santiago
+testing,000449,Santiago
+testing,022789,Santiago
+testing,008552,Santiago
+testing,020593,Santiago
+testing,001905,Santiago
+testing,020332,Santiago
+testing,023731,Santiago
+testing,005005,Santiago
+testing,017507,Santiago
+testing,006002,Santiago
+testing,013284,Santiago
+testing,018082,Santiago
+testing,011972,Santiago
+testing,000688,Santiago
+testing,011506,Santiago
+testing,009691,Santiago
+testing,014297,Santiago
+testing,021084,Santiago
+testing,017927,Santiago
+testing,004083,Santiago
+testing,019739,(no city)
+testing,002360,Santiago
+testing,000921,Santiago
+testing,006299,Santiago
+testing,021364,Santiago
+testing,016293,Santiago
+testing,014904,Santiago
+testing,001113,Santiago
+testing,021978,Santiago
+testing,018200,Santiago
+testing,019548,Santiago
+testing,019318,Santiago
+testing,020796,Santiago
+testing,011252,Santiago
+testing,022096,Santiago
+testing,018903,Santiago
+testing,018796,Santiago
+testing,003683,Santiago
+testing,009289,Santiago
+testing,002699,Santiago
+testing,008296,Santiago
+testing,012069,Santiago
+testing,013059,Santiago
+testing,024140,Santiago
+testing,019149,Santiago
+testing,010527,Santiago
+testing,015148,Santiago
+testing,009688,Santiago
+testing,021917,Santiago
+testing,020899,Santiago
+testing,015241,Santiago
+testing,017231,Santiago
+testing,008607,Santiago
+testing,019465,Santiago
+testing,004479,Santiago
+testing,008530,Santiago
+testing,012653,Santiago
+testing,001306,Santiago
+testing,022231,Santiago
+testing,002309,Santiago
+testing,016249,Santiago
+testing,012585,Santiago
+testing,020554,Santiago
+testing,001799,Santiago
+testing,010157,Santiago
+testing,010490,Santiago
+testing,023687,Santiago
+testing,017422,Santiago
+testing,010956,Santiago
+testing,013877,Santiago
+testing,017869,Santiago
+testing,021196,Santiago
+testing,007215,Santiago
+testing,022850,Santiago
+testing,022049,Santiago
+testing,017484,Santiago
+testing,021850,Santiago
+testing,020643,Santiago
+testing,012237,Santiago
+testing,022950,Santiago
+testing,001402,Santiago
+testing,020679,Santiago
+testing,018298,Santiago
+testing,001826,Santiago
+testing,014595,Santiago
+testing,022747,Santiago
+testing,021892,Santiago
+testing,016364,Santiago
+testing,012413,Santiago
+testing,023699,Santiago
+testing,022258,Santiago
+testing,001356,Santiago
+testing,001103,Santiago
+testing,021802,Santiago
+testing,024122,Santiago
+testing,023123,Santiago
+testing,023500,Santiago
+testing,003982,Santiago
+testing,012115,Santiago
+testing,018294,Santiago
+testing,013545,Santiago
+testing,005946,Santiago
+testing,009343,Santiago
+testing,006190,Santiago
+testing,001840,Santiago
+testing,003782,Santiago
+testing,008668,Santiago
+testing,016120,Santiago
+testing,021470,Santiago
+testing,010551,Santiago
+testing,013757,Santiago
+testing,008699,Santiago
+testing,014392,Santiago
+testing,004961,Santiago
+testing,020578,Santiago
+testing,021173,Santiago
+testing,005409,Santiago
+testing,004718,Santiago
+testing,002629,Santiago
+testing,003070,Santiago
+testing,008939,Santiago
+testing,009568,Santiago
+testing,007396,Santiago
+testing,000667,Santiago
+testing,000961,Santiago
+testing,000989,Santiago
+testing,009620,Santiago
+testing,017043,Santiago
+testing,019483,Santiago
+testing,019352,Santiago
+testing,017530,Santiago
+testing,014441,Santiago
+testing,007437,Santiago
+testing,012331,Santiago
+testing,000833,Santiago
+testing,001027,Santiago
+testing,002824,Santiago
+testing,019139,Santiago
+testing,018822,Santiago
+testing,021298,Santiago
+testing,023383,Santiago
+testing,006094,Santiago
+testing,011292,Santiago
+testing,006982,Santiago
+testing,009186,Santiago
+testing,005401,Santiago
+testing,016176,Santiago
+testing,016491,Santiago
+testing,022692,Santiago
+testing,012518,Santiago
+testing,002869,(no city)
+testing,022447,Santiago
+testing,012362,Santiago
+testing,014936,Santiago
+testing,020715,Santiago
+testing,004029,Santiago
+testing,011144,Santiago
+testing,009448,Santiago
+testing,002206,Santiago
+testing,009359,Santiago
+testing,011776,Santiago
+testing,014035,Santiago
+testing,024055,Santiago
+testing,008544,Santiago
+testing,000030,Santiago
+testing,013236,Santiago
+testing,021428,Santiago
+testing,018361,Santiago
+testing,014674,Santiago
+testing,016763,Santiago
+testing,010993,Santiago
+testing,005723,Santiago
+testing,009440,Santiago
+testing,017397,Santiago
+testing,021228,Santiago
+testing,021330,Santiago
+testing,023833,Santiago
+testing,003885,Santiago
+testing,021521,Santiago
+testing,005389,Santiago
+testing,004427,Santiago
+testing,024054,Santiago
+testing,018153,Santiago
+testing,021012,Santiago
+testing,000876,Santiago
+testing,007315,Santiago
+testing,016235,Santiago
+testing,014398,Santiago
+testing,016148,Santiago
+testing,014860,Santiago
+testing,003499,Santiago
+testing,001508,Santiago
+testing,009739,Santiago
+testing,017879,Santiago
+testing,002256,Santiago
+testing,020926,Santiago
+testing,015831,Santiago
+testing,009675,Santiago
+testing,003071,Santiago
+testing,016720,Santiago
+testing,019199,Santiago
+testing,013699,Santiago
+testing,015365,Santiago
+testing,018390,Santiago
+testing,013845,Santiago
+testing,023367,Santiago
+testing,017370,Santiago
+testing,000518,Santiago
+testing,000775,Santiago
+testing,010852,Santiago
+testing,016884,Santiago
+testing,002230,Santiago
+testing,015482,Santiago
+testing,007099,Santiago
+testing,002632,Santiago
+testing,020950,Santiago
+testing,016157,Santiago
+testing,004969,Santiago
+testing,022117,Santiago
+testing,023286,Santiago
+testing,000789,Santiago
+testing,023100,Santiago
+testing,013023,Santiago
+testing,007407,Santiago
+testing,006968,Santiago
+testing,011014,Santiago
+testing,008599,Santiago
+testing,019824,Santiago
+testing,023498,Santiago
+testing,023521,Santiago
+testing,017884,Santiago
+testing,016193,Santiago
+testing,009274,Santiago
+testing,021925,Santiago
+testing,011193,Santiago
+testing,021348,Santiago
+testing,020492,Santiago
+testing,005202,Santiago
+testing,021410,Santiago
+testing,007453,Santiago
+testing,015273,Santiago
+testing,007195,Santiago
+testing,002079,Santiago
+testing,012380,Santiago
+testing,022926,Santiago
+testing,003395,Santiago
+testing,021692,Santiago
+testing,021648,Santiago
+testing,021121,Santiago
+testing,004131,Santiago
+testing,018993,Santiago
+testing,016956,Santiago
+testing,002052,Santiago
+testing,007333,Santiago
+testing,020625,Santiago
+testing,013155,Santiago
+testing,017593,Santiago
+testing,012163,Santiago
+testing,005068,Santiago
+testing,010324,Santiago
+testing,013290,Santiago
+testing,014283,Santiago
+testing,002032,Santiago
+testing,004855,Santiago
+testing,011056,Santiago
+testing,021690,Santiago
+testing,003990,Santiago
+testing,018516,Santiago
+testing,015008,Santiago
+testing,001255,Santiago
+testing,011191,Santiago
+testing,012230,Santiago
+testing,017545,Santiago
+testing,015576,Santiago
+testing,023259,Santiago
+testing,023627,Santiago
+testing,008843,Santiago
+testing,005166,Santiago
+testing,010943,Santiago
+testing,018169,Santiago
+testing,018540,Santiago
+testing,002450,Santiago
+testing,018942,Santiago
+testing,015760,Santiago
+testing,012517,Santiago
+testing,022142,Santiago
+testing,022808,Santiago
+testing,014004,Santiago
+testing,013386,Santiago
+testing,007346,Santiago
+testing,011245,Santiago
+testing,015546,Santiago
+testing,006023,Santiago
+testing,023101,Santiago
+testing,014248,Santiago
+testing,020619,Santiago
+testing,017052,Santiago
+testing,011729,Santiago
+testing,000213,Santiago
+testing,014432,Santiago
+testing,021987,Santiago
+testing,019196,Santiago
+testing,023782,Santiago
+testing,009333,Santiago
+testing,017395,Santiago
+testing,013096,Santiago
+testing,017304,Santiago
+testing,011946,Santiago
+testing,009750,Santiago
+testing,002848,Santiago
+testing,023434,Santiago
+testing,002853,Santiago
+testing,006416,Santiago
+testing,016269,Santiago
+testing,023698,Santiago
+testing,010980,Santiago
+testing,014269,Santiago
+testing,012952,Santiago
+testing,006456,Santiago
+testing,022912,Santiago
+testing,009534,Santiago
+testing,004920,Santiago
+testing,003014,Santiago
+testing,015031,Santiago
+testing,008331,Santiago
+testing,002395,Santiago
+testing,016861,Santiago
+testing,006296,Santiago
+testing,020904,Santiago
+testing,010425,Santiago
+testing,007604,Santiago
+testing,017657,Santiago
+testing,008172,Santiago
+testing,007213,Santiago
+testing,010381,Santiago
+testing,020420,Santiago
+testing,016151,Santiago
+testing,000323,Santiago
+testing,017501,Santiago
+testing,007847,Santiago
+testing,009601,Santiago
+testing,001049,Santiago
+testing,023013,Santiago
+testing,010949,Santiago
+testing,005628,Santiago
+testing,011883,Santiago
+testing,011493,Santiago
+testing,005262,Santiago
+testing,006510,Santiago
+testing,022463,Santiago
+testing,008859,Santiago
+testing,007644,Santiago
+testing,001309,Santiago
+testing,018414,Santiago
+testing,001450,Santiago
+testing,014146,Santiago
+testing,012087,Santiago
+testing,004290,Santiago
+testing,007993,(no city)
+testing,010110,Santiago
+testing,002517,Santiago
+testing,011644,Santiago
+testing,002392,Santiago
+testing,009988,Santiago
+testing,004467,Santiago
+testing,003619,Santiago
+testing,002159,Santiago
+testing,017067,Santiago
+testing,018012,Santiago
+testing,004829,Santiago
+testing,011483,Santiago
+testing,003286,Santiago
+testing,021574,Santiago
+testing,021381,Santiago
+testing,022685,Santiago
+testing,019024,Santiago
+testing,020562,Santiago
+testing,012566,Santiago
+testing,005076,Santiago
+testing,021407,Santiago
+testing,010788,Santiago
+testing,017777,Santiago
+testing,001395,Santiago
+testing,016059,Santiago
+testing,011428,Santiago
+testing,009505,Santiago
+testing,008298,Santiago
+testing,016457,Santiago
+testing,000428,Santiago
+testing,012945,Santiago
+testing,017747,Santiago
+testing,000794,Santiago
+testing,009252,Santiago
+testing,007599,Santiago
+testing,007002,Santiago
+testing,012396,Santiago
+testing,021730,Santiago
+testing,006706,Santiago
+testing,020248,Santiago
+testing,017510,Santiago
+testing,022169,Santiago
+testing,014862,Santiago
+testing,007536,Santiago
+testing,004394,Santiago
+testing,023294,Santiago
+testing,011873,Santiago
+testing,015463,Santiago
+testing,001063,Santiago
+testing,014893,Santiago
+testing,000262,Santiago
+testing,011345,Santiago
+testing,011471,Santiago
+testing,002389,Santiago
+testing,019478,Santiago
+testing,021246,Santiago
+testing,003793,Santiago
+testing,010653,Santiago
+testing,015986,Santiago
+testing,022560,Santiago
+testing,006237,Santiago
+testing,013582,Santiago
+testing,010859,Santiago
+testing,008111,Santiago
+testing,005748,Santiago
+testing,013212,Santiago
+testing,013286,Santiago
+testing,005124,Santiago
+testing,006529,Santiago
+testing,023237,Santiago
+testing,002614,Santiago
+testing,011622,Santiago
+testing,011231,Santiago
+testing,013626,Santiago
+testing,003941,Santiago
+testing,009265,Santiago
+testing,019182,Santiago
+testing,014967,Santiago
+testing,015701,Santiago
+testing,018927,Santiago
+testing,020634,Santiago
+testing,015080,Santiago
+testing,007072,Santiago
+testing,013283,Santiago
+testing,006120,Santiago
+testing,021020,Santiago
+testing,017944,Santiago
+testing,008847,Santiago
+testing,001722,Santiago
+testing,023920,Santiago
+testing,004066,Santiago
+testing,000161,Santiago
+testing,011628,Santiago
+testing,023355,Santiago
+testing,011397,Santiago
+testing,005184,Santiago
+testing,013462,Santiago
+testing,012428,Santiago
+testing,012172,Santiago
+testing,012689,Santiago
+testing,000178,Santiago
+testing,021450,Santiago
+testing,020526,Santiago
+testing,002497,Santiago
+testing,011607,Santiago
+testing,012017,Santiago
+testing,013307,Santiago
+testing,023060,Santiago
+testing,012057,Santiago
+testing,022131,Santiago
+testing,018795,Santiago
+testing,013272,Santiago
+testing,008155,Santiago
+testing,015291,Santiago
+testing,020807,Santiago
+testing,009119,Santiago
+testing,006361,Santiago
+testing,011964,Santiago
+testing,010574,(no city)
+testing,004418,Santiago
+testing,020168,Santiago
+testing,019704,Santiago
+testing,010833,Santiago
+testing,018257,Santiago
+testing,004987,Santiago
+testing,016788,Santiago
+testing,022294,Santiago
+testing,003563,Santiago
+testing,014366,Santiago
+testing,007771,Santiago
+testing,019469,Santiago
+testing,005832,Santiago
+testing,003839,Santiago
+testing,002906,Santiago
+testing,020818,Santiago
+testing,007950,Santiago
+testing,017836,Santiago
+testing,002673,Santiago
+testing,014714,Santiago
+testing,003057,Santiago
+testing,013282,Santiago
+testing,007070,Santiago
+testing,005232,Santiago
+testing,013140,Santiago
+testing,017003,Santiago
+testing,010023,Santiago
+testing,007903,Santiago
+testing,013376,Santiago
+testing,009140,Santiago
+testing,015504,Santiago
+testing,004799,Santiago
+testing,008892,Santiago
+testing,023255,Santiago
+testing,020416,Santiago
+testing,013925,Santiago
+testing,017906,Santiago
+testing,010685,Santiago
+testing,009798,Santiago
+testing,012578,Santiago
+testing,018426,Santiago
+testing,003169,Santiago
+testing,014481,Santiago
+testing,022349,Santiago
+testing,021863,Santiago
+testing,021562,Santiago
+testing,003824,Santiago
+testing,005323,Santiago
+testing,003077,Santiago
+testing,007207,Santiago
+testing,012117,Santiago
+testing,001688,Santiago
+testing,001768,Santiago
+testing,023963,Santiago
+testing,015705,Santiago
+testing,018959,Santiago
+testing,003610,Santiago
+testing,009433,Santiago
+testing,019567,Santiago
+testing,018488,Santiago
+testing,020375,Santiago
+testing,021485,Santiago
+testing,013039,Santiago
+testing,009881,Santiago
+testing,000443,Santiago
+testing,005314,Santiago
+testing,023278,Santiago
+testing,004112,Santiago
+testing,019123,Santiago
+testing,000112,Santiago
+testing,012558,Santiago
+testing,002170,Santiago
+testing,013970,Santiago
+testing,014449,Santiago
+testing,021524,Santiago
+testing,006936,Santiago
+testing,012322,Santiago
+testing,001821,Santiago
+testing,018774,Santiago
+testing,007602,Santiago
+testing,011971,Santiago
+testing,011989,Santiago
+testing,010795,Santiago
+testing,008574,Santiago
+testing,011205,Santiago
+testing,017805,Santiago
+testing,010227,Santiago
+testing,015846,Santiago
+testing,012577,Santiago
+testing,003446,Santiago
+testing,022977,Santiago
+testing,016920,Santiago
+testing,016888,Santiago
+testing,004996,Santiago
+testing,024170,Santiago
+testing,009306,Santiago
+testing,017748,Santiago
+testing,007928,Santiago
+testing,008285,Santiago
+testing,012789,Santiago
+testing,015087,Santiago
+testing,023502,Santiago
+testing,000726,Santiago
+testing,000209,Santiago
+testing,017621,Santiago
+testing,018609,Santiago
+testing,005291,Santiago
+testing,007523,Santiago
+testing,000554,Santiago
+testing,007060,Santiago
+testing,023432,Santiago
+testing,008024,Santiago
+testing,022278,Santiago
+testing,011863,Santiago
+testing,011009,Santiago
+testing,016957,Santiago
+testing,017647,Santiago
+testing,022393,Santiago
+testing,009932,Santiago
+testing,003381,Santiago
+testing,009969,Santiago
+testing,003730,Santiago
+testing,005585,Santiago
+testing,009631,Santiago
+testing,017158,Santiago
+testing,006806,Santiago
+testing,011957,Santiago
+testing,021525,Santiago
+testing,017087,Santiago
+testing,022392,Santiago
+testing,004134,Santiago
+testing,002950,Santiago
+testing,016246,Santiago
+testing,000842,Santiago
+testing,024074,Santiago
+testing,020531,Santiago
+testing,018705,Santiago
+testing,013932,Santiago
+testing,007422,Santiago
+testing,008137,Santiago
+testing,005080,Santiago
+testing,016058,Santiago
+testing,000687,Santiago
+testing,016492,Santiago
+testing,015088,Santiago
+testing,019736,Santiago
+testing,003283,Santiago
+testing,010314,Santiago
+testing,020608,Santiago
+testing,019569,Santiago
+testing,021687,Santiago
+testing,012527,Santiago
+testing,005783,Santiago
+testing,006479,Santiago
+testing,015892,Santiago
+testing,007785,Santiago
+testing,015414,Santiago
+testing,004698,Santiago
+testing,013497,Santiago
+testing,021584,Santiago
+testing,006020,Santiago
+testing,019726,Santiago
+testing,024161,Santiago
+testing,023671,Santiago
+testing,013248,Santiago
+testing,015928,Santiago
+testing,004528,Santiago
+testing,017662,Santiago
+testing,018722,Santiago
+testing,022292,Santiago
+testing,000731,Santiago
+testing,003572,Santiago
+testing,000215,Santiago
+testing,013277,Santiago
+testing,013025,Santiago
+testing,020134,Santiago
+testing,008692,Santiago
+testing,021895,Santiago
+testing,017676,Santiago
+testing,018545,Santiago
+testing,015307,Santiago
+testing,003038,Santiago
+testing,006649,Santiago
+testing,003584,Santiago
+testing,020401,Santiago
+testing,014579,Santiago
+testing,015354,Santiago
+testing,010203,Santiago
+testing,015456,Santiago
+testing,020628,Santiago
+testing,014338,Santiago
+testing,022132,Santiago
+testing,002958,Santiago
+testing,009673,Santiago
+testing,022832,Santiago
+testing,009075,Santiago
+testing,010472,Santiago
+testing,015994,Santiago
+testing,004612,Santiago
+testing,015020,Santiago
+testing,001376,Santiago
+testing,001498,Santiago
+testing,017683,Santiago
+testing,017017,Santiago
+testing,016771,Santiago
+testing,003060,Santiago
+testing,016804,Santiago
+testing,010098,Santiago
+testing,006616,Santiago
+testing,004411,Santiago
+testing,022059,Santiago
+testing,018657,Santiago
+testing,009765,Santiago
+testing,005844,Santiago
+testing,009803,Santiago
+testing,023090,Santiago
+testing,008086,(no city)
+testing,007946,Santiago
+testing,014800,Santiago
+testing,001760,Santiago
+testing,017292,Santiago
+testing,018225,Santiago
+testing,014661,Santiago
+testing,004706,Santiago
+testing,016060,Santiago
+testing,000404,Santiago
+testing,015651,Santiago
+testing,003460,Santiago
+testing,009266,Santiago
+testing,019317,Santiago
+testing,001029,Santiago
+testing,013558,Santiago
+testing,008357,Santiago
+testing,014997,Santiago
+testing,011665,Santiago
+testing,018351,Santiago
+testing,004339,Santiago
+testing,004779,Santiago
+testing,014060,(no city)
+testing,005233,Santiago
+testing,012224,Santiago
+testing,022486,Santiago
+testing,006694,Santiago
+testing,003883,Santiago
+testing,009192,Santiago
+testing,000393,Santiago
+testing,010683,Santiago
+testing,018529,Santiago
+testing,023939,Santiago
+testing,001880,Santiago
+testing,014031,Santiago
+testing,019376,Santiago
+testing,022394,Santiago
+testing,003596,Santiago
+testing,001644,Santiago
+testing,016348,Santiago
+testing,011075,Santiago
+testing,007820,Santiago
+testing,023529,Santiago
+testing,022715,Santiago
+testing,006518,Santiago
+testing,020933,Santiago
+testing,010569,Santiago
+testing,001123,Santiago
+testing,000793,Santiago
+testing,004281,Santiago
+testing,017853,Santiago
+testing,017744,Santiago
+testing,014461,Santiago
+testing,022344,Santiago
+testing,016586,Santiago
+testing,005438,Santiago
+testing,019839,Santiago
+testing,001683,Santiago
+testing,012153,Santiago
+testing,011826,Santiago
+testing,002080,Santiago
+testing,000942,Santiago
+testing,022276,Santiago
+testing,003542,Santiago
+testing,007803,Santiago
+testing,014811,Santiago
+testing,016974,Santiago
+testing,005546,Santiago
+testing,009665,Santiago
+testing,002855,Santiago
+testing,021451,Santiago
+testing,020618,Santiago
+testing,000725,Santiago
+testing,018140,Santiago
+testing,008708,Santiago
+testing,001048,Santiago
+testing,017168,Santiago
+testing,002591,Santiago
+testing,019243,Santiago
+testing,018395,Santiago
+testing,015520,Santiago
+testing,015466,Santiago
+testing,020753,Santiago
+testing,009082,Santiago
+testing,004260,Santiago
+testing,004329,Santiago
+testing,013270,Santiago
+testing,012039,Santiago
+testing,008069,Santiago
+testing,015551,Santiago
+testing,018831,Santiago
+testing,009034,Santiago
+testing,014751,Santiago
+testing,018174,Santiago
+testing,014275,Santiago
+testing,016008,Santiago
+testing,022648,Santiago
+testing,018172,Santiago
+testing,014746,Santiago
+testing,000828,Santiago
+testing,015631,Santiago
+testing,010206,Santiago
+testing,005299,Santiago
+testing,016178,Santiago
+testing,018759,Santiago
+testing,017441,Santiago
+testing,008492,Santiago
+testing,004440,Santiago
+testing,021359,Santiago
+testing,019788,Santiago
+testing,004347,Santiago
+testing,000966,Santiago
+testing,007695,Santiago
+testing,002303,Santiago
+testing,005511,Santiago
+testing,021593,Santiago
+testing,007722,Santiago
+testing,011583,Santiago
+testing,008456,Santiago
+testing,020540,Santiago
+testing,013986,Santiago
+testing,005048,Santiago
+testing,016551,Santiago
+testing,023065,Santiago
+testing,000947,Santiago
+testing,003799,Santiago
+testing,020116,Santiago
+testing,017814,Santiago
+testing,003818,Santiago
+testing,009647,Santiago
+testing,001413,Santiago
+testing,017054,Santiago
+testing,012121,Santiago
+testing,013088,Santiago
+testing,010256,Santiago
+testing,005551,Santiago
+testing,008701,Santiago
+testing,007373,Santiago
+testing,019575,Santiago
+testing,013794,Santiago
+testing,002085,Santiago
+testing,018731,Santiago
+testing,002750,Santiago
+testing,000067,Santiago
+testing,022073,Santiago
+testing,021963,Santiago
+testing,009570,Santiago
+testing,016196,Santiago
+testing,014774,Santiago
+testing,006188,Santiago
+testing,010549,Santiago
+testing,015608,Santiago
+testing,010802,Santiago
+testing,007956,Santiago
+testing,012887,Santiago
+testing,018067,Santiago
+testing,012912,Santiago
+testing,015152,Santiago
+testing,015370,Santiago
+testing,016146,Santiago
+testing,002260,Santiago
+testing,019776,Santiago
+testing,021153,Santiago
+testing,014814,Santiago
+testing,009397,Santiago
+testing,010021,Santiago
+testing,007165,Santiago
+testing,021372,Santiago
+testing,011875,Santiago
+testing,015256,Santiago
+testing,007727,Santiago
+testing,016474,Santiago
+testing,023849,Santiago
+testing,007845,Santiago
+testing,003321,Santiago
+testing,019707,Santiago
+testing,009286,Santiago
+testing,010418,Santiago
+testing,019856,Santiago
+testing,006273,Santiago
+testing,020734,Santiago
+testing,001130,Santiago
+testing,023957,Santiago
+testing,013151,Santiago
+testing,020384,Santiago
+testing,002707,Santiago
+testing,010785,Santiago
+testing,014360,Santiago
+testing,007553,Santiago
+testing,017187,Santiago
+testing,013389,Santiago
+testing,005982,Santiago
+testing,018271,Santiago
+testing,018030,Santiago
+testing,016218,Santiago
+testing,022781,Santiago
+testing,015605,Santiago
+testing,013924,Santiago
+testing,004038,Santiago
+testing,008338,Santiago
+testing,022254,Santiago
+testing,018479,Santiago
+testing,002628,Santiago
+testing,000493,Santiago
+testing,006138,Santiago
+testing,020474,Santiago
+testing,007826,Santiago
+testing,015612,Santiago
+testing,022032,Santiago
+testing,018543,Santiago
+testing,003959,Santiago
+testing,000584,Santiago
+testing,024183,Santiago
+testing,011830,Santiago
+testing,012352,Santiago
+testing,023924,Santiago
+testing,015033,Santiago
+testing,012779,Santiago
+testing,020408,Santiago
+testing,023649,Santiago
+testing,003471,Santiago
+testing,011026,Santiago
+testing,004055,Santiago
+testing,005100,Santiago
+testing,019945,Santiago
+testing,020329,Santiago
+testing,013807,Santiago
+testing,019259,Santiago
+testing,021870,Santiago
+testing,004838,Santiago
+testing,002716,Santiago
+testing,005082,Santiago
+testing,007447,Santiago
+testing,005884,Santiago
+testing,005878,Santiago
+testing,002959,Santiago
+testing,002843,Santiago
+testing,009807,Santiago
+testing,007822,Santiago
+testing,018303,Santiago
+testing,000446,Santiago
+testing,012193,Santiago
+testing,016946,Santiago
+testing,023723,Santiago
+testing,018195,Santiago
+testing,007119,Santiago
+testing,019689,Santiago
+testing,016890,Santiago
+testing,009635,Santiago
+testing,017387,Santiago
+testing,014999,Santiago
+testing,024178,Santiago
+testing,018419,Santiago
+testing,002846,Santiago
+testing,011542,Santiago
+testing,022843,Santiago
+testing,015873,Santiago
+testing,000327,Santiago
+testing,008064,Santiago
+testing,002834,Santiago
+testing,000027,Santiago
+testing,011335,Santiago
+testing,022200,Santiago
+testing,007416,Santiago
+testing,018975,Santiago
+testing,005830,Santiago
+testing,006178,Santiago
+testing,016018,Santiago
+testing,007324,Santiago
+testing,006460,Santiago
+testing,018356,Santiago
+testing,014299,Santiago
+testing,017001,Santiago
+testing,020541,Santiago
+testing,005139,Santiago
+testing,010117,Santiago
+testing,014122,Santiago
+testing,017308,Santiago
+testing,017653,Santiago
+testing,002000,Santiago
+testing,010177,Santiago
+testing,005858,Santiago
+testing,007986,Santiago
+testing,023327,Santiago
+testing,001489,Santiago
+testing,000071,Santiago
+testing,006195,Santiago
+testing,020915,Santiago
+testing,009786,Santiago
+testing,014996,Santiago
+testing,010389,Santiago
+testing,023688,Santiago
+testing,006483,Santiago
+testing,004567,Santiago
