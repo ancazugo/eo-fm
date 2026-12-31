@@ -47,3 +47,5 @@ paper/build.log
 # the logs/ rule above already ignores; scripts/lcz_labels/run_pilot_m4.py is tracked.
 # Launchers live in scripts/<group>/. `*.sh` above still ignores new ones: add the
 # ones worth keeping with `git add -f`.
+slides/
+images/
