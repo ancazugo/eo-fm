@@ -1981,3 +1981,426 @@ Full report: `docs/multitemporal_stage3_gates.md`. Code: `src/global_maps.py`, `
   - **Decision by the pre-registered rule: bar 3 nats.** User's accuracy of change **0.90 [0.75, 0.98]**, against current 0.78, bar 2 0.68, bar 1 0.55. Producer's accuracy **~0.05**: precise but very conservative. Change year ±1 0.71; to-class Bechtel-similar 0.82.
   - Held back: real change on 12% of representative sites (< 30%) and 33% of enriched ones (recorded omission). Accuracies are optimistic (the setting was chosen on this sample); S3.5 gives the independent ones.
 
+### 2026-12-01 · Independent paper review (exploratory, Codex)
+
+- Removing the four known overlapping spatial blocks changed smoothed pilot Test B pooled κ from 0.6016 to 0.6012. On 14,655 later-labelled polygons, raw 2018 carried forward, raw label year and smoothed label year gave pooled κ of 0.5767, 0.5869 and 0.5976.
+- On the penalty-selection sample, the area-weighted share of flags matching an in-scope reference transition type was 0.5355 across all flags and 0.6251 among flags assigned one of the three target types. The corresponding share of true in-scope changes recovered with the correct type was 0.0638. [Methods, denominators and limitations](docs/scientific_review_2026-12-01.md) · [Recalculation](paper/artifacts/review_pilot_2026_12_01.py)
+
+
+## PLAN-multitemporal — S3.5 items 1–2: accuracy of the released v1.0 product (2026-12-09, agent: Claude)
+
+Full report: `diagnostics/multitemporal_s35/report.md`. Code: `src/diagnostics/s35_scoring.py`. Scores the frozen, smoothed v1.0 rasters (all 2,126 tiles; run health 17,008 / 17,008 tile-years, 0 failed, every tile has its smoothed, change and QA raster). A unit's class is the most frequent 100 m class under it at its label year.
+
+- **Test A (So2Sat culture-10, 2018):** mean city κ **0.649 [0.574, 0.727]** (10 cities), pooled κ 0.662, OA 0.690, OA_w 0.933, OA_bu 0.967. Crop-scored model on the same units: 0.663.
+- **Test B (held-out WUDAPT polygons, 2018–2024):** mean city κ **0.545 [0.518, 0.571]** (241 city groups), pooled κ 0.602, OA 0.635, OA_w 0.922, OA_u 0.590, OA_bu 0.954, macro-F1 0.565. Model on the same units: 0.549. Same as the GATE S3.3 pilot (same units, same tiles).
+- **Leak-free test B** (audit B2.6: without Buenos Aires, Caracas, Chicago, Philadelphia and units within 20 km of a So2Sat training patch; 16,799 of 17,393 units): **0.542 [0.515, 0.569]**. The leak moved the headline by 0.003.
+- **Errors are mostly allocation, not quantity:** quantity disagreement 0.09–0.10, allocation disagreement 0.21–0.27 (Pontius & Millones 2011).
+- **Regions (test B):** Europe 0.683, America-North 0.630, Asia-East 0.566, Asia-Southeast 0.558, America-South 0.502, Africa 0.462, Asia-South 0.435, Asia-West 0.418. Köppen A and B (tropical, arid) 0.446–0.447 against C and D 0.603–0.610. **Built-versus-natural accuracy 0.920–1.000 in every region (0.954 overall)**, so the S3.0.2 threshold of 0.90 still holds on the product.
+- **Weakest classes (test B, user's / producer's accuracy):** LCZ 7 lightweight low-rise 0.22 / 0.13; LCZ C bush 0.40 / 0.37; LCZ 5 open mid-rise 0.42 / 0.40. LCZ 4 open high-rise has producer's accuracy 0.13 on test A.
+- **Series checks** (label year left out, audit B2.1/B2.2): on the smoothed series, stable units never change class (0 of 1,554 test A, 0 of 698 test B). This is close to vacuous, because the smoothing holds a stable unit in one class. On all test-A units the smoothed series moves at most 0.6% of units, Δκ ≥ −0.002. The raw maps show what the smoothing absorbs: 8–24% of units flip between years, and Δκ goes down to −0.049 (test A, all units, 2023) and −0.054 (test B, stable, 2023).
+
+### 2026-12-11 · Audit B2.7, B2.8 and the S3.5 change sample (agent: Claude)
+
+- **B2.7 calibration** (`diagnostics/multitemporal_s35/calibration.md`, `src/diagnostics/s35_calibration.py`): over test B the released probabilities are close to calibrated (expected calibration error, ECE, 0.030 per 100 m cell; mean confidence 0.026 below accuracy). By region they are not: **over-confident where the map is weakest** (Asia-South +0.086, Africa +0.053, Asia-West +0.050, confidence minus accuracy) and under-confident where it is strongest (America-North −0.103, Europe −0.093, Asia-Southeast −0.094, Asia-East −0.058). So at the same bar (3 nats) the weak regions reach a change decision on less real evidence. No trend by label year (ECE 0.018–0.065); 2022 is not special.
+- **B2.8 the 2022 change peak** (`diagnostics/multitemporal_s35/change_peak.md`, `src/diagnostics/s35_change_peak.py`; 240 random tiles, re-decoding reproduces the release on 100% of cells): **the peak comes from the decoder, not the data.** The released layer changes most at the middle steps (2020→21 0.24%, 2021→22 0.25% of cells) and least at the ends (2018→19 0.03%, 2024→25 0.02%). Decoded on 2018–2023 the peak moves to 2020→21 and the 2021→22 step falls to 0.10%; on 2020–2025 it moves to 2022→23 and 2021→22 falls to 0.09%. The raw maps show no step at 2021→22: 16–19% of cells flip at every step, the edges included. Consequence: bar decoding needs evidence on both sides of a change, so change near 2018–19 and 2024–25 is under-mapped, and **the per-year distribution of mapped change is not a trend**.
+- **S3.5 change sample drawn** (`diagnostics/multitemporal_s35/change_sample.md`, `src/diagnostics/s35_change.py`, seed 35), redesigned per audit B3. Strata come straight from the released layer, with one global allocation of 300 sites: claimed-change strata 40 each, every stratum ≥ 25, the rest Neyman. Selection is equal-probability systematic, ordered by region (implicit stratification), with spacing only within a stratum. The estimators are those of Olofsson et al. (2014) and Stehman (2014). Population: 70.1 M cells of 1 ha, the 8.4 M (10.7%) within 500 m of a training or validation label left out. The released change strata hold 0.90% of the population: natural→built 0.60%, water 0.15%, other 0.09%, built→bare 0.06%. With S2.5's per-stratum rates, the expected 95% CI on the share of real change is about ±4 points, set by the large stable strata.
+
+## Benchmark for the paper — Tessera v1.1 dClimate at 2017 over So2Sat (2026-12-17, agent: Claude)
+
+Requested by the author: download `tesserav1.1_dclimate` for every So2Sat patch at 2017 and see whether it can carry a 2017 benchmark (`DECISIONS.md`, 2026-12-17). Extraction: `extract_so2sat_embeddings.py --year 2017 --splits validation testing training --workers 64 --skip-existing` (log `/maps/acz25/logs/multitemporal/so2sat_v11_2017.log`). Audit: `src/diagnostics/nodata_population.py --families tesserav1.1_dclimate --year 2017`. A patch is *usable* when at most 25% of its pixels are missing (the benchmark's `--max-invalid-frac`).
+
+- **Live store first, 6,194 sampled patches (read from `scales`):** 2017 has 67–77% of labelled pixels embedded, 2018 has 97–98%; the store flags no year as incomplete. Same picture as S1.0.2 (2026-10-23): the store was not topped up.
+- **Validation and testing, all 48,307 patches (every file written, none missing or truncated):** pixels valid 0.758 / 0.770; usable patches 0.736 / 0.764 (18,477 of 24,188 test patches); complete 0.42 / 0.46; empty 0.16.
+- **By held-out city, usable share (validation + testing):** Guangzhou 0.000 (97.5% of patches empty), Jakarta 0.136, Sydney 0.778, Munich 0.814, Mumbai 0.857, Moscow 0.960, Santiago 0.979, San Jose 0.980, Nairobi 0.998, Tehran 0.998. Two of the ten test cities are lost.
+- **By class, usable share:** LCZ 10 0.48, LCZ 8 0.55, LCZ 3 0.65, LCZ 4 0.68, LCZ 17 0.70; LCZ 13 and 16 0.98–0.99. The loss is not uniform over classes.
+- **Reading:** on its own coverage this product cannot be scored on the full ten-city test set at 2017. Whether it enters on a reduced common patch list, or at 2018 beside Tessera v2 at 2017, is the author's decision.
+- **Training split (download ended 2026-12-18 01:38, every one of 352,366 files written; audit `diagnostics/dclimate/so2sat_2017_coverage.md`):** of the 341,754 training patches in the base manifest, **204,482 (0.598) are usable**, below the "about two thirds" assumed in the pre-registration and above its abort floor (100,000). Common list L written to `diagnostics/patch_manifest_v1_dclimate2017.parquet`: 204,482 / 17,752 / 18,141 (training / validation / testing). Held-out cities on L as in the validation and testing audit above (Guangzhou 0 test patches, Jakarta 317).
+- **Training loss is uneven by city:** 19 of 42 training cities keep under half. Europe is hit hardest: Milan 0.09, Cologne 0.12, London 0.27, Amsterdam 0.29, Paris 0.29, Rome 0.33 (Berlin 0.76, Zurich 0.95, Madrid 0.97); also São Paulo 0.03, Nanjing 0.04, Changsha 0.11, Vancouver 0.26, Wuhan 0.48; the six one-class stubs (Bogotá, Caracas, Dhaka, Chicago, Philadelphia, Salvador) drop out. 22 cities keep at least 0.75.
+- **By class (training):** LCZ 10 0.38, LCZ 5 0.44, LCZ 8 0.51, LCZ 1 0.53, LCZ 4 0.54; LCZ 7 0.91, LCZ 16 0.88, LCZ 15 0.82, LCZ 9 0.80.
+- **Reading:** Tessera v1.1 at 2017 trains with far fewer European examples than the other inputs, and Munich is a test city; this is the confound control C1 measures. Nothing in the pre-registration changes.
+
+### Same-year comparison of Tessera v1.1, Tessera v2 and AlphaEarth: what is already trained (2026-12-17, agent: Claude)
+
+The author's new requirement: the three products on the same year, with the classification and the segmentation architectures, and as little retraining as possible. This is an inventory of stored runs (W&B `lcz-classification-dl`, 242 runs since June, and the checkpoint folders); nothing was trained or scored for it.
+
+- **2017 is the only year where all three cover So2Sat.** Tessera v2 holds 58,189 tiles for 2017 and 5,639 for 2018; of the tiles it has over So2Sat in 2017, about two thirds exist in 2018 (4,115 of 6,071 by tile name). Its So2Sat extraction exists for 2017 only (99.2% of patches). AlphaEarth: the `AlphaEarthCoop` 2017 extraction is on disk. Tessera v1.1 at 2017: the `/tessera/v1.1` archive run covers 97.6% of patches (extractions deleted 2026-10-26, tiles still there); the dClimate run has the gaps above.
+- **The stored 2017 runs are matched.** Run configurations compared key by key (shallow CNN nano, MobileNet small, ResNet small; U-Net small, FCN-8 nano): across the three embeddings only the embedding fields differ, plus the seed for segmentation (42 in the August–September rows, 0 in the September matrix). Same recipe (channel normalisation, missing pixels masked, lr 5e-4, warm-up 3, label smoothing 0.1, mixup 0.4) and the same patch list: 23,852 test patches for the archive run and AlphaEarth, 23,851 for Tessera v2 (training 341,754 / 339,081).
+- **Classification, test κ on the ten held-out cities, 2017, seed 0** (as logged; not re-scored here):
+
+| architecture | Tessera v1.1 (archive run) | Tessera v2 | AlphaEarth |
+|---|---|---|---|
+| linear probe | not run with this recipe | 0.542 | 0.498 |
+| shallow CNN, nano | 0.633 | 0.612 | 0.523 |
+| shallow CNN, small | 0.634 | 0.616 | 0.513 |
+| MobileNet, nano | 0.662 | 0.640 | 0.577 |
+| MobileNet, small | 0.598 | 0.661 (7 seeds: 0.639 ± 0.022) | 0.538 |
+| ResNet, nano | not run | 0.600 | 0.529 |
+| ResNet, small | 0.615 (3 seeds: 0.630 ± 0.017) | 0.613 and 0.591 (seed 0 twice) | 0.498 |
+| DenseNet, nano | 0.616 | not run | 0.493 |
+
+- **Reading:** both Tessera versions are above AlphaEarth by 0.06–0.12 in every architecture, which is 3–5 times the seed spread (0.017–0.022 where measured). The two Tessera versions differ by about 0.02 with the sign changing at MobileNet small, so one seed cannot rank them.
+- **Segmentation checkpoints, held-out-city split, 2017, same recipe:** FCN-8 nano and U-Net small exist for all three embeddings; FCN-8 small and U-Net nano for Tessera v2 and AlphaEarth; U-Net medium and FCN-8 base and large for the archive run and AlphaEarth; U-Net base for Tessera v2. Folders: `/scratch/acz25/eo_fm/output/seg/` (September matrix) and `${DATA_DIR}/output/lcz-segmentation/dl/` (earlier rows). **Every logged score predates the test-time-augmentation fix of 2026-10-06 and is not quotable**; only four rows were re-scored (archive run U-Net small 0.602 and medium 0.607, AlphaEarth 0.478 and 0.447), and those on the purity-restricted patch set (about 9,800 patches), not on the full test-patch pass (`--full-patch-eval`, about 20,300 patches) that compares with classification.
+- **What re-scoring needs:** Tessera v2 and AlphaEarth city grids are on disk for all 51 cities, so their eleven checkpoints can be re-scored with no new data. The archive run needs the grids of the ten held-out cities extracted again from `/tessera/v1.1`.
+- **On the map's product (dClimate), already trained:** MobileNet small at 2018, three seeds, 0.6265 ± 0.003; So2Sat-only U-Net small at the label-paired years, three seeds (`lcz_multitemporal/seg_runs/s13b-r1-unet-small-s*`, pooled κ on the ten cities 0.552 for seed 0).
+- **Host state:** the shared Tesla T4 had 1.7 of 14.6 GiB free (another user's training jobs), and `nvidia-smi` fails with a driver/library version mismatch, so `scripts/lib/run_phase2_gpu_gate.sh` cannot read free memory and would start a job at once. Nothing was launched.
+
+### Pre-registration: same-year benchmark at 2017 with Tessera v1.1 dClimate (2026-12-17; the author's decision, written by agent Claude)
+
+The author chose the dClimate run for Tessera v1.1 at 2017, so that the benchmarked product is the one behind the maps (`DECISIONS.md`). Fixed here before any training or scoring.
+
+- **Question:** on one year (2017) and one patch list, how do Tessera v1.1 (dClimate), Tessera v2 and AlphaEarth compare for Local Climate Zone classification, across the patch-classification and the segmentation architectures?
+- **Common patch list L:** patches that are members of `diagnostics/patch_manifest_v1.parquet` (`in_manifest`) **and** have at most 25% missing pixels in Tessera v1.1 dClimate at 2017 (the audit of the download, `diagnostics/dclimate/so2sat_2017_invalid_fraction.parquet`). Written once as `diagnostics/patch_manifest_v1_dclimate2017.parquet` and passed as `--patch-manifest` to every run and every re-score. The 25% cut is the usable-patch rule already used by the nodata audit and the map track (`min_valid` 0.75). Expected from the validation and testing audit: about 18,000 of 24,188 test patches; Guangzhou drops out, Jakarta keeps about 14%.
+- **New training (Tessera v1.1 dClimate, 2017, seed 0, the stored runs' recipe unchanged):** classification: linear probe nano; shallow CNN nano and small; MobileNet nano and small; ResNet nano and small. Segmentation (held-out-city split, `--full-patch-eval`): FCN-8 nano and small; U-Net nano and small. Eleven runs. Run names `bench2017-dclim-<family>-<preset>`.
+- **No training:** the stored Tessera v2 and AlphaEarth checkpoints of the same architectures (seed 0) are re-scored on L: classification with `--checkpoint` and the derived manifest; segmentation with the corrected test-time augmentation and `--full-patch-eval`, then restricted to L by patch.
+- **Metrics:** pooled test κ (primary); mean city κ with a city bootstrap, macro-F1, overall accuracy, weighted accuracy; per city.
+- **Reported:** (a) all three on L, which is the paper's table; (b) for Tessera v2 and AlphaEarth also their scores on the full manifest, to show what the reduced list changes.
+- **Known confound, stated in advance:** Tessera v1.1 trains only on the training patches of L (about two thirds of the manifest, uneven by city); the other two were trained on the full manifest. **Control C1 (one run, last in the queue):** Tessera v2 MobileNet small retrained on the training patches of L. If it differs from the stored Tessera v2 MobileNet small on L by less than 0.022 κ (the seed spread of that model over seven seeds), the confound is treated as negligible; otherwise the control is reported beside Tessera v1.1 as the like-for-like row.
+- **Reading rule:** with one seed, differences below 0.04 κ (about two seed standard deviations) are reported as not separable.
+- **Not in this registration:** more seeds; the raw Sentinel-1/2 baseline (the author has not decided whether it stays).
+- **Launch conditions:** the 2017 patch download has ended and its training split is audited; for segmentation, the 2017 city grids are extracted (`so2sat_v11_2017_grids`, queued behind the patch download); the GPU has the memory a run needs, read through `torch.cuda.mem_get_info()` because `nvidia-smi` is broken.
+
+**Addendum to the pre-registration (2026-12-17, the author's request; written by agent Claude), before any run:**
+- **Raw Sentinel-1/2 baseline added to the classification part.** Input: the So2Sat LCZ42 patches themselves, Sentinel-1 (8 bands) and Sentinel-2 (10 bands) stacked into one 18-band array per patch (`src/extract_so2sat_sentinel.py`, output `Sentinel12/2017`, registry key `sentinel12`). Preprocessing fixed now: each band clipped to its 0.1st–99.9th percentile over 20,000 random training patches (seed 0; bounds in `So2Sat-LCZ42/v4/Sentinel12_clip_bounds.json`), then the pipeline's per-channel standardisation, as for every other input. The other preprocessing variants listed in `docs/benchmark_backlog.md` §3.4 are not run.
+- Runs: the same seven patch models, seed 0, same recipe, same common patch list; names `bench2017-sen12-<family>-<preset>`; queued after the seven Tessera v1.1 runs and before control C1.
+- No segmentation row for Sentinel: So2Sat has Sentinel patches only, no city-wide imagery.
+- Caveat for the text: the So2Sat Sentinel patches are single acquisitions (2016–2017), the embeddings summarise a year; the comparison is of what a user can obtain from each input.
+
+### Same-year benchmark: results as they arrive (2026-12-18, agent: Claude)
+
+Relaunched 2026-12-18 19:00 after the quota incident (`CHANGELOG.md`). City grids for segmentation complete: 18,523 valid tiles in 51 cities (`--only-valid`, as Tessera v2).
+
+| run | best epoch (val κ) | stopped | test κ | test κ weighted | macro-F1 | OA | OA built vs natural |
+|---|---|---|---|---|---|---|---|
+| `bench2017-dclim-shallow_cnn-nano` | 12 (0.546) | 22 | 0.539 | 0.732 | 0.494 | 0.574 | 0.930 |
+| `bench2017-dclim-shallow_cnn-small` | 20 (0.557) | 30 | 0.574 | 0.764 | 0.520 | 0.608 | 0.953 |
+| `bench2017-dclim-mobilenet-nano` | 5 (0.542) | 15 | 0.585 | 0.780 | 0.527 | 0.619 | 0.942 |
+| `bench2017-dclim-mobilenet-small` | 21 (0.589) | 31 | **0.618** | 0.810 | 0.586 | 0.648 | 0.974 |
+| `bench2017-dclim-linear_probe-nano` | 10 (0.523) | 20 | 0.537 | 0.696 | 0.455 | 0.574 | 0.904 |
+| `bench2017-dclim-resnet-nano` | 2 (0.524) | 12 | 0.561 | 0.755 | 0.494 | 0.596 | 0.943 |
+| `bench2017-dclim-resnet-small` | 23 (0.536) | 33 | 0.559 | 0.764 | 0.520 | 0.594 | 0.956 |
+| `bench2017-sen12-shallow_cnn-nano` | 24 (0.512) | 34 | 0.515 | 0.698 | 0.456 | 0.555 | 0.919 |
+| `bench2017-sen12-shallow_cnn-small` | 30 (0.535) | 40 | 0.551 | 0.731 | 0.492 | 0.588 | 0.927 |
+| `bench2017-sen12-mobilenet-nano` | 18 (0.533) | 28 | 0.550 | 0.754 | 0.494 | 0.586 | 0.941 |
+| `bench2017-sen12-mobilenet-small` | 29 (0.547) | 39 | 0.571 | 0.784 | 0.494 | 0.606 | 0.955 |
+| `bench2017-sen12-linear_probe-nano` | 38 (0.376) | 48 | 0.382 | 0.520 | 0.284 | 0.435 | 0.811 |
+| `bench2017-sen12-resnet-nano` | 22 (0.556) | 32 | 0.542 | 0.762 | 0.466 | 0.579 | 0.959 |
+| `bench2017-sen12-resnet-small` | 8 (0.544) | 18 | 0.552 | 0.747 | 0.494 | 0.588 | 0.928 |
+| `bench2017-v2-commonlist-mobilenet-small` (control C1) | 18 (0.600) | 28 | 0.622 | 0.798 | 0.558 | 0.653 | 0.968 |
+
+- Test set = L (18,141 patches; no Guangzhou, 317 Jakarta). **Not comparable to the stored-run table above** (those are on 23,852 patches and trained on the full manifest); the comparison waits for the Tessera v2 and AlphaEarth re-scores on L and for control C1.
+- Reading so far (2026-12-19, agent: Claude; one seed each, so differences under about 0.02 κ are within the seed spread of 0.6186 ± 0.0079 measured in Phase 2): all seven Tessera v1.1 runs are done; MobileNet small is best (0.618) and the only run clearly above the rest. ResNet does not beat the shallow CNN; ResNet nano peaked at epoch 2. The linear probe (0.537) is level with the shallow CNN nano. Against raw Sentinel-1/2 with the same network and patches, Tessera v1.1 leads by 0.024 (shallow CNN nano) and 0.023 (shallow CNN small) and tells built from natural more often (0.930 vs 0.919, 0.953 vs 0.927). Sentinel runs take about 35 min, against 1–3.5 h for Tessera (cause not checked; Sentinel has 18 channels to Tessera's 128).
+- Chain complete 2026-12-20 01:20, every run exit 0 (agent: Claude). Tessera v1.1 minus raw Sentinel-1/2, same network and patches: linear probe +0.155, shallow CNN nano +0.024, small +0.023, MobileNet nano +0.035, small +0.047, ResNet nano +0.019, small +0.007. Tessera v1.1 is ahead in all seven pairs; the gap is large only where the model is too simple to build its own features from raw bands (linear probe), and is within one seed spread for ResNet small. Best of each input: 0.618 (Tessera v1.1, MobileNet small) against 0.571 (Sentinel, MobileNet small).
+- Control C1 (Tessera v2 MobileNet small trained on L's training patches): 0.622 on L (18,140 patches; one L patch lacks Tessera v2). The pre-registered decision needs the stored Tessera v2 MobileNet small scored on L, which has not been run yet. Read beside Tessera v1.1 on the same training patches, v2 0.622 against v1.1 0.618 is within seed spread.
+
+**Implementation notes for the re-scores and the segmentation runs (2026-12-20, agent: Claude; written before either was launched, at the author's request "rescore the tessera v2 and alphaearth and write the segmentation launcher"):**
+- **Evaluator.** Classification is scored with `src/ensemble_eval.py`, not `patch_classification.py --checkpoint`: with `--patch-manifest` the latter recomputes channel statistics from L's training patches, which differ from the stored runs', and its guard refuses to score. `ensemble_eval.py` uses each checkpoint's own statistics and nodata handling and saves per-patch probabilities. The models trained on L (Tessera v1.1, Sentinel-1/2, C1) go through the same evaluator, so every row comes from one code path; their logged scores on L are the check that it reproduces training-time evaluation.
+- **Stored checkpoints (seed 0, held-out-city split, W&B names):** Tessera v2 `gap-v2-cultural-linear_probe-nano`, `v2-cultural-{shallow_cnn,mobilenet,resnet}-{nano,small}`; AlphaEarth `gap-coop-cultural-linear_probe-nano`, `newarch-cls-shallow-cnn-{nano,small}-coop`, `stemfix-cls-mobilenet-{nano,small}-coop` (after the timm stem fix), `coop-cultural-resnet-{nano,small}`. `v2-cultural-resnet-small` exists twice under one name (W&B 0.613 "failed" and 0.591 "finished"; checkpoints in `${DATA_DIR}` and `/scratch`); both are scored and reported, the `${DATA_DIR}` one as the table row, the other as "Tessera v2, 2nd run".
+- **Populations** (`src/diagnostics/bench2017_score.py`): `common` = test patches of L that every classification input holds (expected 18,140: one L patch lacks Tessera v2), the paper's table; `common_seg` = `common` ∩ every segmentation run's full patch pass (that pass reaches about 84% of test patches), where classification and segmentation are read side by side; `own_L` and `full` reproduce the logged scores. 27 test patches have no city in the manifest (just outside the Guangzhou and Santiago boundaries) and take the city of the nearest named test patch, for per-city scores only.
+- **Segmentation, nodata.** The stored Tessera v2 and AlphaEarth segmentation runs (September) predate segmentation nodata masking (commit 9cdf559, 2026-10-07) and were trained on raw sentinel pixels. They are re-scored with `--nodata-mode zero`, and the Tessera v1.1 segmentation runs use `--nodata-mode zero` too, because the registration says "the stored runs' recipe unchanged". This matters more for the 2017 dClimate run, which has many more missing pixels; masking would be a second factor and is not run without the author's decision.
+- **Scripts:** `scripts/model_matrix/run_bench2017_rescore.sh` (classification probabilities, then the eight segmentation re-scores), `scripts/model_matrix/run_bench2017_dclimate_seg.sh` (the four Tessera v1.1 segmentation runs, outputs in `/scratch/acz25/eo_fm/output/seg/`), `scripts/model_matrix/run_bench2017_score.sh` (scores whatever exists into `diagnostics/bench2017/`).
+
+### Same-year benchmark: classification, all four inputs on one patch list (2026-12-20, agent: Claude)
+
+Source: `diagnostics/bench2017/` (`bench2017_scores.csv`, `bench2017_pairs.csv`, `bench2017_per_city.csv`), written by `src/diagnostics/bench2017_score.py` from the probabilities cached by `run_bench2017_rescore.sh` (log `/maps/acz25/logs/multitemporal/bench2017_seg.log`). Population `common`: 18,140 test patches, nine held-out cities (Guangzhou has no usable Tessera v1.1 patch; Jakarta 317 patches). Seed 0 throughout; Tessera v1.1 and Sentinel-1/2 trained on L, Tessera v2 and AlphaEarth (the deprecated `AlphaEarthCoop` 2017 extraction, not `aef_mosaic`) on the full manifest.
+
+- **The evaluator reproduces every logged score.** Runs trained on L, on their own share of L: all 14 within 0.0005 κ of the training-time number (e.g. Tessera v1.1 MobileNet small 0.6177 against 0.618; weighted κ and macro-F1 also match). Stored runs on the full manifest (23,851 / 23,852 patches): all 14 match the logged score to the third decimal (Tessera v2 MobileNet small 0.6606 against 0.661; AlphaEarth ResNet small 0.4975 against 0.498). The two Tessera v2 ResNet small checkpoints are the two W&B runs: `${DATA_DIR}` 0.6125 (the run marked failed, 0.613), `/scratch` 0.5906 (0.591).
+
+Pooled test κ on `common`:
+
+| architecture | Tessera v1.1 | Tessera v2 | AlphaEarth | Sentinel-1/2 |
+|---|---|---|---|---|
+| linear probe, nano | 0.537 | 0.518 | 0.518 | 0.382 |
+| shallow CNN, nano | 0.539 | 0.573 | 0.538 | 0.515 |
+| shallow CNN, small | 0.574 | 0.582 | 0.513 | 0.551 |
+| MobileNet, nano | 0.585 | 0.615 | 0.576 | 0.550 |
+| MobileNet, small | 0.618 | **0.626** | 0.540 | 0.571 |
+| ResNet, nano | 0.561 | 0.556 | 0.520 | 0.542 |
+| ResNet, small | 0.559 | 0.570 (2nd run 0.560) | 0.495 | 0.552 |
+
+- **Paired differences** (pooled κ, 95% interval from resampling the nine cities, 2,000 draws; `bench2017_pairs.csv`):
+  - **Tessera v1.1 − Tessera v2:** −0.033 to +0.018 across the seven architectures, every interval includes 0. Not separable (registration rule: under 0.04 with one seed).
+  - **AlphaEarth − Tessera v2:** −0.085 to 0.000; interval excludes 0 for MobileNet small (−0.085 [−0.158, −0.023]) and ResNet small (−0.075 [−0.137, −0.001]). **AlphaEarth − Tessera v1.1:** −0.077 to −0.001; excludes 0 for MobileNet small (−0.077 [−0.151, −0.004]) and ResNet small (−0.065 [−0.106, −0.024]).
+  - **Sentinel-1/2 − Tessera v2:** below in all seven (−0.014 to −0.137); excludes 0 for linear probe, shallow CNN nano, MobileNet nano and small (−0.055 [−0.106, −0.007]). **Sentinel-1/2 − Tessera v1.1:** below in all seven (−0.007 to −0.155); excludes 0 only for the linear probe.
+  - **AlphaEarth − Sentinel-1/2:** mixed sign (+0.136 linear probe, −0.058 ResNet small); only the linear probe excludes 0.
+- **Control C1 (pre-registered rule):** stored Tessera v2 MobileNet small on `common` 0.626, retrained on L 0.622; difference 0.004, under the 0.022 threshold, so **training on L's reduced and Europe-poor training set is treated as negligible** for the pooled score. By city it is not uniform: Jakarta 0.720 → 0.422 (317 patches), Tehran 0.669 → 0.585, Sydney 0.665 → 0.756; mean city κ 0.628 → 0.596.
+- **Per city, MobileNet small** (`bench2017_per_city.csv`): Tessera v1.1 is best in Nairobi (0.453 against v2 0.366, AlphaEarth 0.240) and Santiago (0.443); Tessera v2 in Jakarta, Moscow, Mumbai, Munich, Tehran; raw Sentinel-1/2 in Sydney (0.721); AlphaEarth is below 0.25 in Jakarta, Mumbai and Nairobi.
+- **Reading:** on one year and one patch list, the two Tessera versions cannot be told apart; both are ahead of AlphaEarth (this extraction) and of raw Sentinel-1/2 with the stronger networks, by 0.05–0.09 κ for MobileNet small, and the gap to Sentinel is largest for the linear probe (0.14–0.16), where the network cannot learn features of its own. With nine test cities, the city intervals are wide: only the larger gaps are resolved. Segmentation re-scores and the four Tessera v1.1 segmentation runs are running (`run_bench2017_rescore.sh` step 2, then `run_bench2017_dclimate_seg.sh`).
+
+### Pre-registration: Tessera v1.1 segmentation with the 2017 gaps masked (2026-12-20; the author's decision, written by agent Claude before launch)
+
+- **Why:** the four pre-registered Tessera v1.1 segmentation runs feed missing pixels in as zeros (`--nodata-mode zero`), to match the saved Tessera v2 and AlphaEarth models, which predate masking. The 2017 dClimate grids have far more gaps than those products. They are stored as NaN (missing values): 274,659 NaN pixels in a 40-grid London sample and no all-zero pixels. Zero mode turns each gap into raw 0 before normalisation and keeps its label; mask mode sets it to the channel mean after normalisation and drops its label from the loss. **Seen before this decision:** the first zero run had validation κ 0.36–0.39 at epochs 5–7, against 0.57 by epoch 3 for the saved Tessera v2 run.
+- **Runs:** `bench2017-dclim-mask-{fcn8,unet}-{nano,small}`. Same recipe and seed as the zero runs, with only `--nodata-mode mask` changed (one factor). Launched by `NODATA_MODE=mask bash scripts/model_matrix/run_bench2017_dclimate_seg.sh`, queued after the zero runs finish (one GPU).
+- **Comparison:** for each architecture, κ of the masked run minus κ of the zero run, on the shared patch list (`common_seg`). The confidence interval comes from resampling the test cities (`bench2017_pairs.csv`). Each masked run is also compared with Tessera v2 and AlphaEarth.
+- **What it decides:** nothing is swapped silently. The paper's main segmentation row stays the pre-registered zero runs. The masked runs are reported beside them as a check on how missing pixels are handled. If masking changes Tessera v1.1's standing against Tessera v2 or AlphaEarth (the sign of a paired difference, or whether its interval excludes 0), the text says that the comparison depends on gap handling.
+- **Caveat:** in mask mode, test pixels under gaps carry no label, so a patch lying wholly in gaps may drop out of the masked run's scored set. The shared list then shrinks for every product, and both the before and after sizes are reported.
+
+### Same-year benchmark: segmentation, interim (2026-12-21 03:45, agent: Claude; 3 of 4 Tessera v1.1 runs done, zero mode)
+
+κ on the 15,687 test patches every finished segmentation run and every classification input share (`common_seg`). In brackets: Tessera v1.1 minus the other input, with a 95% interval from resampling test cities.
+
+| model | Tessera v1.1 | Tessera v2 | AlphaEarth |
+|---|---|---|---|
+| FCN-8 nano | 0.537 | 0.474 (+0.063 [−0.010, 0.137]) | 0.428 (+0.109 [0.029, 0.180]) |
+| U-Net nano | 0.536 | 0.470 (+0.065 [−0.008, 0.136]) | 0.473 (+0.063 [0.004, 0.131]) |
+| FCN-8 small | 0.520 | 0.539 (−0.019 [−0.090, 0.050]) | 0.467 (+0.053 [−0.007, 0.102]) |
+| U-Net small | running | 0.562 | 0.391 |
+
+Reading (provisional): validation κ during training was low (0.45–0.48 at the end, against about 0.68 for Tessera v2), but test κ is level with Tessera v2. No interval excludes 0 for Tessera v1.1 against v2. Tessera v1.1 is above AlphaEarth for both nano models. Every segmentation model trails the best classifier on the classification list (MobileNet small, 0.618–0.626). The two lists differ, though (18,140 against 15,687 patches), so that comparison waits for the final table. The final table follows after U-Net small and the masked runs.
+
+### Same-year benchmark: segmentation, zero-mode set complete + first masked run (2026-12-21 15:20, agent: Claude)
+
+All four pre-registered Tessera v1.1 runs (zero mode) are done. U-Net small: κ **0.549** on `common_seg`, against 0.562 for Tessera v2 (−0.013 [−0.082, 0.048]) and 0.391 for AlphaEarth (+0.158 [0.101, 0.216]). The shared list is now 15,679 patches: the masked run lost 8, as the pre-registration's caveat anticipated. Earlier values moved by ≤0.001.
+
+| model | Tessera v1.1 | Tessera v1.1, gaps masked | Tessera v2 | AlphaEarth |
+|---|---|---|---|---|
+| FCN-8 nano | 0.537 | 0.480 | 0.473 | 0.428 |
+| U-Net nano | 0.536 | running | 0.470 | 0.473 |
+| FCN-8 small | 0.520 | queued | 0.539 | 0.467 |
+| U-Net small | 0.549 | queued | 0.562 | 0.391 |
+
+- **Tessera v1.1 against v2, zero mode:** level in all four models (every interval includes 0). Tessera v1.1 is above AlphaEarth in all four (intervals exclude 0 for FCN-8 nano, U-Net nano and U-Net small).
+- **Masking, first model (FCN-8 nano):** masked minus zero = −0.057 [−0.092, −0.020] on the shared list, though validation κ was higher (0.52 against 0.46). One seed only, so no reading until all four are in.
+- **On every scored patch, gaps included (`full`, not the comparison population):** Tessera v1.1 drops to 0.453–0.496 and falls below Tessera v2 in every model. The masked FCN-8 nano is 0.475 against 0.461 for zero mode. So on the shared list, where most patches have few gaps, Tessera v1.1 matches Tessera v2. On the gap-heavy patches outside it, it does worse. This supports the paper's framing that the 2017 comparison is restricted to patches where all inputs have data.
+
+### Same-year benchmark: masked Tessera v1.1 runs, 2 of 4 (2026-12-21 19:30, agent: Claude)
+
+U-Net nano, gaps masked: κ 0.497 on `common_seg` (15,679 patches), against 0.536 for zero mode (masked − zero −0.039 [−0.093, 0.010]), 0.470 for Tessera v2 and 0.473 for AlphaEarth. On all scored patches (`full`): 0.496 masked, against 0.473 zero mode and 0.494 Tessera v2. The pattern so far, two models with one seed each: on the shared list masking costs 0.04–0.06; on the gap-heavy full set it gains about 0.015–0.025 and brings Tessera v1.1 to Tessera v2's level. In both models masking left Tessera v1.1's standing against Tessera v2 unchanged on the shared list (both intervals include 0). Reading deferred until FCN-8 small and U-Net small are in.
+
+### Same-year benchmark: segmentation, final (2026-12-22, agent: Claude)
+
+All 16 segmentation runs are scored (4 models × Tessera v1.1 zero mode, Tessera v1.1 gaps masked, Tessera v2 re-scored, AlphaEarth re-scored). The scorer is `run_bench2017_score.sh`, outputs are in `diagnostics/bench2017/`, and 46 runs are scored in all. κ on `common_seg` (15,679 test patches shared by every classification and segmentation run):
+
+| model | Tessera v1.1 (zero, pre-registered) | Tessera v1.1, gaps masked | Tessera v2 | AlphaEarth |
+|---|---|---|---|---|
+| FCN-8 nano | 0.537 | 0.480 | 0.473 | 0.428 |
+| U-Net nano | 0.536 | 0.497 | 0.470 | 0.473 |
+| FCN-8 small | 0.520 | 0.544 | 0.539 | 0.467 |
+| U-Net small | 0.549 | 0.519 | 0.562 | 0.391 |
+
+Paired differences (95% interval from resampling test cities, `bench2017_pairs.csv`):
+- **Tessera v1.1 − Tessera v2:** zero mode +0.063, +0.065, −0.019, −0.013; masked +0.006, +0.026, +0.005, −0.043. All eight intervals include 0.
+- **Tessera v1.1 − AlphaEarth:** zero mode +0.109*, +0.062*, +0.053, +0.158*; masked +0.051, +0.023, +0.077*, +0.128* (* = interval excludes 0). Tessera v2 − AlphaEarth: +0.045, −0.003, +0.072, +0.171* (only U-Net small excludes 0).
+- **Masked − zero (Tessera v1.1):** −0.057* [−0.092, −0.019], −0.039, +0.024, −0.030 on the shared list. On every scored patch (`full`, gaps included): +0.014, +0.023, +0.094, +0.028. Zero mode's built-versus-natural accuracy on `full` falls to 0.83–0.87, against 0.93–0.95 masked, so feeding gaps as zeros breaks predictions on gap-heavy patches.
+
+**Pre-registered rule applied:** masking changes Tessera v1.1's standing against AlphaEarth. Which intervals exclude 0 differs in three of four models: FCN-8 nano and U-Net nano lose significance, FCN-8 small gains it. Against Tessera v2, one sign flips, for FCN-8 small (−0.019 → +0.005, both intervals include 0). So, as pre-registered, the text must say that significance against AlphaEarth depends on how gaps are handled. What holds under both: Tessera v1.1 and v2 cannot be told apart, and Tessera v1.1 is never below AlphaEarth (0 of 8 point estimates).
+
+**Classification against segmentation, same 15,679 patches:** the best classifier beats the best segmentation model for every input. Tessera v2: 0.630 (MobileNet small) against 0.562 (U-Net small); Tessera v1.1: 0.619 against 0.549; AlphaEarth: 0.574 (MobileNet nano) against 0.473. These are patch-level scores of models trained for different outputs: segmentation is scored by pooling pixel probabilities to the patch. They say nothing about map quality at 100 m, where the U-Net won on WUDAPT units (R8).
+
+**Overall reading of the 2017 benchmark:** Tessera v1.1 (dClimate) ≈ Tessera v2 in both pipelines, ahead of AlphaEarth (coop extraction) and raw Sentinel-1/2 with the stronger models. The ranking holds only on patches where every input has data; on gap-heavy 2017 patches Tessera v1.1 is worse, and less so when gaps are masked. One seed per cell throughout.
+
+### Pre-registration: replication of the 2017 benchmark over three seeds, one recipe for every input (2026-12-22; the author's decisions, written by agent Claude before any run)
+
+**Author's decisions (2026-12-22):** three seeds per cell; one recipe for every input; the Tessera v1.1 segmentation gap check replicated as well.
+
+- **Question:** the same as the single-seed benchmark above, with every cell a mean over seeds 0, 1 and 2, and every input trained under one recipe.
+- **One recipe:**
+  - Classification: every input trains on list L (`diagnostics/patch_manifest_v1_dclimate2017.parquet`) with missing pixels masked, which is the existing classification recipe.
+  - Segmentation: every input trains with missing pixels masked (`--nodata-mode mask`).
+  - The saved Tessera v2 and AlphaEarth models (full patch list; segmentation with gaps as zeros) do not enter the replicated table; they stay as reference rows.
+  - Segmentation already trains on the same tiles for every input (for example 341 in Amsterdam). The remaining difference is within tiles: masking removes the labels under Tessera v1.1's gaps, and the other inputs keep theirs. This is not matched pixel by pixel (that would need new code), and the text states it.
+- **Runs (109; names `bench2017r-<input>-<family>-<preset>-s<seed>`, recipe otherwise unchanged):**
+  - Classification, 69 runs:
+    - Tessera v1.1, seeds 1 and 2 (14)
+    - Sentinel-1/2, seeds 1 and 2 (14)
+    - Tessera v2 on L, seeds 0, 1 and 2 (20; seed 0 MobileNet small is control C1, already trained on L, and is reused)
+    - AlphaEarth on L, seeds 0, 1 and 2 (21)
+  - Segmentation, masked, 32 runs:
+    - Tessera v1.1, seeds 1 and 2 (8; seed 0 = `bench2017-dclim-mask-*`)
+    - Tessera v2, seeds 0, 1 and 2 (12)
+    - AlphaEarth, seeds 0, 1 and 2 (12)
+  - Gap check, 8 runs: Tessera v1.1 segmentation with gaps as zeros, seeds 1 and 2 (seed 0 = `bench2017-dclim-*`).
+- **Order:** seed 0 of the cells the new recipe changes comes first: Tessera v2 and AlphaEarth classification on L, and their masked segmentation. That gives a complete one-recipe table at seed 0 early; then seed 1 for all, then seed 2. If the queue stops part-way, the finished seeds still form whole tables.
+- **Statistics:**
+  - Each cell: mean κ over the three seeds, with their standard deviation. Classification is scored on `common`, segmentation and the classification-against-segmentation comparison on `common_seg`, as before.
+  - Paired differences: the mean over seeds of input A minus input B, for the same model. The 95% interval comes from a two-level bootstrap (2,000 draws): each draw resamples the test cities, then each input's three seeds, with replacement.
+  - A difference is called clear when its interval excludes 0. The single-seed rule (differences under 0.04 not separable) is retired for the means.
+- **Reported beside the means:** the single-seed tables already in this file, unchanged. Also the saved full-list Tessera v2 and AlphaEarth models, to show what the one-recipe change itself moves. The seed-0 cells of the new runs are compared with the saved models (Tessera v2 and AlphaEarth, list L against full list; segmentation, masked against zeros).
+- **Gap check:** for Tessera v1.1 segmentation, masked minus zeros as a three-seed mean with the same interval. It settles whether the single-seed drop of up to 0.057 was seed noise. As pre-registered on 2026-12-20, if it changes Tessera v1.1's standing against another input, the text says so.
+- **Cost and throughput:** measured from the single-seed runs at today's server load:
+  - classification about 20 h per seed for each embedding (7 models), 8 h for Sentinel-1/2
+  - segmentation about 4.5–7 h per run
+  - about 16 GPU-days one run at a time
+  - **Throughput check before the queue is fixed:** the first two runs go on the GPU at the same time. If each one's epochs slow by less than 1.5× against running alone, the queue runs two at a time (about 9–10 days); otherwise one at a time.
+- **Report point (not a stop):** when the seed-0 one-recipe table is complete, it is written here. The queue continues unless a run fails or a seed-0 cell differs from the saved model of the same input by more than 0.04. A gap that large would point at a recipe problem, so the queue stops and the author decides.
+- **Not in this registration:** pixel-level matching of segmentation labels; seeds beyond 2; ensembling seeds (a mean of single runs is reported, not an ensemble).
+
+**Implementation notes for the replication (2026-12-22, agent: Claude; written before launch):**
+- **Scripts:**
+  - Queue: `scripts/model_matrix/run_bench2017_replicate.sh` (`list` / `status` / `worker <i>`). The 109 pre-registered jobs are in the registered order, classification and segmentation alternating; two workers claim jobs atomically; a job is done when its probability file exists.
+  - Scoring: `scripts/model_matrix/run_bench2017r_score.sh`, which writes to `diagnostics/bench2017r/` and reuses the 23 seed-0 cells already trained under this recipe.
+  - Stop rule: `src/diagnostics/bench2017r_guard.py`, run after every seed-0 Tessera v2 or AlphaEarth job, on population `own_L`.
+- **Scorer:** `src/diagnostics/bench2017_score.py` takes an optional seed per run. It pairs runs only within a seed, and adds `bench2017_seed_means.csv` and `bench2017_seed_pairs.csv` (two-level bootstrap). Re-scoring the single-seed benchmark with the changed scorer reproduces all 184 scores and 124 paired differences exactly, intervals included (`tests/test_bench2017_score.py`, 5 tests).
+- **Classification scoring pass:** each new classifier is scored by `ensemble_eval.py` with its own checkpoint statistics, as in the single-seed benchmark.
+- **Channel-statistics cache:** writes are now atomic (temporary file, then rename; `src/datasets/channel_stats.py`), so two workers cannot read a half-written file.
+- **Stop-rule check on the reused control:** Tessera v2 MobileNet small on L (C1) against the saved model, −0.0035, within 0.04.
+- **Throughput check:** worker 0 started alone at 17:27 UTC; worker 1 starts after a few of worker 0's epochs. The slowdown is read from the same job's epoch times before and after.
+- **Throughput check, done 2026-12-22 18:30 UTC:** worker 0's first job (Tessera v2 shallow CNN nano) ran its epochs in 5:18 and 4:52 alone. With worker 1 training beside it, epochs 8–13 took 3:04–4:02, so no slowdown: the alone baseline is probably inflated by a cold file cache. Worker 1's segmentation epochs (Tessera v2 FCN-8 nano, masked) take about 10 minutes, no slower than the Tessera v1.1 masked FCN-8 nano running alone on 2026-12-21. Under the 1.5× rule, **both workers stay on** (`bench2017r_queue/throughput.log`).
+- **Stop rule fired, 2026-12-22 19:27 UTC (agent: Claude).** Tessera v2 shallow CNN small, seed 0, on L: κ 0.531 on `own_L` against 0.582 for the saved model (−0.051, over the 0.04 limit). Shallow CNN nano −0.025 and FCN-8 nano masked +0.002 passed. The queue stopped as registered, with 3 of 109 jobs done and 0 failed. Worker 1 finished its running FCN-8 job at 04:12 and stopped too.
+  - **Same recipe:** learning rate, warm-up, weight decay, mixup, label smoothing, class weights, epochs, patience and seed all match the saved run's launcher.
+  - **What differs is the training list:** the saved model trained on 339,081 patches (`patch_manifest_v1`); the new one on L's 202,792, which drops 40% of training patches, most heavily in Europe.
+  - **The validation curve is lower throughout,** not cut short: κ 0.47–0.53 over 12 epochs, against 0.55–0.59 over 29 epochs for the saved run. The two curves are on different validation lists (17,747 against 23,873 patches).
+  - **Reading:** more likely the smaller training list than a code fault, since MobileNet small lost only 0.0035 to the same reduction. With seed noise of about 0.03 for a single-seed difference, chance is not ruled out. The author decides how to resume.
+
+### Pre-registration: is the stop-rule gap the training list or the code? (2026-12-23, agent: Claude; the author approved the check)
+
+- **Run:** `bench2017r-check-v2-shallow_cnn-small-v1list-s0`. Tessera v2 shallow CNN small, seed 0, today's code and the replication recipe; the one change is the training list, `diagnostics/patch_manifest_v1.parquet` (339,081 training patches), as the saved model used.
+- **Score:** κ on population `own_L` (18,140 test patches), with the replication's scoring pass and scorer. The saved model scored 0.582 there, the replication run on L 0.531.
+- **Rule, fixed before the result:**
+  - Check κ above 0.556, the midpoint: the smaller training list explains the gap. Both workers resume unchanged, and the paper reports the cost of the shared list for small networks.
+  - Check κ at or below 0.556: the code has changed since September. The queue stays stopped while the cause is found.
+- **Caveat:** one seed each, so seed noise (about 0.03 on a difference) can blur the reading near the midpoint.
+- **Result, 2026-12-23 20:00 UTC (agent: Claude):** the check scored κ **0.5819** on `own_L` (18,140 patches), against 0.5818 for the saved model and 0.5311 for the replication run on L. Its validation curve matches the saved run's epoch by epoch (0.5074, 0.5537, … best 0.5929 at epoch 19, early stop at 29), so today's code reproduces the September run.
+  - **Reading:** above the 0.556 midpoint, so the gap is the training list. Cutting training from 339,081 to 202,792 patches costs this small network about 0.05 κ, where MobileNet small lost 0.0035.
+  - **Action:** both workers resume unchanged. The guard now takes `--accepted diagnostics/bench2017r/guard_accepted.txt`; this one cell is listed there, and any new cell over 0.04 still stops the queue.
+  - **For the paper:** the shared list costs small networks up to 0.05 κ against training on everything available. The input comparison is unaffected, because every input trains on L.
+
+### Scope of the replication reduced (2026-12-24; the author's decision, written by agent Claude before any seed-1 or seed-2 run)
+
+- **Why:** the paper is about the global, multitemporal map; the So2Sat benchmark supports it. It has to justify three choices behind the map: embeddings over raw Sentinel-1/2, Tessera over AlphaEarth, and Tessera v1.1 costing nothing against Tessera v2. A three-seed ladder of every model is not needed for that.
+- **Results seen when this was decided:** three seed-0 runs of the registered queue (Tessera v2 shallow CNN nano and small, FCN-8 nano) and the training-list check above. No seed-1 or seed-2 run existed, so the reduction is not a selection after seeing replicate results.
+- **Kept, three seeds each (mean and spread, the registered statistics):**
+  - Classification: linear probe, MobileNet nano, MobileNet small, for Tessera v1.1, Tessera v2 and raw Sentinel-1/2.
+  - Segmentation: U-Net small with gaps masked, for Tessera v1.1 and Tessera v2.
+  - AlphaEarth gets the same cells once the check below is read (its seeds 1 and 2 are held).
+- **Kept, seed 0 only:** Tessera v2 ResNet nano and small, so the one-seed table of every model is trained on list L for Tessera v2.
+- **Cut (not run):** seeds 1 and 2 of shallow CNN nano/small and ResNet nano/small (32 runs); FCN-8 nano/small and U-Net nano beyond what exists (22 runs); the gaps-as-zeros check of Tessera v1.1 at seeds 1 and 2 (8 runs). Those models keep one seed and are reported as such. The zero-gap check concerns only the 2017 gaps; the maps start in 2018.
+- **Already done or running outside the kept set:** Tessera v2 shallow CNN nano and small, FCN-8 nano and U-Net nano at seed 0. They are kept and scored.
+- **Queue now:** 35 jobs (`bash scripts/model_matrix/run_bench2017_replicate.sh list`); `BENCH2017R_SCOPE=full` lists the 109 registered jobs, so the cut runs can still be run. 12 AlphaEarth runs are held (`list held`).
+- **Order:** the AlphaEarth check first, then Tessera v2 seed 0, then seeds 1 and 2. Worker 0 takes segmentation jobs first and worker 1 classification jobs first, so the usual load is one of each, the pairing the throughput check covered.
+- **Unchanged:** recipe, patch list, scorer, the two-level bootstrap for cells with three seeds, and the 0.04 stop rule on new seed-0 Tessera v2 and AlphaEarth (old copy) models.
+
+### Pre-registration: AlphaEarth from the current mosaic (2026-12-24; the author's decision, written by agent Claude before any run)
+
+- **Why:** every AlphaEarth model so far uses the old source.coop copy (`alpha_earth_coop`, tiles deleted 2026-10-26, extractions kept). The product a reader can get today is the mosaic (`aef_mosaic`, `tge-labs/aef-mosaic`), regridded from the same source files. AlphaEarth also covers every year globally, so the map's choice of Tessera rests on this comparison.
+- **Known beforehand (measured 2026-10-26, 2017):** against the old patch files the mosaic's arrays have the same shape, 70% (Nairobi) and 61% (London) of vectors per patch are identical, and the median cosine is 1.000 (worst 0.98). So a small effect is expected; that is an expectation, not a rule.
+- **Data:** `scripts/model_matrix/run_bench2017r_aefm_extract.sh` extracts 2017 for every So2Sat patch and every valid city grid tile into `AEF_Mosaic` (about 190 GB on `/maps`, by the old copy's size). Each part is released to the queue only with at least 99% of the old copy's file count and, on a 300-file sample, identical shapes and at least 99% of pixels finite.
+- **Runs, seed 0, the replication recipe:** linear probe, MobileNet nano, MobileNet small (list L) and U-Net small (gaps masked), on the mosaic (`bench2017r-aefm-*`) and on the old copy (`bench2017r-aef-*`): 8 runs.
+- **Score:** `scripts/model_matrix/run_bench2017r_aefcheck_score.sh` → `diagnostics/bench2017r_aefcheck/`. Pooled κ on the shared test patches (`common` for classifiers, `common_seg` for the U-Net), paired city bootstrap, beside Tessera v1.1's seed-0 models and the saved old-copy models.
+- **Rules, fixed before the result:**
+  1. **Does the copy matter?** Mosaic minus old copy, same recipe, four models. All four within ±0.04: the copies are interchangeable for this benchmark. Any difference beyond ±0.04 with an interval that excludes 0: the copy matters, and old-copy results do not stand for AlphaEarth. Anything else: not separable with one seed.
+  2. **Does the paper's claim hold on the mosaic?** Tessera v1.1 minus mosaic for MobileNet small and U-Net small, the two models where Tessera was clearly ahead of the old copy (+0.078 and +0.128). The claim "Tessera ahead of AlphaEarth with the stronger models" holds if both differences exceed 0.04 with intervals that exclude 0. If not, the paper says the two are not separable and the choice of Tessera for the maps needs another argument; the author decides.
+  3. **Which copy carries AlphaEarth in the paper** is the author's decision once the check is read; the 12 held runs then go to that copy. Agent's recommendation: the mosaic, because it is the copy readers can obtain.
+
+### Replication stopped a second time; the mosaic has no 2017 data for Santiago (2026-12-28, agent: Claude)
+
+Read on 2026-12-28. The queue had been idle since 2026-12-24 22:16 UTC, with 5 of the 35 reduced-scope jobs done, 0 failed.
+
+- **Stop rule, second firing (2026-12-24 21:25 UTC):** Tessera v2 U-Net nano, gaps masked, seed 0 (the last job of the earlier queue): κ 0.537 on `own_L` against 0.470 for the saved model, +0.067.
+  - **Same seed, same data** (8,317 / 4,744 / 977 tiles). The two validation curves agree for two epochs (0.0421 and 0.0424; 0.4460 and 0.4460) and then drift apart. The saved run peaked at epoch 7 (0.690) and stopped at 17; the new one peaked at epoch 22 (0.718) and stopped at 32.
+  - **Reading:** run-to-run variation of segmentation training, not a change of recipe. Two segmentation runs with one seed can differ by 0.07 κ on the test patches, so the 0.04 limit, set from the spread of classifiers, is too tight for segmentation. FCN-8 nano happened to agree within 0.002.
+  - **Classification cells all pass:** Tessera v2 linear probe −0.001, MobileNet nano +0.000; AlphaEarth old copy on list L: linear probe −0.026 (0.492), MobileNet nano −0.016 (0.559), MobileNet small +0.024 (0.564).
+- **AlphaEarth mosaic, 2017 extraction (finished 2026-12-24 17:18 UTC):** every file was written (352,366 / 24,119 / 24,188 patches; 18,523 grid tiles, the old copy's counts), but neither part passed the release check: 0.883 of pixels finite in the patch sample and 0.977 in the grid sample, under the 0.99 required. The mosaic jobs did not run.
+  - **Cause, checked against the store:** the mosaic holds no 2017 data over Santiago. A direct read of the store at three points in the city is 100% nodata in 2017 and complete in 2018 and 2019; Sydney, Nairobi, Buenos Aires, São Paulo and Lima are complete in 2017. The reader is not at fault.
+  - **Extent** (centre pixel of every patch, `diagnostics/bench2017r_aefcheck/aef_mosaic_2017_empty_patches.parquet`): testing 2,418 of 24,188 empty (Santiago, all 2,409); validation 2,521 (Santiago all 2,389, Mumbai 108); training 1,293 of 352,366 (Cape Town 896, New York 320, Lisbon 45, Amsterdam 9, Melbourne 2).
+  - **The source still lists Santiago:** the index of the source files has a 2017 file over the city (zone 19S), and the old copy, made from those files, has no invalid pixel in the same test patches. So this is a hole in the mosaic, not in AlphaEarth.
+- **Waiting for the author:** how to resume after the stop, and whether the mosaic check runs on the eight scored cities the mosaic covers.
+
+### Replication resumed; the AlphaEarth check runs on eight cities (2026-12-28; the author's decisions, written by agent Claude before any run)
+
+- **Stop rule changed.** Segmentation cells over 0.04 are reported in `guard.log` and no longer stop the queue (`bench2017r_guard.py --stop-pipelines classification`). The 0.04 stop stays for classifiers. Tessera v2 U-Net nano (+0.067) is recorded as run-to-run variation, diagnosis in the section above.
+- **Order changed (agent):** Tessera v2 ResNet nano and small at seed 0 move to the end of the queue. They are the only jobs the stop rule can still stop, so a stop would leave nothing waiting behind them.
+- **AlphaEarth check, deviations from its pre-registration:**
+  1. **Release check replaced.** The "99% of pixels finite" check failed because the mosaic has no 2017 data for Santiago, not because the extraction is wrong (store read directly, section above). The 6,171 patches with every pixel empty were deleted, so they count as not covered, as gaps do for every other input (`diagnostics/bench2017r_aefcheck/aef_mosaic_2017_removed_patches.csv`: testing 2,418, validation 2,512, training 1,241). The 61 partly empty patches and all grid tiles are kept; masking handles them.
+  2. **Population.** On the shared list L the mosaic has data for 15,751 of the 18,141 test patches, in eight of the nine scored cities (Santiago's 2,381 and 9 without a city are gone). Rules 1 and 2 are read on those patches; the scorer restricts the old copy and Tessera v1.1 to the same patches. Segmentation drops Santiago's patches through the mask.
+  3. **Training and selection.** None of L's 204,482 training patches is lost. The mosaic's validation set is 15,414 of 17,752 patches (no Santiago), so its models are selected without Santiago while the old copy's are selected with it. This cannot be removed without retraining the old copy; it is stated with the result.
+  4. **Smoke test before release:** a one-epoch linear probe and a scoring pass on the mosaic (`/scratch/acz25/eo_fm/output/bench2017r_smoke/`, not a result). The mosaic jobs are released only if both exit 0.
+- **For rule 3 (which copy the paper reports):** the Santiago gap is an argument for the old copy, which is complete for 2017. The decision stays the author's, after the check.
+- **Smoke test passed, 2026-12-28 16:08 UTC (agent: Claude):** the one-epoch linear probe on the mosaic built its data as registered (204,482 training, 15,414 validation and 15,751 test patches on L) and the scoring pass wrote probabilities for the 21,770 test patches the mosaic has. The four mosaic jobs are released (`ready_aefm_cls`, `ready_aefm_seg`). Queue at release: 5 done, 2 running, 28 waiting, 0 failed.
+
+### Result: AlphaEarth from the current mosaic against the old copy (read 2026-12-29, agent: Claude)
+
+All eight runs of the check finished on 2026-12-28 (last one 21:16 UTC), 0 failed. Scores are pooled κ at seed 0 with a paired city bootstrap, on the patches the mosaic covers: 15,751 test patches in eight cities for classifiers (`common`), 13,639 for the U-Net (`common_seg`). Files: `diagnostics/bench2017r_aefcheck/bench2017_scores.md`, `bench2017_pairs.csv`, `bench2017_per_city.csv`.
+
+| Model | Mosaic | Old copy, list L | Old copy, saved model | Tessera v1.1 | Mosaic − old copy | Tessera v1.1 − mosaic | Tessera v1.1 − old copy |
+|---|---|---|---|---|---|---|---|
+| Linear probe | 0.521 | 0.522 | 0.552 | 0.554 | −0.000 [−0.001, +0.000] | +0.033 [−0.008, +0.088] | +0.032 [−0.008, +0.087] |
+| MobileNet nano | 0.538 | 0.588 | 0.590 | 0.607 | −0.050 [−0.112, +0.002] | +0.069 [−0.014, +0.178] | +0.019 [−0.080, +0.122] |
+| MobileNet small | 0.545 | 0.586 | 0.556 | 0.640 | −0.041 [−0.104, +0.017] | +0.095 [+0.003, +0.193] | +0.054 [−0.051, +0.157] |
+| U-Net small, gaps masked | 0.428 | 0.478 | 0.407 | 0.544 | −0.051 [−0.144, +0.011] | +0.117 [+0.031, +0.223] | +0.066 [−0.011, +0.168] |
+
+- **Rule 1, does the copy matter: not separable with one seed.** Three of the four differences are just beyond −0.04, so the copies are not shown to be interchangeable; no interval excludes 0, so the copy is not shown to matter either.
+  - **The linear probe is the same on both copies,** to three decimals pooled and within 0.003 in every city. It sees only the mean of each patch, so the two copies hold the same content at patch level.
+  - **The three networks are lower on the mosaic, but not city by city.** The pooled gaps come from one or two cities each: Moscow −0.21 (MobileNet nano); Jakarta −0.41 and Mumbai −0.17 (MobileNet small); Nairobi −0.30 and Jakarta −0.24 (U-Net). The mosaic is lower in 6, 5 and 4 of the 8 cities. That pattern fits run-to-run variation better than a loss of detail from regridding, but one seed cannot tell them apart.
+  - **For scale:** two old-copy runs of the same model differ by as much. List L against the saved model, on these patches: MobileNet small +0.030, U-Net small +0.072.
+- **Rule 2, Tessera ahead with the stronger models: holds as registered.** Tessera v1.1 minus mosaic is +0.095 [+0.003, +0.193] for MobileNet small and +0.117 [+0.031, +0.223] for U-Net small. Both exceed 0.04 and both intervals exclude 0.
+  - **Narrowly for the classifier:** its lower bound is +0.003, and on the smaller `common_seg` population the same difference is +0.094 [−0.002, +0.194].
+  - **Not part of the rule:** against the old copy retrained on list L, Tessera v1.1 is ahead by +0.054 and +0.066, and neither interval excludes 0. On all nine cities (Santiago included; `diagnostics/bench2017r/bench2017_pairs.csv`) the same comparison gives +0.054 [−0.041, +0.147] and +0.037 [−0.051, +0.137].
+  - **Reading:** Tessera v1.1 scores higher than every AlphaEarth run in the table (four models, three AlphaEarth runs each), by 0.002 to 0.14. The size of the lead depends on which AlphaEarth run it is set against, and at one seed only the comparisons with the mosaic and with the saved old-copy models exclude 0. The three-seed means are what can settle the size.
+- **Deviation that bears on the reading:** the mosaic's models were selected on a validation set without Santiago (15,414 patches against 17,752), as registered on 2026-12-28.
+- **Rule 3, which copy carries AlphaEarth in the paper: waiting for the author.** The 12 held AlphaEarth runs go to that copy.
+  - **Agent's recommendation, changed from the one registered on 2026-12-24: the old copy in the main table, the mosaic as a stated check.** Reasons: (1) it is complete for 2017, so AlphaEarth is scored on the same nine cities and patches as every other input; (2) it gives AlphaEarth its higher scores, so the comparison with Tessera is the conservative one; (3) the linear probe shows the two copies hold the same content. Cost: readers cannot download that copy, which the paper has to say, with this check beside it.
+
+### Pre-registration: AlphaEarth in the paper is the current mosaic (2026-12-29; the author's decision, written by agent Claude before any AlphaEarth seed-1 or seed-2 run)
+
+- **Decision (author, rule 3 of the check):** the paper reports AlphaEarth from the current mosaic (`aef_mosaic`), "the safest option". The agent had recommended the old copy; the old copy's four seed-0 runs on list L stay as the check and get no further seeds.
+- **What follows from it:**
+  - **Eight cities.** The mosaic has no 2017 data for Santiago, so every comparison with AlphaEarth is read on the test patches all inputs share: eight of the nine scored cities. The scorer restricts the other inputs to those patches.
+  - **Nine-city scores are untouched.** Tessera v1.1, Tessera v2 and Sentinel-1/2 keep their scores on all nine cities in `diagnostics/bench2017r/`. How the paper's table shows the two populations is decided when the numbers are in.
+  - **Selection.** Every mosaic model is selected on a validation set without Santiago (15,414 of 17,752 patches), as in the check.
+- **Runs, 12, the replication recipe on list L** (`bash scripts/model_matrix/run_bench2017_replicate.sh list held aefm`):
+  - Seeds 1 and 2 of the linear probe, MobileNet nano, MobileNet small and U-Net small with gaps masked (8 runs). With the seed-0 runs of the check, the headline models have three seeds.
+  - Seed 0 of shallow CNN nano and small and ResNet nano and small (4 runs), for the one-seed table.
+- **Not run:** FCN-8 nano and small and U-Net nano on the mosaic. AlphaEarth has those models only on the old copy, so they are left out of an AlphaEarth column unless the author asks for the three runs.
+- **Score:** `BENCH2017R_ALPHAEARTH=mosaic bash scripts/model_matrix/run_bench2017r_score.sh` → `diagnostics/bench2017r_mosaic/`. Same scorer and statistics as the replication: seed means, and paired differences of seed means with the two-level bootstrap (cities, then seeds).
+- **Rule, fixed before the result:** "Tessera ahead of AlphaEarth with the stronger models" holds if Tessera v1.1 minus AlphaEarth, on three-seed means, exceeds 0.04 with an interval that excludes 0 for both MobileNet small (`common`) and U-Net small (`common_seg`). If not, the paper says the two are not separable and the choice of Tessera for the maps needs another argument. Tessera v2 minus AlphaEarth is reported beside it and is not part of the rule.
+- **Stop rule:** none for mosaic runs, because no saved mosaic model exists to read them against. Three failed jobs still stop the queue.
+- **Queue:** 47 jobs (35 + 12). Each seed's mosaic runs follow that seed's other inputs; the four seed-0 mosaic models come next; the two Tessera v2 ResNet jobs stay last, since they are the only ones the stop rule can stop.
+
+### Pre-registration: the three remaining segmentation models on the AlphaEarth mosaic (2026-12-29; the author's decision, written by agent Claude before any of the three runs)
+
+- **Decision (author):** FCN-8 nano, FCN-8 small and U-Net nano are run on the mosaic too, so that every AlphaEarth number in the paper comes from one copy. This replaces the "Not run" item of the section above.
+- **Runs, 3, seed 0, gaps masked, the replication recipe on list L:** `bench2017r-aefm-mask-fcn8-nano-s0`, `bench2017r-aefm-mask-unet-nano-s0`, `bench2017r-aefm-mask-fcn8-small-s0`. One seed each, as these models have for every other input. Selected on the validation set without Santiago, like every mosaic model.
+- **What they are for:** the one-seed table of segmentation models. No choice behind the maps rests on them and they are not part of the rule above.
+- **How they are read, fixed before the result:** on the eight cities (`common_seg` in `diagnostics/bench2017r_mosaic/`), beside the other inputs on the same patches. With one seed, no difference between inputs is called from them: two trainings of the Tessera v2 U-Net nano with the same seed and data differed by 0.067 kappa (section "Replication stopped a second time"), and that caveat goes with the table.
+- **Stop rule:** none, as for every mosaic run. **Score:** unchanged; the mosaic scoring already looks for these three files.
+- **Queue:** 50 jobs (47 + 3). The three runs follow the other segmentation jobs.
+- **Order in which workers take jobs, changed with it:** the two Tessera v2 ResNet jobs at seed 0 are now taken only when nothing else is left to claim, by either worker (`list for cls|seg` prints the order). They are the only jobs the stop rule can still stop. Before, they were last in the list but a worker that prefers classification reached them before the segmentation jobs it falls back to; with three more segmentation jobs waiting, a stop there could have stranded them. No run, recipe or score changes.
+- **Cost:** 13 to 20 GPU-hours. The agent's first estimate of 10 was low: the same three models took 13.2 hours in all for Tessera v1.1 (run one at a time, 2026-12-21) and longer for Tessera v2 beside a second job (FCN-8 nano 10.3 hours, U-Net nano 6.7 hours).
+
+### Result: the 2017 benchmark replication, three seeds for the headline models (read 2026-12-31, agent: Claude)
+
+- **Queue:** 50 of 50 runs done, none failed; the last finished on 2026-12-30 at 21:08 UTC. Stop rule: no stopping cell among 14 seed-0 cells (both Tessera v2 ResNets are within 0.04 of their saved models; as before, one cell accepted by the author and two segmentation cells reported only).
+- **Scores:** `diagnostics/bench2017r/` (nine cities: 18,140 test patches for classifiers, 15,678 for the comparison with segmentation; AlphaEarth there is the old copy, one seed, kept as the check) and `diagnostics/bench2017r_mosaic/` (eight cities, no Santiago: 15,750 and 13,628; AlphaEarth is the mosaic, the paper's). Kappa; mean ± standard deviation over three seeds; differences with 95% intervals from the two-level bootstrap (cities, then seeds; 2,000 resamples, so interval ends carry about ±0.004 of resampling noise).
+
+| Model | Tessera v1.1 | Tessera v2 | Sentinel-1/2 | | Tessera v1.1 | Tessera v2 | AlphaEarth (mosaic) | Sentinel-1/2 |
+|---|---|---|---|---|---|---|---|---|
+| | *nine cities* | | | | *eight cities* | | | |
+| Linear probe | 0.537 ± 0.000 | 0.523 ± 0.009 | 0.383 ± 0.001 | | 0.551 ± 0.002 | 0.552 ± 0.007 | 0.527 ± 0.005 | 0.391 ± 0.001 |
+| MobileNet nano | 0.581 ± 0.008 | 0.596 ± 0.026 | 0.571 ± 0.019 | | 0.601 ± 0.014 | 0.635 ± 0.021 | 0.551 ± 0.011 | 0.595 ± 0.020 |
+| MobileNet small | 0.615 ± 0.003 | 0.598 ± 0.033 | 0.571 ± 0.009 | | 0.641 ± 0.002 | 0.629 ± 0.047 | 0.543 ± 0.010 | 0.602 ± 0.009 |
+| U-Net small | 0.541 ± 0.023 | 0.556 ± 0.026 | – | | 0.565 ± 0.019 | 0.592 ± 0.006 | 0.479 ± 0.047 | – |
+
+- **Rule registered on 2026-12-29, "Tessera ahead of AlphaEarth with the stronger models": holds.** Tessera v1.1 minus AlphaEarth, three seeds each, eight cities: MobileNet small +0.097 [+0.037, +0.158] (`common`); U-Net small +0.087 [+0.020, +0.174] (`common_seg`). Both exceed 0.04 and both intervals exclude 0.
+  - Reported beside it, not part of the rule: Tessera v2 minus AlphaEarth +0.086 [+0.004, +0.159] (MobileNet small) and +0.113 [+0.061, +0.193] (U-Net small).
+  - Not separable: the linear probe (Tessera v1.1 minus AlphaEarth +0.025 [−0.067, +0.116]) and MobileNet nano for Tessera v1.1 (+0.051 [−0.013, +0.122]; Tessera v2 +0.084 [+0.022, +0.162]).
+  - The seven one-seed AlphaEarth models are all below both Tessera versions, by 0.03 to 0.10 (shallow CNN 0.502 and 0.524, ResNet 0.551 and 0.534, FCN-8 0.441 and 0.467, U-Net nano 0.465). As registered, no difference is called from them.
+- **The three choices behind the maps (scope of 2026-12-24):**
+  1. **Embeddings over raw Sentinel-1/2: clear only with the linear probe.** Nine cities, three seeds: Tessera v1.1 minus Sentinel-1/2 +0.154 [+0.080, +0.224] (linear probe), +0.010 [−0.053, +0.070] (MobileNet nano), +0.044 [−0.014, +0.097] (MobileNet small). Tessera v2: +0.140 [+0.070, +0.211], +0.025 [−0.042, +0.095], +0.027 [−0.038, +0.090]. With a trained network the embeddings are not separable from the raw bands on this benchmark. AlphaEarth (eight cities) is above Sentinel-1/2 with the linear probe (+0.136 [+0.008, +0.242]) and below it with MobileNet nano and small (−0.045 [−0.133, +0.032], −0.059 [−0.126, +0.003]).
+  2. **Tessera over AlphaEarth: holds** (the rule above).
+  3. **Tessera v1.1 costs nothing against Tessera v2: no model separates them.** Nine cities, three seeds, v1.1 minus v2: +0.014 [−0.029, +0.062] (linear probe), −0.015 [−0.071, +0.047] (MobileNet nano), +0.017 [−0.029, +0.062] (MobileNet small), −0.015 [−0.063, +0.041] (U-Net small). The six one-seed models both have range from −0.040 to +0.043, every interval including 0.
+- **Spread between seeds.** Tessera v1.1 classifiers: 0.000 to 0.008 (nine cities); Tessera v2: 0.009 to 0.033, with one MobileNet small seed at 0.560 against 0.622 and 0.611. AlphaEarth U-Net small: 0.428, 0.519, 0.489. So on this measure Tessera v1.1 is the steadier input for classifiers; three seeds, a description and not a test.
+- **Single cities.** Jakarta has 317 test patches and its kappa for one model moves by 0.38 to 0.58 between seeds; the earlier one-seed statement that Jakarta fell from 0.72 to 0.42 on the reduced training list is within that. No single-city claim should rest on Jakarta.
+- **One-seed table, all inputs on one recipe.** Complete except one cell: Tessera v2 FCN-8 small with gaps masked was never trained (cut on 2026-12-24; the stored one has gaps as zeros and the full training list). One run of about six GPU-hours would fill it; not launched, it is outside the registered scope.
+- **Files:** `bench2017_scores.csv`, `bench2017_seed_means.csv`, `bench2017_seed_pairs.csv`, `bench2017_per_city.csv` in both folders.
+
+### Pre-registration: Tessera v2 FCN-8 small with gaps masked (2026-12-31; the author's decision, written by agent Claude before the run)
+
+- **Decision (author):** train the one model missing from the one-recipe table, so that Table 3 of the paper has no empty Tessera v2 cell.
+- **Run:** `bench2017r-v2-mask-fcn8-small-s0`: seed 0, gaps masked, the replication recipe on list L. It is one of the 109 jobs registered on 2026-12-22 and was cut on 2026-12-24; nothing about it changes.
+- **What it is for:** the one-seed table (both panels). No choice behind the maps rests on it.
+- **How it is read, fixed before the result:** kappa on `common_seg`, nine cities (`diagnostics/bench2017r/`) and eight cities (`diagnostics/bench2017r_mosaic/`). Its difference from Tessera v1.1 FCN-8 small (0.544 and 0.564) is reported with its interval, whatever it is; the paper's sentence that the one-seed models agree between the two Tessera versions is then rewritten for seven models from what the run shows. With one seed, no difference between inputs is called from it (same-seed reruns of a segmentation model differ by up to 0.067).
+- **Stop rule:** segmentation is report-only. The guard prints this cell against the stored Tessera v2 FCN-8 small, which was trained with gaps as zeros on every available patch; a gap between the two is expected and is not a fault.
+- **Queue:** 51 jobs; one worker. **Cost:** five to ten GPU-hours (the same model took 5.5 hours for Tessera v1.1; Tessera v2 FCN-8 nano took 10.3 beside a second job).
+
+### Result: Tessera v2 FCN-8 small with gaps masked (read 2026-12-31, agent: Claude)
+
+- **Run:** `bench2017r-v2-mask-fcn8-small-s0` finished on 2026-12-31 at 11:10 UTC, exit 0, after 3.5 hours (the estimate was five to ten; it ran alone on the GPU). Early stop at epoch 20, best validation kappa 0.698. Queue: 51 of 51 done, none failed. Both scorings ran after it without errors.
+- **Read as registered, `common_seg`, kappa:** nine cities (15,678 patches) **0.545**; eight cities (13,628 patches) **0.579**.
+- **Against Tessera v1.1 FCN-8 small, Tessera v1.1 minus Tessera v2:** −0.001 [−0.051, +0.043] on nine cities (0.544 against 0.545) and −0.016 [−0.061, +0.025] on eight (0.564 against 0.579). Both intervals include 0; with one seed no difference is called.
+- **The seven one-seed models both Tessera versions now have:** differences from −0.040 to +0.043, every interval including 0. The range is the one the six models had; this model sits in the middle of it.
+- **Beside AlphaEarth (eight cities, one seed, part of no rule):** Tessera v2 minus AlphaEarth +0.113 [+0.014, +0.208] (0.579 against 0.467). The seven one-seed AlphaEarth models are now below both Tessera versions by 0.03 to 0.11 (0.03 to 0.10 before this run).
+- **Guard, report only:** 0.545 against 0.539 for the stored Tessera v2 FCN-8 small (gaps as zeros, every available patch), a gap of +0.006 on the 15,692 patches both score. No stopping cell among 15 seed-0 cells.
+- **Per city, nine cities (this model / Tessera v1.1 FCN-8 small):** Jakarta 0.754 / 0.515 (243 patches), Moscow 0.466 / 0.463, Mumbai 0.413 / 0.471, Munich 0.846 / 0.826, Nairobi 0.402 / 0.311, San Jose 0.675 / 0.698, Santiago 0.279 / 0.373, Sydney 0.560 / 0.597, Tehran 0.615 / 0.542. Outside Jakarta the two differ by at most 0.09 in either direction.
+- **On every patch each model can score (`full`):** 0.566 on 19,918 patches, against 0.453 for Tessera v1.1 with gaps as zeros (19,970) and 0.547 for Tessera v1.1 with gaps masked (16,878). Tessera v1.1 with gaps as zeros is now below Tessera v2 with all four segmentation models.
+- **The one-recipe table is complete:** every model for every input it applies to.
+- **Paper (`~/papers/lcz-mapping-paper/main.tex`):** both Tessera v2 cells for the larger FCN-8 filled in Table 3 (0.545, 0.579); the caption sentence about the missing model and the author note on the empty cell removed; R1 now says seven one-seed models (same range) and 0.03 to 0.11 for AlphaEarth.

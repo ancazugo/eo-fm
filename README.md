@@ -123,10 +123,10 @@ in `infer_roi.py --model-type`.
 | `alpha_earth` | Google AlphaEarth | `.zarr` or `.tif` | 64 | 10 m | float32 (int8 range); use `--dequantize` |
 | `aef_mosaic` | AlphaEarth Foundations v1 annual, `tge-labs/aef-mosaic` | global EPSG:4326 Zarr on source.coop, streamed and resampled to 10 m UTM | 64 | 10 m | 2017–2025; replaces `alpha_earth_coop`. `--embedding-dir` is a local cache dir |
 | `alpha_earth_coop` | AlphaEarth COOP (**deprecated 2026-10-26**: tiles deleted) | `.tif` + `aef_index.gpkg` | 64 | 10 m | Same dequantize as `alpha_earth`; the existing `AlphaEarthCoop` extractions remain |
-| `tesserav1.1` | GeoTessera v1.1 | `.tiff` (geoinfo) + `.npy` pairs | 128 | 10 m | Auto-dequantized at extraction time |
-| `tesserav1.1_cambridge` | GeoTessera v1.1 "cambridge" archive (`/tessera/v1.1`) | `grid_*/` npy dirs + `tiff_all` | 128 | 10 m | Covers 97.5% of So2Sat 2017 patches. Called `tesserav1.1_cambridge` until 2026-11-27; the old name still works as an alias. Not the complete global run: that is `tesserav1.1_dclimate`, which new work uses |
+| `tesserav1.1` | GeoTessera v1.1 per-city tiles (**old, deprecated**) | `.tiff` (geoinfo) + `.npy` pairs | 128 | 10 m | Do not use for new work; kept so past checkpoints resolve. Auto-dequantized at extraction time |
+| `tesserav1.1_cambridge` | GeoTessera v1.1 "cambridge" archive (`/tessera/v1.1`) | `grid_*/` npy dirs + `tiff_all` | 128 | 10 m | **Deprecated 2026-12-24**: an old run, not for new work; its So2Sat extractions were deleted 2026-10-26. Kept so past checkpoints and run configs resolve; re-score one with `EO_FM_ALLOW_DEPRECATED=tesserav1.1_cambridge` set for that command. Called `tesserav1.1_global` until 2026-11-27 (the old name still works as an alias) |
 | `tesserav2` | GeoTessera v2 (`large_student`) | `grid_*/` npy dirs (no geoinfo) | 128 | 10 m | Georeferenced from the tile name; covers 99.2% of So2Sat 2017 patches |
-| `tesserav1.1_dclimate` | GeoTessera v1.1 dClimate run | Zarr store on source.coop, streamed (geotessera 0.11) | 128 | 10 m | Complete global v1.1 run, 2017–2025; `--embedding-dir` is a local cache dir. A different run from `tesserav1.1_cambridge` |
+| `tesserav1.1_dclimate` | GeoTessera v1.1 dClimate run | Zarr store on source.coop, streamed (geotessera 0.11) | 128 | 10 m | **The only valid Tessera: use it for all new work.** Complete global v1.1 run, 2017–2025; `--embedding-dir` is a local cache dir. A different run from `tesserav1.1_cambridge`, so not comparable to it |
 | `olmoearth_v1.3` | OlmoEarth v1.3 (Ai2) | Zarr store on source.coop, streamed | 128 | 10 m | 2023–2025 global; 2017–2022 partial at release (2017: 18 of 52 So2Sat cities). `--embedding-dir` is a local cache dir |
 | `olmoearth_v1.3_d64` | OlmoEarth v1.3, Matryoshka bands 0:64 | same store, first chunk half only | 64 | 10 m | Half the bytes of `olmoearth_v1.3`; never pool 64- and 128-d vectors |
 | `tessera` | GeoTessera v1.0 | `.zarr` | 128 | 10 m | Already float32 |
@@ -138,7 +138,7 @@ Raw tiles for `alpha_earth_coop` and `seamless` store compressed values that mus
 
 - **`alpha_earth_coop`**: `((v / 127.5)² × sign(v))` — int8 range → float32 (64 ch unchanged)
 - **`seamless`**: ESD codebook factorization — 13 uint16 indices → 72 float32 channels in [-1, 1]
-- **`tesserav1.1`**: `int8 × scales` — handled automatically at extraction time; no flag needed at training
+- **`tesserav1.1_dclimate`** (and the old `tesserav1.1`): `int8 × scales` — applied automatically when the embeddings are read; no flag needed at training
 
 Dequantization is **applied automatically** for `alpha_earth_coop` and `seamless`
 in all training and inference scripts (`utils.runtime.resolve_dequantize`);
@@ -203,15 +203,6 @@ python src/extract_so2sat_embeddings.py \
     --year 2017 \
     --workers 32
 
-# GeoTessera v1.1
-python src/extract_so2sat_embeddings.py \
-    --so2sat-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4 \
-    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017 \
-    --embedding-name tesserav1.1 \
-    --output-name GeoTesserav1.1 \
-    --year 2017 \
-    --workers 8
-
 # GeoTessera v1.1 dClimate — streamed; --embedding-dir is only the local cache
 python src/extract_so2sat_embeddings.py \
     --so2sat-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4 \
@@ -245,7 +236,7 @@ python src/extract_so2sat_embeddings.py \
 {so2sat_dir}/{training,validation,testing}/{output_name}/{year}/patch_{id}.npy
 ```
 
-Each `.npy` is float32 with shape `(C, H, W)`. For `tesserav1.1`, dequantization (`int8 × scales`) is applied automatically during extraction.
+Each `.npy` is float32 with shape `(C, H, W)`. For `tesserav1.1_dclimate`, dequantization (`int8 × scales`) is applied automatically during extraction.
 
 ---
 
@@ -286,12 +277,12 @@ python src/extract_grid_embeddings.py \
     --only-valid \
     --workers 8
 
-# GeoTessera v1.1
+# GeoTessera v1.1 dClimate — streamed; --embedding-dir is only the local cache
 python src/extract_grid_embeddings.py \
     --cities-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/cities \
-    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017 \
-    --embedding-name tesserav1.1 \
-    --output-name GeoTesserav1.1 \
+    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1-dclimate_cache \
+    --embedding-name tesserav1.1_dclimate \
+    --output-name GeoTessera_v1.1_dClimate \
     --year 2017 \
     --only-valid \
     --workers 8
@@ -375,20 +366,20 @@ python src/patch_classification.py \
     --wandb-project lcz-classification-dl \
     --dequantize
 
-# Per-city — GeoTessera v1.1, London (no --dequantize; already float32 after extraction)
+# Per-city — GeoTessera v1.1 dClimate, London (no --dequantize; already float32 after extraction)
 python src/patch_classification.py \
     --so2sat-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4 \
     --cities-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/cities \
     --cities London \
-    --output-name GeoTesserav1.1 \
+    --output-name GeoTessera_v1.1_dClimate \
     --year 2017 \
     --preset small \
     --patch-size 32 \
     --batch-size 64 \
     --num-workers 4 \
     --max-epochs 50 \
-    --embedding-name tesserav1.1 \
-    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017 \
+    --embedding-name tesserav1.1_dclimate \
+    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1-dclimate_cache \
     --output-dir /maps/acz25/phd-thesis-data/output/lcz-classification/dl \
     --wandb-project lcz-classification-dl
 
@@ -468,11 +459,11 @@ python src/semantic_segmentation.py \
     --wandb-project lcz-classification-dl \
     --dequantize
 
-# GeoTessera v1.1 — London (no --dequantize)
+# GeoTessera v1.1 dClimate — London (no --dequantize)
 python src/semantic_segmentation.py \
     --cities-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/cities \
     --cities London \
-    --output-name GeoTesserav1.1 \
+    --output-name GeoTessera_v1.1_dClimate \
     --year 2017 \
     --label-source gpkg \
     --preset small \
@@ -480,8 +471,8 @@ python src/semantic_segmentation.py \
     --num-workers 4 \
     --max-epochs 30 \
     --early-stopping-patience 8 \
-    --embedding-name tesserav1.1 \
-    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017 \
+    --embedding-name tesserav1.1_dclimate \
+    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1-dclimate_cache \
     --output-dir /maps/acz25/phd-thesis-data/output/lcz-classification/dl \
     --wandb-project lcz-classification-dl
 
@@ -540,11 +531,11 @@ footprints zeroed (no leakage into eval pixels), train-split GT polygons burned 
 
 ```bash
 python src/generate_seg_pseudo_rasters.py \
-    --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_global_global-best.pt \
+    --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_dClimate_global-best.pt \
     --family resnet --preset small \
     --cities-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4/cities --cities Nairobi \
-    --embedding-name tesserav1.1 \
-    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017 --year 2017 \
+    --embedding-name tesserav1.1_dclimate \
+    --embedding-dir /maps/acz25/phd-thesis-data/input/GeoTessera/v1.1-dclimate_cache --year 2017 \
     --output-dir /maps/acz25/phd-thesis-data/output/lcz-classification/pseudo_seg_rasters
 ```
 
@@ -572,8 +563,8 @@ this is a conservative estimate.
 python src/eval_seg_on_patches.py \
     --checkpoint <run_dir>/unet_large_...-best.pt --family unet --preset large \
     --so2sat-dir /maps/acz25/phd-thesis-data/input/So2Sat-LCZ42/v4 \
-    --output-name GeoTessera_v1.1_global --year 2017 \
-    --embedding-name tesserav1.1_cambridge --global-split \
+    --output-name GeoTessera_v1.1_dClimate --year 2017 \
+    --embedding-name tesserav1.1_dclimate --global-split \
     --output-dir data/seg_patch_eval
 ```
 
@@ -620,12 +611,12 @@ weight 0.3; else drop. Writes `pseudo_labels.parquet` (full audit trail) and
 
 ```bash
 python src/generate_pseudo_labels.py \
-    --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_global_global-best.pt \
+    --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_dClimate_global-best.pt \
     --family resnet --preset small \
     --unlabeled-gpkg data/patches_reference_unlabeled.gpkg \
     --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 \
-    --output-name GeoTessera_v1.1_global --year 2017 \
-    --embedding-name tesserav1.1_cambridge --tta --min-conf 0.7 \
+    --output-name GeoTessera_v1.1_dClimate --year 2017 \
+    --embedding-name tesserav1.1_dclimate --tta --min-conf 0.7 \
     --output-dir data/pseudo_labels
 ```
 
@@ -707,9 +698,9 @@ Answers "which `--aggregate` and which `--target-res`" with numbers instead of a
 
 ```bash
 python src/coarsen_bakeoff.py \
-    --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_global_global-best.pt \
+    --checkpoint <run_dir>/resnet_small_GeoTessera_v1.1_dClimate_global-best.pt \
     --family resnet --preset small \
-    --embedding-name tesserav1.1_cambridge --embedding-dir /tessera/v1.1 \
+    --embedding-name tesserav1.1_dclimate --embedding-dir ${DATA_DIR}/input/GeoTessera/v1.1-dclimate_cache \
     --year 2017 --city Nairobi \
     --cities-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4/cities \
     --target-res 320 100 --output-dir data/coarsen_bakeoff
@@ -730,8 +721,8 @@ and separability / train-test-shift / entanglement diagnostics.
 ```bash
 python src/embedding_projection.py \
     --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 \
-    --output-name GeoTessera_v1.1_global --year 2017 \
-    --embedding-name tesserav1.1_cambridge --global-split \
+    --output-name GeoTessera_v1.1_dClimate --year 2017 \
+    --embedding-name tesserav1.1_dclimate --global-split \
     --pooling gap --methods umap tsne \
     --output-dir ${DATA_DIR}/output/lcz-classification/embedding_viz
 ```
@@ -770,7 +761,7 @@ feed `ensemble_stacking.py`.
 ```bash
 python src/ensemble_eval.py \
     --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 --year 2017 --split test \
-    --model GeoTessera_v1.1_global,tesserav1.1_cambridge,<ckpt>.pt \
+    --model GeoTessera_v1.1_dClimate,tesserav1.1_dclimate,<ckpt>.pt \
     --model AlphaEarthCoop,alpha_earth_coop,<ckpt>.pt \
     --model EmbeddedSeamless,seamless,<ckpt>.pt \
     --tta --output-dir ${DATA_DIR}/output/lcz-classification/dl/my_ensemble
@@ -884,15 +875,15 @@ python src/osm_lcz_relabel.py lcz_labels_multiband.tif \
 | AlphaEarth COOP | ~~`/maps/acz25/phd-thesis-data/input/Google/AlphaEarth/coop/`~~ deleted 2026-10-26 (use `aef_mosaic`) |
 | AlphaEarth mosaic (`aef_mosaic`) | streamed from `https://data.source.coop/tge-labs/aef-mosaic` (years 2017–2025); cache + coverage tables at `/maps/acz25/phd-thesis-data/input/Google/AlphaEarth/aef_mosaic_cache/` |
 | GeoTessera v1.0 2017 | `/maps/acz25/phd-thesis-data/input/GeoTessera/2017/` |
-| GeoTessera v1.1 2017 | `/maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017/` |
+| GeoTessera v1.1 2017 (old per-city tiles, deprecated) | `/maps/acz25/phd-thesis-data/input/GeoTessera/v1.1/2017/` |
 | Embedded Seamless 2017 | `/maps/acz25/phd-thesis-data/input/EmbeddedSeamlessData/2017/` |
-| GeoTessera v1.1 global | `/tessera/v1.1/` (years 2015–2025) |
+| GeoTessera v1.1 "cambridge" (`tesserav1.1_cambridge`, deprecated) | `/tessera/v1.1/` (years 2015–2025) |
 | GeoTessera v2 | `/tessera/v2/large_student/` (years 2017–2025) |
-| GeoTessera v1.1 dClimate | streamed from `https://data.source.coop/tessera/tessera/zarr/v1.1-dclimate` (years 2017–2025); cache at `/maps/acz25/phd-thesis-data/input/GeoTessera/v1.1-dclimate_cache/` |
+| GeoTessera v1.1 dClimate (**the Tessera for new work**) | streamed from `https://data.source.coop/tessera/tessera/zarr/v1.1-dclimate` (years 2017–2025); cache at `/maps/acz25/phd-thesis-data/input/GeoTessera/v1.1-dclimate_cache/` |
 | OlmoEarth v1.3 | streamed from `https://data.source.coop/olmoearth/olmoearth-v1-3-embeddings/embeddings.zarr` (years 2017–2025); cache + coverage tables at `/maps/acz25/phd-thesis-data/input/OlmoEarth/v1.3_cache/` |
 | DL model outputs | `/maps/acz25/phd-thesis-data/output/lcz-classification/dl/` |
 
-### GeoTessera v1.1 tile layout
+### GeoTessera v1.1 tile layout (old per-city tiles, deprecated)
 
 ```
 v1.1/{year}/

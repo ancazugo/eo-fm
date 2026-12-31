@@ -8,19 +8,19 @@ uv sync --active           # Install/sync all dependencies into the activated en
 python src/patch_classification.py \
     --so2sat-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4 \
     --cities-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4/cities --cities Nairobi \
-    --output-name GeoTessera_v1.1 --year 2017 \
+    --output-name GeoTessera_v1.1_dClimate --year 2017 \
     --family resnet --preset small --patch-size 32 \
-    --embedding-name tesserav1.1 \
-    --embedding-dir ${DATA_DIR}/input/GeoTessera/v1.1/2017 \
+    --embedding-name tesserav1.1_dclimate \
+    --embedding-dir ${DATA_DIR}/input/GeoTessera/v1.1-dclimate_cache \
     --output-dir ${DATA_DIR}/output/lcz-classification/dl
 
 # Semantic segmentation (any segmentation family)
 python src/semantic_segmentation.py \
     --cities-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4/cities --cities Nairobi \
-    --output-name GeoTessera_v1.1 --year 2017 --label-source gpkg \
+    --output-name GeoTessera_v1.1_dClimate --year 2017 --label-source gpkg \
     --family unet --preset small \
-    --embedding-name tesserav1.1 \
-    --embedding-dir ${DATA_DIR}/input/GeoTessera/v1.1/2017 \
+    --embedding-name tesserav1.1_dclimate \
+    --embedding-dir ${DATA_DIR}/input/GeoTessera/v1.1-dclimate_cache \
     --output-dir ${DATA_DIR}/output/lcz-classification/dl
 
 # Linear probe (a classification family — trains like any other model)
@@ -28,7 +28,7 @@ python src/patch_classification.py ... --family linear_probe --preset nano   # -
 
 # kNN / GMM-density baselines on cached pooled features
 python src/knn_baseline.py --so2sat-dir ... --cities Nairobi \
-    --output-name GeoTessera_v1.1 --year 2017 --embedding-name tesserav1.1 \
+    --output-name GeoTessera_v1.1_dClimate --year 2017 --embedding-name tesserav1.1_dclimate \
     --pooling gap --output-dir ...   # --classifier gmm for per-class GMM density
 
 # Which patch representation? Scores pooling recipes by probe/kNN kappa on held-out cities
@@ -66,7 +66,7 @@ python src/embedding_rgb.py image --model <models>/colour_tesserav2_pca.npz \
 # Standalone ROI inference from a checkpoint
 python src/infer_roi.py --model-type resnet --preset small \
     --checkpoint <run_dir>/<model>-best.pt \
-    --embedding-name tesserav1.1 --embedding-dir ... --year 2017 \
+    --embedding-name tesserav1.1_dclimate --embedding-dir ${DATA_DIR}/input/GeoTessera/v1.1-dclimate_cache --year 2017 \
     --city Nairobi --output out.tif --target-res 100
 # cls default is a 320 m map (one cell per patch); --target-res 100 slides 100 m
 # and pools the overlapping patches. Segmentation defaults to 100 m and also
@@ -75,12 +75,12 @@ python src/infer_roi.py --model-type resnet --preset small \
 # Which pooling rule / resolution? One GPU pass, every combination scored
 python src/coarsen_bakeoff.py \
     --checkpoint <run_dir>/<model>-best.pt --family resnet --preset small \
-    --embedding-name tesserav1.1_cambridge --embedding-dir /tessera/v1.1 --year 2017 \
+    --embedding-name tesserav1.1_dclimate --embedding-dir ${DATA_DIR}/input/GeoTessera/v1.1-dclimate_cache --year 2017 \
     --city Nairobi --cities-dir ${DATA_DIR}/input/So2Sat-LCZ42/v4/cities \
     --target-res 320 100 --output-dir data/coarsen_bakeoff
 ```
 
-`pytest` runs the offline `lcz_labels/tests` and `lcz_train/tests` suites (configured in pyproject; no network needed). No linter is configured. Smoke-test the DL pipelines with `--preset nano --max-epochs 1 --no-wandb` on Nairobi.
+`pytest` runs the suites listed under `testpaths` in pyproject (`lcz_labels/tests`, `lcz_train/tests`, `lcz_wudapt/tests`, `tests/`). No linter is configured. Smoke-test the DL pipelines with `--preset nano --max-epochs 1 --no-wandb` on Nairobi.
 
 ## Architecture
 
@@ -109,6 +109,28 @@ src/
   coarsen_bakeoff.py         # ENTRY: scores every --aggregate x --target-res against So2Sat
                              #   patch labels from ONE GPU pass -> coarsen_bakeoff.csv
   coarsen_lcz_map.py         # ENTRY: post-hoc coarsen/seam-repair a finished prediction GeoTIFF
+  global_maps.py             # ENTRY: PLAN-multitemporal stage 3, the global LCZ series 2018-2025
+                             #   (freeze/domain/run/smooth/status) -> ${DATA_DIR}/output/lcz_multitemporal/
+                             #   global/v1.0 (per-UTM-zone 512x512 tiles of 100 m; file layout and band
+                             #   encoding documented in ../lcz-mapping-dashboard/UPSTREAM.md)
+  # Multitemporal pipeline (PLAN-multitemporal.md; S1.x/S2.x/S3.x are its stage numbers),
+  # all on tesserav1.1_dclimate:
+  extract_label_windows.py   # ENTRY S1.0: download only the embedding pixels the labels need, as
+                             #   windows on each UTM zone's 10 m lattice (plan/fetch/... subcommands)
+  cut_so2sat_patches.py      # ENTRY: cut So2Sat patch .npy files out of those windows (no second download)
+  design_global_splits.py    # ENTRY: city-group train/val/test splits across So2Sat + WUDAPT
+  build_multitemporal_labels.py / report_multitemporal_labels.py
+                             # ENTRY S1.2: per-window label rasters (<labels>/<year>/<window_id>.labels.npz)
+                             #   and the GATE S1.2 tables (attrition, inventory, consensus, agreement)
+  train_multisource_seg.py   # ENTRY S1.3: segmentation ladder on So2Sat + WUDAPT windows (rungs R1/R2/A1)
+  osm_history.py             # ENTRY S2.1 prep: OSM full history cut to the label footprints, frozen
+                             #   into yearly snapshots (1 January 2017-2025)
+  stability_veto.py          # ENTRY S2.1: embedding veto on the water rule of the label-stability table
+  temporal_maps.py           # ENTRY S2.4: one area's yearly *_raw_probs.tif -> HMM-smoothed series
+                             #   (--moves/--stay or --bar decoding, --min-change-ha rule)
+  diagnostics/               # one script per gate or audit check, named by stage (s14_report, s21_report,
+                             #   s24_hmm, s25_change, s33_pilot, s35_scoring/_calibration/_change, ...),
+                             #   plus embedding/product checks (dclimate_year_checks, tessera_product_check)
   ensemble_eval.py           # ENTRY: multi-checkpoint softmax ensemble on the global split + cached probs
   ensemble_stacking.py       # ENTRY: weighted/calibrated/stacked combining + leave-one-city-out audit
   tta_city_adapt.py          # ENTRY: per-city AdaBN/TENT test-time adaptation (negative result; kept as tool)
@@ -145,6 +167,10 @@ src/
     so2sat.py                #   patch items, PatchDataset/PatchDataModule, build_so2sat_items
     grid_tiles.py            #   grid-tile items, GridSegDataset/GridSegDataModule
     downloaders.py           #   GEE / geotessera / source.coop downloaders
+    label_windows.py         #   multitemporal label-footprint windows: raw int8 embeddings + scales
+                             #     on one UTM zone's 10 m lattice (<root>/<year>/<window_id>.emb.npy)
+    multisource_seg.py       #   multitemporal So2Sat + WUDAPT segmentation crops cut on the fly from
+                             #     those windows and their .labels.npz (build-index once per label build)
   utils/
     pooling_features.py      #   POOL_BLOCKS/POOLING_RECIPES, pool_blocks, extract_blocks_and_cache —
                              #     block-wise pooling cache shared by knn_baseline + projection
@@ -152,6 +178,9 @@ src/
                              #   init_run (wandb + run_dir), run_city_inference
     lcz_smoothing.py         #   repair_seams, majority_pool, smooth_class_volume +
                              #     gaussian_likelihood_filter (Demuzere et al. 2020)
+    lcz_temporal.py          #   multitemporal smoothing: per-cell hidden Markov model over the years,
+                             #     Viterbi decoding with plausible-move transitions, and bar decoding
+                             #     (one penalty per change); used by temporal_maps and global_maps
     constants.py, paths.py, wandb.py, gee.py, grid_split.py, plot_lcz.py, ...
   extract_so2sat_embeddings.py / extract_grid_embeddings.py   # data prep (npy extraction)
   download_embeddings.py / download_missing_coop_tiles.py / create_city_grids.py
@@ -171,6 +200,10 @@ lcz_train/                   # Training harness consuming ONLY the lcz_labels St
                              #   torch_geometric optional via the "gnn" extra). City-held-out,
                              #   region-stratified splits (splits.py) — So2Sat cities always
                              #   test. `python -m lcz_train run --exp <id>|ladder`.
+lcz_wudapt/                  # WUDAPT / LCZ-Generator community training areas as a label source:
+                             #   ingest -> quality -> audit, emitting the lcz_labels export contract;
+                             #   multitemporal.py feeds the stage-1 multitemporal labels (see README.md)
+tests/                       # repo-level pytest suite (src/ modules, multitemporal included)
 scripts/                     # Run launchers (bash), one folder per body of work; index and log
                              #   locations in scripts/README.md. Each one cds to the repo root, so
                              #   `bash scripts/<group>/<name>.sh` works from anywhere; lib/ holds
@@ -180,13 +213,14 @@ logs/                        # Git-ignored. Only for logs with no output dir of 
 ```
 
 ### Key Design Decisions
-
+- Be very clear when writing human text, specify what the names are. Avoid use of acronyms that haven't been defined.
+- Decisions should always be made using scientific literature, ideally peer-reviewed but can use pre-prints as well.
 - **Model registry**: every architecture family registers a `ModelFamily(name, pipeline, presets, build)` in `models/`. `families_for("classification"/"segmentation")` feeds the `--family` CLI choices of the matching pipeline. **Adding a model = one module + one register() call + an import in models/__init__.py.**
 - **One generic training loop** (`training/loop.py`) for both pipelines; the task modules (`training/tasks.py`) own loss, metrics and the monitored metric (`val_f1` cls / `val_miou` seg). Checkpoints store `{"model_state_dict", "epoch", <monitor>}` — only the inner model, so they are architecture-defined and backward compatible.
 - **Checkpoints carry their own input pipeline**: `normalize`/`channel_mean`/`channel_std`, provenance, and (since 2026-10-06) `patch_size` and `nodata_mode`. Anything that rebuilds a model must reproduce them — classifiers rebuilt at another `img_size` load cleanly but are a different network (stem strides/pooling differ). Use `infer_roi.load_model_and_normalize` or `utils.runtime.eval_dataset_kwargs`, never a bare `PatchDataset(items, ...)`.
 - **Dequantize is auto-applied** for `alpha_earth_coop` and `seamless` (`utils.runtime.resolve_dequantize`); `--dequantize` is just a force flag. Seamless expands 13→72 channels (in_channels override).
 - **Label conventions**: classification labels LCZ 1-17 → 0-16; segmentation masks 1-17 → 0-16 with nodata 0 → -1 (`ignore_index=-1` everywhere).
-- **infer_roi keeps probabilities, and resolution is a choice**: segmentation blends per-pixel logits with a Hanning taper, classification accumulates softmax over overlapping patches — then BOTH sum that `(17, H, W)` volume onto the output grid via `reproject(Resampling.sum)` and argmax there, so a cell is a pixel-count-weighted pool of the fine predictions under it (this replaced nearest-neighbour sampling and last-write-wins tile arbitration). `--target-res` sets the map's resolution — 320 m for classification, **100 m for segmentation** — independently of the sliding stride; `--aggregate soft|majority|gaussian` picks the pooling rule; the native-resolution map is written alongside as `<stem>_<res>m.tif`. Works directly from raw source tiles (no pre-extracted npy needed).
+- **infer_roi keeps probabilities, and resolution is a choice**: segmentation blends per-pixel logits with a Hanning taper, classification accumulates softmax over overlapping patches — then BOTH sum that `(17, H, W)` volume onto the output grid via `reproject(Resampling.sum)` and argmax there, so a cell is a pixel-count-weighted pool of the fine predictions under it. `--target-res` sets the map's resolution — 320 m for classification, **100 m for segmentation** — independently of the sliding stride; `--aggregate soft|majority|gaussian` picks the pooling rule; the native-resolution map is written alongside as `<stem>_<res>m.tif`. Works directly from raw source tiles (no pre-extracted npy needed).
 - **linear_probe is a classification family**: `LinearProbeModel` pools internally and normalises via BatchNorm running stats, so it fits the (B,C,H,W) registry contract and its checkpoints are self-contained (no stats npz). Legacy fc-only checkpoints from the retired standalone script load through `infer_roi.py --stats-file` via `models.linear_probe.load_legacy_linear_probe` (numerically identical conversion). The cosine-kNN and per-class GMM density baselines (no trainable model) stay in `knn_baseline.py` (`--classifier knn|gmm`).
 
 ## Environment
@@ -200,13 +234,15 @@ logs/                        # Git-ignored. Only for logs with no output dir of 
   resampled to 10 m UTM at read); `--embedding-dir` is a cache dir
   (`${DATA_DIR}/input/Google/AlphaEarth/aef_mosaic_cache`). `alpha_earth_coop` is DEPRECATED (tiles deleted
   2026-10-26; `AlphaEarthCoop` extractions kept) and NOT comparable to `aef_mosaic` (regridded values).
-- Geotessera embeddings: `${DATA_DIR}/input/GeoTessera/{year}` (v1.1: `.../GeoTessera/v1.1/{year}`)
-- Geotessera tile archives: `/tessera/v1.1` (`tesserav1.1_cambridge`, the "cambridge" npy archive;
-  the key was `tesserav1.1_global` until 2026-11-27 and the old name still resolves as an alias.
-  Not for new work: the project's Tessera is `tesserav1.1_dclimate`. Its extractions were
-  deleted 2026-10-26) and `/tessera/v2/large_student`
+- **Tessera: only `tesserav1.1_dclimate` (below) is valid; use it for all new work.** The older
+  Tessera v1.1 products are old and must not be used for new runs: the per-city tiles
+  (`tesserav1.1`, `${DATA_DIR}/input/GeoTessera/v1.1/{year}`, registry status deprecated) and the
+  "cambridge" npy archive `/tessera/v1.1` (`tesserav1.1_cambridge`, old alias `tesserav1.1_global`;
+  its extractions were deleted 2026-10-26). They stay in the registry only so past checkpoints and
+  run configs still resolve.
+- Other Geotessera tile archive: `/tessera/v2/large_student`
   (`tesserav2`, no geoinfo tiffs — geometry derived from the tile name; 2017 covers 99.2% of
-  So2Sat patches since the 2026-09-06 top-up, up from 37%; extract with `--skip-partial-coverage`)
+  So2Sat patches; extract with `--skip-partial-coverage`)
 - Geotessera v1.1 dClimate (`tesserav1.1_dclimate`, geotessera 0.11): STREAMED from the source.coop
   Zarr store `zarr/v1.1-dclimate` (2017-2025, nothing on disk); `--embedding-dir` is only a cache
   dir (`${DATA_DIR}/input/GeoTessera/v1.1-dclimate_cache`); `TESSERA_DCLIMATE_STORE` overrides the
@@ -221,6 +257,13 @@ logs/                        # Git-ignored. Only for logs with no output dir of 
 - So2Sat LCZ42 info: `${DATA_DIR}/input/So2Sat-LCZ42`
 - torch-based models log to the `lcz-classification-dl` project in WandB (entity `phd-thesis-team`)
 - torch-based wandb runs are saved in `${DATA_DIR}/output/lcz-classification/dl`
+
+## Downstream repositories
+
+- **`../lcz-mapping-dashboard`** (started 2026-12-18): web dashboard for the multitemporal LCZ
+  maps. It reads `global/v1.0` read-only; its `UPSTREAM.md` is the contract (paths, tile grid,
+  band encoding, claims). **If you change what `global_maps.py run`/`smooth` write, the folder
+  layout, `release.json` or `tiles.parquet`, update that file and say so in its CHANGELOG.md.**
 
 ## Project memory
 
