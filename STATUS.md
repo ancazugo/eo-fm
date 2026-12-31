@@ -40,10 +40,10 @@ the limits on what the pilot and calibration evidence support.
 - **Repo layout:** the root holds only the project files. Launchers are in `scripts/<group>/`
   (index and log locations: `scripts/README.md`).
 - **Git:** branch `multitemporal/stage1`, backed up and tracked on `origin/multitemporal/stage1`.
-  The housekeeping session and 2026-11-27 audit docs are committed. Still uncommitted, and the
-  author's own: five `R/` scripts, `src/download_lulc_clips.py`, four data files under
-  `diagnostics/multitemporal_s24/` and `_s33/`, `pyproject.toml`, and the `slides/` and
-  `images/` lines in `.gitignore`.
+  Everything was committed on 2026-12-31 at the author's request (five commits, `af60896` to
+  `c7558da`: the author's staged changes, the 2017 benchmark, the documents, the author's figure
+  scripts, four diagnostics tables). The working tree is clean; the branch is ahead of `origin`
+  and not pushed.
 
 ## Broken, or easy to get wrong
 
