@@ -42,8 +42,8 @@ the limits on what the pilot and calibration evidence support.
 - **Git:** branch `multitemporal/stage1`, backed up and tracked on `origin/multitemporal/stage1`.
   Everything was committed on 2026-12-31 at the author's request (five commits, `af60896` to
   `c7558da`: the author's staged changes, the 2017 benchmark, the documents, the author's figure
-  scripts, four diagnostics tables). The working tree is clean; the branch is ahead of `origin`
-  and not pushed.
+  scripts, four diagnostics tables) and pushed to `origin/multitemporal/stage1` the same day. The
+  working tree is clean.
 
 ## Broken, or easy to get wrong
 
